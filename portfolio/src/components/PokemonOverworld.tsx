@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import {connectPageResidents} from "./pc/residents";
 import { SPRITES, paintSprite as paint, preloadSpriteSheet as preload } from "@/lib/overworld-sprites";
 import { SILVALLY_FORMS, SURFACES_CHANGED, addCardResidents, createOverworld, createWanderer, displayName, greetResident, shuffle, stepOverworld, stepWanderer } from "@/lib/pokemon-overworld";
-import { CARD_RESIDENTS } from "@/lib/project-list";
+import { chooseCardResidents } from "@/lib/project-list";
 
 const COLORS: Record<string, string> = {
   bug: "#94aa35", dark: "#6c5871", dragon: "#7860bc", electric: "#dcb83e", fairy: "#d08aaf",
@@ -33,8 +33,9 @@ export default function PokemonOverworld() {
     const surfaces = [...elements].map(([id, el]) => ({ id, width: el.getBoundingClientRect().width,
       divider: el.dataset.overworldKind === "divider", kind: el.dataset.overworldKind,
       group: el.closest<HTMLElement>("[data-project-group]")?.dataset.projectGroup }));
-    // Every "More projects" card has its own resident, including cards not shown yet.
-    const world = addCardResidents(createOverworld(surfaces), CARD_RESIDENTS);
+    // A random, sparse set of "More projects" cards gets a resident this visit, including cards not shown yet.
+    const roaming = createOverworld(surfaces);
+    const world = addCardResidents(roaming, chooseCardResidents(new Set(roaming.residents.map(a => a.species))));
     const wanderer = createWanderer();
     const habitat = document.querySelector<HTMLElement>("[data-silvally-surface]");
     const mapLabel = document.querySelector<HTMLElement>("[data-silvally-label]");
