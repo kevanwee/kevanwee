@@ -29,7 +29,7 @@ export const personal = {
   description:
     "Building systems at the intersection of law and technology. Translating legal rules into intelligent, scalable software.",
   tagline: "LegalTech · LegalOps · Legal AI",
-  email: "kevanwee@gmail.com",
+  email: "kevan.wee.2023@scis.smu.edu.sg",
   linkedin: "https://www.linkedin.com/in/kevanwee/",
   github: "https://github.com/kevanwee",
   instagram: "https://www.instagram.com/kwjw30/",
