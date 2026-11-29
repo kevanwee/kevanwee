@@ -130,9 +130,11 @@ function ProjectList({ bind }: { bind: Bind }) {
         </div>
       </div>
       {/* Keyed by filter and expansion, so tiles stagger in again whenever the set changes. */}
-      <ul key={`${filter}-${expanded}`} className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+      {/* Row gaps leave headroom for residents standing on the tiles (data-overworld-surface). */}
+      <ul key={`${filter}-${expanded}`} className="grid grid-cols-1 gap-x-2.5 gap-y-9 pt-6 sm:grid-cols-2">
         {shown.map((project, i) => (
           <li key={project.key} data-group={project.category}
+            data-overworld-surface={`other-project-${LISTED.indexOf(project)}`} data-overworld-kind="other-project"
             style={{ ["--i" as string]: expanded ? Math.max(0, i - COLLAPSED_ROWS) : i }}
             className="project-tile group relative flex min-w-0 flex-col rounded-xl border border-cream-200 bg-cream-50/40 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-sage-200 hover:bg-white hover:shadow-md hover:shadow-sage-100/50"
             {...bind(project.title, project.preview)}>

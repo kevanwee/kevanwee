@@ -28,7 +28,6 @@ main :is(#experience,#research,#projects,#legal-engineering,#media,#contact) > d
  .left-panel-zoom nav ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
  .left-panel-zoom nav ul > li { margin: 0 !important; }
  .left-panel-zoom a[aria-label], .portfolio-panel-footer button { width: 44px; height: 44px; }
- .portfolio-panel-footer .record-return { width: auto; height: auto; min-height: 44px; white-space: nowrap; }
  .left-panel-zoom nav button { min-height: 44px; gap: 0; }
  .left-panel-zoom nav button > span:first-child { display: none; }
  .left-panel-zoom nav button > span:last-child { font-size: 11px; letter-spacing: .1em; }
