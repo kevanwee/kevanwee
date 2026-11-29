@@ -6,9 +6,11 @@
   --adv-text: #f8f8f8; --adv-faint: #a9b3c9; --adv-yellow: #f8e058; --adv-rank: #e0a0f8;
   position: fixed; inset: 0; z-index: 75; /* under the Pokemon cursor (80), so it stays visible here */ display: grid; place-items: center; overflow-y: auto;
   padding: 32px 16px;
+  /* The solid base keeps the page hidden until the forest has loaded (it never shows through the tint). */
   background:
     linear-gradient(rgba(10, 14, 20, .82), rgba(10, 14, 20, .9)),
-    url("/friend-areas/forestclearing.png") center / cover;
+    url("/friend-areas/forestclearing.png") center / cover,
+    #0b1016;
   image-rendering: pixelated;
   color: var(--adv-text);
   font: 17px/1.5 "Pixelify Sans", "Courier New", monospace; letter-spacing: .2px;
@@ -46,7 +48,8 @@
 .adv-highlights { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 
 .adv-party { list-style: none; margin: 22px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 3px; }
-.adv-party li { line-height: 0; border: 2px solid #e8e8e8; background: #e8e8e8; box-shadow: 1px 1px 0 #00000080; }
+/* An empty slot reads as a dark frame while its portrait loads, not a white square. */
+.adv-party li { line-height: 0; border: 2px solid #e8e8e8; background: #2c3242; box-shadow: 1px 1px 0 #00000080; }
 .adv-party img { width: 40px; height: 40px; image-rendering: pixelated; }
 
 .adv-bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 26px; align-items: stretch; }
