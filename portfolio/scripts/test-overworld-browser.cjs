@@ -8,7 +8,8 @@ const assert = require('node:assert/strict');
 const { tmpdir } = require('node:os');
 const { join } = require('node:path');
 const base = process.env.BASE_URL || 'http://localhost:3005';
-const assets = require('../src/data/overworld-sprites.json');
+// Page residents plus the Pokemon on the "More projects" cards, as in src/lib/overworld-sprites.ts.
+const assets = { ...require('../src/data/overworld-sprites.json'), ...require('../src/data/card-residents.json').sprites };
 
 async function scrollSurface(page, id) {
   await page.evaluate(id => {
@@ -53,6 +54,8 @@ async function scrollSurface(page, id) {
     assert.equal(forms.size, 17);
     console.log('All 17 forms passed keyboard transitions.');
 
+    // Every "More projects" card has its own resident, shown or waiting.
+    assert.equal(await page.locator('[data-pokemon][data-surface^="card-"]').count(), 38);
     const battleSurface = await page.locator('[data-pokemon="armarouge"]').getAttribute('data-surface');
     assert.equal(await page.locator('[data-pokemon="ceruledge"]').getAttribute('data-surface'), battleSurface);
     await scrollSurface(page, battleSurface);
@@ -61,7 +64,10 @@ async function scrollSurface(page, id) {
     // Every non-battle resident has the same mouse/keyboard heart interaction.
     for (const species of await page.locator('button[data-pokemon]').evaluateAll(es => es.map(e => e.dataset.pokemon))) {
       const resident = page.locator(`[data-pokemon="${species}"]`);
-      await scrollSurface(page, await resident.getAttribute('data-surface'));
+      const surface = await resident.getAttribute('data-surface');
+      // Residents of collapsed "More projects" cards wait, hidden, until their card is shown.
+      if (!(await page.locator(`[data-overworld-surface="${surface}"]`).count())) continue;
+      await scrollSurface(page, surface);
       await resident.click();
       await page.waitForFunction(id => document.querySelector(`[data-pokemon="${id}"]`).dataset.reacting === 'true', species);
       assert.equal(await resident.locator('.overworld-heart').isVisible(), true);

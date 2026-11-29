@@ -1,9 +1,11 @@
 import spriteData from "@/data/overworld-sprites.json";
+import cardResidents from "@/data/card-residents.json";
 import { animationFrame } from "./pokemon-overworld";
 
 export type Animation = { src: string; w: number; h: number; rows: number; durations: number[]; bounds: number[][] };
 export type Sprite = { flying: boolean; flightTempo: number; scale: number; feet: number[]; animations: Record<string, Animation> };
-export const SPRITES: Record<string, Sprite> = spriteData;
+/** Page residents, plus the Pokemon that live on the "More projects" cards (Idle/Walk/Sleep only; they never hop). */
+export const SPRITES: Record<string, Sprite> = { ...spriteData, ...cardResidents.sprites };
 
 const sheets = new Map<string, { image: HTMLImageElement; ready: boolean; promise: Promise<void> }>();
 /** Keep decoded sheets resident; changing CSS to an undecoded image blanks a frame. */

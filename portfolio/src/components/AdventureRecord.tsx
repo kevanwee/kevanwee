@@ -21,10 +21,10 @@ export const ENTERED_EVENT = "adventure-record:entered";
 type Phase = "booting" | "record" | "opening" | "closing" | "card" | "revealing";
 type Option = { label: string; hint: string; run: () => void };
 /** Milliseconds per step; adventure-record.css uses the same timings. */
-const STEP = { boot: 1900, opening: 480, closing: 200, card: 1100, revealing: 450, quick: 200 };
+const STEP = { boot: 1900, opening: 600, closing: 240, card: 1100, revealing: 600, quick: 200 };
 /** Typing speed of the prompt, per character, and when typing starts after the windows open. */
 const TYPE_MS = 28;
-const TYPE_AFTER = { booting: 720, opening: 520 };
+const TYPE_AFTER = { booting: 760, opening: 600 };
 
 /**
  * The entry screen, styled on the Explorers of Sky "Adventure Record". It renders on the server, and an
