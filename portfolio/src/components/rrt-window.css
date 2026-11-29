@@ -36,6 +36,11 @@
   background: #060b1d; color: var(--rrt-text); font: inherit; letter-spacing: inherit; text-shadow: none; resize: vertical;
 }
 .rrt-field input:focus, .rrt-field textarea:focus { outline: none; border-color: var(--rrt-edge); box-shadow: 0 0 0 1px var(--rrt-edge); }
+/* Autofill keeps the window's colours (browsers paint autofilled fields pale by default). */
+.rrt-field input:-webkit-autofill, .rrt-field input:-webkit-autofill:hover, .rrt-field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--rrt-text); caret-color: var(--rrt-text);
+  box-shadow: 0 0 0 40px #060b1d inset; transition: background-color 9999s;
+}
 .rrt-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 .rrt-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 6px; }
