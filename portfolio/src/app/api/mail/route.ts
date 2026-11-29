@@ -63,9 +63,16 @@ export async function POST(request: Request) {
       }),
       signal: AbortSignal.timeout(8000),
     });
-    if (!response.ok) throw new Error(`Resend ${response.status}`);
+    if (!response.ok) {
+      // Resend's reason goes to the server log (Vercel → Logs). Visitors get only its short code, which
+      // names the failure (e.g. invalid_api_key, validation_error) without any addresses.
+      const detail = await response.json().catch(() => ({})) as { name?: string; message?: string };
+      console.error("Resend rejected the letter", response.status, detail.name, detail.message);
+      return Response.json({ error: "The mail couldn't be delivered just now.", code: detail.name ?? `http_${response.status}` }, { status: 502 });
+    }
     return Response.json({ ok: true });
-  } catch {
-    return Response.json({ error: "The mail couldn't be delivered just now." }, { status: 502 });
+  } catch (error) {
+    console.error("Resend unreachable", error);
+    return Response.json({ error: "The mail couldn't be delivered just now.", code: "unreachable" }, { status: 502 });
   }
 }
