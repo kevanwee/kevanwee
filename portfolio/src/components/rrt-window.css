@@ -1,0 +1,70 @@
+/* Red Rescue Team menu windows: navy fill, a light-blue rounded border with an inner line, white
+   Pixelify Sans (SIL OFL) and a white ▶ cursor. The same frame as the site's dialogue boxes (.pmd-box).
+   Game UI, so it keeps its colours in both themes. Used by MailForm and the Adventure Record. */
+.rrt-window, .adv-frame {
+  --rrt-navy: #0e1736; --rrt-edge: #a9bce4; --rrt-inner: #34477c; --rrt-text: #f8f8f8;
+  --rrt-yellow: #f8e058; --rrt-faint: #8f9ac2;
+  background: var(--rrt-navy); border: 2px solid var(--rrt-edge); border-radius: 9px;
+  box-shadow: inset 0 0 0 3px var(--rrt-navy), inset 0 0 0 4px var(--rrt-inner), 0 8px 24px #0000004d;
+  color: var(--rrt-text); text-shadow: 1px 1px 0 #00000080;
+}
+
+.rrt-overlay {
+  position: fixed; inset: 0; z-index: 70; /* under the Pokemon cursor (80) */
+  display: grid; place-items: center; padding: 16px; overflow-y: auto;
+  background: #0b1016b3; backdrop-filter: blur(2px);
+  font: 15px/1.5 "Pixelify Sans", "Courier New", monospace; letter-spacing: .2px;
+}
+.rrt-window { width: min(520px, 100%); padding: 16px 20px 18px; }
+@media (prefers-reduced-motion: no-preference) {
+  .rrt-window { animation: rrt-open .26s cubic-bezier(.16, 1, .3, 1) both; }
+}
+@keyframes rrt-open { from { transform: scaleY(.04); opacity: 0; } 40% { opacity: 1; } }
+
+.rrt-title { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--rrt-inner); font: inherit; font-size: 19px; }
+.rrt-title span { color: var(--rrt-yellow); font-size: 15px; margin-left: 6px; }
+
+.rrt-field { position: relative; display: grid; gap: 3px; margin-bottom: 10px; padding-left: 18px; }
+.rrt-field > span { color: var(--rrt-yellow); font-size: 14px; }
+/* The cursor sits beside whichever field has focus, as on the game's menus. */
+.rrt-field[data-active]::before, .rrt-button[data-active]::before {
+  content: ""; position: absolute; left: 2px; top: 6px;
+  border: 5px solid transparent; border-left: 8px solid var(--rrt-text); border-right: 0;
+}
+.rrt-field input, .rrt-field textarea {
+  width: 100%; box-sizing: border-box; padding: 6px 9px; border: 1px solid var(--rrt-inner); border-radius: 5px;
+  background: #060b1d; color: var(--rrt-text); font: inherit; letter-spacing: inherit; text-shadow: none; resize: vertical;
+}
+.rrt-field input:focus, .rrt-field textarea:focus { outline: none; border-color: var(--rrt-edge); box-shadow: 0 0 0 1px var(--rrt-edge); }
+.rrt-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.rrt-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 6px; }
+.rrt-button {
+  position: relative; padding: 4px 12px 4px 22px; border: 0; border-radius: 4px; background: none;
+  color: var(--rrt-text); font: inherit; font-size: 16px; text-shadow: inherit; cursor: pointer;
+}
+.rrt-button[data-active] { background: #ffffff1a; }
+.rrt-button[data-active]::before { left: 7px; top: 50%; translate: 0 -50%; }
+.rrt-button:focus-visible { outline: 2px solid var(--rrt-yellow); outline-offset: 1px; }
+.rrt-button:disabled { color: var(--rrt-faint); cursor: progress; }
+.rrt-error { margin: 0 0 6px; color: #f8a0a0; font-size: 14px; }
+.rrt-done { display: grid; gap: 12px; justify-items: end; }
+.rrt-done p { margin: 0; justify-self: stretch; }
+
+/* Team base scene (TeamBase.tsx). */
+.team-base { margin: 0; max-width: 560px; }
+.team-base-frame { position: relative; overflow: hidden; border-radius: 16px; border: 1px solid #ece4d6; background: #8fcf7f; }
+.team-base-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; image-rendering: pixelated; background-repeat: no-repeat; }
+.team-base-layer, .team-base-sprite { position: absolute; left: 0; top: 0; background-repeat: no-repeat; image-rendering: pixelated; pointer-events: none; }
+.team-base-layer { transform: none; }
+.team-base-mailbox { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 3px; }
+/* Hugs the mailbox (the site-wide focus ring is far too big at the yard's scale). */
+.team-base-mailbox:hover, .portfolio-home .team-base-mailbox:focus-visible { outline: 1px solid #fff; outline-offset: 1px; background: #ffffff33; }
+.team-base-hint {
+  position: absolute; left: 50%; top: -9px; translate: -50% 0; font-size: 10px; line-height: 1; color: #fff;
+  text-shadow: 0 0 2px #3a6b59, 0 1px 0 #2c5244;
+}
+@media (prefers-reduced-motion: no-preference) { .team-base-hint { animation: team-base-bob 1.2s ease-in-out infinite; } }
+@keyframes team-base-bob { 50% { transform: translateY(-2px); } }
+.team-base-caption { margin-top: 10px; font-size: 13px; line-height: 1.6; color: #65574c; }
+.team-base-caption strong { color: #2c5244; font-weight: 600; }
