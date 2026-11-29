@@ -33,7 +33,7 @@ async function scrollSurface(page, id) {
     assert.ok(population >= 20);
     assert.equal(await page.locator('button[data-pokemon]').count(), population - 2);
     for (const surface of ['skills-card', 'media-card']) assert.ok(await page.locator(`[data-pokemon][data-surface="${surface}"]`).count() >= 1);
-    assert.ok(await page.locator('[data-pokemon][data-surface^="other-project-"]').count() >= 1);
+    assert.ok(await page.locator('[data-pokemon][data-surface^="project-"]').count() >= 1);
     await page.screenshot({ path: join(tmpdir(), 'overworld-desktop-top.png') });
     const initialForm = await page.locator('.silvally-resident').getAttribute('data-form');
     await page.waitForFunction(form => document.querySelector('.silvally-resident').dataset.form !== form, initialForm, { timeout: 30000 });
