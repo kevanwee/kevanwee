@@ -45,27 +45,59 @@ MAILBOXES = {
     'charmander': (242, 254, 20, 34), 'torchic': (242, 246, 20, 42), 'cyndaquil': (240, 255, 24, 35), 'cubone': (243, 252, 18, 36),
     'machop': (235, 256, 26, 32), 'bulbasaur': (240, 255, 25, 35), 'chikorita': (239, 248, 23, 41), 'treecko': (238, 244, 23, 46),
 }
-# Where residents may walk: anywhere in the yard but water, the house and the mailbox (4px cells).
+# Where residents may walk, authored per layout family against the art (x0, y0, x1, y1 in map pixels).
+# A cell is walkable inside a GROUND rectangle, outside every BLOCK rectangle, with no water and
+# clear of the mailbox; the grid is then shrunk by one cell. The five families share one layout each.
+FAMILY = {
+    'pikachu': 'lawn', 'meowth': 'lawn', 'eevee': 'lawn', 'skitty': 'lawn',
+    'squirtle': 'moat', 'totodile': 'moat', 'mudkip': 'moat', 'psyduck': 'moat',
+    'charmander': 'hearth', 'torchic': 'hearth', 'cyndaquil': 'hearth',
+    'cubone': 'stone', 'machop': 'stone',
+    'bulbasaur': 'garden', 'chikorita': 'garden', 'treecko': 'garden',
+}
+POLE, STUMP = (194, 109, 206, 179), (168, 142, 192, 171)
+GROUND = {
+    'lawn': [(173, 111, 378, 184), (193, 184, 358, 279), (240, 279, 312, 303), (265, 279, 288, 332)],
+    'moat': [(173, 111, 378, 146), (173, 111, 218, 187), (333, 111, 378, 187), (217, 236, 337, 286), (240, 286, 313, 319)],
+    'hearth': [(172, 111, 378, 191), (186, 191, 367, 289), (240, 289, 313, 320)],
+    'stone': [(173, 111, 378, 191), (194, 191, 357, 286), (240, 286, 312, 304), (266, 286, 287, 313)],
+    'garden': [(172, 111, 380, 186), (193, 186, 359, 279), (240, 279, 312, 303), (266, 279, 287, 320)],
+}
+BLOCK = {
+    'lawn': [POLE, STUMP, (220, 129, 334, 221)],
+    'moat': [POLE, STUMP, (225, 114, 329, 240)],
+    'hearth': [POLE, (221, 121, 329, 225), (166, 159, 192, 186), (360, 159, 387, 186), (190, 222, 217, 250), (190, 254, 217, 281),
+               (335, 222, 362, 250), (335, 254, 362, 281), (218, 281, 242, 308), (320, 281, 342, 308), (344, 134, 369, 160)],
+    'stone': [POLE, (223, 122, 329, 218), (303, 239, 356, 281)],
+    'garden': [POLE, (223, 106, 342, 216)],
+}
 WALK_CELL = 4
-HOUSE = (206, 96, 152, 132)  # x, y, w, h: every layout's house sits inside this
+OWNER_NEAR = (306, 236)  # beside the door; each base's owner stands at the nearest walkable cell
 
 
-def walk_grid(image, mailbox):
-    """Rows of '1' (walkable) / '0' cells over the visible crop. Water is any clearly blue pixel; the grid is
-    then shrunk by one cell, so a resident's feet never touch the water's edge or the house."""
+def walk_grid(species, image, mailbox):
+    """Rows of '1' (walkable) / '0' cells over the visible crop, and the owner's spot by the door."""
     x0, y0, w, h = CROP
     cols, rows = w // WALK_CELL, h // WALK_CELL
+    family = FAMILY[species]
     water = lambda c: c[2] > 150 and c[2] > c[0] + 60 and c[2] > c[1] + 8
-    blocked = [mailbox, HOUSE]
+    mx, my, mw, mh = mailbox
+    blocks = BLOCK[family] + [(mx - 2, my - 2, mx + mw + 2, my + mh + 2)]
     def open_cell(cx, cy):
         x, y = x0 + cx * WALK_CELL, y0 + cy * WALK_CELL
-        if any(bx - 2 <= x + WALK_CELL and x <= bx + bw + 2 and by - 2 <= y + WALK_CELL and y <= by + bh + 2 for bx, by, bw, bh in blocked):
+        corners = [(x, y), (x + WALK_CELL - 1, y), (x, y + WALK_CELL - 1), (x + WALK_CELL - 1, y + WALK_CELL - 1)]
+        if not all(any(a <= px <= c and b <= py <= d for a, b, c, d in GROUND[family]) for px, py in corners):
+            return False
+        if any(a <= x + WALK_CELL and x <= c and b <= y + WALK_CELL and y <= d for a, b, c, d in blocks):
             return False
         return not any(water(image.getpixel((x + i, y + j))) for i in range(WALK_CELL) for j in range(WALK_CELL))
     grid = [[open_cell(cx, cy) for cx in range(cols)] for cy in range(rows)]
     shrunk = [[grid[cy][cx] and all(0 <= cy + b < rows and 0 <= cx + a < cols and grid[cy + b][cx + a]
                                     for a in (-1, 0, 1) for b in (-1, 0, 1)) for cx in range(cols)] for cy in range(rows)]
-    return dict(cell=WALK_CELL, cols=cols, rows=rows, grid=[''.join('1' if c else '0' for c in row) for row in shrunk])
+    centre = lambda cx, cy: (x0 + cx * WALK_CELL + WALK_CELL // 2, y0 + cy * WALK_CELL + WALK_CELL // 2)
+    owner = min((centre(cx, cy) for cy in range(rows) for cx in range(cols) if shrunk[cy][cx]),
+                key=lambda p: (p[0] - OWNER_NEAR[0]) ** 2 + (p[1] - OWNER_NEAR[1]) ** 2)
+    return dict(cell=WALK_CELL, cols=cols, rows=rows, owner=list(owner), grid=[''.join('1' if c else '0' for c in row) for row in shrunk])
 
 
 # Every layout's flagpole tops out here; the team flag (an ornament sprite in the game) hangs from it.
@@ -184,7 +216,7 @@ def export(species, files):
         strip.save(OUT / src, optimize=True)
         layers.append(dict(src=f'/team-bases/{src}', x=x, y=y, w=w, h=h, frames=len(pal_frames), durations=[ticks] * len(pal_frames)))
     return dict(background=f'/team-bases/{species}.png', size=list(first.size), layers=layers,
-                mailbox=list(MAILBOXES[species]), walk=walk_grid(render(first, base).convert('RGB'), MAILBOXES[species]),
+                mailbox=list(MAILBOXES[species]), walk=walk_grid(species, render(first, base).convert('RGB'), MAILBOXES[species]),
                 sources=sources)
 
 
