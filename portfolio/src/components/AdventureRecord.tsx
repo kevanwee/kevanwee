@@ -25,6 +25,7 @@ const STEP = { boot: 1900, opening: 600, closing: 240, card: 1100, revealing: 60
 /** Typing speed of the prompt, per character, and when typing starts after the windows open. */
 const TYPE_MS = 28;
 const TYPE_AFTER = { booting: 760, opening: 600 };
+const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * The entry screen, styled on the Explorers of Sky "Adventure Record". It renders on the server, and an
@@ -78,7 +79,7 @@ export default function AdventureRecord() {
     playSfx("open");
     document.documentElement.dataset.record = "open";
     window.dispatchEvent(new Event(OPEN_RECORD_EVENT));
-    setStage("resume"); setCursor(0); setResume(false); setInstant(false); setRound(r => r + 1);
+    setStage("resume"); setCursor(0); setResume(false); setInstant(reducedMotion()); setRound(r => r + 1);
     setTypeAfter(TYPE_AFTER.opening);
     setPhase("opening");
     schedule([["record", STEP.opening]]);
@@ -97,7 +98,15 @@ export default function AdventureRecord() {
   }, [phase]);
 
   useEffect(() => {
-    if (document.documentElement.dataset.record === "skip") { setPhase(null); return; }
+    // The pre-paint gate decides on full loads; a client-side return to this page has already entered.
+    let seen = false;
+    try { seen = sessionStorage.getItem(SEEN_KEY) === "1"; } catch { /* storage blocked */ }
+    const gate = document.documentElement.dataset.record;
+    if (gate === "skip" || gate === "entered" || (seen && !new URLSearchParams(location.search).has("record"))) {
+      document.documentElement.dataset.record = "entered";
+      setPhase(null);
+      return;
+    }
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setInstant(true); setTypeAfter(0); setPhase("record"); return; }
     schedule([["record", STEP.boot]]);
   }, [schedule]);
@@ -113,7 +122,7 @@ export default function AdventureRecord() {
     return () => { shell?.removeAttribute("inert"); document.documentElement.style.overflow = overflow; };
   }, [covering]);
 
-  const choose = (next: "resume" | "instead") => { setStage(next); setCursor(0); setTypeAfter(0); setInstant(false); };
+  const choose = (next: "resume" | "instead") => { setStage(next); setCursor(0); setTypeAfter(0); setInstant(reducedMotion()); };
   const options: Option[] = stage === "resume"
     ? [
         { label: "Yes", hint: "Open the full portfolio", run: () => { playSfx("confirm"); enter(); } },
@@ -143,10 +152,13 @@ export default function AdventureRecord() {
   const typed = typeAfter + question.length * TYPE_MS;
   useEffect(() => { typingUntil.current = instant ? 0 : performance.now() + typed; }, [round, stage, typed, instant]);
   const typing = () => performance.now() < typingUntil.current;
+  /** Set when a press finished the typing: the click that follows it must not choose an option. */
+  const swallowClick = useRef(false);
 
   // Keys work wherever focus is while the record is up (a click on its background moves focus off the menu).
   const onKey = useRef<(event: KeyboardEvent) => void>(() => {});
   onKey.current = (event: KeyboardEvent) => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.key === "Tab" || /^F\d+$/.test(event.key)) return;
     unlockSfx();
     if (resume) return;
     if (phase !== "record") { event.preventDefault(); hurry(); return; }
@@ -182,7 +194,12 @@ export default function AdventureRecord() {
   return (
     <div className="adv-overlay" data-phase={phase} data-instant={instant || undefined} style={timing}
       role="dialog" aria-modal="true" aria-labelledby="adv-title"
-      onPointerDown={() => { unlockSfx(); if (phase !== "record") hurry(); else if (typing()) setInstant(true); }}>
+      onPointerDown={() => {
+        unlockSfx();
+        if (phase !== "record") { hurry(); swallowClick.current = true; }
+        else if (typing()) { setInstant(true); swallowClick.current = true; }
+        else swallowClick.current = false;
+      }}>
       <div className="adv-screen">
         <section className="adv-frame adv-record">
           <h2 id="adv-title" className="adv-title">Adventure Record</h2>
@@ -214,7 +231,8 @@ export default function AdventureRecord() {
             <ul ref={menu} role="menu" aria-label={stage === "resume" ? "Resume the adventure?" : "Quick links"}>
               {options.map((option, i) => <li key={option.label} role="none">
                 <button type="button" role="menuitem" data-active={i === cursor || undefined}
-                  onPointerEnter={() => move(i)} onFocus={() => setCursor(i)} onClick={option.run}>
+                  onPointerEnter={() => move(i)} onFocus={() => setCursor(i)}
+                  onClick={() => { if (swallowClick.current) { swallowClick.current = false; return; } option.run(); }}>
                   {option.label}
                 </button>
               </li>)}

@@ -60,6 +60,9 @@ def instruments(swd):
         sample = struct.unpack_from('<H', swd, split + 0x12)[0]
         fine, coarse, root = struct.unpack_from('<bbB', swd, split + 0x14)
         env = swd[split + 0x20:split + 0x30]  # envon, mult, ?, ?, ?, ?, ?, ?, atkvol, attack, decay, sustain, hold, decay2, release
+        for value in (env[13], env[14]):
+            if value != 0x7F and value >= len(DURATION):
+                raise ValueError(f'Program {pid}: envelope value {value} is past the {len(DURATION)}-entry duration table; extend DURATION')
         programs[pid] = dict(duty=duty[sample], sustain=env[11], decay2=DURATION[env[13]] if env[13] < 0x7F else None,
                              release=DURATION[env[14]] * max(1, env[1]), fine=fine, root=root)
     return programs

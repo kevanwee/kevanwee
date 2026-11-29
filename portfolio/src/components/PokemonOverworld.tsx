@@ -284,9 +284,13 @@ export default function PokemonOverworld() {
     // Filtering or expanding the project list re-creates its cards: pick up the new elements by id.
     const rescan = () => {
       document.querySelectorAll<HTMLElement>("[data-overworld-surface]").forEach(el => {
-        const id = el.dataset.overworldSurface!;
-        if (elements.get(id) !== el) { elements.set(id, el); resizeObserver.observe(el); }
+        const id = el.dataset.overworldSurface!, previous = elements.get(id);
+        if (previous === el) return;
+        if (previous) resizeObserver.unobserve(previous);
+        elements.set(id, el); resizeObserver.observe(el);
       });
+      // Cards filtered out or collapsed: forget their old elements (their residents wait, hidden).
+      for (const [id, el] of elements) if (!el.isConnected) { resizeObserver.unobserve(el); elements.delete(id); }
       wake();
     };
     window.addEventListener(SURFACES_CHANGED, rescan);

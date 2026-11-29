@@ -77,6 +77,8 @@ export default function RootLayout({
             the record nor the page flashes: skipped for deep links, ?portfolio, automated browsers or a
             session that has seen it; ?record forces it. */}
         <script dangerouslySetInnerHTML={{ __html: RECORD_GATE }} />
+        {/* Without scripts the record could not be dismissed, so it does not show at all. */}
+        <noscript><style>{".adv-overlay{display:none}"}</style></noscript>
       </head>
       <body className="bg-cream-50 text-warm-800 font-sans">
         {children}
