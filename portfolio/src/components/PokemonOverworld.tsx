@@ -178,6 +178,12 @@ export default function PokemonOverworld() {
       if (modal) button!.hidden = true;
       if (!modal) {
         // Batch layout reads before any writes, so transforms/hover/resizes remain aligned.
+        // Filtering or expanding a list re-creates its tiles: re-find a surface by id once its element is gone.
+        for (const [id, el] of elements) {
+          if (el.isConnected) continue;
+          const fresh = document.querySelector<HTMLElement>(`[data-overworld-surface="${CSS.escape(id)}"]`);
+          if (fresh) { elements.set(id, fresh); resizeObserver.observe(fresh); }
+        }
         const rects = new Map([...elements].map(([id, el]) => [id, el.getBoundingClientRect()]));
         const area = habitat?.getBoundingClientRect();
         const labelRange = document.createRange();

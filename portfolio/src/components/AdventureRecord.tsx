@@ -1,37 +1,46 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { adventureRecord, personal } from "@/data";
 import ResumeModal from "@/components/ResumeModal";
 import { playSfx, unlockSfx } from "@/lib/pmd-sfx";
 import "./adventure-record.css";
 
-/** Seen this browser session: reloads and in-page navigation go straight to the portfolio. */
+/** Seen this browser session: reloads and in-page navigation go straight to the portfolio. Read by the gate in app/layout.tsx. */
 const SEEN_KEY = "adventure-record-seen";
-/** Fired by the site's "Save menu" button to come back to this screen. */
+/** Fired to bring the record back over the site. */
 export const OPEN_RECORD_EVENT = "adventure-record:open";
-export const openAdventureRecord = () => window.dispatchEvent(new Event(OPEN_RECORD_EVENT));
+/** Fired as the record lifts off the site: the page's own entrance animation starts here. */
+export const ENTERED_EVENT = "adventure-record:entered";
 
 /**
- * record: the menu. opening: fade in over the site, windows expand. closing: windows snap shut.
- * card: black screen with the floor card, as on entering a dungeon. revealing: the black lifts off the site.
+ * booting: first load; black lifts, windows open, the question types out, then the menu opens (all CSS).
+ * record: the menu. opening: back from the site; fade in, windows open, the question types out.
+ * closing: windows snap shut. card: black floor card. revealing: the black lifts off the site.
  */
-type Phase = "record" | "opening" | "closing" | "card" | "revealing";
+type Phase = "booting" | "record" | "opening" | "closing" | "card" | "revealing";
 type Option = { label: string; hint: string; run: () => void };
-/** Milliseconds per transition step; the CSS durations in adventure-record.css match these. */
-const STEP = { opening: 480, closing: 200, card: 1100, revealing: 450, quick: 200 };
+/** Milliseconds per step; adventure-record.css uses the same timings. */
+const STEP = { boot: 1900, opening: 480, closing: 200, card: 1100, revealing: 450, quick: 200 };
+/** Typing speed of the prompt, per character, and when typing starts after the windows open. */
+const TYPE_MS = 28;
+const TYPE_AFTER = { booting: 720, opening: 520 };
 
 /**
- * The entry screen, styled on the Explorers of Sky "Adventure Record". It renders open on the server,
- * so the summary is the first paint, and closes on the client when it should not show:
- * a deep link (#section), ?portfolio, an automated browser, or an earlier view this session.
- * ?record always shows it.
+ * The entry screen, styled on the Explorers of Sky "Adventure Record". It renders on the server, and an
+ * inline script in app/layout.tsx hides it before first paint when it should not show.
  */
 export default function AdventureRecord() {
-  const [phase, setPhase] = useState<Phase | null>("record");
+  const [phase, setPhase] = useState<Phase | null>("booting");
   const [stage, setStage] = useState<"resume" | "instead">("resume");
   const [cursor, setCursor] = useState(0);
   const [resume, setResume] = useState(false);
+  /** When the prompt starts typing (ms); 0 once the player is choosing. */
+  const [typeAfter, setTypeAfter] = useState(TYPE_AFTER.booting);
+  /** A key or click during the opening finishes it at once, as in the game. */
+  const [instant, setInstant] = useState(false);
+  /** Bumped on every reopen, so the question types out again even when it is the same question. */
+  const [round, setRound] = useState(0);
   const menu = useRef<HTMLUListElement>(null);
   const timers = useRef<number[]>([]);
 
@@ -42,37 +51,55 @@ export default function AdventureRecord() {
   }, []);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  /** Into the portfolio: windows close, the floor card shows, then the site is revealed. */
+  /** Into the portfolio: windows close, the floor card shows, then the site is revealed and makes its entrance. */
   const enter = useCallback(() => {
     try { sessionStorage.setItem(SEEN_KEY, "1"); } catch { /* not remembered */ }
     setResume(false);
+    const reveal = () => {
+      document.documentElement.dataset.record = "entered";
+      window.dispatchEvent(new Event(ENTERED_EVENT));
+    };
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setPhase("revealing");
+      setPhase("revealing"); reveal();
       schedule([[null, STEP.quick]]);
       return;
     }
     setPhase("closing");
-    schedule([["card", STEP.closing], ["revealing", STEP.card], [null, STEP.revealing]]);
+    timers.current.forEach(clearTimeout);
+    timers.current = [
+      window.setTimeout(() => setPhase("card"), STEP.closing),
+      window.setTimeout(() => { setPhase("revealing"); reveal(); }, STEP.closing + STEP.card),
+      window.setTimeout(() => setPhase(null), STEP.closing + STEP.card + STEP.revealing),
+    ];
   }, [schedule]);
 
-  /** A click or key during the transition skips straight to the site. */
-  const skip = useCallback(() => {
-    if (phase === "closing" || phase === "card") { setPhase("revealing"); schedule([[null, STEP.revealing]]); }
-  }, [phase, schedule]);
+  const reopen = useCallback(() => {
+    unlockSfx();
+    playSfx("open");
+    document.documentElement.dataset.record = "open";
+    window.dispatchEvent(new Event(OPEN_RECORD_EVENT));
+    setStage("resume"); setCursor(0); setResume(false); setInstant(false); setRound(r => r + 1);
+    setTypeAfter(TYPE_AFTER.opening);
+    setPhase("opening");
+    schedule([["record", STEP.opening]]);
+  }, [schedule]);
+
+  /** A key or click mid-transition: finish the opening, or skip the floor card. */
+  const hurry = useCallback(() => {
+    if (phase === "booting" || phase === "opening") { setInstant(true); setTypeAfter(0); setPhase("record"); timers.current.forEach(clearTimeout); }
+    else if (phase === "closing" || phase === "card") {
+      timers.current.forEach(clearTimeout);
+      setPhase("revealing");
+      document.documentElement.dataset.record = "entered";
+      window.dispatchEvent(new Event(ENTERED_EVENT));
+      timers.current = [window.setTimeout(() => setPhase(null), STEP.revealing)];
+    }
+  }, [phase]);
 
   useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    let seen = false;
-    try { seen = sessionStorage.getItem(SEEN_KEY) === "1"; } catch { /* storage blocked */ }
-    const automated = navigator.webdriver;
-    if ((params.has("portfolio") || location.hash.length > 1 || automated || seen) && !params.has("record")) setPhase(null);
-    const reopen = () => {
-      setStage("resume"); setCursor(0); setResume(false);
-      setPhase("opening");
-      schedule([["record", STEP.opening]]);
-    };
-    window.addEventListener(OPEN_RECORD_EVENT, reopen);
-    return () => window.removeEventListener(OPEN_RECORD_EVENT, reopen);
+    if (document.documentElement.dataset.record === "skip") { setPhase(null); return; }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setInstant(true); setTypeAfter(0); setPhase("record"); return; }
+    schedule([["record", STEP.boot]]);
   }, [schedule]);
 
   // While the record covers the page, the page underneath is inert and does not scroll.
@@ -86,7 +113,7 @@ export default function AdventureRecord() {
     return () => { shell?.removeAttribute("inert"); document.documentElement.style.overflow = overflow; };
   }, [covering]);
 
-  const choose = (next: "resume" | "instead") => { setStage(next); setCursor(0); };
+  const choose = (next: "resume" | "instead") => { setStage(next); setCursor(0); setTypeAfter(0); setInstant(false); };
   const options: Option[] = stage === "resume"
     ? [
         { label: "Yes", hint: "Open the full portfolio", run: () => { playSfx("confirm"); enter(); } },
@@ -110,10 +137,21 @@ export default function AdventureRecord() {
     if (phase === "record" && !resume) menu.current?.querySelectorAll("button")[cursor]?.focus({ preventScroll: true });
   }, [phase, resume, cursor, stage]);
 
-  const onKeyDown = (event: React.KeyboardEvent) => {
+  /** Until when the current question is still typing out (performance.now() ms). */
+  const typingUntil = useRef(0);
+  const question = stage === "resume" ? "OK to resume the saved adventure?" : "Then, what would you like to do instead?";
+  const typed = typeAfter + question.length * TYPE_MS;
+  useEffect(() => { typingUntil.current = instant ? 0 : performance.now() + typed; }, [round, stage, typed, instant]);
+  const typing = () => performance.now() < typingUntil.current;
+
+  // Keys work wherever focus is while the record is up (a click on its background moves focus off the menu).
+  const onKey = useRef<(event: KeyboardEvent) => void>(() => {});
+  onKey.current = (event: KeyboardEvent) => {
     unlockSfx();
-    if (phase !== "record") { skip(); return; }
     if (resume) return;
+    if (phase !== "record") { event.preventDefault(); hurry(); return; }
+    // As in the game, a key press while the text is typing finishes it instead of choosing.
+    if (typing()) { event.preventDefault(); setInstant(true); return; }
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       move((cursor + (event.key === "ArrowDown" ? 1 : -1) + options.length) % options.length);
@@ -121,14 +159,30 @@ export default function AdventureRecord() {
       event.preventDefault();
       playSfx("cancel");
       enter();
+    } else if ((event.key === "Enter" || event.key === " ") && !(event.target as HTMLElement).closest?.(".adv-menu")) {
+      event.preventDefault();
+      options[cursor]?.run();
     }
   };
+  const open = phase !== null && phase !== "revealing";
+  useEffect(() => {
+    if (!open) return;
+    const listener = (event: KeyboardEvent) => onKey.current(event);
+    window.addEventListener("keydown", listener);
+    return () => window.removeEventListener("keydown", listener);
+  }, [open]);
 
-  if (phase === null) return null;
+  if (phase === null) {
+    return <button type="button" className="adv-return" onClick={reopen} aria-label="Back to the Adventure Record">
+      <span aria-hidden="true">◀</span> Adventure Record
+    </button>;
+  }
   const record = adventureRecord;
+  const timing = { "--chars": question.length, "--type-ms": `${TYPE_MS}ms`, "--type-after": `${typeAfter}ms`, "--typed": `${typed}ms` } as CSSProperties;
   return (
-    <div className="adv-overlay" data-phase={phase} role="dialog" aria-modal="true" aria-labelledby="adv-title"
-      onKeyDown={onKeyDown} onPointerDown={() => { unlockSfx(); skip(); }}>
+    <div className="adv-overlay" data-phase={phase} data-instant={instant || undefined} style={timing}
+      role="dialog" aria-modal="true" aria-labelledby="adv-title"
+      onPointerDown={() => { unlockSfx(); if (phase !== "record") hurry(); else if (typing()) setInstant(true); }}>
       <div className="adv-screen">
         <section className="adv-frame adv-record">
           <h2 id="adv-title" className="adv-title">Adventure Record</h2>
@@ -152,10 +206,11 @@ export default function AdventureRecord() {
 
         <div className="adv-bottom">
           <section className="adv-frame adv-prompt" aria-live="polite">
-            <p>{stage === "resume" ? "OK to resume the saved adventure?" : "Then, what would you like to do instead?"}</p>
-            <p className="adv-hint">{options[cursor]?.hint}</p>
+            {/* Keyed by the question, so each new question types out again. */}
+            <p key={`${round}-${question}`} className="adv-line">{question}</p>
+            <p key={`${round}-${stage}-hint`} className="adv-hint">{options[cursor]?.hint}</p>
           </section>
-          <section className="adv-frame adv-menu">
+          <section key={`${round}-${stage}`} className="adv-frame adv-menu">
             <ul ref={menu} role="menu" aria-label={stage === "resume" ? "Resume the adventure?" : "Quick links"}>
               {options.map((option, i) => <li key={option.label} role="none">
                 <button type="button" role="menuitem" data-active={i === cursor || undefined}
