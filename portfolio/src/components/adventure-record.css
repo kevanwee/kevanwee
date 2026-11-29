@@ -57,6 +57,7 @@
   position: relative; width: 100%; padding: 2px 6px 2px 22px; text-align: left;
   background: none; border: 0; color: inherit; font: inherit; font-size: 19px; text-shadow: inherit; cursor: pointer;
 }
+.adv-menu button { transition: background-color .12s ease-out; }
 .adv-menu button[data-active] { background: #ffffff1a; }
 .adv-menu button[data-active]::before {
   content: ""; position: absolute; left: 6px; top: 50%; translate: 0 -50%;
@@ -86,37 +87,40 @@ html[data-record="skip"] .adv-overlay { display: none; }
 
 /* Transitions (AdventureRecord.tsx STEP, TYPE_*). Windows snap open and shut in steps, as the game's menus do;
    the question types out, and the menu opens only once it has. Entering passes through a black floor card. */
-.adv-overlay::before { content: ""; position: fixed; inset: 0; z-index: 0; background: #000; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.adv-overlay::before { content: ""; position: fixed; inset: 0; z-index: 0; background: #000; opacity: 0; transition: opacity .3s ease-out; pointer-events: none; }
 .adv-frame { transform-origin: 50% 50%; }
-@keyframes adv-window { from { transform: scaleY(0); } }
+/* Windows open with a quick ease-out stretch and fade; --ease-out/--ease-in are shared below. */
+.adv-overlay { --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-in: cubic-bezier(.5, 0, .75, 0); }
+@keyframes adv-window { from { transform: scaleY(.04); opacity: 0; } 40% { opacity: 1; } }
 @keyframes adv-unfade { from { opacity: 1; } to { opacity: 0; } }
 @keyframes adv-fade-in { from { opacity: 0; } }
 @keyframes adv-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes adv-wait { from { opacity: 0; } to { opacity: 0; } }
 
 /* First load: the black lifts, then the record window, then the prompt window. */
-.adv-overlay[data-phase="booting"]::before { animation: adv-unfade .3s both; }
-.adv-overlay[data-phase="booting"] .adv-record { animation: adv-window .2s .28s steps(4) backwards; }
-.adv-overlay[data-phase="booting"] .adv-prompt { animation: adv-window .2s .5s steps(4) backwards; }
+.adv-overlay[data-phase="booting"]::before { animation: adv-unfade .45s ease-out both; }
+.adv-overlay[data-phase="booting"] .adv-record { animation: adv-window .26s .3s var(--ease-out) backwards; }
+.adv-overlay[data-phase="booting"] .adv-prompt { animation: adv-window .26s .5s var(--ease-out) backwards; }
 /* Back from the site: fade in over it, then the same windows. */
-.adv-overlay[data-phase="opening"] { animation: adv-fade-in .25s both; }
-.adv-overlay[data-phase="opening"] :is(.adv-record, .adv-prompt) { animation: adv-window .22s .25s steps(4) backwards; }
+.adv-overlay[data-phase="opening"] { animation: adv-fade-in .3s ease-out both; }
+.adv-overlay[data-phase="opening"] .adv-record { animation: adv-window .26s .2s var(--ease-out) backwards; }
+.adv-overlay[data-phase="opening"] .adv-prompt { animation: adv-window .26s .32s var(--ease-out) backwards; }
 /* Every question types out; its hint and the menu wait for it (--typed is set inline). */
 .adv-line { animation: adv-type calc(var(--chars) * var(--type-ms)) var(--type-after) steps(var(--chars), end) backwards; }
-.adv-hint { animation: adv-wait 1ms var(--typed) backwards; }
-.adv-menu { animation: adv-window .16s var(--typed) steps(3) backwards; }
+.adv-hint { animation: adv-fade-in .25s var(--typed) ease-out backwards; }
+.adv-menu { animation: adv-window .22s var(--typed) var(--ease-out) backwards; }
 /* A key or click during the opening finishes it at once. */
 .adv-overlay[data-instant] *, .adv-overlay[data-instant]::before { animation: none !important; }
 
-.adv-overlay[data-phase="closing"] .adv-frame { transform: scaleY(0); transition: transform .2s steps(4); }
+.adv-overlay[data-phase="closing"] .adv-frame { transform: scaleY(.04); opacity: 0; transition: transform .22s var(--ease-in), opacity .18s .04s ease-in; }
 .adv-overlay[data-phase="card"]::before, .adv-overlay[data-phase="revealing"]::before { opacity: 1; }
 .adv-overlay[data-phase="card"] .adv-screen, .adv-overlay[data-phase="revealing"] .adv-screen { visibility: hidden; }
-.adv-overlay[data-phase="revealing"] { opacity: 0; transition: opacity .45s ease-in; pointer-events: none; }
+.adv-overlay[data-phase="revealing"] { opacity: 0; transition: opacity .6s cubic-bezier(.4, 0, .2, 1); pointer-events: none; }
 .adv-card { position: fixed; inset: 0; z-index: 2; display: grid; place-content: center; gap: 10px; text-align: center;
-  font-size: 26px; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  font-size: 26px; opacity: 0; transform: translateY(4px); transition: opacity .35s ease-out, transform .5s var(--ease-out); pointer-events: none; }
 .adv-card p { margin: 0; }
 .adv-card .adv-floor { font-size: 20px; color: var(--adv-faint); }
-.adv-overlay[data-phase="card"] .adv-card { opacity: 1; transition-delay: .1s; }
+.adv-overlay[data-phase="card"] .adv-card { opacity: 1; transform: none; transition-delay: .12s; }
 
 /* The way back: a small game window pinned to the top-left corner of the site. */
 .adv-return {

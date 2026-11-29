@@ -1,7 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { featuredProjects, featuredProjectTitles, otherProjects, projectGroups, type ProjectCategory, type ProjectVideo } from "@/data";
+import { useEffect, useMemo, useState } from "react";
+import { SURFACES_CHANGED } from "@/lib/pokemon-overworld";
+import { projectGroups, type ProjectCategory } from "@/data";
+import { ALL_PROJECTS, FEATURED, LISTED, cardSurface, type Project } from "@/lib/project-list";
 import Skills from "@/components/Skills";
 import BartCaseStudyModal from "@/components/BartCaseStudyModal";
 import GitHubStars from "@/components/GitHubStars";
@@ -10,11 +12,6 @@ import MessageLog from "@/components/MessageLog";
 import WeatherForecast from "@/components/WeatherForecast";
 import { useProjectPreview } from "@/components/ProjectPreview";
 
-function skillRank(title: string) {
-  const order = ["Legal engineering workflow", "sg-legalresearch-skill", "legal-extraction-skill", "Singapore clause drafting", "PDPA assessment", "sg-deadline"];
-  const rank = order.indexOf(title);
-  return rank < 0 ? order.length : rank;
-}
 
 /** The project's main link. Its title anchor stretches over the whole card, so a click anywhere on the
  *  card opens it; icon links and buttons sit above the stretch so they still act on their own. */
@@ -25,31 +22,6 @@ function CardTitleLink({ title, href }: { title: string; href: string | null }) 
   return <a href={href} target="_blank" rel="noopener noreferrer" className="card-link">{title}</a>;
 }
 
-function featuredGroup(id: string): ProjectCategory { return id === "scrum" || id === "scrum-skill" ? "process" : "legal"; }
-
-/** One shape for both project lists, so featured and listed projects are chosen by title alone. */
-type Project = {
-  key: string; title: string; summary: string; tags: string[]; category: ProjectCategory;
-  github: string | null; external: string | null; preview?: ProjectVideo;
-  isPrivate?: boolean; wip?: boolean; hasCaseStudy?: boolean; showGithubStars?: boolean;
-};
-const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const ALL_PROJECTS: Project[] = [
-  ...featuredProjects.map(p => ({ ...p, key: p.id, category: featuredGroup(p.id) })),
-  ...otherProjects.map(p => ({ ...p, key: slug(p.title) })),
-];
-const FEATURED = featuredProjectTitles.map(title => {
-  const project = ALL_PROJECTS.find(p => p.title === title);
-  if (!project) throw new Error(`Featured project "${title}" is not in the project data`);
-  return project;
-});
-const GROUP_ORDER = projectGroups.map(g => g.id);
-/** Everything not featured: in section order, former featured cards first, then the skill ranking. */
-const LISTED = ALL_PROJECTS.map((p, index) => ({ p, index })).filter(({ p }) => !FEATURED.includes(p))
-  .sort((a, b) => GROUP_ORDER.indexOf(a.p.category) - GROUP_ORDER.indexOf(b.p.category)
-    || Number(a.index >= featuredProjects.length) - Number(b.index >= featuredProjects.length)
-    || skillRank(a.p.title) - skillRank(b.p.title) || a.index - b.index)
-  .map(({ p }) => p);
 /** Tiles shown before "Show all" (three rows of two). */
 const COLLAPSED_ROWS = 6;
 type Bind = ReturnType<typeof useProjectPreview>["bind"];
@@ -110,6 +82,8 @@ function ProjectList({ bind }: { bind: Bind }) {
   const [expanded, setExpanded] = useState(false);
   const rows = useMemo(() => LISTED.filter(p => filter === "all" || p.category === filter), [filter]);
   const shown = expanded ? rows : rows.slice(0, COLLAPSED_ROWS);
+  // New cards are new elements: let their residents find them.
+  useEffect(() => { window.dispatchEvent(new Event(SURFACES_CHANGED)); }, [filter, expanded]);
   const chips: { id: ProjectCategory | "all"; label: string; count: number }[] = [
     { id: "all", label: "All", count: LISTED.length },
     ...projectGroups.map(g => ({ id: g.id, label: g.title, count: LISTED.filter(p => p.category === g.id).length })).filter(c => c.count),
@@ -134,7 +108,7 @@ function ProjectList({ bind }: { bind: Bind }) {
       <ul key={`${filter}-${expanded}`} className="grid grid-cols-1 gap-x-2.5 gap-y-9 pt-6 sm:grid-cols-2">
         {shown.map((project, i) => (
           <li key={project.key} data-group={project.category}
-            data-overworld-surface={`other-project-${LISTED.indexOf(project)}`} data-overworld-kind="other-project"
+            data-overworld-surface={cardSurface(project)} data-overworld-kind="card"
             style={{ ["--i" as string]: expanded ? Math.max(0, i - COLLAPSED_ROWS) : i }}
             className="project-tile group relative flex min-w-0 flex-col rounded-xl border border-cream-200 bg-cream-50/40 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-sage-200 hover:bg-white hover:shadow-md hover:shadow-sage-100/50"
             {...bind(project.title, project.preview)}>

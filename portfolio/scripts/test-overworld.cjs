@@ -250,7 +250,25 @@ for (const [species, regions] of quadrants) assert.equal(regions.size, 4, `${spe
     assert.ok(featured.every(a => !BONDED.has(a.species)), 'bonded pairs stay off the narrow featured tiles');
     assert.ok(ground.some(a => a.surface === 'more-projects'), `seed ${seed}: the project list ledge is empty`);
   }
-  console.log('Projects layout passed: featured row hops, list ledge populated, no tile pile-ups.');
+  // Every "More projects" card keeps its own resident: none from the lottery, one assigned per card,
+  // frozen while the card is hidden, and never hopping off it.
+  const cards = Array.from({ length: 38 }, (_, i) => ({ surface: `card-${i}`, species: `card-species-${i}` }));
+  const withCards = [...page, ...cards.slice(0, 6).map(c => ({ id: c.surface, width: 380, divider: false, kind: api.CARD_KIND }))];
+  for (let seed = 1; seed <= 16; seed++) {
+    const world = createOverworld(withCards, seeded(seed));
+    assert.ok(!world.residents.some(a => /^card-/.test(a.surface)), `seed ${seed}: a lottery resident landed on a card`);
+    api.addCardResidents(world, cards, seeded(seed));
+    for (const c of cards) assert.equal(world.residents.filter(a => a.surface === c.surface).length, 1, `${c.surface} needs exactly one resident`);
+    const species = world.residents.map(a => a.species);
+    assert.equal(new Set(species).size, species.length, 'card residents stay unique');
+    const hidden = world.residents.filter(a => /^card-(\d+)$/.test(a.surface) && +a.surface.slice(5) >= 6).map(a => JSON.stringify(a));
+    const shown = new Map([...withCards.map(s => [s.id, s.width])]);
+    for (let f = 0; f < 400; f++) stepOverworld(world, 40, shown, seeded(seed + f));
+    const after = world.residents.filter(a => /^card-(\d+)$/.test(a.surface) && +a.surface.slice(5) >= 6).map(a => JSON.stringify(a));
+    assert.deepEqual(after, hidden, 'residents of hidden cards wait, frozen');
+    assert.ok(world.residents.filter(a => a.species.startsWith('card-species-')).every((a, i) => a.surface === `card-${a.species.slice(13)}` && !a.hop), 'card residents never leave their card');
+  }
+  console.log('Projects layout passed: featured row hops, list ledge populated, no tile pile-ups; one locked resident per card.');
 }
 console.log(`Overworld passed: populations ${[...population].sort((a,b)=>a-b).join('/')}; ${files} source hashes, ${GROUND_SPECIES.length} ground and ${FLYING_SPECIES.length} flying species, bonded pairs travelling together, any species hopping any project row, responsive hop cancellation, naps, greetings, forms and random battles.`);
 console.log('Forest passed: six residents, all quadrants reachable, stone/roots excluded throughout 40 minutes of simulation; natural naps and wake-on-click.');

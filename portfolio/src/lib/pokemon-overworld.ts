@@ -65,10 +65,40 @@ export function spread(surfaces: readonly Surface[], random = Math.random): Surf
   return dealt;
 }
 
+function makeResident(species: string, surface: string, flying: boolean, random: () => number, leader: string | null = null, lane = 0): Resident {
+  // Sharing a ledge means sharing its length, and for flyers its headroom too.
+  const floor = 40 + lane * 13, spread = lane ? .5 / (lane + 1) : .7;
+  return { id: species, species, surface, flying, leader,
+    progress: between(.5 - spread / 2, .5 + spread / 2, random), target: random(),
+    direction: random() < .5 ? 2 : 6, speed: between(flying ? 16 : 9, flying ? 28 : 18, random) * pace(species),
+    rest: between(500, 3200, random), nap: false, untilNap: between(16000, 60000, random),
+    elapsed: random() * 1000, age: random() * 10000, animation: flying ? "Walk" : "Idle",
+    altitude: flying ? between(floor, floor + 12, random) : 0,
+    targetAltitude: between(floor, floor + 12, random), reaction: 0, held: false, hop: null, hopTarget: null, stall: 0 };
+}
+
+/** Fired when a list re-renders its cards (filter, Show all), so surfaces are measured from the new elements. */
+export const SURFACES_CHANGED = "overworld:surfaces";
+
+/** Kind of a "More projects" card: it keeps its own assigned resident and is left out of the ledge lottery. */
+export const CARD_KIND = "card";
+
+/** One resident per card, each staying on its own card (card ids are not hop tiles). Cards that are
+ *  collapsed or filtered out are simply not visible, so their residents wait, frozen, until shown. */
+export function addCardResidents(world: Overworld, cards: readonly { surface: string; species: string }[], random = Math.random) {
+  const taken = new Set(world.residents.map(a => a.species));
+  for (const { surface, species } of cards) {
+    if (taken.has(species)) continue;
+    taken.add(species);
+    world.residents.push(makeResident(species, surface, false, random));
+  }
+  return world;
+}
+
 export function createOverworld(surfaces: Surface[], random = Math.random): Overworld {
   const battleSurface = shuffle(surfaces.filter(s => s.divider && s.width >= 240), random)[0];
   const hopCards = surfaces.filter(s => HOP_CARD.test(s.id));
-  const available = shuffle(surfaces.filter(s => s.id !== battleSurface?.id && s.kind !== "air" && !hopCards.includes(s) && s.width >= 100), random);
+  const available = shuffle(surfaces.filter(s => s.id !== battleSurface?.id && s.kind !== "air" && s.kind !== CARD_KIND && !hopCards.includes(s) && s.width >= 100), random);
   // Guarantee coverage of each requested area before filling random spare ledges.
   const platforms: Surface[] = [];
   for (const kind of ["skills", "media-card", "featured", "divider"]) {
@@ -78,17 +108,8 @@ export function createOverworld(surfaces: Surface[], random = Math.random): Over
   // Featured cards stack in one column, so they are dealt across groups and hold one each.
   platforms.push(...spread(available.filter(s => !s.divider), random));
   const residents: Resident[] = [];
-  const add = (species: string, surface: string, flying: boolean, leader: string | null = null, lane = 0) => {
-    // Sharing a ledge means sharing its length, and for flyers its headroom too.
-    const floor = 40 + lane * 13, spread = lane ? .5 / (lane + 1) : .7;
-    residents.push({ id: species, species, surface, flying, leader,
-      progress: between(.5 - spread / 2, .5 + spread / 2, random), target: random(),
-      direction: random() < .5 ? 2 : 6, speed: between(flying ? 16 : 9, flying ? 28 : 18, random) * pace(species),
-      rest: between(500, 3200, random), nap: false, untilNap: between(16000, 60000, random),
-      elapsed: random() * 1000, age: random() * 10000, animation: flying ? "Walk" : "Idle",
-      altitude: flying ? between(floor, floor + 12, random) : 0,
-      targetAltitude: between(floor, floor + 12, random), reaction: 0, held: false, hop: null, hopTarget: null, stall: 0 });
-  };
+  const add = (species: string, surface: string, flying: boolean, leader: string | null = null, lane = 0) =>
+    residents.push(makeResident(species, surface, flying, random, leader, lane));
   // Bonded pairs get a wide ledge to themselves and arrive together.
   const bonded = new Set(PAIRS.flat());
   const taken = new Set<string>();
