@@ -1,7 +1,7 @@
 "use client";
 import { useAnimationVisibility } from '@/lib/useAnimationVisibility';
 
-import { useEffect, useMemo, useState, type PointerEvent } from 'react';
+import { useCallback, useEffect, useMemo, useState, type PointerEvent } from 'react';
 import { isFresh, isoDate, loadContributions, monthLabels, PROFILE_LOGIN, readCache, rgbHue, stats, toWeeks, type Calendar, type Day } from '@/lib/contributions';
 // Styles: app/globals.css (Contributions).
 
@@ -48,25 +48,9 @@ export default function ContributionGarden() {
     const split = Math.ceil(weeks.length / 2);
     return { bands: [weeks.slice(0, split), weeks.slice(split)], width: split, byDate: new Map(days.map(day => [day.date, day])), summary: stats(days) };
   }, [days]);
-  const login = calendar?.login || PROFILE_LOGIN;
-  const caption = hover ? describeDay(hover)
-    : calendar ? `${plural(calendar.total, 'contribution')} in the last year`
-    : failed ? "GitHub can't be reached right now." : 'Loading contributions…';
-
-  const point = (event: PointerEvent<HTMLElement>) => {
-    const date = (event.target as HTMLElement).dataset?.date;
-    setHover(date ? byDate.get(date) ?? null : null);
-  };
-
-  return <div ref={animationRef} className="contributions" data-state={calendar ? 'ready' : failed ? 'failed' : 'loading'}>
-    <div className="panel-heading contributions-heading">
-      <div><h3>Contributions</h3></div>
-      <a href={`https://github.com/${login}`} target="_blank" rel="noreferrer" aria-label={`${login} on GitHub`}>{login} <span aria-hidden="true">↗</span></a>
-    </div>
-    <p className="contributions-caption">{caption}</p>
-    <div className="contributions-beds" role="img" style={{ ['--weeks' as string]: width }}
-      aria-label={calendar ? `${plural(calendar.total, 'contribution')} in the last year; ${summary.streak}-day current streak` : caption}
-      onPointerOver={point} onPointerLeave={() => setHover(null)}>
+  // The ~370 cells render once per data change. Hovering only changes the caption: re-rendering every
+  // cell (and formatting every tooltip date) on each pointer move made the panel lag.
+  const beds = useMemo(() => <>
       {bands.map((weeks, band) => <div className="contributions-bed" key={band}>
         <div className="contributions-months" aria-hidden="true">
           {monthLabels(weeks, band < bands.length - 1).map(({ column, label }) => <span key={column} style={{ gridColumn: `${column + 1} / span 3` }}>{label}</span>)}
@@ -80,6 +64,28 @@ export default function ContributionGarden() {
           </span>)}
         </div>
       </div>)}
+  </>, [bands, width, today]);
+  const login = calendar?.login || PROFILE_LOGIN;
+  const caption = hover ? describeDay(hover)
+    : calendar ? `${plural(calendar.total, 'contribution')} in the last year`
+    : failed ? "GitHub can't be reached right now." : 'Loading contributions…';
+
+  const point = useCallback((event: PointerEvent<HTMLElement>) => {
+    const date = (event.target as HTMLElement).dataset?.date;
+    const day = date ? byDate.get(date) ?? null : null;
+    setHover(current => current === day ? current : day);
+  }, [byDate]);
+
+  return <div ref={animationRef} className="contributions" data-state={calendar ? 'ready' : failed ? 'failed' : 'loading'}>
+    <div className="panel-heading contributions-heading">
+      <div><h3>Contributions</h3></div>
+      <a href={`https://github.com/${login}`} target="_blank" rel="noreferrer" aria-label={`${login} on GitHub`}>{login} <span aria-hidden="true">↗</span></a>
+    </div>
+    <p className="contributions-caption">{caption}</p>
+    <div className="contributions-beds" role="img" style={{ ['--weeks' as string]: width }}
+      aria-label={calendar ? `${plural(calendar.total, 'contribution')} in the last year; ${summary.streak}-day current streak` : caption}
+      onPointerOver={point} onPointerLeave={() => setHover(null)}>
+      {beds}
     </div>
     <div className="contributions-foot">
       <span>

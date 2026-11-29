@@ -28,6 +28,7 @@ main :is(#experience,#research,#projects,#legal-engineering,#media,#contact) > d
  .left-panel-zoom nav ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
  .left-panel-zoom nav ul > li { margin: 0 !important; }
  .left-panel-zoom a[aria-label], .portfolio-panel-footer button { width: 44px; height: 44px; }
+ .portfolio-panel-footer .record-return { width: auto; height: auto; min-height: 44px; white-space: nowrap; }
  .left-panel-zoom nav button { min-height: 44px; gap: 0; }
  .left-panel-zoom nav button > span:first-child { display: none; }
  .left-panel-zoom nav button > span:last-child { font-size: 11px; letter-spacing: .1em; }
@@ -61,7 +62,16 @@ main :is(#experience,#research,#projects,#legal-engineering,#media,#contact) > d
 .project-chip { border-color: #ece4d6; background: #fff; color: #65574c; }
 .project-chip:hover { border-color: #c9dccf; }
 .project-chip[aria-pressed="true"] { border-color: #3a6b59; background: #3a6b59; color: #fff; }
-@media (min-width: 640px) {
- .project-row { grid-template-columns: minmax(8.5rem, 11rem) minmax(0, 1fr) auto; align-items: baseline; }
+/* Each group has an accent: the tile's left edge and its filter chip's dot. */
+.project-tile[data-group="legal"], .project-chip[data-group="legal"] { --group: #6b9f89; }
+.project-tile[data-group="process"], .project-chip[data-group="process"] { --group: #d4a24c; }
+.project-tile[data-group="agents"], .project-chip[data-group="agents"] { --group: #7b8fd0; }
+.project-tile[data-group="other"], .project-chip[data-group="other"] { --group: #b59a86; }
+.project-tile { border-left: 3px solid var(--group); }
+.project-chip[data-group]:not([data-group="all"])::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: var(--group); vertical-align: 1px; }
+.project-chip[aria-pressed="true"]::before { box-shadow: 0 0 0 1.5px #fff; }
+.project-tile-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+ .project-tile { animation: project-tile-in .32s calc(min(var(--i, 0), 16) * 28ms) backwards ease-out; }
 }
-@media (max-width: 639px) { .project-row-tag { display: none; } }
+@keyframes project-tile-in { from { opacity: 0; transform: translateY(6px); } }

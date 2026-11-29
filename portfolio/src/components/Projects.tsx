@@ -50,7 +50,7 @@ const LISTED = ALL_PROJECTS.map((p, index) => ({ p, index })).filter(({ p }) => 
     || Number(a.index >= featuredProjects.length) - Number(b.index >= featuredProjects.length)
     || skillRank(a.p.title) - skillRank(b.p.title) || a.index - b.index)
   .map(({ p }) => p);
-/** Rows shown before "Show all". */
+/** Tiles shown before "Show all" (three rows of two). */
 const COLLAPSED_ROWS = 6;
 type Bind = ReturnType<typeof useProjectPreview>["bind"];
 
@@ -123,23 +123,30 @@ function ProjectList({ bind }: { bind: Bind }) {
           {chips.map(chip => (
             <button key={chip.id} type="button" aria-pressed={filter === chip.id}
               onClick={() => { setFilter(chip.id); setExpanded(false); }}
-              className="project-chip rounded-full border px-2.5 py-1 text-[11px] transition-colors">
+              data-group={chip.id} className="project-chip rounded-full border px-2.5 py-1 text-[11px] transition-colors">
               {chip.label} <span className="tabular-nums opacity-60">{chip.count}</span>
             </button>
           ))}
         </div>
       </div>
-      <ul className="divide-y divide-cream-100">
-        {shown.map(project => (
-          <li key={project.key} className="project-row group relative grid gap-x-4 gap-y-0.5 py-2.5" {...bind(project.title, project.preview)}>
+      {/* Keyed by filter and expansion, so tiles stagger in again whenever the set changes. */}
+      <ul key={`${filter}-${expanded}`} className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        {shown.map((project, i) => (
+          <li key={project.key} data-group={project.category}
+            style={{ ["--i" as string]: expanded ? Math.max(0, i - COLLAPSED_ROWS) : i }}
+            className="project-tile group relative flex min-w-0 flex-col rounded-xl border border-cream-200 bg-cream-50/40 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-sage-200 hover:bg-white hover:shadow-md hover:shadow-sage-100/50"
+            {...bind(project.title, project.preview)}>
             <span className="flex min-w-0 flex-wrap items-center gap-1.5 text-[13px] font-semibold text-warm-800 transition-colors group-hover:text-sage-700">
               <CardTitleLink title={project.title} href={primaryLink(project)} />
               {project.isPrivate && <span className="rounded-sm border border-warm-200 px-1 font-mono text-[9px] font-normal text-warm-400">private</span>}
               {project.wip && <span className="rounded-sm border border-amber-200 bg-amber-50 px-1 font-mono text-[9px] font-normal text-amber-700">wip</span>}
               {project.preview && <span className="project-preview-badge">▶</span>}
             </span>
-            <span className="text-xs leading-relaxed text-warm-500">{project.summary}</span>
-            <span className="project-row-tag self-start justify-self-start rounded-sm bg-cream-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-warm-500">{project.tags[0]}</span>
+            <span className="project-tile-summary mt-1 text-xs leading-relaxed text-warm-500" title={project.summary}>{project.summary}</span>
+            <span className="mt-auto flex items-center justify-between gap-2 pt-2.5">
+              <span className="rounded-sm bg-cream-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-warm-500">{project.tags[0]}</span>
+              <ProjectLinks project={project} />
+            </span>
           </li>
         ))}
       </ul>
