@@ -17,7 +17,7 @@ const fs = require("node:fs");
   await page.goto(process.env.BASE_URL || "http://127.0.0.1:8815", {
     waitUntil: "networkidle",
   });
-  const ids = ["legalquants", "bart", "sal-citation-generator"];
+  const ids = ["legalquants", "bart", "bpmn-workflow-skill"];
   for (const id of ids) {
     const card = page.locator(`[data-overworld-surface="project-${id}"]`);
     await card.scrollIntoViewIfNeeded();

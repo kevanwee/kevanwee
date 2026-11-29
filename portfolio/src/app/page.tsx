@@ -5,6 +5,8 @@ import dynamic from "next/dynamic";
 import About from "@/components/About";
 import { portfolioSections } from "@/data";
 import Experience from "@/components/Experience";
+import Research from "@/components/Research";
+import AdventureRecord from "@/components/AdventureRecord";
 import Projects from "@/components/Projects";
 import MediaAppearances from "@/components/MediaAppearances";
 import Contact from "@/components/Contact";
@@ -70,19 +72,22 @@ export default function Home() {
       <FusionWheel />
       <TeddiursaRoamer />
       <PokemonOverworld />
+      <AdventureRecord />
 
-      <div className="portfolio-shell relative z-10 mx-auto max-w-screen-xl px-6 pt-[var(--viewport-offset)] md:px-12 lg:px-24">
+      <div className="portfolio-shell relative z-10 mx-auto max-w-[1440px] px-6 pt-[var(--viewport-offset)] md:px-12 lg:px-24">
         <div className="lg:flex lg:gap-16 xl:gap-20">
-          <div id="teddiursa-panel" className="pb-8 lg:w-[45%]">
+          {/* The panel holds a ~320px column; the content takes the rest, so reading lines are not squeezed. */}
+          <div id="teddiursa-panel" className="pb-8 lg:w-[clamp(320px,34%,440px)] lg:shrink-0">
             <LeftPanel
               activeSection={activeSection}
               onNavClick={scrollToSection}
             />
           </div>
 
-          <main className="lg:w-[55%] lg:pb-24">
+          <main className="min-w-0 lg:flex-1 lg:pb-24">
             <About />
             <Experience />
+            <Research />
             <Projects />
             {/* The section above owns a full section gap, which it earns because the next section opens
                 with a rule. This has no rule, so it pulls up to the panel's own 64px rhythm. */}

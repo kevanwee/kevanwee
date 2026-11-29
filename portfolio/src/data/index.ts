@@ -874,7 +874,89 @@ export const projectGroups: { id: ProjectCategory; title: string; description: s
 export const portfolioSections = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
+  { id: "research", label: "Research" },
   { id: "projects", label: "Projects" },
   { id: "media", label: "Media" },
   { id: "contact", label: "Contact" },
 ];
+
+/** Research publications and contributions, as listed on the CV (public/cv.pdf). */
+export type ResearchStatus = "Published" | "Preprint";
+export interface ResearchEntry {
+  title: string;
+  authors: string[];
+  venue: string;
+  status: ResearchStatus;
+  /** Shown beside the author list, e.g. first authorship or the kind of contribution. */
+  note?: string;
+  url?: string;
+}
+export const researchSelf = "Kevan Jia Wei Wee";
+export const research = {
+  tagline: "DeFi security · LLM evaluation · Legal NLP",
+  publications: [
+    {
+      title: "DeFi Audit Analytics: Dual-LLM Classification and Provider Comparisons",
+      authors: ["Kevan Jia Wei Wee", "Ping Fan Ke", "Yi Meng Lau"],
+      venue: "15th SIGBIT Workshop on Blockchain Ecosystems and Agentic Artificial Intelligence",
+      status: "Published",
+      note: "First author",
+    },
+    {
+      title: "A Proposed LLM-Assisted SBOM Decision Support Framework for DeFi Security Review",
+      authors: ["Yi Meng Lau", "Ping Fan Ke", "Kevan Jia Wei Wee", "Lingxiao Jiang"],
+      venue: "15th SIGBIT Workshop on Blockchain Ecosystems and Agentic Artificial Intelligence",
+      status: "Published",
+    },
+  ] satisfies ResearchEntry[],
+  contributions: [
+    {
+      title: "NLP in the Legal Domain",
+      authors: [],
+      venue: "SMU Centre for Digital Law",
+      status: "Preprint",
+      note: "Literature review and a 500-paper structured Legal NLP dataset",
+      url: "https://arxiv.org/pdf/2302.12039",
+    },
+  ] satisfies ResearchEntry[],
+};
+
+/** The recruiter-facing Adventure Record shown on entry (components/AdventureRecord.tsx). */
+export const adventureRecord = {
+  name: "Kevan Wee",
+  rank: "LegalTech",
+  location: "Singapore",
+  rows: [
+    { label: "Now", value: "NewLaw Analyst, PwC Singapore", detail: "Oct 2026 – present" },
+    { label: "Education", value: "BSc Computing & Law, 2nd major Cybersecurity, SMU", detail: "May 2027" },
+    { label: "Previously", value: "Shopee · Osborne Clarke · Rajah & Tann" },
+  ],
+  highlights: [
+    "RelativityOne Certified Pro",
+    "Harvey Academy Legal Engineering Certification",
+    "Member of LegalQuants",
+  ],
+  /** PMD portraits, in party order. Sources and recolour notes: public/pmd/record/sources.json. */
+  party: [
+    { name: "Mega Diancie", src: "/pmd/record/mega-diancie.png" },
+    { name: "Shiny Ceruledge", src: "/pmd/ceruledge-shiny.png" },
+    { name: "Shiny Armarouge", src: "/pmd/record/shiny-armarouge.png" },
+    { name: "Shiny Mega Greninja", src: "/pmd/record/shiny-mega-greninja.png" },
+    { name: "Shiny Mega Dragonite", src: "/pmd/record/shiny-mega-dragonite.png" },
+    { name: "Appletun", src: "/pmd/record/appletun.png" },
+    { name: "Shiny Fuecoco", src: "/pmd/record/shiny-fuecoco.png" },
+    { name: "Shiny Yveltal", src: "/pmd/record/shiny-yveltal.png" },
+    { name: "Kyogre", src: "/pmd/record/kyogre.png" },
+    { name: "Zapdos", src: "/pmd/record/zapdos.png" },
+    { name: "Shiny Latios", src: "/pmd/record/shiny-latios.png" },
+    { name: "Shiny Mega Blastoise", src: "/pmd/record/shiny-mega-blastoise.png" },
+    { name: "Shiny Mega Sceptile", src: "/pmd/record/shiny-mega-sceptile.png" },
+    { name: "Shiny Hisuian Zorua", src: "/pmd/record/shiny-hisuian-zorua.png" },
+    { name: "Shiny Entei", src: "/pmd/record/shiny-entei.png" },
+    { name: "Shiny Teddiursa", src: "/pmd/record/shiny-teddiursa.png" },
+    { name: "Shiny Silvally", src: "/pmd/record/shiny-silvally.png" },
+  ],
+};
+
+/** Featured projects by title, in order: they get visual cards; every other project goes in the filterable list. */
+export const featuredProjectTitles = ["LegalQuants Plugins", "BART", "BPMN Workflow Skill"] as const;

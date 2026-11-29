@@ -24,8 +24,8 @@ export const capacity = (width: number) => Math.max(1, Math.min(2, Math.floor(wi
 export const displayName = (species: string) =>
   species.split("-").map(part => part[0].toUpperCase() + part.slice(1)).join(" ");
 export const SILVALLY_FORMS = ["bug", "dark", "dragon", "electric", "fairy", "fighting", "fire", "flying", "ghost", "grass", "ground", "ice", "poison", "psychic", "rock", "steel", "water"];
-/** Every tile in the "other noteworthy projects" grid, on any row. */
-export const HOP_CARD = /^other-project-\d+$/;
+/** Project tiles residents can hop between: the featured row (project-<id>) and any older grid tiles. */
+export const HOP_CARD = /^(other-project-\d+|project-[a-z0-9-]+)$/;
 /** `group` is the project section a card sits in, so residents can be spread across sections. */
 export type Surface = { id: string; width: number; divider: boolean; kind?: string; group?: string };
 export type SurfaceRect = { left: number; right: number; top: number; width: number };
