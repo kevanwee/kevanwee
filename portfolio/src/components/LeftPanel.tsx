@@ -6,6 +6,7 @@ import { personal, portfolioSections } from "@/data";
 import MusicPlayer from "@/components/MusicPlayer";
 import ResumeModal from "@/components/ResumeModal";
 import SshLauncher from "@/components/SshLauncher";
+import { openAdventureRecord } from "@/components/AdventureRecord";
 import PokeballRow from "@/components/PokeballRow";
 
 // The question both assistants open with, built from the same data as the page
@@ -229,6 +230,14 @@ export default function LeftPanel({ activeSection, onNavClick }: LeftPanelProps)
             </a>
 
             <MusicPlayer />
+            {/* Back to the entry screen: the save file this portfolio "resumes" from. */}
+            <button
+              type="button"
+              onClick={openAdventureRecord}
+              className="record-return inline-flex items-center gap-1 rounded-full border border-cream-200 px-2.5 py-1 text-[11px] font-medium text-warm-400 transition-all duration-200 hover:-translate-y-px hover:border-sage-300 hover:text-sage-600"
+            >
+              <span aria-hidden="true">◀</span> Adventure Record
+            </button>
           </div>
 
           <p className="mt-4 text-[11px] text-warm-200">

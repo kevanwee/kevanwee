@@ -924,7 +924,7 @@ export const research = {
 /** The recruiter-facing Adventure Record shown on entry (components/AdventureRecord.tsx). */
 export const adventureRecord = {
   name: "Kevan Wee",
-  rank: "LegalTech",
+  rank: "LegalTech Consultant",
   location: "Singapore",
   rows: [
     { label: "Now", value: "NewLaw Analyst, PwC Singapore", detail: "Oct 2026 – present" },
