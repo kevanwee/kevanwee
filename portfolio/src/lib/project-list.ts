@@ -1,6 +1,7 @@
 /** The project lists, shared by the Projects section and the Pokemon that live on its cards. */
 import { featuredProjects, featuredProjectTitles, otherProjects, projectGroups, type ProjectCategory, type ProjectVideo } from "@/data";
 import cardResidents from "@/data/card-residents.json";
+import { GROUND_SPECIES, PAIRS, pickCardResidents } from "@/lib/pokemon-overworld";
 
 function skillRank(title: string) {
   const order = ["Legal engineering workflow", "sg-legalresearch-skill", "legal-extraction-skill", "Singapore clause drafting", "PDPA assessment", "sg-deadline"];
@@ -36,5 +37,12 @@ export const LISTED = ALL_PROJECTS.map((p, index) => ({ p, index })).filter(({ p
 
 /** Each listed card's overworld surface id. Not a hop tile: its resident stays on its own card. */
 export const cardSurface = (project: Project) => `card-${project.key}`;
-/** One resident per listed card, fixed by card order (pool: scripts/export-card-residents.py). */
-export const CARD_RESIDENTS = LISTED.map((project, i) => ({ surface: cardSurface(project), species: cardResidents.pool[i % cardResidents.pool.length] }));
+/** Cards shown before "Show all" (three rows of two). */
+export const COLLAPSED_ROWS = 6;
+/** This visit's card residents: a random, sparse draw over every listed card, including collapsed ones.
+ *  The owner's roster (single ground species) is favoured over the PMD cast; species already roaming are
+ *  excluded (rules: pickCardResidents; cast: scripts/export-card-residents.py). */
+const FAVOURITES = GROUND_SPECIES.filter(s => !PAIRS.flat().includes(s));
+export const chooseCardResidents = (exclude: ReadonlySet<string>, random = Math.random) =>
+  pickCardResidents(LISTED.map(p => ({ surface: cardSurface(p), group: p.category })), cardResidents.pool, COLLAPSED_ROWS,
+    random, FAVOURITES, exclude);

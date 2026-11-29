@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { SURFACES_CHANGED } from "@/lib/pokemon-overworld";
 import { projectGroups, type ProjectCategory } from "@/data";
-import { ALL_PROJECTS, FEATURED, LISTED, cardSurface, type Project } from "@/lib/project-list";
+import { ALL_PROJECTS, COLLAPSED_ROWS, FEATURED, LISTED, cardSurface, type Project } from "@/lib/project-list";
 import Skills from "@/components/Skills";
 import BartCaseStudyModal from "@/components/BartCaseStudyModal";
 import GitHubStars from "@/components/GitHubStars";
@@ -22,8 +22,6 @@ function CardTitleLink({ title, href }: { title: string; href: string | null }) 
   return <a href={href} target="_blank" rel="noopener noreferrer" className="card-link">{title}</a>;
 }
 
-/** Tiles shown before "Show all" (three rows of two). */
-const COLLAPSED_ROWS = 6;
 type Bind = ReturnType<typeof useProjectPreview>["bind"];
 
 function FeaturedRow({ bind, onCaseStudy }: { bind: Bind; onCaseStudy: () => void }) {

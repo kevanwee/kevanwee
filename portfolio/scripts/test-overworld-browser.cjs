@@ -54,8 +54,9 @@ async function scrollSurface(page, id) {
     assert.equal(forms.size, 17);
     console.log('All 17 forms passed keyboard transitions.');
 
-    // Every "More projects" card has its own resident, shown or waiting.
-    assert.equal(await page.locator('[data-pokemon][data-surface^="card-"]').count(), 38);
+    // A sparse, random third of the "More projects" cards has a resident, shown or waiting.
+    const cardResidents = await page.locator('[data-pokemon][data-surface^="card-"]').count();
+    assert.ok(cardResidents >= 10 && cardResidents <= 18, `${cardResidents} card residents`);
     const battleSurface = await page.locator('[data-pokemon="armarouge"]').getAttribute('data-surface');
     assert.equal(await page.locator('[data-pokemon="ceruledge"]').getAttribute('data-surface'), battleSurface);
     await scrollSurface(page, battleSurface);

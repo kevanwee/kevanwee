@@ -268,7 +268,34 @@ for (const [species, regions] of quadrants) assert.equal(regions.size, 4, `${spe
     assert.deepEqual(after, hidden, 'residents of hidden cards wait, frozen');
     assert.ok(world.residents.filter(a => a.species.startsWith('card-species-')).every((a, i) => a.surface === `card-${a.species.slice(13)}` && !a.hop), 'card residents never leave their card');
   }
-  console.log('Projects layout passed: featured row hops, list ledge populated, no tile pile-ups; one locked resident per card.');
+  // Each visit draws a sparse, random set of card residents: every group has one, the first view has two,
+  // and both the cards and the species change from visit to visit.
+  const listed = [...Array(26).fill('legal'), ...Array(2).fill('process'), ...Array(3).fill('agents'), ...Array(7).fill('other')]
+    .map((group, i) => ({ surface: `card-${i}`, group }));
+  const pool = Array.from({ length: 40 }, (_, i) => `pool-${i}`);
+  const draws = new Set();
+  for (let seed = 1; seed <= 64; seed++) {
+    const picks = api.pickCardResidents(listed, pool, 6, seeded(seed));
+    assert.ok(picks.length >= 12 && picks.length <= 16, `seed ${seed}: ${picks.length} of ${listed.length} cards populated; keep it sparse`);
+    for (const group of ['legal', 'process', 'agents', 'other'])
+      assert.ok(picks.some(p => listed.find(c => c.surface === p.surface).group === group), `seed ${seed}: ${group} filter would show no Pokemon`);
+    assert.ok(picks.filter(p => +p.surface.slice(5) < 6).length >= api.FIRST_VIEW_RESIDENTS, `seed ${seed}: first view too bare`);
+    assert.equal(new Set(picks.map(p => p.species)).size, picks.length, 'species stay unique');
+    assert.equal(new Set(picks.map(p => p.surface)).size, picks.length, 'one resident per card');
+    draws.add(picks.map(p => p.surface + p.species).join());
+  }
+  assert.ok(draws.size > 60, 'card residents are drawn at random each visit');
+  // The owner's roster is favoured: a favourite turns up on cards far more often than any one cast member.
+  const favourites = ['fav-a', 'fav-b', 'fav-c', 'fav-d'];
+  let favHits = 0, castHits = 0;
+  for (let seed = 1; seed <= 400; seed++) {
+    const picks = api.pickCardResidents(listed, pool, 6, seeded(seed), favourites, new Set(['fav-d']));
+    assert.ok(!picks.some(p => p.species === 'fav-d'), 'a species already roaming is never drawn for a card');
+    favHits += picks.filter(p => favourites.includes(p.species)).length / 3;
+    castHits += picks.filter(p => p.species === 'pool-0').length;
+  }
+  assert.ok(favHits > castHits * 1.8, `favourites ${favHits.toFixed(0)} vs one cast member ${castHits}`);
+  console.log('Projects layout passed: featured row hops, list ledge populated, no tile pile-ups; sparse random card residents, locked to their cards.');
 }
 console.log(`Overworld passed: populations ${[...population].sort((a,b)=>a-b).join('/')}; ${files} source hashes, ${GROUND_SPECIES.length} ground and ${FLYING_SPECIES.length} flying species, bonded pairs travelling together, any species hopping any project row, responsive hop cancellation, naps, greetings, forms and random battles.`);
 console.log('Forest passed: six residents, all quadrants reachable, stone/roots excluded throughout 40 minutes of simulation; natural naps and wake-on-click.');

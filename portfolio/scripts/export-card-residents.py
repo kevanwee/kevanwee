@@ -1,6 +1,7 @@
 """Sprite manifest for the Pokemon that live on the "More projects" cards (src/data/card-residents.json).
 
-Each card keeps one resident (src/lib/project-list.ts). The pool is Mystery Dungeon's own cast: the
+Each visit, a random third of the cards get a random resident from this pool, who stays on that card
+(pickCardResidents in src/lib/pokemon-overworld.ts). The pool is Mystery Dungeon's own cast: the
 player and partner choices across the series, plus PMD partner favourites, minus species already
 roaming the page. Sheets are the attributed SpriteCollab packs already in public/friend-areas/sprites
 (see public/friend-areas/catalog.json for revisions and credits); card residents never hop, so Idle,
@@ -16,7 +17,7 @@ PUBLIC = ROOT / 'public'
 SPRITES = PUBLIC / 'friend-areas/sprites'
 OUT = ROOT / 'src/data/card-residents.json'
 
-# (species key, national dex, target rendered height px), in card order.
+# (species key, national dex, target rendered height px).
 POOL = [
     ('pikachu', 25, 24), ('bulbasaur', 1, 25), ('charmander', 4, 26), ('chikorita', 152, 26), ('cyndaquil', 155, 23),
     ('totodile', 158, 26), ('treecko', 252, 27), ('torchic', 255, 23), ('mudkip', 258, 23), ('turtwig', 387, 23),
