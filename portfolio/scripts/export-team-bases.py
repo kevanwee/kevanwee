@@ -69,7 +69,7 @@ BLOCK = {
     'hearth': [POLE, (221, 121, 329, 225), (166, 159, 192, 186), (360, 159, 387, 186), (190, 222, 217, 250), (190, 254, 217, 281),
                (335, 222, 362, 250), (335, 254, 362, 281), (218, 281, 242, 308), (320, 281, 342, 308), (344, 134, 369, 160)],
     'stone': [POLE, (223, 122, 329, 218), (303, 239, 356, 281)],
-    'garden': [POLE, (223, 106, 342, 216)],
+    'garden': [POLE, (223, 106, 342, 216), (311, 237, 352, 275)],  # house, clover patch
 }
 WALK_CELL = 4
 OWNER_NEAR = (306, 236)  # beside the door; each base's owner stands at the nearest walkable cell
@@ -187,8 +187,13 @@ def export(species, files):
     render(first, base).save(OUT / f'{species}.png', optimize=True)
     layers = []
     # Animated tiles: every BPA frame, cropped to the pixels those tiles draw.
-    mask = decode(bpc, bma, frames[0], extra_only=True).point(lambda v: 255 if v else 0).convert('L')
+    # Built from raw indices: converting the palette image would map every index through its (black) palette.
+    marks = decode(bpc, bma, frames[0], extra_only=True)
+    mask = Image.frombytes('L', marks.size, bytes(255 if v else 0 for v in marks.tobytes()))
     box = mask.getbbox()
+    if box:  # only the visible yard is ever shown, so clip the strip to it
+        cx, cy, cw, ch = CROP
+        box = (max(box[0], cx), max(box[1], cy), min(box[2], cx + cw), min(box[3], cy + ch))
     if box and len(frames) > 1:
         x, y, right, bottom = box
         w, h = right - x, bottom - y
