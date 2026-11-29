@@ -8,16 +8,39 @@ import { playSfx, unlockSfx } from "@/lib/pmd-sfx";
 type Anim = { src: string; w: number; h: number; rows: number; durations: number[]; bounds: number[][] };
 type Layer = { src: string; x: number; y: number; w: number; h: number; frames: number; durations: number[] };
 type Species = keyof typeof teamBases.bases;
+type Walk = { cell: number; cols: number; rows: number; grid: string[] };
+type Base = { background: string; layers: Layer[]; mailbox: number[]; walk: Walk };
 
 const [CX, CY, CW, CH] = teamBases.crop;
-const [MX, MY, MW, MH] = teamBases.mailbox;
+const FLAG = teamBases.flag as Layer;
 const SPECIES = Object.keys(teamBases.bases) as Species[];
 const SPRITES = teamBases.sprites as Record<Species, Record<"Idle" | "Walk" | "Sleep", Anim>>;
-/** Where the residents stand, in map pixels: the owner beside the door, the partner on the path below. */
+/** The owner stands beside the door (map pixels); the partner wanders anywhere the base's walk grid allows. */
 const OWNER = { x: 306, y: 236 };
-const PATH = { x: 284, top: 238, bottom: 300 };
-/** PMD sheet rows: 0 faces down, 4 faces up. */
-const DOWN = 0, UP = 4;
+/** PMD sheet rows: 0 faces down, then clockwise in eighths (2 right, 4 up, 6 left). */
+const DOWN = 0;
+const facing = (dx: number, dy: number) => (Math.round(Math.atan2(dx, dy) / (Math.PI / 4)) + 8) % 8;
+
+/** Walkable at map point (x, y): inside the crop, on a '1' cell (no water, house or mailbox). */
+function walkable(walk: Walk, x: number, y: number) {
+  const c = Math.floor((x - CX) / walk.cell), r = Math.floor((y - CY) / walk.cell);
+  return r >= 0 && r < walk.rows && c >= 0 && c < walk.cols && walk.grid[r][c] === "1";
+}
+/** A straight walk is allowed when every point along it, checked every 2px, is walkable. */
+function clear(walk: Walk, x0: number, y0: number, x1: number, y1: number) {
+  const steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 2));
+  for (let i = 0; i <= steps; i++) if (!walkable(walk, x0 + (x1 - x0) * i / steps, y0 + (y1 - y0) * i / steps)) return false;
+  return true;
+}
+/** A random walkable point, preferring the front yard where the partner can be seen. */
+function anywhere(walk: Walk, near?: { x: number; y: number }, reach = 70) {
+  for (let n = 0; n < 200; n++) {
+    const x = near ? near.x + (Math.random() - .5) * 2 * reach : CX + Math.random() * CW;
+    const y = near ? near.y + (Math.random() - .5) * 2 * reach : CY + CH * .55 + Math.random() * CH * .4;
+    if (walkable(walk, x, y) && (!near || clear(walk, near.x, near.y, x, y))) return { x, y };
+  }
+  return near ?? { x: 284, y: 290 };
+}
 
 /** Frame of an animation after `ticks` (60 per second), looping. */
 function frameAt(durations: number[], ticks: number) {
@@ -74,30 +97,36 @@ export default function TeamBase() {
 
   useEffect(() => {
     if (!pick) return;
-    const base = teamBases.bases[pick.base] as { layers: Layer[] };
+    const base = teamBases.bases[pick.base] as Base;
+    const layersAll = [...base.layers, FLAG];
     const ownerAnims = SPRITES[pick.base], partnerAnims = SPRITES[pick.partner];
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0, last = performance.now(), ticks = 0, visible = true;
-    // The partner strolls the path and pauses at each end; the owner idles and, now and then, naps.
-    const walker = { y: PATH.bottom, to: PATH.top, rest: 90 };
+    // The partner wanders the yard (never into water, the house or the mailbox) with pauses; the owner
+    // idles by the door and, now and then, naps.
+    const start = anywhere(base.walk);
+    const walker = { ...start, to: start, rest: 60, row: DOWN };
     let nap = 0, untilNap = 1500 + Math.random() * 1500;
     const draw = () => {
-      base.layers.forEach((layer, i) => {
+      layersAll.forEach((layer, i) => {
         const el = layers.current[i];
         if (el) el.style.backgroundPosition = `-${frameAt(layer.durations, ticks) * layer.w}px 0`;
       });
       paint(owner.current, nap > 0 ? ownerAnims.Sleep : ownerAnims.Idle, ticks, DOWN, OWNER.x, OWNER.y);
-      const walking = walker.rest <= 0;
-      paint(partner.current, walking ? partnerAnims.Walk : partnerAnims.Idle, ticks,
-        walking ? (walker.to < walker.y ? UP : DOWN) : DOWN, PATH.x, walker.y);
+      paint(partner.current, walker.rest <= 0 ? partnerAnims.Walk : partnerAnims.Idle, ticks, walker.row, walker.x, walker.y);
     };
     const step = (now: number) => {
       const dt = Math.min(4, (now - last) / (1000 / 60)); last = now; ticks += dt;
-      if (walker.rest > 0) walker.rest -= dt;
-      else {
-        const d = walker.to - walker.y, move = Math.sign(d) * Math.min(Math.abs(d), .6 * dt);
-        walker.y += move;
-        if (Math.abs(walker.to - walker.y) < .5) { walker.to = walker.to === PATH.top ? PATH.bottom : PATH.top; walker.rest = 90 + Math.random() * 150; }
+      if (walker.rest > 0) {
+        walker.rest -= dt;
+        if (walker.rest <= 0) walker.to = anywhere(base.walk, walker);
+      } else {
+        const dx = walker.to.x - walker.x, dy = walker.to.y - walker.y, dist = Math.hypot(dx, dy);
+        if (dist < .6) { walker.rest = 80 + Math.random() * 200; walker.row = Math.random() < .6 ? DOWN : walker.row; }
+        else {
+          const move = Math.min(dist, .6 * dt);
+          walker.x += dx / dist * move; walker.y += dy / dist * move; walker.row = facing(dx, dy);
+        }
       }
       if (nap > 0) nap -= dt; else if ((untilNap -= dt) <= 0) { nap = 360 + Math.random() * 300; untilNap = 1800 + Math.random() * 1800; }
       draw();
@@ -115,7 +144,8 @@ export default function TeamBase() {
   }, [pick]);
 
   const open = () => { unlockSfx(); playSfx("open"); setMail(true); };
-  const base = pick && (teamBases.bases[pick.base] as { background: string; layers: Layer[] });
+  const base = pick && (teamBases.bases[pick.base] as Base);
+  const [MX, MY, MW, MH] = base?.mailbox ?? [0, 0, 0, 0];
   const name = (s: Species) => s[0].toUpperCase() + s.slice(1);
   return (
     <figure className="team-base">
@@ -123,7 +153,7 @@ export default function TeamBase() {
         {base && pick && (
           <div className="team-base-stage" style={{ width: CW, height: CH, transform: `scale(${scale})`,
             backgroundImage: `url(${base.background})`, backgroundPosition: `-${CX}px -${CY}px` }}>
-            {base.layers.map((layer, i) => (
+            {[...base.layers, FLAG].map((layer, i) => (
               <div key={layer.src} ref={el => { layers.current[i] = el; }} className="team-base-layer"
                 style={{ left: layer.x - CX, top: layer.y - CY, width: layer.w, height: layer.h, backgroundImage: `url(${layer.src})` }} />
             ))}

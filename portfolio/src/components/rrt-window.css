@@ -58,7 +58,8 @@
 .team-base-layer, .team-base-sprite { position: absolute; left: 0; top: 0; background-repeat: no-repeat; image-rendering: pixelated; pointer-events: none; }
 .team-base-layer { transform: none; }
 .team-base-mailbox { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 3px; }
-.team-base-mailbox:hover, .team-base-mailbox:focus-visible { outline: 1px solid #fff; outline-offset: 1px; background: #ffffff33; }
+/* Hugs the mailbox (the site-wide focus ring is far too big at the yard's scale). */
+.team-base-mailbox:hover, .portfolio-home .team-base-mailbox:focus-visible { outline: 1px solid #fff; outline-offset: 1px; background: #ffffff33; }
 .team-base-hint {
   position: absolute; left: 50%; top: -9px; translate: -50% 0; font-size: 10px; line-height: 1; color: #fff;
   text-shadow: 0 0 2px #3a6b59, 0 1px 0 #2c5244;
