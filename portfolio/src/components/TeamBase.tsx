@@ -8,15 +8,15 @@ import { playSfx, unlockSfx } from "@/lib/pmd-sfx";
 type Anim = { src: string; w: number; h: number; rows: number; durations: number[]; bounds: number[][] };
 type Layer = { src: string; x: number; y: number; w: number; h: number; frames: number; durations: number[] };
 type Species = keyof typeof teamBases.bases;
-type Walk = { cell: number; cols: number; rows: number; grid: string[] };
+type Walk = { cell: number; cols: number; rows: number; owner: number[]; grid: string[] };
 type Base = { background: string; layers: Layer[]; mailbox: number[]; walk: Walk };
 
 const [CX, CY, CW, CH] = teamBases.crop;
 const FLAG = teamBases.flag as Layer;
 const SPECIES = Object.keys(teamBases.bases) as Species[];
 const SPRITES = teamBases.sprites as Record<Species, Record<"Idle" | "Walk" | "Sleep", Anim>>;
-/** The owner stands beside the door (map pixels); the partner wanders anywhere the base's walk grid allows. */
-const OWNER = { x: 306, y: 236 };
+/* The owner stands beside the door (each base's walk.owner, on solid ground); the partner wanders anywhere the
+   base's walk grid allows (scripts/export-team-bases.py: authored ground, no water, house, walls or hedges). */
 /** PMD sheet rows: 0 faces down, then clockwise in eighths (2 right, 4 up, 6 left). */
 const DOWN = 0;
 const facing = (dx: number, dy: number) => (Math.round(Math.atan2(dx, dy) / (Math.PI / 4)) + 8) % 8;
@@ -112,7 +112,7 @@ export default function TeamBase() {
         const el = layers.current[i];
         if (el) el.style.backgroundPosition = `-${frameAt(layer.durations, ticks) * layer.w}px 0`;
       });
-      paint(owner.current, nap > 0 ? ownerAnims.Sleep : ownerAnims.Idle, ticks, DOWN, OWNER.x, OWNER.y);
+      paint(owner.current, nap > 0 ? ownerAnims.Sleep : ownerAnims.Idle, ticks, DOWN, base.walk.owner[0], base.walk.owner[1]);
       paint(partner.current, walker.rest <= 0 ? partnerAnims.Walk : partnerAnims.Idle, ticks, walker.row, walker.x, walker.y);
     };
     const step = (now: number) => {
