@@ -12,6 +12,8 @@ const SEEN_KEY = "adventure-record-seen";
 export const OPEN_RECORD_EVENT = "adventure-record:open";
 /** Fired as the record lifts off the site: the page's own entrance animation starts here. */
 export const ENTERED_EVENT = "adventure-record:entered";
+/** Fired by other controls (the mobile header) to bring the record back. */
+export const REQUEST_RECORD_EVENT = "adventure-record:request";
 
 /**
  * booting: first load; black lifts, windows open, the question types out, then the menu opens (all CSS).
@@ -111,15 +113,20 @@ export default function AdventureRecord() {
     schedule([["record", STEP.boot]]);
   }, [schedule]);
 
+  useEffect(() => {
+    window.addEventListener(REQUEST_RECORD_EVENT, reopen);
+    return () => window.removeEventListener(REQUEST_RECORD_EVENT, reopen);
+  }, [reopen]);
+
   // While the record covers the page, the page underneath is inert and does not scroll.
   const covering = phase !== null && phase !== "revealing";
   useEffect(() => {
     if (!covering) return;
-    const shell = document.querySelector<HTMLElement>(".portfolio-shell");
+    const page = document.querySelectorAll<HTMLElement>(".portfolio-shell, #mobile-nav");
     const overflow = document.documentElement.style.overflow;
-    shell?.setAttribute("inert", "");
+    page.forEach(el => el.setAttribute("inert", ""));
     document.documentElement.style.overflow = "hidden";
-    return () => { shell?.removeAttribute("inert"); document.documentElement.style.overflow = overflow; };
+    return () => { page.forEach(el => el.removeAttribute("inert")); document.documentElement.style.overflow = overflow; };
   }, [covering]);
 
   const choose = (next: "resume" | "instead") => { setStage(next); setCursor(0); setTypeAfter(0); setInstant(reducedMotion()); };
