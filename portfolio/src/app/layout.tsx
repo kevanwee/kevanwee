@@ -62,7 +62,9 @@ export const metadata: Metadata = {
 const RECORD_GATE = `(function(){var d=document.documentElement;try{var p=new URLSearchParams(location.search),seen=false;
 try{seen=sessionStorage.getItem("adventure-record-seen")==="1"}catch(e){}
 var skip=(p.has("portfolio")||location.hash.length>1||navigator.webdriver||seen)&&!p.has("record");
-d.dataset.record=skip?"skip":"open"}catch(e){d.dataset.record="open"}})();`;
+d.dataset.record=skip?"skip":"open";
+if(!skip){var l=document.createElement("link");l.rel="preload";l.as="image";l.href="/friend-areas/forestclearing.png";l.fetchPriority="high";document.head.appendChild(l)}
+}catch(e){d.dataset.record="open"}})();`;
 
 export default function RootLayout({
   children,
