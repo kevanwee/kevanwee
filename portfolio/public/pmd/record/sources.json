@@ -1,0 +1,145 @@
+{
+  "attribution": "PMD SpriteCollab portraits (site Credits); Pokemon HOME renders via PokeAPI/sprites for shiny palettes; Pokemon / Nintendo",
+  "spritecollab": "4cc2bf30ef9710550f8b560d14e8177ba05e8b79",
+  "pokeapi": "c0542f7c51215d9672439012838c99f520596cbd",
+  "portraits": [
+    {
+      "id": "mega-diancie",
+      "label": "Mega Diancie",
+      "src": "/pmd/record/mega-diancie.png",
+      "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/4cc2bf30ef9710550f8b560d14e8177ba05e8b79/portrait/0719/0001/Normal.png",
+      "sha256": "aa423cdd2fccbd50fd50cbf251c646d5dde8af7de3c7d6e3306323d57b268a33"
+    },
+    {
+      "id": "shiny-ceruledge",
+      "label": "Shiny Ceruledge",
+      "src": "/pmd/ceruledge-shiny.png",
+      "note": "Existing site portrait"
+    },
+    {
+      "id": "shiny-armarouge",
+      "label": "Shiny Armarouge",
+      "src": "/pmd/record/shiny-armarouge.png",
+      "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/4cc2bf30ef9710550f8b560d14e8177ba05e8b79/portrait/0936/Normal.png",
+      "derived": "Shiny recolour of the normal SpriteCollab portrait (no shiny portrait at the pinned revision)",
+      "palette": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/c0542f7c51215d9672439012838c99f520596cbd/sprites/pokemon/other/home/936.png",
+        "https://raw.githubusercontent.com/PokeAPI/sprites/c0542f7c51215d9672439012838c99f520596cbd/sprites/pokemon/other/home/shiny/936.png"
+      ],
+      "sha256": "9c06527255529af93918d5f1d3fc576a78f6c47d8a01b458dc0ff7651f5b1b05"
+    },
+    {
+      "id": "shiny-mega-greninja",
+      "label": "Shiny Mega Greninja",
+      "src": "/pmd/record/shiny-mega-greninja.png",
+      "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/4cc2bf30ef9710550f8b560d14e8177ba05e8b79/portrait/0658/0002/0001/Normal.png",
+      "sha256": "0f3cbfaf689ed0fa6ef9a912518c4e03905c49f151c0e73d6e6f29616525bc65"
+    },
+    {
+      "id": "shiny-mega-dragonite",
+      "label": "Shiny Mega Dragonite",
+      "src": "/pmd/record/shiny-mega-dragonite.png",
+      "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/4cc2bf30ef9710550f8b560d14e8177ba05e8b79/portrait/0149/0001/0001/Normal.png",
+      "sha256": "b05681ae7d917c806235a7dd5f26652bda13940b086dce2f348de612d37d5c63"
+    },
+    {
+      "id": "appletun",
+      "label": "Appletun",
+      "src": "/pmd/record/appletun.png",
+      "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/4cc2bf30ef9710550f8b560d14e8177ba05e8b79/portrait/0842/Normal.png",
+      "sha256": "181c1cbc07e7e51e2592250c97f9982419b12a2d2c2b50597f4fb2cc15b885ae"
+    },
+    {
+      "id": "shiny-fuecoco",
+      "label": "Shiny Fuecoco",
+      "src": "/pmd/record/shiny-fuecoco.png",
+      "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/4cc2bf30ef9710550f8b560d14e8177ba05e8b79/portrait/0909/Normal.png",
+      "derived": "Shiny recolour of the normal SpriteCollab portrait (no shiny portrait at the pinned revision)",
+      "palette": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/c0542f7c51215d9672439012838c99f520596cbd/sprites/pokemon/other/home/909.png",
+        "https://raw.githubusercontent.com/PokeAPI/sprites/c0542f7c51215d9672439012838c99f520596cbd/sprites/pokemon/other/home/shiny/909.png"
+      ],
+      "sha256": "3031fe65700ebff2c4e1350ebe77a895adbeaa6d2d28f5eda7996735dd299c26"
+    },
+    {
+      "id": "shiny-yveltal",
+      "label": "Shiny Yveltal",
+      "src": "/pmd/record/shiny-yveltal.png",
+      "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/4cc2bf30ef9710550f8b560d14e8177ba05e8b79/portrait/0717/Normal.png",
+      "derived": "Shiny recolour of the normal SpriteCollab portrait (no shiny portrait at the pinned revision)",
+      "palette": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/c0542f7c51215d9672439012838c99f520596cbd/sprites/pokemon/other/home/717.png",
+        "https://raw.githubusercontent.com/PokeAPI/sprites/c0542f7c51215d9672439012838c99f520596cbd/sprites/pokemon/other/home/shiny/717.png"
+      ],
+      "sha256": "f4a0f2e644a48c19ec82654b066af6cf7144ea4e3b0063b9a7ef74113725aa12"
+    },
+    {
+      "id": "kyogre",
+      "label": "Kyogre",
+      "src": "/pmd/record/kyogre.png",
+      "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/4cc2bf30ef9710550f8b560d14e8177ba05e8b79/portrait/0382/Normal.png",
+      "sha256": "1442cb847af612a628546de6bff2db0c5fe9cf610cd7d8952e6d534a44344041"
+    },
+    {
+      "id": "zapdos",
+      "label": "Zapdos",
+      "src": "/pmd/record/zapdos.png",
+      "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/4cc2bf30ef9710550f8b560d14e8177ba05e8b79/portrait/0145/Normal.png",
+      "sha256": "4a1ed39a046f69ce252e156bba3ea094c02d3fbf13f0bde25c4358e5bc3282c9"
+    },
+    {
+      "id": "shiny-latios",
+      "label": "Shiny Latios",
+      "src": "/pmd/record/shiny-latios.png",
+      "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/4cc2bf30ef9710550f8b560d14e8177ba05e8b79/portrait/0381/0000/0001/Normal.png",
+      "sha256": "336637bb85a358024164729461217cc4f1f32256719a4fd5856a59ff068d6e5b"
+    },
+    {
+      "id": "shiny-mega-blastoise",
+      "label": "Shiny Mega Blastoise",
+      "src": "/pmd/record/shiny-mega-blastoise.png",
+      "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/4cc2bf30ef9710550f8b560d14e8177ba05e8b79/portrait/0009/0001/0001/Normal.png",
+      "sha256": "3e1663a57fe2d81d178cba7baf334e518105d07574623124b16c6eaf41ce2a4e"
+    },
+    {
+      "id": "shiny-mega-sceptile",
+      "label": "Shiny Mega Sceptile",
+      "src": "/pmd/record/shiny-mega-sceptile.png",
+      "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/4cc2bf30ef9710550f8b560d14e8177ba05e8b79/portrait/0254/0001/0001/Normal.png",
+      "sha256": "075c62dcda2066aff1e96ed7f902b1c9ef5c61edfab151ddce999fc8b16c0a6d"
+    },
+    {
+      "id": "shiny-hisuian-zorua",
+      "label": "Shiny Hisuian Zorua",
+      "src": "/pmd/record/shiny-hisuian-zorua.png",
+      "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/4cc2bf30ef9710550f8b560d14e8177ba05e8b79/portrait/0570/0001/0001/Normal.png",
+      "sha256": "067fb88e0c1fd4364cccc307095536be0a13d2a0eea962458212e59945b2c2ed"
+    },
+    {
+      "id": "shiny-entei",
+      "label": "Shiny Entei",
+      "src": "/pmd/record/shiny-entei.png",
+      "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/4cc2bf30ef9710550f8b560d14e8177ba05e8b79/portrait/0244/Normal.png",
+      "derived": "Shiny recolour of the normal SpriteCollab portrait (no shiny portrait at the pinned revision)",
+      "palette": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/c0542f7c51215d9672439012838c99f520596cbd/sprites/pokemon/other/home/244.png",
+        "https://raw.githubusercontent.com/PokeAPI/sprites/c0542f7c51215d9672439012838c99f520596cbd/sprites/pokemon/other/home/shiny/244.png"
+      ],
+      "sha256": "e001b0f0feae567cd97cbb2a044462cbd27187e8589e5c5e1a92ea4c884d1b06"
+    },
+    {
+      "id": "shiny-teddiursa",
+      "label": "Shiny Teddiursa",
+      "src": "/pmd/record/shiny-teddiursa.png",
+      "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/4cc2bf30ef9710550f8b560d14e8177ba05e8b79/portrait/0216/0000/0001/Normal.png",
+      "sha256": "685ebcbe7dea1907f444ab1c1c1c99eaefea62560eae79313f477e883ad43801"
+    },
+    {
+      "id": "shiny-silvally",
+      "label": "Shiny Silvally",
+      "src": "/pmd/record/shiny-silvally.png",
+      "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/4cc2bf30ef9710550f8b560d14e8177ba05e8b79/portrait/0773/0000/0001/Normal.png",
+      "sha256": "722616991abd6baf727a0bdd027a1c8c845af1b50b85ccfc3f00d6266f889246"
+    }
+  ]
+}

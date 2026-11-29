@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import {connectPageResidents} from "./pc/residents";
 import { SPRITES, paintSprite as paint, preloadSpriteSheet as preload } from "@/lib/overworld-sprites";
-import { SILVALLY_FORMS, createOverworld, createWanderer, displayName, greetResident, shuffle, stepOverworld, stepWanderer } from "@/lib/pokemon-overworld";
+import { SILVALLY_FORMS, SURFACES_CHANGED, addCardResidents, createOverworld, createWanderer, displayName, greetResident, shuffle, stepOverworld, stepWanderer } from "@/lib/pokemon-overworld";
+import { chooseCardResidents } from "@/lib/project-list";
 
 const COLORS: Record<string, string> = {
   bug: "#94aa35", dark: "#6c5871", dragon: "#7860bc", electric: "#dcb83e", fairy: "#d08aaf",
@@ -32,7 +33,9 @@ export default function PokemonOverworld() {
     const surfaces = [...elements].map(([id, el]) => ({ id, width: el.getBoundingClientRect().width,
       divider: el.dataset.overworldKind === "divider", kind: el.dataset.overworldKind,
       group: el.closest<HTMLElement>("[data-project-group]")?.dataset.projectGroup }));
-    const world = createOverworld(surfaces);
+    // A random, sparse set of "More projects" cards gets a resident this visit, including cards not shown yet.
+    const roaming = createOverworld(surfaces);
+    const world = addCardResidents(roaming, chooseCardResidents(new Set(roaming.residents.map(a => a.species))));
     const wanderer = createWanderer();
     const habitat = document.querySelector<HTMLElement>("[data-silvally-surface]");
     const mapLabel = document.querySelector<HTMLElement>("[data-silvally-label]");
@@ -278,6 +281,19 @@ export default function PokemonOverworld() {
     });
     const visibility = () => { last = 0; wake(); };
     const resizeObserver = new ResizeObserver(wake);
+    // Filtering or expanding the project list re-creates its cards: pick up the new elements by id.
+    const rescan = () => {
+      document.querySelectorAll<HTMLElement>("[data-overworld-surface]").forEach(el => {
+        const id = el.dataset.overworldSurface!, previous = elements.get(id);
+        if (previous === el) return;
+        if (previous) resizeObserver.unobserve(previous);
+        elements.set(id, el); resizeObserver.observe(el);
+      });
+      // Cards filtered out or collapsed: forget their old elements (their residents wait, hidden).
+      for (const [id, el] of elements) if (!el.isConnected) { resizeObserver.unobserve(el); elements.delete(id); }
+      wake();
+    };
+    window.addEventListener(SURFACES_CHANGED, rescan);
     resizeObserver.observe(document.body);
     for (const el of elements.values()) resizeObserver.observe(el);
     if (habitat) resizeObserver.observe(habitat);
@@ -299,6 +315,7 @@ export default function PokemonOverworld() {
       window.removeEventListener("resize", wake);
       document.removeEventListener("visibilitychange", visibility);
       motion.removeEventListener("change", wake);
+      window.removeEventListener(SURFACES_CHANGED, rescan);
       button.removeEventListener("click", onClick);
       button.removeEventListener("focus", onFocus);
       button.removeEventListener("blur", onBlur);

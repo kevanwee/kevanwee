@@ -24,8 +24,8 @@ export const capacity = (width: number) => Math.max(1, Math.min(2, Math.floor(wi
 export const displayName = (species: string) =>
   species.split("-").map(part => part[0].toUpperCase() + part.slice(1)).join(" ");
 export const SILVALLY_FORMS = ["bug", "dark", "dragon", "electric", "fairy", "fighting", "fire", "flying", "ghost", "grass", "ground", "ice", "poison", "psychic", "rock", "steel", "water"];
-/** Every tile in the "other noteworthy projects" grid, on any row. */
-export const HOP_CARD = /^other-project-\d+$/;
+/** Project tiles residents can hop between: the featured row (project-<id>) and any older grid tiles. */
+export const HOP_CARD = /^(other-project-\d+|project-[a-z0-9-]+)$/;
 /** `group` is the project section a card sits in, so residents can be spread across sections. */
 export type Surface = { id: string; width: number; divider: boolean; kind?: string; group?: string };
 export type SurfaceRect = { left: number; right: number; top: number; width: number };
@@ -65,10 +65,71 @@ export function spread(surfaces: readonly Surface[], random = Math.random): Surf
   return dealt;
 }
 
+function makeResident(species: string, surface: string, flying: boolean, random: () => number, leader: string | null = null, lane = 0): Resident {
+  // Sharing a ledge means sharing its length, and for flyers its headroom too.
+  const floor = 40 + lane * 13, spread = lane ? .5 / (lane + 1) : .7;
+  return { id: species, species, surface, flying, leader,
+    progress: between(.5 - spread / 2, .5 + spread / 2, random), target: random(),
+    direction: random() < .5 ? 2 : 6, speed: between(flying ? 16 : 9, flying ? 28 : 18, random) * pace(species),
+    rest: between(500, 3200, random), nap: false, untilNap: between(16000, 60000, random),
+    elapsed: random() * 1000, age: random() * 10000, animation: flying ? "Walk" : "Idle",
+    altitude: flying ? between(floor, floor + 12, random) : 0,
+    targetAltitude: between(floor, floor + 12, random), reaction: 0, held: false, hop: null, hopTarget: null, stall: 0 };
+}
+
+/** Fired when a list re-renders its cards (filter, Show all), so surfaces are measured from the new elements. */
+export const SURFACES_CHANGED = "overworld:surfaces";
+
+/** Kind of a "More projects" card: it keeps its own assigned resident and is left out of the ledge lottery. */
+export const CARD_KIND = "card";
+
+/** Share of "More projects" cards that get a resident on a visit. Raise to populate, lower to thin. */
+export const CARD_DENSITY = .35;
+/** Residents guaranteed among the cards shown before "Show all", so the first view is never bare. */
+export const FIRST_VIEW_RESIDENTS = 2;
+
+/** How much likelier a favourite (the owner's own roster) is to be drawn for a card than the PMD cast. */
+export const FAVOURITE_WEIGHT = 4;
+
+/** Draw this visit's card residents: a random, sparse set of cards (every group gets at least one, and
+ *  the first view gets FIRST_VIEW_RESIDENTS), each given a random species. Favourites are FAVOURITE_WEIGHT
+ *  times as likely as the rest of the pool; species already on the page are left out. */
+export function pickCardResidents(cards: readonly { surface: string; group: string }[], pool: readonly string[],
+  firstView: number, random = Math.random, favourites: readonly string[] = [], exclude: ReadonlySet<string> = new Set()) {
+  const chosen = new Set<string>();
+  for (const card of shuffle(cards.slice(0, firstView), random).slice(0, FIRST_VIEW_RESIDENTS)) chosen.add(card.surface);
+  const groups = new Map<string, string[]>();
+  for (const card of cards) groups.set(card.group, [...(groups.get(card.group) ?? []), card.surface]);
+  for (const surfaces of groups.values()) {
+    const quota = Math.max(1, Math.round(surfaces.length * CARD_DENSITY));
+    const have = surfaces.filter(s => chosen.has(s)).length;
+    for (const surface of shuffle(surfaces.filter(s => !chosen.has(s)), random).slice(0, Math.max(0, quota - have))) chosen.add(surface);
+  }
+  // Weighted draw without replacement (Efraimidis-Spirakis): sort by random^(1/weight).
+  const candidates = [...new Set([...favourites, ...pool])].filter(id => !exclude.has(id));
+  const fav = new Set(favourites);
+  const species = candidates.map(id => ({ id, key: random() ** (1 / (fav.has(id) ? FAVOURITE_WEIGHT : 1)) }))
+    .sort((a, b) => b.key - a.key).map(c => c.id);
+  return cards.filter(card => chosen.has(card.surface)).slice(0, species.length)
+    .map((card, i) => ({ surface: card.surface, species: species[i] }));
+}
+
+/** Place the drawn card residents, each staying on its own card (card ids are not hop tiles). Cards that are
+ *  collapsed or filtered out are simply not visible, so their residents wait, frozen, until shown. */
+export function addCardResidents(world: Overworld, cards: readonly { surface: string; species: string }[], random = Math.random) {
+  const taken = new Set(world.residents.map(a => a.species));
+  for (const { surface, species } of cards) {
+    if (taken.has(species)) continue;
+    taken.add(species);
+    world.residents.push(makeResident(species, surface, false, random));
+  }
+  return world;
+}
+
 export function createOverworld(surfaces: Surface[], random = Math.random): Overworld {
   const battleSurface = shuffle(surfaces.filter(s => s.divider && s.width >= 240), random)[0];
   const hopCards = surfaces.filter(s => HOP_CARD.test(s.id));
-  const available = shuffle(surfaces.filter(s => s.id !== battleSurface?.id && s.kind !== "air" && !hopCards.includes(s) && s.width >= 100), random);
+  const available = shuffle(surfaces.filter(s => s.id !== battleSurface?.id && s.kind !== "air" && s.kind !== CARD_KIND && !hopCards.includes(s) && s.width >= 100), random);
   // Guarantee coverage of each requested area before filling random spare ledges.
   const platforms: Surface[] = [];
   for (const kind of ["skills", "media-card", "featured", "divider"]) {
@@ -78,17 +139,8 @@ export function createOverworld(surfaces: Surface[], random = Math.random): Over
   // Featured cards stack in one column, so they are dealt across groups and hold one each.
   platforms.push(...spread(available.filter(s => !s.divider), random));
   const residents: Resident[] = [];
-  const add = (species: string, surface: string, flying: boolean, leader: string | null = null, lane = 0) => {
-    // Sharing a ledge means sharing its length, and for flyers its headroom too.
-    const floor = 40 + lane * 13, spread = lane ? .5 / (lane + 1) : .7;
-    residents.push({ id: species, species, surface, flying, leader,
-      progress: between(.5 - spread / 2, .5 + spread / 2, random), target: random(),
-      direction: random() < .5 ? 2 : 6, speed: between(flying ? 16 : 9, flying ? 28 : 18, random) * pace(species),
-      rest: between(500, 3200, random), nap: false, untilNap: between(16000, 60000, random),
-      elapsed: random() * 1000, age: random() * 10000, animation: flying ? "Walk" : "Idle",
-      altitude: flying ? between(floor, floor + 12, random) : 0,
-      targetAltitude: between(floor, floor + 12, random), reaction: 0, held: false, hop: null, hopTarget: null, stall: 0 });
-  };
+  const add = (species: string, surface: string, flying: boolean, leader: string | null = null, lane = 0) =>
+    residents.push(makeResident(species, surface, flying, random, leader, lane));
   // Bonded pairs get a wide ledge to themselves and arrive together.
   const bonded = new Set(PAIRS.flat());
   const taken = new Set<string>();

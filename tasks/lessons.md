@@ -1,5 +1,11 @@
 # Lessons Learned
 
+## Overlays and the Pokemon cursor (2026-11-29)
+
+- On fine pointers the native cursor is hidden everywhere (`html.pokemon-cursor * { cursor: none }`) and the Pokemon cursor draws at z-index 80. Any full-screen overlay above 80 makes the page look cursorless and unclickable. Keep overlays below 80 (the Adventure Record uses 75); only effects meant to cover the cursor (Mega/fusion, 85) go above.
+- Mobile CSS forces every `.portfolio-panel-footer button` to a 44px icon square. A text button there needs an explicit exemption, or it overflows at 360px.
+- A hover handler that sets component state must not re-render a large grid: memoise the grid so hover only updates its caption (the contributions panel did 9s of scripting per 300 hover moves).
+
 ## Classic left panel, scaled to height; Yveltal removed (2026-10-13)
 
 - Desktop keeps the classic left panel from late September: stacked name, 11px section links 16px apart, 36px social icons directly under the links (not pinned to the window bottom). Keep the green Resume action.

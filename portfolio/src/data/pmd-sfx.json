@@ -1,0 +1,111 @@
+{
+  "source": "pret/pmd-sky@9fa563873cec324993a614ea8ce03433add10e46 files/SOUND/SYSTEM/se_sys.sed, se_sys.swd",
+  "sounds": {
+    "move": {
+      "duty": 4,
+      "sustain": 127,
+      "decay2": null,
+      "release": 80,
+      "expression": 60,
+      "fine": 102,
+      "notes": [
+        {
+          "midi": 84,
+          "start": 0.0,
+          "length": 33.33,
+          "velocity": 100
+        }
+      ]
+    },
+    "confirm": {
+      "duty": 4,
+      "sustain": 127,
+      "decay2": null,
+      "release": 80,
+      "expression": 85,
+      "fine": 102,
+      "notes": [
+        {
+          "midi": 90,
+          "start": 0.0,
+          "length": 33.33,
+          "velocity": 80
+        },
+        {
+          "midi": 90,
+          "start": 33.33,
+          "length": 16.67,
+          "velocity": 40
+        },
+        {
+          "midi": 90,
+          "start": 50.0,
+          "length": 50.0,
+          "velocity": 20
+        }
+      ]
+    },
+    "cancel": {
+      "duty": 2,
+      "sustain": 127,
+      "decay2": null,
+      "release": 80,
+      "expression": 70,
+      "fine": 102,
+      "notes": [
+        {
+          "midi": 58,
+          "start": 0.0,
+          "length": 41.67,
+          "velocity": 100
+        },
+        {
+          "midi": 55,
+          "start": 41.67,
+          "length": 33.33,
+          "velocity": 90
+        },
+        {
+          "midi": 67,
+          "start": 75.0,
+          "length": 25.0,
+          "velocity": 80
+        },
+        {
+          "midi": 67,
+          "start": 100.0,
+          "length": 25.0,
+          "velocity": 20
+        }
+      ]
+    },
+    "open": {
+      "duty": 4,
+      "sustain": 127,
+      "decay2": null,
+      "release": 80,
+      "expression": 65,
+      "fine": 102,
+      "notes": [
+        {
+          "midi": 88,
+          "start": 0.0,
+          "length": 33.33,
+          "velocity": 80
+        },
+        {
+          "midi": 88,
+          "start": 33.33,
+          "length": 16.67,
+          "velocity": 40
+        },
+        {
+          "midi": 88,
+          "start": 50.0,
+          "length": 50.0,
+          "velocity": 20
+        }
+      ]
+    }
+  }
+}

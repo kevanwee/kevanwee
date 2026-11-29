@@ -6,6 +6,7 @@ import { personal, portfolioSections } from "@/data";
 import MusicPlayer from "@/components/MusicPlayer";
 import ResumeModal from "@/components/ResumeModal";
 import SshLauncher from "@/components/SshLauncher";
+import { ENTERED_EVENT, OPEN_RECORD_EVENT } from "@/components/AdventureRecord";
 import PokeballRow from "@/components/PokeballRow";
 
 // The question both assistants open with, built from the same data as the page
@@ -26,9 +27,16 @@ export default function LeftPanel({ activeSection, onNavClick }: LeftPanelProps)
   const [showResume, setShowResume] = useState(false);
   const [mounted, setMounted] = useState(false);
 
+  // The entrance plays as the Adventure Record lifts off the page (or at once when it is skipped),
+  // and again on each return from the record.
   useEffect(() => {
-    const t = setTimeout(() => setMounted(true), 60);
-    return () => clearTimeout(t);
+    let t = 0;
+    const enter = () => { clearTimeout(t); t = window.setTimeout(() => setMounted(true), 60); };
+    const leave = () => { clearTimeout(t); setMounted(false); };
+    if (document.documentElement.dataset.record !== "open") enter();
+    window.addEventListener(ENTERED_EVENT, enter);
+    window.addEventListener(OPEN_RECORD_EVENT, leave);
+    return () => { clearTimeout(t); window.removeEventListener(ENTERED_EVENT, enter); window.removeEventListener(OPEN_RECORD_EVENT, leave); };
   }, []);
 
   // On desktop the panel keeps one layout and scales with the window height, so it always fits

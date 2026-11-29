@@ -59,13 +59,27 @@ export const metadata: Metadata = {
   },
 };
 
+const RECORD_GATE = `(function(){var d=document.documentElement;try{var p=new URLSearchParams(location.search),seen=false;
+try{seen=sessionStorage.getItem("adventure-record-seen")==="1"}catch(e){}
+var skip=(p.has("portfolio")||location.hash.length>1||navigator.webdriver||seen)&&!p.has("record");
+d.dataset.record=skip?"skip":"open"}catch(e){d.dataset.record="open"}})();`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+    // data-record is set before first paint (below), so it differs from the server render by design.
+    <html lang="en" className={`${inter.variable} ${playfair.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Decide before paint whether the Adventure Record shows (components/AdventureRecord.tsx), so neither
+            the record nor the page flashes: skipped for deep links, ?portfolio, automated browsers or a
+            session that has seen it; ?record forces it. */}
+        <script dangerouslySetInnerHTML={{ __html: RECORD_GATE }} />
+        {/* Without scripts the record could not be dismissed, so it does not show at all. */}
+        <noscript><style>{".adv-overlay{display:none}"}</style></noscript>
+      </head>
       <body className="bg-cream-50 text-warm-800 font-sans">
         {children}
         <Analytics />
