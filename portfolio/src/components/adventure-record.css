@@ -1,6 +1,6 @@
-/* Adventure Record entry screen (AdventureRecord.tsx), styled on Explorers of Sky's save-file screen:
-   slate panels framed by green-and-gold rails that cross at the corners, Pixelify Sans (SIL OFL),
-   and a strip of framed portraits. Game UI, so it keeps its colours in both themes. */
+/* Adventure Record entry screen (AdventureRecord.tsx): the save-file screen's layout in Red Rescue Team
+   menu windows (rrt-window.css), Pixelify Sans (SIL OFL) and a strip of framed portraits.
+   Game UI, so it keeps its colours in both themes. */
 .adv-overlay {
   --adv-panel: rgba(30, 34, 46, .94); --adv-green: #b8e6b4; --adv-gold: #e6d47a;
   --adv-text: #f8f8f8; --adv-faint: #a9b3c9; --adv-yellow: #f8e058; --adv-rank: #e0a0f8;
@@ -16,26 +16,13 @@
   font: 17px/1.5 "Pixelify Sans", "Courier New", monospace; letter-spacing: .2px;
   text-shadow: 1px 1px 0 #00000099;
 }
-.adv-screen { position: relative; z-index: 1; width: min(860px, 100%); display: grid; gap: 22px; }
+.adv-screen { position: relative; z-index: 1; width: min(860px, 100%); display: grid; gap: 12px; }
 .adv-site { font-size: 16px; line-height: 1.5; letter-spacing: normal; text-shadow: none; image-rendering: auto; color: #3d342d; }
 
-/* The frame: horizontal rails overhang the vertical ones, so the corners cross like the game's. */
-.adv-frame { position: relative; background: var(--adv-panel); padding: 16px 22px; }
-.adv-frame::before, .adv-frame::after { content: ""; position: absolute; pointer-events: none; }
-.adv-frame::before {
-  inset: -6px -12px;
-  background:
-    linear-gradient(to bottom, var(--adv-green) 0 2px, #2b3b2d 2px 3px, var(--adv-gold) 3px 5px, #7d6c30 5px 6px) top / 100% 6px no-repeat,
-    linear-gradient(to bottom, var(--adv-green) 0 2px, #2b3b2d 2px 3px, var(--adv-gold) 3px 5px, #7d6c30 5px 6px) bottom / 100% 6px no-repeat;
-}
-.adv-frame::after {
-  inset: -12px -6px;
-  background:
-    linear-gradient(to right, var(--adv-green) 0 2px, #2b3b2d 2px 3px, var(--adv-gold) 3px 5px, #7d6c30 5px 6px) left / 6px 100% no-repeat,
-    linear-gradient(to right, var(--adv-green) 0 2px, #2b3b2d 2px 3px, var(--adv-gold) 3px 5px, #7d6c30 5px 6px) right / 6px 100% no-repeat;
-}
+/* Frames are Red Rescue Team menu windows (rrt-window.css). */
+.adv-frame { position: relative; padding: 16px 22px; }
 
-.adv-title { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2px solid #d8dce6; font: inherit; font-size: 23px; font-weight: 500; }
+.adv-title { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2px solid #34477c; font: inherit; font-size: 23px; font-weight: 500; }
 .adv-fields { display: grid; gap: 4px; margin: 0; }
 .adv-fields > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 12px; }
 .adv-fields dt { color: var(--adv-text); }
@@ -52,7 +39,7 @@
 .adv-party li { line-height: 0; border: 2px solid #e8e8e8; background: #2c3242; box-shadow: 1px 1px 0 #00000080; }
 .adv-party img { width: 40px; height: 40px; image-rendering: pixelated; }
 
-.adv-bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 26px; align-items: stretch; }
+.adv-bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: stretch; }
 .adv-prompt p { margin: 0; font-size: 19px; }
 .adv-prompt .adv-hint { margin-top: 6px; color: var(--adv-faint); font-size: 14px; }
 .adv-menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; min-width: 7.5rem; }
@@ -71,7 +58,7 @@
 .adv-menu button:focus-visible { outline: none; }
 @keyframes adv-blink { 50% { opacity: .2; } }
 @media (prefers-reduced-motion: reduce) { .adv-menu button[data-active]::before { animation: none; } }
-.adv-keys { margin: -6px 0 0; text-align: center; color: var(--adv-faint); font-size: 13px; }
+.adv-keys { margin: 0; text-align: center; color: var(--adv-faint); font-size: 13px; }
 
 @media (max-width: 640px) {
   .adv-overlay { font-size: 13px; place-items: start center; padding: 28px 14px; }
@@ -128,8 +115,9 @@ html[data-record="skip"] .adv-overlay { display: none; }
 /* The way back: a small game window pinned to the top-left corner of the site. */
 .adv-return {
   position: fixed; top: 12px; left: 12px; z-index: 60; display: inline-flex; align-items: center; gap: 6px;
-  padding: 4px 10px 5px; border: 2px solid #b8e6b4; box-shadow: 0 0 0 2px #e6d47a, 0 3px 10px #0000002e;
-  background: rgba(30, 34, 46, .94); color: #f8f8f8; cursor: pointer;
+  padding: 4px 11px 5px; border: 2px solid #a9bce4; border-radius: 8px; cursor: pointer;
+  box-shadow: inset 0 0 0 2px #0e1736, inset 0 0 0 3px #34477c, 0 3px 10px #0000002e;
+  background: #0e1736; color: #f8f8f8;
   font: 13px/1.3 "Pixelify Sans", "Courier New", monospace; letter-spacing: .2px; text-shadow: 1px 1px 0 #00000099;
   transition: transform .15s;
 }

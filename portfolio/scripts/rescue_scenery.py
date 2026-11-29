@@ -9,13 +9,27 @@ REV = '013475aa04f5be3191e5527c186d9bfceae7cae0'
 BASE = f'https://raw.githubusercontent.com/pret/pmd-red/{REV}/data/map_bg/'
 MAPS = {'transformforest':'H07P07','mushroomforest':'H07P05','mtmoonview':'H05P01','decrepitlab':'H15P01','seafloorcave':'H02P03','volcanicpit':'H26P01','thundermeadow':'H17P01','rainbowpeak':'H05P02','legendaryisland':'H29P01','healingforest':'H07P06','waterfalllake':'H10P02'}
 
-def decode(bpc, bma):
+def bpa_frames(bpa):
+    """BPA animated tiles (pret/pmd-red include/structs/str_ground_bg.h BpaHeader): u8 tile count,
+    s16 frame count, s32 duration per frame (60 ticks/s), then each frame's 4bpp tiles in turn."""
+    count,frames=bpa[0],struct.unpack_from('<h',bpa,2)[0]
+    durations=list(struct.unpack_from(f'<{frames}i',bpa,4)); base=4+frames*4
+    def tiles(f):
+        raw=bpa[base+f*count*32:base+(f+1)*count*32]
+        return [bytes(v for b in raw[i*32:(i+1)*32] for v in (b&15,b>>4)) for i in range(count)]
+    return durations,[tiles(f) for f in range(frames)]
+
+def decode(bpc, bma, extra_tiles=None, extra_only=False):
+    """Map pixels as palette indices. Maps with BPA slots need extra_tiles: one frame of each slot's tiles,
+    in slot order (they follow the map's own tiles in VRAM, ground_bg.c). extra_only marks just the
+    pixels drawn from those animated tiles, as a mask."""
     cw,ch,nt,*rest=struct.unpack_from('<8H',bpc)
-    if any(rest[:4]): raise ValueError('BPA tiles need a separate decoder')
+    if any(rest[:4]) and extra_tiles is None: raise ValueError('BPA tiles need extra_tiles')
     nc=rest[4]; offset=16+(nt-1)*32
     tiles=[bytes(64)]
     for i in range(nt-1):
-        raw=bpc[16+i*32:48+i*32]; tiles.append(bytes(v for b in raw for v in (b&15,b>>4)))
+        raw=bpc[16+i*32:48+i*32]; tiles.append(bytes(64) if extra_only else bytes(v for b in raw for v in (b&15,b>>4)))
+    tiles+=[bytes(1 for _ in range(64)) if extra_only else t for t in (extra_tiles or [])]
     chunks=[(0,)*(cw*ch)]+[struct.unpack_from('<'+'H'*(cw*ch),bpc,offset+i*cw*ch*2) for i in range(nc-1)]
     wt,ht,tw,th,wc,hc,nl,_,_=struct.unpack_from('<6B3H',bma)
     assert (tw,th)==(cw,ch) and nl==1, 'Unexpected layer layout'

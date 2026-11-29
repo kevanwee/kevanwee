@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { adventureRecord, personal } from "@/data";
 import ResumeModal from "@/components/ResumeModal";
 import { playSfx, unlockSfx } from "@/lib/pmd-sfx";
+import "./rrt-window.css";
 import "./adventure-record.css";
 
 /** Seen this browser session: reloads and in-page navigation go straight to the portfolio. Read by the gate in app/layout.tsx. */
