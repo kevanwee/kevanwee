@@ -102,8 +102,8 @@ function ProjectList({ bind }: { bind: Bind }) {
         </div>
       </div>
       {/* Keyed by filter and expansion, so tiles stagger in again whenever the set changes. */}
-      {/* Row gaps leave headroom for residents standing on the tiles (data-overworld-surface). */}
-      <ul key={`${filter}-${expanded}`} className="grid grid-cols-1 gap-x-2.5 gap-y-9 pt-6 sm:grid-cols-2">
+      {/* Row gaps fit a resident's 44px hit area, so it never covers the row above or the filter chips. */}
+      <ul key={`${filter}-${expanded}`} className="grid grid-cols-1 gap-x-2.5 gap-y-11 pt-11 sm:grid-cols-2">
         {shown.map((project, i) => (
           <li key={project.key} data-group={project.category}
             data-overworld-surface={cardSurface(project)} data-overworld-kind="card"
