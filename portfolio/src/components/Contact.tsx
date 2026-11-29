@@ -4,6 +4,7 @@ import { useState } from "react";
 import { personal } from "@/data";
 import MauvilleBanner from "@/components/MauvilleBanner";
 import CreditsModal from "@/components/CreditsModal";
+import TeamBase from "@/components/TeamBase";
 
 export default function Contact() {
   const [showCredits, setShowCredits] = useState(false);
@@ -17,7 +18,7 @@ export default function Contact() {
       aria-label="Contact"
     >
       <div>
-        <div className="max-w-lg">
+        <div>
           <div className="mb-4 flex items-center gap-3">
             <h2 className="font-serif text-3xl font-bold text-warm-900">
               Get in touch
@@ -28,10 +29,10 @@ export default function Contact() {
               <img src="/charc.gif" alt="" width={100} style={{ marginTop: -28, display: "block", imageRendering: "pixelated" }} />
             </div>
           </div>
-          <p className="mb-8 text-sm leading-relaxed text-warm-500">
+          <p className="mb-6 text-sm leading-relaxed text-warm-500">
             Whether you&apos;re working on something at the intersection of law
-            and technology, looking for a collaborator, or just want to connect
-            — I&apos;d love to hear from you.
+            and technology, looking for a collaborator, or just want to connect&nbsp;— I&apos;d love
+            to hear from you.
           </p>
           <a
             href={`mailto:${personal.email}`}
@@ -53,6 +54,10 @@ export default function Contact() {
               <polyline points="12 5 19 12 12 19" />
             </svg>
           </a>
+          {/* A random Rescue Team base; its mailbox opens the letter form. */}
+          <div className="mt-8">
+            <TeamBase />
+          </div>
         </div>
 
         <MauvilleBanner />
