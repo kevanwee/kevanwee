@@ -1,0 +1,140 @@
+/* Adventure Record entry screen (AdventureRecord.tsx), styled on Explorers of Sky's save-file screen:
+   slate panels framed by green-and-gold rails that cross at the corners, Pixelify Sans (SIL OFL),
+   and a strip of framed portraits. Game UI, so it keeps its colours in both themes. */
+.adv-overlay {
+  --adv-panel: rgba(30, 34, 46, .94); --adv-green: #b8e6b4; --adv-gold: #e6d47a;
+  --adv-text: #f8f8f8; --adv-faint: #a9b3c9; --adv-yellow: #f8e058; --adv-rank: #e0a0f8;
+  position: fixed; inset: 0; z-index: 75; /* under the Pokemon cursor (80), so it stays visible here */ display: grid; place-items: center; overflow-y: auto;
+  padding: 32px 16px;
+  background:
+    linear-gradient(rgba(10, 14, 20, .82), rgba(10, 14, 20, .9)),
+    url("/friend-areas/forestclearing.png") center / cover;
+  image-rendering: pixelated;
+  color: var(--adv-text);
+  font: 17px/1.5 "Pixelify Sans", "Courier New", monospace; letter-spacing: .2px;
+  text-shadow: 1px 1px 0 #00000099;
+}
+.adv-screen { position: relative; z-index: 1; width: min(860px, 100%); display: grid; gap: 22px; }
+.adv-site { font-size: 16px; line-height: 1.5; letter-spacing: normal; text-shadow: none; image-rendering: auto; color: #3d342d; }
+
+/* The frame: horizontal rails overhang the vertical ones, so the corners cross like the game's. */
+.adv-frame { position: relative; background: var(--adv-panel); padding: 16px 22px; }
+.adv-frame::before, .adv-frame::after { content: ""; position: absolute; pointer-events: none; }
+.adv-frame::before {
+  inset: -6px -12px;
+  background:
+    linear-gradient(to bottom, var(--adv-green) 0 2px, #2b3b2d 2px 3px, var(--adv-gold) 3px 5px, #7d6c30 5px 6px) top / 100% 6px no-repeat,
+    linear-gradient(to bottom, var(--adv-green) 0 2px, #2b3b2d 2px 3px, var(--adv-gold) 3px 5px, #7d6c30 5px 6px) bottom / 100% 6px no-repeat;
+}
+.adv-frame::after {
+  inset: -12px -6px;
+  background:
+    linear-gradient(to right, var(--adv-green) 0 2px, #2b3b2d 2px 3px, var(--adv-gold) 3px 5px, #7d6c30 5px 6px) left / 6px 100% no-repeat,
+    linear-gradient(to right, var(--adv-green) 0 2px, #2b3b2d 2px 3px, var(--adv-gold) 3px 5px, #7d6c30 5px 6px) right / 6px 100% no-repeat;
+}
+
+.adv-title { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2px solid #d8dce6; font: inherit; font-size: 23px; font-weight: 500; }
+.adv-fields { display: grid; gap: 4px; margin: 0; }
+.adv-fields > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 12px; }
+.adv-fields dt { color: var(--adv-text); }
+.adv-fields dd { margin: 0; }
+.adv-fields dd > span + .adv-rank { margin-left: 3rem; }
+.adv-rank { color: var(--adv-rank); }
+.adv-place { color: var(--adv-yellow); }
+.adv-spaced { margin-top: 18px; }
+.adv-detail { color: var(--adv-faint); }
+.adv-highlights { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+
+.adv-party { list-style: none; margin: 22px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 3px; }
+.adv-party li { line-height: 0; border: 2px solid #e8e8e8; background: #e8e8e8; box-shadow: 1px 1px 0 #00000080; }
+.adv-party img { width: 40px; height: 40px; image-rendering: pixelated; }
+
+.adv-bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 26px; align-items: stretch; }
+.adv-prompt p { margin: 0; font-size: 19px; }
+.adv-prompt .adv-hint { margin-top: 6px; color: var(--adv-faint); font-size: 14px; }
+.adv-menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; min-width: 7.5rem; }
+.adv-menu button {
+  position: relative; width: 100%; padding: 2px 6px 2px 22px; text-align: left;
+  background: none; border: 0; color: inherit; font: inherit; font-size: 19px; text-shadow: inherit; cursor: pointer;
+}
+.adv-menu button { transition: background-color .12s ease-out; }
+.adv-menu button[data-active] { background: #ffffff1a; }
+.adv-menu button[data-active]::before {
+  content: ""; position: absolute; left: 6px; top: 50%; translate: 0 -50%;
+  border: 5px solid transparent; border-left: 8px solid var(--adv-text); border-right: 0;
+  animation: adv-blink 1s steps(2, jump-none) infinite;
+}
+/* The blinking cursor marks the focused choice, as in the game; focus always moves with it. */
+.adv-menu button:focus-visible { outline: none; }
+@keyframes adv-blink { 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .adv-menu button[data-active]::before { animation: none; } }
+.adv-keys { margin: -6px 0 0; text-align: center; color: var(--adv-faint); font-size: 13px; }
+
+@media (max-width: 640px) {
+  .adv-overlay { font-size: 13px; place-items: start center; padding: 28px 14px; }
+  .adv-frame { padding: 12px 14px; }
+  .adv-fields > div { grid-template-columns: 6.25rem minmax(0, 1fr); gap: 8px; }
+  .adv-fields dd > span + .adv-rank { margin-left: 1rem; }
+  .adv-title { font-size: 17px; }
+  .adv-bottom { gap: 20px; }
+  .adv-prompt p, .adv-menu button { font-size: 14px; }
+  .adv-menu ul { min-width: 5.5rem; }
+  .adv-keys { display: none; }
+}
+
+/* Hidden before first paint when the gate in app/layout.tsx skips the record. */
+html[data-record="skip"] .adv-overlay { display: none; }
+
+/* Transitions (AdventureRecord.tsx STEP, TYPE_*). Windows snap open and shut in steps, as the game's menus do;
+   the question types out, and the menu opens only once it has. Entering passes through a black floor card. */
+.adv-overlay::before { content: ""; position: fixed; inset: 0; z-index: 0; background: #000; opacity: 0; transition: opacity .3s ease-out; pointer-events: none; }
+.adv-frame { transform-origin: 50% 50%; }
+/* Windows open with a quick ease-out stretch and fade; --ease-out/--ease-in are shared below. */
+.adv-overlay { --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-in: cubic-bezier(.5, 0, .75, 0); }
+@keyframes adv-window { from { transform: scaleY(.04); opacity: 0; } 40% { opacity: 1; } }
+@keyframes adv-unfade { from { opacity: 1; } to { opacity: 0; } }
+@keyframes adv-fade-in { from { opacity: 0; } }
+@keyframes adv-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes adv-wait { from { opacity: 0; } to { opacity: 0; } }
+
+/* First load: the black lifts, then the record window, then the prompt window. */
+.adv-overlay[data-phase="booting"]::before { animation: adv-unfade .45s ease-out both; }
+.adv-overlay[data-phase="booting"] .adv-record { animation: adv-window .26s .3s var(--ease-out) backwards; }
+.adv-overlay[data-phase="booting"] .adv-prompt { animation: adv-window .26s .5s var(--ease-out) backwards; }
+/* Back from the site: fade in over it, then the same windows. */
+.adv-overlay[data-phase="opening"] { animation: adv-fade-in .3s ease-out both; }
+.adv-overlay[data-phase="opening"] .adv-record { animation: adv-window .26s .2s var(--ease-out) backwards; }
+.adv-overlay[data-phase="opening"] .adv-prompt { animation: adv-window .26s .32s var(--ease-out) backwards; }
+/* Every question types out; its hint and the menu wait for it (--typed is set inline). */
+.adv-line { animation: adv-type calc(var(--chars) * var(--type-ms)) var(--type-after) steps(var(--chars), end) backwards; }
+.adv-hint { animation: adv-fade-in .25s var(--typed) ease-out backwards; }
+.adv-menu { animation: adv-window .22s var(--typed) var(--ease-out) backwards; }
+/* A key or click during the opening finishes it at once. */
+.adv-overlay[data-instant] *, .adv-overlay[data-instant]::before { animation: none !important; }
+
+.adv-overlay[data-phase="closing"] .adv-frame { transform: scaleY(.04); opacity: 0; transition: transform .22s var(--ease-in), opacity .18s .04s ease-in; }
+.adv-overlay[data-phase="card"]::before, .adv-overlay[data-phase="revealing"]::before { opacity: 1; }
+.adv-overlay[data-phase="card"] .adv-screen, .adv-overlay[data-phase="revealing"] .adv-screen { visibility: hidden; }
+.adv-overlay[data-phase="revealing"] { opacity: 0; transition: opacity .6s cubic-bezier(.4, 0, .2, 1); pointer-events: none; }
+.adv-card { position: fixed; inset: 0; z-index: 2; display: grid; place-content: center; gap: 10px; text-align: center;
+  font-size: 26px; opacity: 0; transform: translateY(4px); transition: opacity .35s ease-out, transform .5s var(--ease-out); pointer-events: none; }
+.adv-card p { margin: 0; }
+.adv-card .adv-floor { font-size: 20px; color: var(--adv-faint); }
+.adv-overlay[data-phase="card"] .adv-card { opacity: 1; transform: none; transition-delay: .12s; }
+
+/* The way back: a small game window pinned to the top-left corner of the site. */
+.adv-return {
+  position: fixed; top: 12px; left: 12px; z-index: 60; display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px 5px; border: 2px solid #b8e6b4; box-shadow: 0 0 0 2px #e6d47a, 0 3px 10px #0000002e;
+  background: rgba(30, 34, 46, .94); color: #f8f8f8; cursor: pointer;
+  font: 13px/1.3 "Pixelify Sans", "Courier New", monospace; letter-spacing: .2px; text-shadow: 1px 1px 0 #00000099;
+  transition: transform .15s;
+}
+.adv-return:hover { transform: translateY(-1px); }
+.adv-return:focus-visible { outline: 2px solid #3a6b59; outline-offset: 4px; }
+@media (max-width: 640px) { .adv-return { top: 8px; left: 8px; font-size: 12px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .adv-overlay *, .adv-overlay::before, .adv-overlay[data-phase] { animation: none !important; }
+  .adv-overlay[data-phase="revealing"] { transition-duration: .2s; }
+}

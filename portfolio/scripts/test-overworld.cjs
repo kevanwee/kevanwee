@@ -230,31 +230,72 @@ for (let seed = 1; seed <= 8; seed++) {
 }
 assert.equal(forestNaps.size, 6);
 for (const [species, regions] of quadrants) assert.equal(regions.size, 4, `${species} cannot explore the whole forest`);
-// Residents spread across project sections instead of piling into the biggest one.
-// Layout mirrors the live page: LegalTech 4 featured + 12 tiles, Process 2 + 2, Agents 3 tiles.
+// The projects area as now laid out: a row of three featured tiles (project-<id>, hop tiles) and the
+// compact "More projects" list as one wide ledge. Residents use both without piling onto one tile.
 {
   const page = [
     { id: 'sky-footer', width: 550, divider: false, kind: 'air' },
-    ...['experience-divider', 'projects-divider', 'media-divider', 'contact-divider'].map(id => ({ id, width: 900, divider: true, kind: 'divider' })),
-    { id: 'skills-card', width: 900, divider: false, kind: 'skills' },
+    ...['experience-divider', 'research-divider', 'projects-divider', 'media-divider', 'contact-divider'].map(id => ({ id, width: 790, divider: true, kind: 'divider' })),
+    { id: 'skills-card', width: 790, divider: false, kind: 'skills' },
     { id: 'media-card', width: 280, divider: false, kind: 'media-card' },
-    ...['lq', 'bart', 'sal', 'lb'].map(id => ({ id: `project-${id}`, width: 820, divider: false, kind: 'featured', group: 'legal' })),
-    ...['scrum', 'scrum-skill'].map(id => ({ id: `project-${id}`, width: 820, divider: false, kind: 'featured', group: 'process' })),
-    ...Array.from({ length: 17 }, (_, i) => ({ id: `other-project-${i}`, width: 260, divider: false, kind: 'other-project', group: i < 12 ? 'legal' : i < 14 ? 'process' : 'agents' })),
+    ...['legalquants', 'bart', 'bpmn-workflow-skill'].map(id => ({ id: `project-${id}`, width: 250, divider: false, kind: 'featured' })),
+    { id: 'more-projects', width: 790, divider: false, kind: 'project-list' },
   ];
-  const group = new Map(page.map(s => [s.id, s.group]));
   for (let seed = 1; seed <= 64; seed++) {
     const world = createOverworld(page, seeded(seed));
     const ground = world.residents.filter(a => !a.flying && !['armarouge', 'ceruledge'].includes(a.species));
-    const count = g => ground.filter(a => group.get(a.surface) === g).length;
-    for (const g of ['legal', 'process', 'agents']) assert.ok(count(g) >= 2, `seed ${seed}: ${g} section has only ${count(g)} residents`);
-    assert.ok(count('legal') <= 7, `seed ${seed}: LegalTech hoards ${count('legal')} residents`);
-    for (const card of page.filter(s => s.kind === 'featured')) {
-      const on = ground.filter(a => a.surface === card.id);
-      assert.ok(on.length <= 1 || on.some(a => a.leader), `seed ${seed}: ${card.id} holds ${on.length} unrelated residents`);
-    }
+    const featured = ground.filter(a => /^project-/.test(a.surface));
+    assert.ok(featured.length >= 1 && featured.length <= 3, `seed ${seed}: ${featured.length} residents on the featured row`);
+    assert.equal(new Set(featured.map(a => a.surface)).size, featured.length, `seed ${seed}: one resident per featured tile`);
+    assert.ok(featured.every(a => !BONDED.has(a.species)), 'bonded pairs stay off the narrow featured tiles');
+    assert.ok(ground.some(a => a.surface === 'more-projects'), `seed ${seed}: the project list ledge is empty`);
   }
-  console.log('Section spread passed: every project section populated, no featured-card pile-ups.');
+  // Every "More projects" card keeps its own resident: none from the lottery, one assigned per card,
+  // frozen while the card is hidden, and never hopping off it.
+  const cards = Array.from({ length: 38 }, (_, i) => ({ surface: `card-${i}`, species: `card-species-${i}` }));
+  const withCards = [...page, ...cards.slice(0, 6).map(c => ({ id: c.surface, width: 380, divider: false, kind: api.CARD_KIND }))];
+  for (let seed = 1; seed <= 16; seed++) {
+    const world = createOverworld(withCards, seeded(seed));
+    assert.ok(!world.residents.some(a => /^card-/.test(a.surface)), `seed ${seed}: a lottery resident landed on a card`);
+    api.addCardResidents(world, cards, seeded(seed));
+    for (const c of cards) assert.equal(world.residents.filter(a => a.surface === c.surface).length, 1, `${c.surface} needs exactly one resident`);
+    const species = world.residents.map(a => a.species);
+    assert.equal(new Set(species).size, species.length, 'card residents stay unique');
+    const hidden = world.residents.filter(a => /^card-(\d+)$/.test(a.surface) && +a.surface.slice(5) >= 6).map(a => JSON.stringify(a));
+    const shown = new Map([...withCards.map(s => [s.id, s.width])]);
+    for (let f = 0; f < 400; f++) stepOverworld(world, 40, shown, seeded(seed + f));
+    const after = world.residents.filter(a => /^card-(\d+)$/.test(a.surface) && +a.surface.slice(5) >= 6).map(a => JSON.stringify(a));
+    assert.deepEqual(after, hidden, 'residents of hidden cards wait, frozen');
+    assert.ok(world.residents.filter(a => a.species.startsWith('card-species-')).every((a, i) => a.surface === `card-${a.species.slice(13)}` && !a.hop), 'card residents never leave their card');
+  }
+  // Each visit draws a sparse, random set of card residents: every group has one, the first view has two,
+  // and both the cards and the species change from visit to visit.
+  const listed = [...Array(26).fill('legal'), ...Array(2).fill('process'), ...Array(3).fill('agents'), ...Array(7).fill('other')]
+    .map((group, i) => ({ surface: `card-${i}`, group }));
+  const pool = Array.from({ length: 40 }, (_, i) => `pool-${i}`);
+  const draws = new Set();
+  for (let seed = 1; seed <= 64; seed++) {
+    const picks = api.pickCardResidents(listed, pool, 6, seeded(seed));
+    assert.ok(picks.length >= 12 && picks.length <= 16, `seed ${seed}: ${picks.length} of ${listed.length} cards populated; keep it sparse`);
+    for (const group of ['legal', 'process', 'agents', 'other'])
+      assert.ok(picks.some(p => listed.find(c => c.surface === p.surface).group === group), `seed ${seed}: ${group} filter would show no Pokemon`);
+    assert.ok(picks.filter(p => +p.surface.slice(5) < 6).length >= api.FIRST_VIEW_RESIDENTS, `seed ${seed}: first view too bare`);
+    assert.equal(new Set(picks.map(p => p.species)).size, picks.length, 'species stay unique');
+    assert.equal(new Set(picks.map(p => p.surface)).size, picks.length, 'one resident per card');
+    draws.add(picks.map(p => p.surface + p.species).join());
+  }
+  assert.ok(draws.size > 60, 'card residents are drawn at random each visit');
+  // The owner's roster is favoured: a favourite turns up on cards far more often than any one cast member.
+  const favourites = ['fav-a', 'fav-b', 'fav-c', 'fav-d'];
+  let favHits = 0, castHits = 0;
+  for (let seed = 1; seed <= 400; seed++) {
+    const picks = api.pickCardResidents(listed, pool, 6, seeded(seed), favourites, new Set(['fav-d']));
+    assert.ok(!picks.some(p => p.species === 'fav-d'), 'a species already roaming is never drawn for a card');
+    favHits += picks.filter(p => favourites.includes(p.species)).length / 3;
+    castHits += picks.filter(p => p.species === 'pool-0').length;
+  }
+  assert.ok(favHits > castHits * 1.8, `favourites ${favHits.toFixed(0)} vs one cast member ${castHits}`);
+  console.log('Projects layout passed: featured row hops, list ledge populated, no tile pile-ups; sparse random card residents, locked to their cards.');
 }
 console.log(`Overworld passed: populations ${[...population].sort((a,b)=>a-b).join('/')}; ${files} source hashes, ${GROUND_SPECIES.length} ground and ${FLYING_SPECIES.length} flying species, bonded pairs travelling together, any species hopping any project row, responsive hop cancellation, naps, greetings, forms and random battles.`);
 console.log('Forest passed: six residents, all quadrants reachable, stone/roots excluded throughout 40 minutes of simulation; natural naps and wake-on-click.');

@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { featuredProjects, otherProjects, projectGroups } from "@/data";
+import { useEffect, useMemo, useState } from "react";
+import { SURFACES_CHANGED } from "@/lib/pokemon-overworld";
+import { projectGroups, type ProjectCategory } from "@/data";
+import { ALL_PROJECTS, COLLAPSED_ROWS, FEATURED, LISTED, cardSurface, type Project } from "@/lib/project-list";
 import Skills from "@/components/Skills";
 import BartCaseStudyModal from "@/components/BartCaseStudyModal";
 import GitHubStars from "@/components/GitHubStars";
@@ -10,11 +12,6 @@ import MessageLog from "@/components/MessageLog";
 import WeatherForecast from "@/components/WeatherForecast";
 import { useProjectPreview } from "@/components/ProjectPreview";
 
-function skillRank(title: string) {
-  const order = ["Legal engineering workflow", "sg-legalresearch-skill", "legal-extraction-skill", "Singapore clause drafting", "PDPA assessment", "sg-deadline"];
-  const rank = order.indexOf(title);
-  return rank < 0 ? order.length : rank;
-}
 
 /** The project's main link. Its title anchor stretches over the whole card, so a click anywhere on the
  *  card opens it; icon links and buttons sit above the stretch so they still act on their own. */
@@ -25,7 +22,117 @@ function CardTitleLink({ title, href }: { title: string; href: string | null }) 
   return <a href={href} target="_blank" rel="noopener noreferrer" className="card-link">{title}</a>;
 }
 
-function featuredGroup(id: string) { return id === "scrum" || id === "scrum-skill" ? "process" : "legal"; }
+type Bind = ReturnType<typeof useProjectPreview>["bind"];
+
+function FeaturedRow({ bind, onCaseStudy }: { bind: Bind; onCaseStudy: () => void }) {
+  return (
+    <div className="mb-10">
+      <div className="mb-3 flex items-baseline justify-between">
+        <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-700">Featured</h3>
+        <span className="text-xs text-warm-400">{FEATURED.length} of {ALL_PROJECTS.length}</span>
+      </div>
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {FEATURED.map(project => (
+          <li key={project.key}
+            data-overworld-surface={`project-${project.key}`}
+            data-overworld-kind="featured"
+            className={`featured-tile group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-cream-200 bg-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-sage-200 hover:shadow-lg hover:shadow-sage-100/60 ${project.hasCaseStudy ? "cursor-pointer" : ""}`}
+            onClick={project.hasCaseStudy ? onCaseStudy : undefined}
+            {...bind(project.title, project.preview)}>
+            {project.preview && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={project.preview.poster} alt="" loading="lazy" className="aspect-[16/10] w-full border-b border-cream-200 bg-cream-100 object-cover object-top" />
+            )}
+            <div className="flex flex-1 flex-col p-4">
+              <h4 className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-warm-800 transition-colors group-hover:text-sage-700">
+                <CardTitleLink title={project.title} href={project.hasCaseStudy ? null : primaryLink(project)} />
+                {project.isPrivate && <span className="rounded-sm border border-warm-200 px-1.5 py-0.5 font-mono text-[10px] font-normal text-warm-400">private</span>}
+              </h4>
+              <p className="text-xs leading-relaxed text-warm-500">{project.summary}</p>
+              <div className="relative z-10 mt-auto flex flex-wrap items-center gap-2 pt-4">
+                {project.hasCaseStudy && (
+                  <button onClick={e => { e.stopPropagation(); onCaseStudy(); }} aria-label="View BART case study"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-sage-200 bg-sage-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-sage-600 transition-colors hover:border-sage-300 hover:bg-sage-100">
+                    Details
+                  </button>
+                )}
+                {project.showGithubStars && project.github
+                  ? <GitHubStars href={project.github} title={project.title} />
+                  : <ProjectLinks project={project} />}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function ProjectLinks({ project }: { project: Project }) {
+  return <span className="relative z-10 inline-flex items-center gap-2">
+    {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on GitHub`} onClick={e => e.stopPropagation()} className="text-warm-400 transition-colors hover:text-warm-800"><GitHubIcon /></a>}
+    {project.external && <a href={project.external} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} external link`} onClick={e => e.stopPropagation()} className="text-warm-400 transition-colors hover:text-warm-800"><ExternalIcon /></a>}
+  </span>;
+}
+
+function ProjectList({ bind }: { bind: Bind }) {
+  const [filter, setFilter] = useState<ProjectCategory | "all">("all");
+  const [expanded, setExpanded] = useState(false);
+  const rows = useMemo(() => LISTED.filter(p => filter === "all" || p.category === filter), [filter]);
+  const shown = expanded ? rows : rows.slice(0, COLLAPSED_ROWS);
+  // New cards are new elements: let their residents find them.
+  useEffect(() => { window.dispatchEvent(new Event(SURFACES_CHANGED)); }, [filter, expanded]);
+  const chips: { id: ProjectCategory | "all"; label: string; count: number }[] = [
+    { id: "all", label: "All", count: LISTED.length },
+    ...projectGroups.map(g => ({ id: g.id, label: g.title, count: LISTED.filter(p => p.category === g.id).length })).filter(c => c.count),
+  ];
+  return (
+    <section data-overworld-surface="more-projects" data-overworld-kind="project-list" aria-labelledby="more-projects-heading"
+      className="rounded-2xl border border-cream-200 bg-white p-4 sm:p-5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <h3 id="more-projects-heading" className="text-sm font-semibold text-warm-800">More projects</h3>
+        <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-1.5">
+          {chips.map(chip => (
+            <button key={chip.id} type="button" aria-pressed={filter === chip.id}
+              onClick={() => { setFilter(chip.id); setExpanded(false); }}
+              data-group={chip.id} className="project-chip rounded-full border px-2.5 py-1 text-[11px] transition-colors">
+              {chip.label} <span className="tabular-nums opacity-60">{chip.count}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      {/* Keyed by filter and expansion, so tiles stagger in again whenever the set changes. */}
+      {/* Row gaps fit a resident's 44px hit area, so it never covers the row above or the filter chips. */}
+      <ul key={`${filter}-${expanded}`} className="grid grid-cols-1 gap-x-2.5 gap-y-11 pt-11 sm:grid-cols-2">
+        {shown.map((project, i) => (
+          <li key={project.key} data-group={project.category}
+            data-overworld-surface={cardSurface(project)} data-overworld-kind="card"
+            style={{ ["--i" as string]: expanded ? Math.max(0, i - COLLAPSED_ROWS) : i }}
+            className="project-tile group relative flex min-w-0 flex-col rounded-xl border border-cream-200 bg-cream-50/40 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-sage-200 hover:bg-white hover:shadow-md hover:shadow-sage-100/50"
+            {...bind(project.title, project.preview)}>
+            <span className="flex min-w-0 flex-wrap items-center gap-1.5 text-[13px] font-semibold text-warm-800 transition-colors group-hover:text-sage-700">
+              <CardTitleLink title={project.title} href={primaryLink(project)} />
+              {project.isPrivate && <span className="rounded-sm border border-warm-200 px-1 font-mono text-[9px] font-normal text-warm-400">private</span>}
+              {project.wip && <span className="rounded-sm border border-amber-200 bg-amber-50 px-1 font-mono text-[9px] font-normal text-amber-700">wip</span>}
+              {project.preview && <span className="project-preview-badge">▶</span>}
+            </span>
+            <span className="project-tile-summary mt-1 text-xs leading-relaxed text-warm-500" title={project.summary}>{project.summary}</span>
+            <span className="mt-auto flex items-center justify-between gap-2 pt-2.5">
+              <span className="rounded-sm bg-cream-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-warm-500">{project.tags[0]}</span>
+              <ProjectLinks project={project} />
+            </span>
+          </li>
+        ))}
+      </ul>
+      {rows.length > COLLAPSED_ROWS && (
+        <button type="button" aria-expanded={expanded} onClick={() => setExpanded(e => !e)}
+          className="mt-3 w-full rounded-xl border border-cream-200 py-2 text-xs font-semibold text-sage-700 transition-colors hover:border-sage-200 hover:bg-sage-50">
+          {expanded ? "Show fewer" : `Show all ${rows.length}`}
+        </button>
+      )}
+    </section>
+  );
+}
 
 export default function Projects() {
   const [showBart, setShowBart] = useState(false);
@@ -51,172 +158,8 @@ export default function Projects() {
           <ContributionGarden />
         </div>
 
-        {/* Individual project cards grouped inside larger category panels. */}
-        <div className="space-y-10">
-          {projectGroups.map(group => <section key={group.id} data-project-group={group.id} className="rounded-3xl border border-cream-200 bg-cream-50 p-4 sm:p-6" aria-labelledby={`projects-${group.id}`}>
-          <h3 id={`projects-${group.id}`} className="mb-2 font-serif text-2xl font-semibold text-warm-900">{group.title}</h3>
-          <p className="mb-8 text-sm leading-relaxed text-warm-600">{group.description}</p>
-        <ol className="space-y-6">
-          {featuredProjects.filter(project => featuredGroup(project.id) === group.id).map((project) => (
-            <li
-              key={project.id}
-              data-overworld-surface={`project-${project.id}`}
-              data-overworld-kind="featured"
-              className={`group relative rounded-2xl border border-cream-200 bg-white p-5 transition-all duration-300 ease-out hover:border-sage-200 hover:shadow-lg hover:shadow-sage-100/60 hover:-translate-y-0.5 ${project.hasCaseStudy ? "cursor-pointer" : ""}`}
-              onClick={project.hasCaseStudy ? () => setShowBart(true) : undefined}
-              {...bind(project.title, project.preview)}
-            >
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div className="min-w-0 flex-1">
-                  {/* Title row */}
-                  <div className="flex flex-wrap items-center gap-2.5 mb-1">
-                    <h3 className="text-sm font-semibold text-warm-800 group-hover:text-sage-700 transition-colors">
-                      <CardTitleLink title={project.title} href={project.hasCaseStudy ? null : primaryLink(project)} />
-                    </h3>
-                    {project.isPrivate && (
-                      <span className="rounded-sm border border-warm-200 px-1.5 py-0.5 font-mono text-[10px] text-warm-400">
-                        private
-                      </span>
-                    )}
-                    {project.preview && <span className="project-preview-badge">▶ preview</span>}
-                  </div>
-                  <p className="text-xs leading-relaxed text-warm-500">
-                    {project.summary}
-                  </p>
-                  <ul className="mt-4 flex flex-wrap gap-1.5">
-                    {project.tags.map((tag) => (
-                      <li key={tag} className="tag">
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                  {project.showGithubStars && project.github && (
-                    <div className="relative z-10 mt-4">
-                      <GitHubStars href={project.github} title={project.title} />
-                    </div>
-                  )}
-                </div>
-
-                {/* Links */}
-                <div className="relative z-10 flex shrink-0 items-center gap-3">
-                  {project.hasCaseStudy && (
-                    <button
-                      onClick={e => { e.stopPropagation(); setShowBart(true); }}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-sage-200 bg-sage-50 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-sage-600 transition-all duration-200 hover:border-sage-300 hover:bg-sage-100"
-                      aria-label="View BART case study"
-                    >
-                      Details
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </button>
-                  )}
-                  {project.github && !project.showGithubStars && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.title} on GitHub`}
-                      className="text-warm-400 transition-colors hover:text-warm-800"
-                      onClick={e => e.stopPropagation()}
-                    >
-                      <GitHubIcon />
-                    </a>
-                  )}
-                  {project.external && (
-                    <a
-                      href={project.external}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.title} external link`}
-                      className="text-warm-400 transition-colors hover:text-warm-800"
-                      onClick={e => e.stopPropagation()}
-                    >
-                      <ExternalIcon />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </li>
-          ))}
-        </ol>
-
-<div className="mt-6">          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {otherProjects.filter(project => project.category === group.id).sort((a, b) => skillRank(a.title) - skillRank(b.title)).map(project => (
-              <li
-                key={project.title}
-                data-overworld-surface={`other-project-${otherProjects.indexOf(project)}`}
-                data-overworld-kind="other-project"
-                {...bind(project.title, project.preview)}
-                className="group relative min-w-0 flex flex-col justify-between rounded-2xl border border-cream-200 border-t-2 border-t-sage-100 bg-white p-5 transition-all duration-300 ease-out hover:border-sage-200 hover:border-t-sage-300 hover:shadow-lg hover:shadow-sage-100/60 hover:-translate-y-1"
-              >
-                <div>
-                  <div className="mb-4 flex items-center justify-between">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="h-6 w-6 text-sage-300"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={1}
-                      aria-hidden="true"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"
-                      />
-                    </svg>
-                    <div className="relative z-10 flex items-center gap-2">
-                      {project.github && (
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${project.title} on GitHub`}
-                          className="text-warm-300 transition-colors hover:text-warm-700"
-                        >
-                          <GitHubIcon />
-                        </a>
-                      )}
-                      {project.external && (
-                        <a
-                          href={project.external}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${project.title} external link`}
-                          className="text-warm-300 transition-colors hover:text-warm-700"
-                        >
-                          <ExternalIcon />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                  <h4 className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-warm-800 group-hover:text-sage-700 transition-colors">
-                    <CardTitleLink title={project.title} href={primaryLink(project)} />
-                    {project.isPrivate && <span className="rounded-sm border border-warm-200 px-1.5 py-0.5 font-mono text-[10px] font-normal text-warm-400">private</span>}
-                    {project.wip && <span className="rounded-sm border border-amber-200 bg-amber-50 px-1.5 py-0.5 font-mono text-[10px] font-normal text-amber-700">wip</span>}
-                    {project.preview && <span className="project-preview-badge">▶ preview</span>}
-                  </h4>
-                  <p className="text-xs leading-relaxed text-warm-500">
-                    {project.summary}
-                  </p>
-                </div>
-                <ul className="mt-4 flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="rounded-full bg-cream-100 px-2.5 py-0.5 text-xs text-warm-500"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
-</div></section>)}
-        </div>
+        <FeaturedRow bind={bind} onCaseStudy={() => setShowBart(true)} />
+        <ProjectList bind={bind} />
         <div className="mt-6"><MessageLog /></div>
         {panel}
         {showBart && <BartCaseStudyModal onClose={() => setShowBart(false)} />}

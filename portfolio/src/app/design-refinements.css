@@ -9,11 +9,8 @@
 .left-panel-zoom a[target="_blank"] { min-height: 36px; }
 .left-panel-zoom h1 { line-height: 1.12; letter-spacing: -.035em; }
 /* Section rules stop at dialogs: a dialog opened from a section keeps its own type scale. */
-main #projects [data-overworld-kind="featured"] h3:not([role="dialog"] *) { font-size: 14px; line-height: 1.4; }
-main #projects [data-overworld-kind="featured"] p.text-sm:not([role="dialog"] *) { font-size: 15px; line-height: 1.8; }
-main #projects [data-overworld-kind="featured"] { padding: 28px; }
 main #about ul > li:not([role="dialog"] *) { line-height: 1.8; font-size: 13px; }
-main :is(#experience,#projects,#legal-engineering,#media,#contact) > div > h2 { font-size: 34px; }
+main :is(#experience,#research,#projects,#legal-engineering,#media,#contact) > div > h2 { font-size: 34px; }
 .portfolio-home button:focus-visible, .portfolio-home a:focus-visible { outline: 2px solid #3a6b59; outline-offset: 4px; }
 @media (min-width: 1024px) {
  .portfolio-shell { padding-inline: 64px; }
@@ -37,8 +34,6 @@ main :is(#experience,#projects,#legal-engineering,#media,#contact) > div > h2 { 
  .left-panel-zoom > div:last-child { padding-top: 12px; }
  #teddiursa-panel { padding-bottom: 40px; }
  main #about > h2 { margin-bottom: 32px; }
- main #projects [data-overworld-kind="featured"] { padding: 20px; }
- main #projects [data-overworld-kind="featured"] h3 { font-size: 14px; }
 }
 
 /* Both actions share one geometry. */
@@ -61,3 +56,21 @@ main :is(#experience,#projects,#legal-engineering,#media,#contact) > div > h2 { 
  .portfolio-actions { column-gap: 6px; }
  .portfolio-actions .resume-launcher { padding-inline: 10px; letter-spacing: .12em; }
 }
+
+/* Projects (Dec 2026): three featured visual cards, then a compact filterable list. */
+.project-chip { border-color: #ece4d6; background: #fff; color: #65574c; }
+.project-chip:hover { border-color: #c9dccf; }
+.project-chip[aria-pressed="true"] { border-color: #3a6b59; background: #3a6b59; color: #fff; }
+/* Each group has an accent: the tile's left edge and its filter chip's dot. */
+.project-tile[data-group="legal"], .project-chip[data-group="legal"] { --group: #6b9f89; }
+.project-tile[data-group="process"], .project-chip[data-group="process"] { --group: #d4a24c; }
+.project-tile[data-group="agents"], .project-chip[data-group="agents"] { --group: #7b8fd0; }
+.project-tile[data-group="other"], .project-chip[data-group="other"] { --group: #b59a86; }
+.project-tile { border-left: 3px solid var(--group); }
+.project-chip[data-group]:not([data-group="all"])::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: var(--group); vertical-align: 1px; }
+.project-chip[aria-pressed="true"]::before { box-shadow: 0 0 0 1.5px #fff; }
+.project-tile-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+ .project-tile { animation: project-tile-in .32s calc(min(var(--i, 0), 16) * 28ms) backwards ease-out; }
+}
+@keyframes project-tile-in { from { opacity: 0; transform: translateY(6px); } }
