@@ -50,7 +50,7 @@ export default function MailForm({ onClose }: { onClose: () => void }) {
         return;
       }
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || "The letter couldn't be sent.");
+      if (!response.ok) throw new Error(`${result.error || "The letter couldn't be sent."}${result.code ? ` (${result.code})` : ""}`);
       setStatus({ kind: "sent", text: `Your letter is on its way! ${personal.name.split(" ")[0]} will write back to ${values.email}.` });
     } catch (error) {
       playSfx("cancel");
