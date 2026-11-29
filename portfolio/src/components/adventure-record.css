@@ -135,7 +135,8 @@ html[data-record="skip"] .adv-overlay { display: none; }
 }
 .adv-return:hover { transform: translateY(-1px); }
 .adv-return:focus-visible { outline: 2px solid #3a6b59; outline-offset: 4px; }
-@media (max-width: 640px) { .adv-return { top: 8px; left: 8px; font-size: 12px; } }
+/* Phones and tablets reach the record from the pinned header (MobileNav.tsx) instead. */
+@media (max-width: 1023px) { .adv-return { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .adv-overlay *, .adv-overlay::before, .adv-overlay[data-phase] { animation: none !important; }

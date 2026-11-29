@@ -22,7 +22,8 @@ const sizes = [[320,568],[360,640],[390,844],[414,896],[568,320],[667,375],[844,
       await page.waitForTimeout(150);
       const layout = await page.evaluate(() => {
         const panel=document.querySelector('.left-panel-zoom'), frame=panel.parentElement;
-        const controls=[...panel.querySelectorAll('.portfolio-actions .resume-launcher, [data-ssh-launcher], nav button, .portfolio-panel-footer a, .portfolio-panel-footer button')];
+        // Visible controls only: phones and tablets navigate from the pinned header, so the panel's list is hidden there.
+        const controls=[...panel.querySelectorAll('.portfolio-actions .resume-launcher, [data-ssh-launcher], nav button, .portfolio-panel-footer a, .portfolio-panel-footer button')].filter(e=>e.getClientRects().length);
         const rect=panel.getBoundingClientRect(), offset=parseFloat(getComputedStyle(frame).top);
         return {fits:rect.height+offset+24<=innerHeight+1,sticky:getComputedStyle(frame).position==='sticky',
           overflow:document.documentElement.scrollWidth>innerWidth, zoom:Number(getComputedStyle(panel).zoom),
@@ -47,7 +48,7 @@ const sizes = [[320,568],[360,640],[390,844],[414,896],[568,320],[667,375],[844,
       }
       layout.sticky ? sticky++ : flowing++;
       // Focusing each lower control must bring it entirely into the viewport.
-      const controls=page.locator('.left-panel-zoom nav button, .portfolio-panel-footer a, .portfolio-panel-footer button');
+      const controls=page.locator('.left-panel-zoom nav button:visible, .portfolio-panel-footer a:visible, .portfolio-panel-footer button:visible');
       for(let i=0;i<await controls.count();i++){
         await controls.nth(i).focus();
         const r=await controls.nth(i).boundingBox();
@@ -72,7 +73,10 @@ const sizes = [[320,568],[360,640],[390,844],[414,896],[568,320],[667,375],[844,
     assert.equal(await page.getByRole('dialog').isVisible(),true);
     await page.keyboard.press('Escape');
     await page.getByRole('navigation',{name:'Page sections'}).getByRole('button',{name:'Projects',exact:true}).click();
-    const project=await page.locator('#projects h2').boundingBox();assert.ok(Math.abs(project.y-24)<2);
+    // On phones the heading lands 16px below the pinned header (MobileNav.tsx).
+    await page.waitForTimeout(1200);
+    const project=await page.locator('#projects h2').boundingBox(), header=await page.locator('#mobile-nav').boundingBox();
+    assert.ok(Math.abs(project.y-(header.height+16))<2,`Projects heading at ${project.y}, header ${header.height}`);
     assert.deepEqual(errors,[]);
     console.log(`${sizes.length} viewport layouts passed: ${sticky} pinned, ${flowing} naturally scrolling; all lower controls focusable in view, no inner scroll, desktop scales to height, >=44px phone targets, socials under the section list, no overflow, roster preserved, font growth and modal/navigation passed.`);
   } finally { await browser.close(); }

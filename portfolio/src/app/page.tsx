@@ -11,6 +11,7 @@ import Projects from "@/components/Projects";
 import MediaAppearances from "@/components/MediaAppearances";
 import Contact from "@/components/Contact";
 import LeftPanel from "@/components/LeftPanel";
+import MobileNav from "@/components/MobileNav";
 import EeveeBase from "@/components/FriendAreas";
 import MouseGradient from "@/components/MouseGradient";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -55,7 +56,10 @@ export default function Home() {
     // Section boxes include the decorative divider, resident ledge and top
     // padding. Navigation lands on the visible heading or an explicitly marked content card.
     const target = heading && heading.getClientRects().length ? heading : section;
-    window.scrollTo({ top: Math.max(0, window.scrollY + target.getBoundingClientRect().top - 24),
+    // On phones and tablets, land just below the pinned header instead of under it.
+    const header = document.getElementById("mobile-nav");
+    const offset = header && header.getClientRects().length ? header.offsetHeight + 16 : 24;
+    window.scrollTo({ top: Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset),
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? "instant" : "smooth" });
   }, []);
 
@@ -73,6 +77,7 @@ export default function Home() {
       <TeddiursaRoamer />
       <PokemonOverworld />
       <AdventureRecord />
+      <MobileNav activeSection={activeSection} onNavClick={scrollToSection} />
 
       <div className="portfolio-shell relative z-10 mx-auto max-w-[1440px] px-6 pt-[var(--viewport-offset)] md:px-12 lg:px-24">
         <div className="lg:flex lg:gap-16 xl:gap-20">

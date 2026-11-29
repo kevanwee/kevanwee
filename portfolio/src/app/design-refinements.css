@@ -24,7 +24,9 @@ main :is(#experience,#research,#projects,#legal-engineering,#media,#contact) > d
  .left-panel-zoom h1 > span:last-child { gap: 0; }
  .left-panel-zoom .portfolio-intro { max-width: 38ch; font-size: 14px; line-height: 1.8; }
  .left-panel-zoom .intro-divider { margin-block: 20px; }
- .left-panel-zoom nav { display: block; margin-top: 24px; }
+ /* Phones and tablets navigate from the pinned header (MobileNav.tsx). */
+ .left-panel-zoom nav { display: none; }
+ html { scroll-padding-top: 112px; }
  .left-panel-zoom nav ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
  .left-panel-zoom nav ul > li { margin: 0 !important; }
  .left-panel-zoom a[aria-label], .portfolio-panel-footer button { width: 44px; height: 44px; }
@@ -74,3 +76,15 @@ main :is(#experience,#research,#projects,#legal-engineering,#media,#contact) > d
  .project-tile { animation: project-tile-in .32s calc(min(var(--i, 0), 16) * 28ms) backwards ease-out; }
 }
 @keyframes project-tile-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* Mobile header (MobileNav.tsx): the name fades in once the panel heading has scrolled away. */
+.mobile-nav-top { min-height: 50px; padding-top: 8px; padding-bottom: 4px; }
+.mobile-nav-name { opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .25s ease-out, transform .3s cubic-bezier(.16, 1, .3, 1); }
+.mobile-nav-top[data-show-name] .mobile-nav-name { opacity: 1; transform: none; pointer-events: auto; }
+.mobile-nav-chips { scrollbar-width: none; scroll-snap-type: x proximity; }
+.mobile-nav-chips::-webkit-scrollbar { display: none; }
+.mobile-nav-chips > button { scroll-snap-align: center; }
+/* Slim pills, full 44px touch targets. */
+.mobile-nav-chip::after { content: ""; position: absolute; inset: -6px -2px; }
+.mobile-nav-record { display: inline-grid; place-items: center; width: 30px; height: 28px; font: 11px/1 "Pixelify Sans", monospace;
+  color: #f8f8f8; background: rgba(30, 34, 46, .94); border: 2px solid #b8e6b4; box-shadow: 0 0 0 1.5px #e6d47a; }
