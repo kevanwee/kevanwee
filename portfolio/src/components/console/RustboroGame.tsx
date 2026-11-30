@@ -147,7 +147,11 @@ function path(room: Room, from: [number, number], goal: (x: number, y: number) =
  *  just left, and comes out of its ball on the first step after a door. */
 type Pet = { x: number; y: number; dir: Dir; moving: Dir | null; t: number; shown: boolean };
 type Save = { map: string; x: number; y: number; dir: Dir; order: number[]; surf?: boolean; seen?: Record<string, string[]>; time?: number };
-const SAVE_KEY = "kevan-3ds-sapphire-v2"; // v2: routes stitched on (town coordinates moved)
+const SAVE_KEY = "kevan-3ds-sapphire-v2";
+/** The Pokédex (species seen, with the eras of their sprites) and play time: kept apart from the game save, which may
+ *  be reset when maps change, and never versioned away. */
+const DEX_KEY = "kevan-3ds-pokedex";
+type Dex = { seen: Record<string, string[]>; time: number }; // v2: routes stitched on (town coordinates moved)
 const FOLLOW = gen3.followers as Record<string, { size: number; asym: boolean }>;
 function fresh() {
   return {
@@ -210,13 +214,24 @@ function load(): State {
         surfing: Boolean(saved.surf && r.water?.[saved.y]?.[saved.x] !== "." && r.water) });
       game.pet = { x: saved.x, y: saved.y, dir: saved.dir, moving: null, t: 0, shown: false };
     }
-    if (saved?.time) game.playFrames = saved.time;
-    if (saved?.seen) for (const [k, eras] of Object.entries(saved.seen)) game.seen[k] = [...new Set([...(game.seen[k] ?? []), ...eras])];
+    // The Pokédex and play time live under their own key, so a change to the game save never wipes them; older
+    // saves that kept them inside the game save are merged in once.
+    const dex = JSON.parse(localStorage.getItem(DEX_KEY) ?? "null") as Dex | null;
+    game.playFrames = Math.max(dex?.time ?? 0, saved?.time ?? 0);
+    for (const seen of [saved?.seen, dex?.seen]) if (seen) for (const [k, eras] of Object.entries(seen)) game.seen[k] = [...new Set([...(game.seen[k] ?? []), ...eras])];
   } catch { /* storage unavailable: start fresh */ }
+  keep();
   return game;
 }
+/** Ask the browser to keep this site's storage instead of clearing it under pressure (Chrome, Firefox); asked once. */
+function keep() {
+  try { if (navigator.storage?.persist) void navigator.storage.persisted().then(done => { if (!done) void navigator.storage.persist(); }); } catch { /* unsupported */ }
+}
 function save(g: State) {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ map: g.map, x: g.x, y: g.y, dir: g.dir, order: g.order, surf: g.surfing, seen: g.seen, time: Math.floor(g.playFrames) } satisfies Save)); } catch { /* ignore */ }
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ map: g.map, x: g.x, y: g.y, dir: g.dir, order: g.order, surf: g.surfing } satisfies Save));
+    localStorage.setItem(DEX_KEY, JSON.stringify({ seen: g.seen, time: Math.floor(g.playFrames) } satisfies Dex));
+  } catch { /* storage unavailable or full */ }
 }
 /** Settle anything mid-step or mid-fade so the game resumes cleanly, then save. */
 function settle(g: State) {
