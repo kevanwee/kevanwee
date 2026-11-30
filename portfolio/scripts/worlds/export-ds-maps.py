@@ -414,13 +414,42 @@ _PROPS = {}
 
 
 # ------------------------------------------------------------------------------------------------------- BW2
-# key: (zone name of res/field/events + matrices, display name, species, the legendary's npc script)
+# key: (zone (res/field/zones, events), display name, species, legendary: its npc script, ('prop', res_id),
+# or None for the species' OBJ_CODE_[POKEMON_]<SPECIES> object; options: window = chunks kept around the
+# legendary when the zone lies on a big matrix such as the overworld)
 BW2_MAPS = {
     'bw2-relic-castle-volcarona': ('relic_castle_23', 'RELIC CASTLE', 'volcarona', 'RelicCastle23_Npc_VolcaronaBattle'),
     'bw2-guidance-chamber-cobalion': ('guidance_chamber', 'GUIDANCE CHAMBER', 'cobalion', 'GuidanceChamber_Npc_Cobalion'),
     # the Moor is where the trio meet Keldeo; its legend spot is the npc who tells of them
     'bw2-moor-of-icirrus-virizion': ('moor_of_icirrus', 'MOOR OF ICIRRUS', 'virizion', 'MoorOfIcirrus_Npc_ArtistLegend'),
     'bw2-giant-chasm-kyurem': ('giant_chasm_6', 'GIANT CHASM', 'kyurem', 'GiantChasm6_Npc_KyuremAfter'),
+    # Dragonspiral Tower's roof: one 'legendary dragon' object, Reshiram or Zekrom by version
+    'bw2-dragonspiral-tower-reshiram': ('dragonspiral_tower_9', 'DRAGONSPIRAL TOWER', 'reshiram',
+                                        'DragonspiralTower9_Npc_LegendaryDragon'),
+    'bw2-dragonspiral-tower-zekrom': ('dragonspiral_tower_9', 'DRAGONSPIRAL TOWER', 'zekrom',
+                                      'DragonspiralTower9_Npc_LegendaryDragon'),
+    # Landorus has no object event (its encounter is scripted at the shrine): the spot is before the shrine prop
+    'bw2-abundant-shrine-landorus': ('abundant_shrine', 'ABUNDANT SHRINE', 'landorus', ('prop', 177)),
+    'bw2-twist-mountain-regigigas': ('twist_mountain_8', 'TWIST MOUNTAIN', 'regigigas',
+                                     'TwistMountain8_Npc_RegigigasStatue'),
+    'bw2-iceberg-chamber-regice': ('iceberg_chamber', 'ICEBERG CHAMBER', 'regice', 'IcebergChamber_Npc_Regice'),
+    'bw2-rock-peak-chamber-regirock': ('rock_peak_chamber', 'ROCK PEAK CHAMBER', 'regirock',
+                                       'RockPeakChamber_Npc_RegirockBattle'),
+    'bw2-iron-chamber-registeel': ('iron_chamber', 'IRON CHAMBER', 'registeel', 'IronChamber_Npc_RegisteelBattle'),
+    'bw2-reversal-mountain-heatran': ('reversal_mountain_5', 'REVERSAL MOUNTAIN', 'heatran',
+                                      'ReversalMountain5_Npc_HeatranBattle'),
+    'bw2-cave-of-being-uxie': ('cave_of_being', 'CAVE OF BEING', 'uxie', None),
+    'bw2-cave-of-being-mesprit': ('cave_of_being', 'CAVE OF BEING', 'mesprit', None),
+    'bw2-cave-of-being-azelf': ('cave_of_being', 'CAVE OF BEING', 'azelf', None),
+    'bw2-celestial-tower-mesprit': ('celestial_tower', 'CELESTIAL TOWER', 'mesprit',
+                                    'CelestialTower_Npc_PokemonMesprit'),
+    'bw2-marvelous-bridge-cresselia': ('marvelous_bridge', 'MARVELOUS BRIDGE', 'cresselia',
+                                       'MarvelousBridge_Npc_CresseliaBattle', {'window': 1}),
+    'bw2-route-11-virizion': ('route_11', 'ROUTE 11', 'virizion', 'Route11_Npc_VirizionBattle', {'window': 1}),
+    'bw2-route-13-cobalion': ('route_13', 'ROUTE 13', 'cobalion', 'Route13_Npc_CobalionBattle', {'window': 1}),
+    'bw2-route-22-terrakion': ('route_22', 'ROUTE 22', 'terrakion', 'Route22_Npc_TerrakionBattle', {'window': 1}),
+    'bw2-route-23-azelf': ('route_23', 'ROUTE 23', 'azelf', 'Route23_Npc_AzelfBattle', {'window': 1}),
+    'bw2-nacrene-city-uxie': ('nacrene_city', 'NACRENE CITY', 'uxie', 'NacreneCity_Npc_UxieBattle', {'window': 1}),
 }
 # BW2 tile classes (include/field/map/map_attribute.h): surfable water, and the waterfall
 BW2_SURF = {0x3D, 0x3E, 0x3F, 0x42, 0x43, 0x94, 0x95, 0x96, 0x97}
@@ -468,21 +497,47 @@ def bw2_prop_models(zone):
 
 
 def bw2_map(key, spec):
-    zone, name, species, script = spec
-    matrix = json.loads(fetch('pokebw2', f'res/field/matrices/{zone}.json'))['maps']
+    zone, name, species, legend = spec[:4]
+    opts = spec[4] if len(spec) > 4 else {}
+    zinfo = json.loads(fetch('pokebw2', f'res/field/zones/{zone}.json'))
+    mx = json.loads(fetch('pokebw2', f'res/field/matrices/{zinfo["matrix"][len("MAP_MATRIX_"):].lower()}.json'))
+    matrix = mx['maps']
     events = json.loads(fetch('pokebw2', f'res/field/events/{zone}.json'))
-    rows, cols = len(matrix), len(matrix[0])
+    if legend is None:
+        models = (f'OBJ_CODE_POKEMON_{species.upper()}', f'OBJ_CODE_{species.upper()}')
+        leg = [n for n in events['npcs'] if n['model'] in models]
+        legend = leg[0]['model'] if leg else None
+    elif isinstance(legend, str):
+        leg = [n for n in events['npcs'] if n.get('script') == legend]
+    else:
+        leg = []
+    sel = [(c, r) for r in range(len(matrix)) for c in range(len(matrix[0]))
+           if matrix[r][c] and matrix[r][c].startswith('MAP_MODEL_')]
+    if 'window' in opts:
+        # a zone on a big matrix (the overworld): the legendary's chunk and its zone's chunks within the window
+        lx, lz = leg[0]['grid']['x'] // 32, leg[0]['grid']['z'] // 32
+        zones = mx.get('zones')
+        want = 'ZONE_' + zone.upper()
+        sel = [(c, r) for c, r in sel if abs(c - lx) <= opts['window'] and abs(r - lz) <= opts['window']
+               and (zones is None or zones[r][c] == want or (c, r) == (lx, lz))]
+        # fill holes in the kept rectangle with whatever chunk lies there (a neighbouring zone's edge)
+        c0, c1 = min(c for c, _ in sel), max(c for c, _ in sel)
+        r0, r1 = min(r for _, r in sel), max(r for _, r in sel)
+        sel = [(c, r) for r in range(r0, r1 + 1) for c in range(c0, c1 + 1)
+               if matrix[r][c] and matrix[r][c].startswith('MAP_MODEL_')]
+    cx0, cz0 = min(c for c, _ in sel), min(r for _, r in sel)
+    cols, rows = max(c for c, _ in sel) - cx0 + 1, max(r for _, r in sel) - cz0 + 1
     W, H = cols * 32, rows * 32
     blocked = [['1'] * W for _ in range(H)]
     water = [['.'] * W for _ in range(H)]
     cells = []
     classes = {}
     props, bundle, placed, missing = None, None, [], []
-    for r in range(rows):
-        for c in range(cols):
-            m = matrix[r][c]
-            if not m or not m.startswith('MAP_MODEL_'):
-                continue
+    prop_spots = []
+    for (gc, gr) in sel:
+        if True:
+            m = matrix[gr][gc]
+            c, r = gc - cx0, gr - cz0
             folder = 'res/field/maps/models/' + m[len('MAP_MODEL_'):].lower()
             glb = fetch('pokebw2', folder + '/model.glb')
             base = folder + '/'
@@ -500,6 +555,9 @@ def bw2_map(key, spec):
                     continue
                 pload = lambda uri, base=pf + '/': Image.open(io.BytesIO(fetch('pokebw2', norm(base + uri))))
                 xf = ds_glb.node_xform(node)
+                if isinstance(legend, tuple) and int(m[1]) == legend[1]:
+                    t = xf[:3, 3]
+                    prop_spots.append((int((c * 512 + 256 + t[0]) // TILE), int((r * 512 + 256 + t[2]) // TILE)))
                 for b in ds_glb.batches(fetch('pokebw2', pf + '/model.glb'), pload)[0]:
                     b.pos = b.pos @ xf[:3, :3].T + xf[:3, 3]
                     bats.append(b)
@@ -555,12 +613,28 @@ def bw2_map(key, spec):
                     floor[gy * 16:gy * 16 + 16, gx * 16:gx * 16 + 16] = np.percentile(d, 25) + HEAD
     ground = render(floor)
     top = render(floor, True)
-    leg = [n for n in events['npcs'] if n.get('script') == script]
-    spot_hint = (leg[0]['grid']['x'], leg[0]['grid']['z']) if leg else (W // 2, H // 2)
-    warps = events.get('warps', [])
-    arrive_hint = (warps[0]['grid']['x'] // 16, warps[0]['grid']['z'] // 16) if warps else (W // 2, H - 1)
+    ox, oz = cx0 * 32, cz0 * 32
+    if leg:
+        spot_hint = (leg[0]['grid']['x'] - ox, leg[0]['grid']['z'] - oz)
+    elif prop_spots:
+        spot_hint = prop_spots[0]
+    else:
+        spot_hint = (W // 2, H // 2)
+    warps = [w for w in events.get('warps', [])
+             if 0 <= w['grid']['x'] // 16 - ox < W and 0 <= w['grid']['z'] // 16 - oz < H]
+    if 'arrive' in opts:
+        arrive_hint = opts['arrive']
+    elif warps:
+        arrive_hint = (warps[0]['grid']['x'] // 16 - ox, warps[0]['grid']['z'] // 16 - oz)
+    else:
+        arrive_hint = (W // 2, H - 1)
+    src = dict(zone=zone, chunks=[cx0, cz0, cols, rows])
+    if isinstance(legend, tuple):
+        src['legendProp'] = f'prop res_id {legend[1]}' if prop_spots else None
+    else:
+        src['legendObject'] = legend if leg else None
     return finish(key, 'bw2', name, species, ground.image(), top.image(), blocked, water, arrive_hint, spot_hint,
-                  dict(source=dict(zone=zone, legendNpc=script if leg else None)))
+                  dict(source=src))
 
 
 def norm(path):
@@ -586,7 +660,8 @@ def main():
     only = set(sys.argv[1:])
     OUT.mkdir(parents=True, exist_ok=True)
     out = json.loads(DATA.read_text(encoding='utf-8')) if DATA.exists() and only else {}
-    out.pop('sources', None)
+    for src in out.pop('sources', []):  # a partial run keeps the other maps' sources
+        sources.setdefault(src['url'], src['sha256'])
     headers = dp_headers()
     sprites = dp_sprites()
     for key, spec in DP_MAPS.items():

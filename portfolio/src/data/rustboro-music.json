@@ -24,6 +24,121 @@
       "src": "/rustboro/music/mus_poke_mart.mp3",
       "loopStart": 6.5407,
       "loopEnd": 45.8022
+    },
+    "mus_vs_rayquaza": {
+      "src": "/rustboro/music/mus_vs_rayquaza.mp3",
+      "loopStart": 10.4217,
+      "loopEnd": 49.7837
+    },
+    "mus_vs_kyogre_groudon": {
+      "src": "/rustboro/music/mus_vs_rayquaza.mp3",
+      "loopStart": 10.4217,
+      "loopEnd": 49.7837
+    },
+    "mus_vs_wild": {
+      "src": "/rustboro/music/mus_vs_wild.mp3",
+      "loopStart": 14.7293,
+      "loopEnd": 54.0912
+    },
+    "mus_vs_regi": {
+      "src": "/rustboro/music/mus_vs_regi.mp3",
+      "loopStart": 31.2501,
+      "loopEnd": 61.3869
+    },
+    "mus_vs_mew": {
+      "src": "/rustboro/music/mus_vs_mew.mp3",
+      "loopStart": 13.9431,
+      "loopEnd": 45.7374
+    },
+    "mus_rg_vs_deoxys": {
+      "src": "/rustboro/music/mus_rg_vs_deoxys.mp3",
+      "loopStart": 17.2743,
+      "loopEnd": 82.7549
+    },
+    "mus_rg_vs_legend": {
+      "src": "/rustboro/music/mus_rg_vs_legend.mp3",
+      "loopStart": 13.9484,
+      "loopEnd": 45.7427
+    },
+    "rb_wildbattle": {
+      "src": "/rustboro/music/rb_wildbattle.mp3",
+      "loopStart": 44.5162,
+      "loopEnd": 75.8586
+    },
+    "mus_rg_vs_mewtwo": {
+      "src": "/rustboro/music/mus_rg_vs_mewtwo.mp3",
+      "loopStart": 14.6163,
+      "loopEnd": 46.4106
+    },
+    "dp_ba_dpoke2": {
+      "src": "/rustboro/music/dp_ba_dpoke2.mp3",
+      "loopStart": 17.0076,
+      "loopEnd": 155.0392
+    },
+    "dp_ba_secret2": {
+      "src": "/rustboro/music/dp_ba_secret2.mp3",
+      "loopStart": 18.5886,
+      "loopEnd": 56.7797
+    },
+    "dp_ba_secret1": {
+      "src": "/rustboro/music/dp_ba_secret1.mp3",
+      "loopStart": 16.2471,
+      "loopEnd": 80.2617
+    },
+    "dp_ba_poke": {
+      "src": "/rustboro/music/dp_ba_poke.mp3",
+      "loopStart": 13.8274,
+      "loopEnd": 71.2312
+    },
+    "dp_ba_dpoke1": {
+      "src": "/rustboro/music/dp_ba_dpoke1.mp3",
+      "loopStart": 22.7483,
+      "loopEnd": 110.5132
+    },
+    "bw2_vs_tsuyopoke": {
+      "src": "/rustboro/music/bw2_vs_tsuyopoke.mp3",
+      "loopStart": 15.1624,
+      "loopEnd": 65.7
+    },
+    "bw2_vs_setpoke": {
+      "src": "/rustboro/music/bw2_vs_setpoke.mp3",
+      "loopStart": 8.9457,
+      "loopEnd": 97.6848
+    },
+    "bw2_vs_rai": {
+      "src": "/rustboro/music/bw2_vs_rai.mp3",
+      "loopStart": 18.75,
+      "loopEnd": 139.7517
+    },
+    "bw2_vs_shin": {
+      "src": "/rustboro/music/bw2_vs_shin.mp3",
+      "loopStart": 19.1745,
+      "loopEnd": 140.1761
+    },
+    "bw2_vs_mu": {
+      "src": "/rustboro/music/bw2_vs_mu.mp3",
+      "loopStart": 19.1745,
+      "loopEnd": 140.1761
+    },
+    "bw2_vs_movepoke": {
+      "src": "/rustboro/music/bw2_vs_setpoke.mp3",
+      "loopStart": 8.9457,
+      "loopEnd": 97.6848
+    },
+    "bw2_vs_regi": {
+      "src": "/rustboro/music/bw2_vs_regi.mp3",
+      "loopStart": 29.907,
+      "loopEnd": 59.0074
+    },
+    "bw2_vs_dplegend": {
+      "src": "/rustboro/music/bw2_vs_dplegend.mp3",
+      "loopStart": 18.5886,
+      "loopEnd": 56.7797
+    },
+    "bw2_vs_uma": {
+      "src": "/rustboro/music/bw2_vs_uma.mp3",
+      "loopStart": 22.7483,
+      "loopEnd": 110.5132
     }
   },
   "maps": {
@@ -33,7 +148,65 @@
     "experience": "mus_gym",
     "contact": "mus_poke_center",
     "media": "mus_poke_mart",
-    "about": "mus_rustboro"
+    "about": "mus_rustboro",
+    "legend-sky-pillar": "mus_vs_rayquaza",
+    "legend-marine-cave": "mus_vs_kyogre_groudon",
+    "legend-terra-cave": "mus_vs_kyogre_groudon",
+    "legend-southern-island": "mus_vs_wild",
+    "legend-desert-ruins": "mus_vs_regi",
+    "legend-island-cave": "mus_vs_regi",
+    "legend-ancient-tomb": "mus_vs_regi",
+    "legend-faraway-island": "mus_vs_mew",
+    "legend-birth-island": "mus_rg_vs_deoxys",
+    "legend-navel-rock-top": "mus_rg_vs_legend",
+    "legend-navel-rock-bottom": "mus_rg_vs_legend",
+    "legend-red-seafoam": "rb_wildbattle",
+    "legend-red-power-plant": "rb_wildbattle",
+    "legend-red-victory-road": "rb_wildbattle",
+    "legend-red-cerulean-cave": "rb_wildbattle",
+    "legend-fr-mt-ember": "mus_rg_vs_legend",
+    "legend-fr-seafoam": "mus_rg_vs_legend",
+    "legend-fr-power-plant": "mus_rg_vs_legend",
+    "legend-fr-cerulean-cave": "mus_rg_vs_mewtwo",
+    "legend-xerneas": "mus_rg_vs_legend",
+    "legend-yveltal": "mus_vs_kyogre_groudon",
+    "legend-zygarde": "mus_vs_regi",
+    "legend-eternatus": "mus_rg_vs_mewtwo",
+    "legend-miraidon": "mus_rg_vs_deoxys",
+    "legend-lunala": "mus_vs_rayquaza",
+    "legend-dp-spear-pillar-dialga": "dp_ba_dpoke2",
+    "legend-dp-spear-pillar-palkia": "dp_ba_dpoke2",
+    "legend-dp-turnback-cave-giratina": "dp_ba_secret2",
+    "legend-dp-hall-of-origin-arceus": "dp_ba_secret1",
+    "legend-dp-stark-mountain-heatran": "dp_ba_secret2",
+    "legend-dp-snowpoint-temple-regigigas": "dp_ba_secret2",
+    "legend-dp-fullmoon-island-cresselia": "dp_ba_poke",
+    "legend-dp-newmoon-island-darkrai": "dp_ba_secret2",
+    "legend-dp-verity-cavern-mesprit": "dp_ba_dpoke1",
+    "legend-dp-valor-cavern-azelf": "dp_ba_dpoke1",
+    "legend-dp-acuity-cavern-uxie": "dp_ba_dpoke1",
+    "legend-dp-flower-paradise-shaymin": "dp_ba_poke",
+    "legend-bw2-relic-castle-volcarona": "bw2_vs_tsuyopoke",
+    "legend-bw2-guidance-chamber-cobalion": "bw2_vs_setpoke",
+    "legend-bw2-giant-chasm-kyurem": "bw2_vs_rai",
+    "legend-bw2-dragonspiral-tower-reshiram": "bw2_vs_shin",
+    "legend-bw2-dragonspiral-tower-zekrom": "bw2_vs_mu",
+    "legend-bw2-abundant-shrine-landorus": "bw2_vs_movepoke",
+    "legend-bw2-twist-mountain-regigigas": "bw2_vs_regi",
+    "legend-bw2-iceberg-chamber-regice": "bw2_vs_regi",
+    "legend-bw2-rock-peak-chamber-regirock": "bw2_vs_regi",
+    "legend-bw2-iron-chamber-registeel": "bw2_vs_regi",
+    "legend-bw2-reversal-mountain-heatran": "bw2_vs_dplegend",
+    "legend-bw2-cave-of-being-uxie": "bw2_vs_uma",
+    "legend-bw2-cave-of-being-mesprit": "bw2_vs_uma",
+    "legend-bw2-cave-of-being-azelf": "bw2_vs_uma",
+    "legend-bw2-celestial-tower-mesprit": "bw2_vs_uma",
+    "legend-bw2-marvelous-bridge-cresselia": "bw2_vs_tsuyopoke",
+    "legend-bw2-route-11-virizion": "bw2_vs_setpoke",
+    "legend-bw2-route-13-cobalion": "bw2_vs_setpoke",
+    "legend-bw2-route-22-terrakion": "bw2_vs_setpoke",
+    "legend-bw2-route-23-azelf": "bw2_vs_uma",
+    "legend-bw2-nacrene-city-uxie": "bw2_vs_uma"
   },
   "sources": [
     {
@@ -83,6 +256,30 @@
     {
       "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/data/maps/RustboroCity_CuttersHouse/map.json",
       "sha256": "c9a9f4477cd3a913bd4e5736cf17c82551c1d48d307b21294494241cf5355326"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/battle_setup.c",
+      "sha256": "704b442a53008e87f3030531578615b7de39824e33265a3caf88b64c3245f81d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/pokemon.c",
+      "sha256": "6f474bb05a55e421504f442910ea2faf4e328cce0d0b451879c907e24bdbd797"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokefirered/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/src/battle_setup.c",
+      "sha256": "f33e6cdd3ff22ab9fe0f43219dfc795a9abfcc5f01c04e96809b98ddf5b952fd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokered/1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7/audio/play_battle_music.asm",
+      "sha256": "eb17f5d24409f8b9c719b66caf6d763fb2d30e986446036910d0c107c3765eb9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/arm9/asm/unk_02047500.s",
+      "sha256": "b743fb1b067b6a267c8690d953b2992c0a7f376484ff55fcf6bc03b14c5fecf3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/src/field/effect/effect_encounter_effect.c",
+      "sha256": "22239d77b89a1aacf3a1a43882cccf24af31a9f9103d5f1b19ae433600911a8c"
     },
     {
       "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/songs/midi/midi.cfg",
@@ -295,6 +492,1310 @@
     {
       "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/songs/midi/mus_poke_mart.mid",
       "sha256": "407a4163c5ba9f97336fd80ee8579782a9a98c2beb2f1da1b7f839d52d352a23"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/vs_rayquaza.inc",
+      "sha256": "d0d6dc38a2bf6c9bdc4a62a30204de59075a94b32247d4a219b75e4d565d775e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_tubular_bell.wav",
+      "sha256": "d0bcf7a5f6fd5f159bf6cf6b7987149f3a06764824690ded05478ddc063eceb6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_fingered_bass.wav",
+      "sha256": "fbef8a044a23e474ddace7016ddb3d463164993a2943c98ed0db16b5946b2a0d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/songs/midi/mus_vs_rayquaza.mid",
+      "sha256": "d23886d1de5a08c408e562f851dcabf702f93c8021189f2203fbee427da05537"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/vs_kyogre_groudon.inc",
+      "sha256": "449363e6dccfa2b71db54201b3a6ad34a3a9b914f06931978c193f92f94b7a5c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/songs/midi/mus_vs_kyogre_groudon.mid",
+      "sha256": "d23886d1de5a08c408e562f851dcabf702f93c8021189f2203fbee427da05537"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/vs_wild.inc",
+      "sha256": "4839762d10659da225fb0fb22702d664217bac95d5020ae47cf4c5c20b9d29bb"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/songs/midi/mus_vs_wild.mid",
+      "sha256": "f3a7287af6fa8547e3bbfd36391aa41dd7ac0c367739174836a3993d2a908421"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/vs_regi.inc",
+      "sha256": "dd1bcbc01319a229446d018d589d0a1ae047b25933451f63d2562fd1d187fbec"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_slap_bass.wav",
+      "sha256": "55b82e76606f3a89e16ab56842502c2c603b69f50117ee18fd21244d7bbb6af3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/trinity_big_boned.wav",
+      "sha256": "61b109ce9e777d337efd7cf57b1d5dceaed61094e55b1c54f49540351f54cf89"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/songs/midi/mus_vs_regi.mid",
+      "sha256": "a13e5ca23e8c0b55ac1a1ac8d42613a58580994a927e5902ebe2c13675b715f5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/vs_mew.inc",
+      "sha256": "ee87fed7f00400ad8807ad318989450ee84ad9551f2b36a259f86a33ec15c4a0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_accordion.wav",
+      "sha256": "79a0fe5de922f46f49451a047ba6acdaf23b84a6e5ca9145bbd91a9981d6f741"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_nylon_str_guitar.wav",
+      "sha256": "401e3ccbbfdb57f5c6318426730fbb95af9aae96b09a80af3673c14909bd8e99"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sd90_classical_overdrive_guitar.wav",
+      "sha256": "c62305de7e5df50d5326fa7a6ae326d3c0aa739816b4238317b747cd335f3732"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sd90_classical_distortion_guitar_high.wav",
+      "sha256": "bbf84d814b72786119b381e96d53ca4dee5404a8bf73000a4d4a7a9312847865"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/unused_sc88pro_unison_slap.wav",
+      "sha256": "7fbc9618f3f4923a8fffc3ea316b94c7d87bba926548097f6662d4a13dce2584"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_synth_bass.wav",
+      "sha256": "f9cd7d83aa282327376c15bef1d108f72c587f0684658d66be070c9e0f075f07"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sd90_classical_distortion_guitar_low.wav",
+      "sha256": "bcdf43cdeb37c64c77206daa5111a346267a6a9862c7ee1078aedb0f5afbfecb"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/programmable_wave_samples/21.pcm",
+      "sha256": "01947e2de93aab848236d679036905725f3823fd79821a9ba5cf0baedd2d0b6e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/songs/midi/mus_vs_mew.mid",
+      "sha256": "ae03a223f9cb73004b04bec186a174dd6757e7ed1797b3e87ebaf3a6c5b41087"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/drumsets/frlg.inc",
+      "sha256": "cc68c146389ac7a529fe02b5729827a30345a2b8d17d346d525f550f29f4c493"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/drum_and_percussion_kick.wav",
+      "sha256": "185c1ccf8b659f59caccd3c8e6a942b9c5c4ffdc3855a3c4488b3b73ddc0508d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sd90_solo_snare.wav",
+      "sha256": "d9a99dcce3f6bd87cda2c95f78fca4a0ffae1ca03facd0bbd9531454bfe70911"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sd90_ambient_tom.wav",
+      "sha256": "446af805f572aa4f1266883d0a3dcb0d46f49a8f2af8c7d888972fdfc7386d4d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/dance_drums_ride_bell.wav",
+      "sha256": "6cb6f631d89637ffadea82dda71e94b8e4bf063653323f3ef27273eead2c206e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sd90_cowbell.wav",
+      "sha256": "81014f5823b7cba37289965f4e3d88f51f03f27fd807ba21c454161d4230e523"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/unused_heart_of_asia_indian_drum.wav",
+      "sha256": "defec16ef3d4d8966c6d65013ed6e2127c499e82976168636014631fa3ef8bde"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sd90_open_triangle.wav",
+      "sha256": "85025fb86ac717a1090f28418ce8865486039534493ab37ad5c6b3006272f031"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_jingle_bell.wav",
+      "sha256": "38d362a412192a96252b182b7ef16a7a5a7e2136c9b5df49a46801d6bb004448"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/ethnic_flavours_atarigane.wav",
+      "sha256": "6a26854eb710a8ef25fb30357074e4410a6b46b491843c0e4f8bd1b0082169d5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_taiko.wav",
+      "sha256": "6e1075a70f592ebd738501d27f48611f4125b8fedaf2ad3ac487f5d72ce8216d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/ethnic_flavours_kotsuzumi.wav",
+      "sha256": "9bab622f4c1c28b38ccc5b53914c173c35929050bcc021d1958db4fd2621c1b6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/rg_vs_deoxys.inc",
+      "sha256": "4d6dbf16aa35be0d213f2bb90c26391a3f2e4658dc1fec7aafdc98864ba94fce"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sd90_special_scream_drive.wav",
+      "sha256": "65d1c5d139ddcd35ee12fe52db900e57016236c073df1924d5707165f2edf3c3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/classical_choir_voice_ahhs.wav",
+      "sha256": "4b88a262ada39817eaf0dc11cfe6ea175f7ce14b7fc9694cd746c1529486e702"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sd90_classical_whistle.wav",
+      "sha256": "ca8c0659caa17dd1dbad614103306adf8179c054b89bf4aa5f36033e52d9d982"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/programmable_wave_samples/16.pcm",
+      "sha256": "1df940c6fdcafcfa27aab9db83f9ddf29e731503c094dd9fac0db1d8914a95bd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/programmable_wave_samples/15.pcm",
+      "sha256": "1c8c2b3ea2dcba0d609a7c8046e3c284fb1970343938bc36b424162e977a7fca"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/programmable_wave_samples/05.pcm",
+      "sha256": "da1521b308885a54d58a627e8b201ceef092c90c986260b1177b3229ea4ed49e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/songs/midi/mus_rg_vs_deoxys.mid",
+      "sha256": "de7f6a073ec226e190d4d8b579be30a904632d52c3ecd56d74bd93dddb9fda41"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/rg_vs_wild.inc",
+      "sha256": "b88033c074f639c7aa34ffe35ebec1905f09d6bc249281c53480759560ccb22f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/songs/midi/mus_rg_vs_legend.mid",
+      "sha256": "0b6a1bb1175419e4ef72a5dfb733457a167e3e0494df2a634d68d3608333019d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokered/1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7/audio/music/wildbattle.asm",
+      "sha256": "ff4d4e5c28b3ed11f61200687cf59f7ad26a0d3c0c902fc225d2e9e527a93f56"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokered/1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7/audio/notes.asm",
+      "sha256": "8e69db7a3b33dbf41821c051029a3c756d1aada1ff07f3e2cdd4815906493aa0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokered/1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7/audio/wave_samples.asm",
+      "sha256": "70b9b3ea599219d11db083f3f70bcaee6b92e3951361be1ba95023e41306464d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokered/1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7/audio/engine_2.asm",
+      "sha256": "a1e4a0e9aa81292eb0d453aaec1e7a2d014eced11a689403bd7ed029fb2efd7a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokered/1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7/macros/scripts/audio.asm",
+      "sha256": "97ad54fdcda5fc9390ee94a524e7f4824b3d74d6e69818be1e9f3581195a919b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/songs/midi/mus_rg_vs_mewtwo.mid",
+      "sha256": "8360dbf26c2c34be54624d2a6ca95232e4e79443534d19abb56f6e3a3cd38444"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/arm7/asm/wram2.s",
+      "sha256": "9c3020626422b8ea16b0d02e3a8bd413dd0fce955e290a3dcd0baf6bc6c8b3ab"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/arm7/lib/src/SND_seq.c",
+      "sha256": "ebfde6b73e78a1f0e1f84624daf60d1ce46766807922e004d0ffb2421e894eeb"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/arm7/lib/src/SND_exChannel.c",
+      "sha256": "eb777836a18e618d23f2de2bde632dfbf1603e1ab1af4b247caef22afe419a35"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/arm7/lib/src/SND_bank.c",
+      "sha256": "2236ded83942c4b6803286e1dea795a6a0a825ff0f7402ba147000b687ce2bf8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/arm7/lib/src/SND_util.c",
+      "sha256": "9ea2f442ae3d5a99bd75adf4f145c2f6419d63aa4a8b1244185c8e7f6c8b6077"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/arm7/lib/src/SND_channel.c",
+      "sha256": "f128606a2d9cfdb2dde1ec317a206f1cb5d0a95247fc96cf311491e4da672c09"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/arm7/lib/src/SND_main.c",
+      "sha256": "de6ded805d2d6f67972e48bc3d1a283529cad19ab55a74c9adb6f5ce7cd64d47"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/data/sound/sound_data.sdat",
+      "sha256": "c3f5535dfae0bde260b39accef3a72149d735d62aa4b68ec34ed4ba3516672c8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/sequences/bgm/vs_tsuyopoke/data.json",
+      "sha256": "237ae0750e1070f5e7fb64db8c573b4a2f3de8e1ef25a00e13b295803c2c1d1f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/sequences/bgm/vs_tsuyopoke/sequence.s",
+      "sha256": "a48a326191219549b86969a92e98e213a0da59773f8fc83218a1f6fc155c447d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/banks/mus/wb_vs_tsuyopoke/data.json",
+      "sha256": "16d4becf280af8b2ffb7ca6cb36f714b90f5887ab1a42beed1c0c43aa7a45f07"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/data.json",
+      "sha256": "530cd5dd5603264c995b8825aba08b9eaf3be01320b38fe30026c4f6329fe610"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/players.json",
+      "sha256": "1ff69804919296144d71edb077d88ea6ca795af79f010cd4c0738e96861fc865"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/019.wav",
+      "sha256": "2d0c6acc7e8e2636e16098d6467ef146ffa0367a551e028f5f160fa7c8b85824"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/021.wav",
+      "sha256": "62b853117e1d6302966a6249d2b382b7b6be349d6b38dafeded367f288f83aed"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/023.wav",
+      "sha256": "06beaacf03a8d36a5b3f11e88a1344eb955b166e232493c617e4fdd3eb34df39"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/006.wav",
+      "sha256": "71e6cb9286af2473f025ba98fc82a4d2d766dc5b495d1686356ea402ebdb77f9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/015.wav",
+      "sha256": "04f0bbc47aff3e66412f6f875a4dffb7604bc3faf40c8771feabd49f22ab010f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/017.wav",
+      "sha256": "af5c3b4a05e00d44a5281e0f957c175ef36941f0b7453a37b05f37ff2f3375c3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/000.wav",
+      "sha256": "7f6c435013328b0e0f57e0819a7919b702e117c1a90fe7ba122401f3f2aebc4c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/025.wav",
+      "sha256": "ab5cd19e84ad16d5532cbd8508fb36a1f10c9a5276a4aac7c8dfa5f66a129947"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/022.wav",
+      "sha256": "c9ff677c9d52e2cb8b04e9984725ac1125f2c0274025fc4b5887d93c70dd38a6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/001.wav",
+      "sha256": "3394e9cfc2563827bd57c5539219a2f9cc7ead48ba3c1196db4379167da8be4a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/003.wav",
+      "sha256": "0939a0f59fe1bd2a91adc50e99a4d700c94d09e9495fab90ac9aa86cef954560"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/020.wav",
+      "sha256": "fe08f4c6d5fab1f14848d24d9f414144b0c5be34023c9707d35d9078479b7900"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/007.wav",
+      "sha256": "0f669b421dc9b2ed207bbf60860a82ea1142c8dc31ec0ed70b845ceff2459075"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/027.wav",
+      "sha256": "404bda15cc4b4d8e4c2161add5c9636ff800fd7b758f1e5dca917b277047f556"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/016.wav",
+      "sha256": "fc2ddcfd013104c0be6e641693dac6878d9447c835802eb4c2ed582c707ae93f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/008.wav",
+      "sha256": "a3045facd1a988b12378caae94d4c759f6f85e6305688f8a23aaae779818d87a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/005.wav",
+      "sha256": "587e1f30cd86d2b834f00323d89d9e398633fd43d8452aa029da1a3723d2473c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/004.wav",
+      "sha256": "74262a5a2107bcd3db50b08af6a4dead52a8235ff415a75ea889bfe82d98f5a7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/018.wav",
+      "sha256": "b45b7031a3bf89c3abfd49e1a3cca7915d2fd675b600ec56e2455d44ca5111eb"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/013.wav",
+      "sha256": "7d23eda408f1dda2ce3da011fc4e9edd1713885c47e3a52dd2bb745e37d47bbb"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/014.wav",
+      "sha256": "328c2ce5c4d5bf0d27af2a76238db2718260af60d80622439bb26ef663407f12"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/024.wav",
+      "sha256": "58d62641e9080e24184e1f37293a0977c29f162e987ef9d65ee72a77c1575427"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/026.wav",
+      "sha256": "fc1fb382831b4274b53628eee95276bdb97ae1811d03ce50bbb1a2b1cd6777bd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/012.wav",
+      "sha256": "c2ea96cf4e0805eb3d2b50e6f8613a0b6706ddf928d66120d126a9f21407c9b6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/011.wav",
+      "sha256": "2d1a2004647a94677744ab280e8a297684d82b49dd5e90c66943d2cae73c175e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/010.wav",
+      "sha256": "153cc95f4b1c887ef7117e6892ecd0682c3509d06dfda6f62e10aa219be0fc55"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_tsuyopoke/009.wav",
+      "sha256": "9e5aae1eb086a7db0fdf56a64fbd289a97823a36ad38ea8bc532b955dcfcec59"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/sequences/bgm/vs_setpoke/data.json",
+      "sha256": "1f25792241c253c580e687dc3dbc471498e18f36b2996dbea8706f76bc3ab4e4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/sequences/bgm/vs_setpoke/sequence.s",
+      "sha256": "261955877566a1db6c2f4a73e14d863e3c55face481907a4ca6bfdb1620fc39f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/banks/mus/wb_vs_setpoke/data.json",
+      "sha256": "888833e73a85a9db188a1440adfbb962d4f2eea7f06acaad918c3f201de4727c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/data.json",
+      "sha256": "e807fbf7c83ed75cc64e63ffeeca824320f8d4b5b7ca66d472c5dba68cd8fbdb"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/023.wav",
+      "sha256": "26a3bf3aaf5c2dbe0c3ffe2a267848b5e4688e0ad6adfc453329b3bbf11fac7a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/024.wav",
+      "sha256": "c97c0906e5a19de081552161eb131cb2d195801a2b9f8dbf56655e4306e94bee"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/017.wav",
+      "sha256": "fc2ddcfd013104c0be6e641693dac6878d9447c835802eb4c2ed582c707ae93f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/004.wav",
+      "sha256": "0a0c5cf8af2cc183c383d954845a07155d476b84fa2fa2c08de3a2f5998a2626"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/030.wav",
+      "sha256": "327d000ba431d03fa3e520691d1078129c0ee0a176aa262feab30d10d92a6f91"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/005.wav",
+      "sha256": "b2d891cd44dccd15e261dda7b847214081dfac408eb61dc6cb471c1cf57f72f3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/010.wav",
+      "sha256": "1256bc9a6c8003e73f8464163e1a81d6b62ed6e92f0ccf86a401fc5cd5a4a49a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/002.wav",
+      "sha256": "d398aa611b90d7c01c57704616bb2df9b083e377b6e90460014417acd06cfaec"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/001.wav",
+      "sha256": "3394e9cfc2563827bd57c5539219a2f9cc7ead48ba3c1196db4379167da8be4a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/003.wav",
+      "sha256": "65d04c58f360858acc1eb4d47133c93d2c9a699353be4d39cee4457d6cce8781"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/009.wav",
+      "sha256": "5f09609303c07f2f103b2900c3ce6554e3a358641de05d6cc198059f025e6cd4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/028.wav",
+      "sha256": "2cd25d67ce5e360b192048493700e5a0c7e428f67b3c65808f28c3684f50733c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/016.wav",
+      "sha256": "6993a178456b72ca0217126e2fe8a7a3c18cc59610333705745161d2490b6f49"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/008.wav",
+      "sha256": "587e1f30cd86d2b834f00323d89d9e398633fd43d8452aa029da1a3723d2473c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/006.wav",
+      "sha256": "0939a0f59fe1bd2a91adc50e99a4d700c94d09e9495fab90ac9aa86cef954560"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/007.wav",
+      "sha256": "74262a5a2107bcd3db50b08af6a4dead52a8235ff415a75ea889bfe82d98f5a7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/019.wav",
+      "sha256": "0169f30feb61d110f81b4d94d7e03cad1ccc5d33f8972460a420d210b2cc33ae"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/025.wav",
+      "sha256": "5884cc3e6fbfb5ad087b9e491947b8c2b8226fa18543c688c2f253b8cf82b09d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/027.wav",
+      "sha256": "b6566cb2ffa9fd211e98183ea56bfead4110402a0e37812afe9eb12ee0c5b711"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/018.wav",
+      "sha256": "3a0a309ac0f028a07a8dbc2fba3b49638994d1753dd22c9260f5b9e13c560c12"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/026.wav",
+      "sha256": "4e637789f4af3151d404971d0f419fd3f11112d9e75fb71e477467fbcbc09d6c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/020.wav",
+      "sha256": "5fbcac7fd82cd23a19c2aee8caa7bd1832911adcb7700c0cf9373637e9c1b112"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/014.wav",
+      "sha256": "efa38af5e03386f7019553e51bce9b2d7e5dbc7d0dca44a29c79d3ddf8077d42"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/011.wav",
+      "sha256": "ecf104ed73f7a1e322207077ac4b16b185af0ff78fce8eddc0704ed20967459b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/015.wav",
+      "sha256": "817100984ab0797b1a20c2d31d06ba28b122cfad2b87f610a818cc957d865cb1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_setpoke/013.wav",
+      "sha256": "12be6d4e51b3d60e80f44a035363a9c117422c41d776605770b08b1ab7a0defd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/sequences/bgm/vs_rai/data.json",
+      "sha256": "e580ba46ac34b0a497971e8faf076fc802bb9d2a7d15cce1baab56f80d9716f0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/sequences/bgm/vs_rai/sequence.s",
+      "sha256": "25937b883efcf4dc696ce596d18ef4aba88e6ddd2867b9e665d24250c76c1a71"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/banks/mus/wb_vs_rai/data.json",
+      "sha256": "95fd922fa7e2a8cd04b0c59b5cef59931682ae4711a4324bb88b3ae9cd53c925"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/data.json",
+      "sha256": "96027f63906281f9c39bb42d5baa1ade28670c7d9ab7f142e6241abd679cdc89"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/017.wav",
+      "sha256": "fc2ddcfd013104c0be6e641693dac6878d9447c835802eb4c2ed582c707ae93f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/023.wav",
+      "sha256": "2d0c6acc7e8e2636e16098d6467ef146ffa0367a551e028f5f160fa7c8b85824"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/025.wav",
+      "sha256": "c9ff677c9d52e2cb8b04e9984725ac1125f2c0274025fc4b5887d93c70dd38a6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/004.wav",
+      "sha256": "74262a5a2107bcd3db50b08af6a4dead52a8235ff415a75ea889bfe82d98f5a7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/002.wav",
+      "sha256": "0a0c5cf8af2cc183c383d954845a07155d476b84fa2fa2c08de3a2f5998a2626"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/024.wav",
+      "sha256": "62b853117e1d6302966a6249d2b382b7b6be349d6b38dafeded367f288f83aed"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/022.wav",
+      "sha256": "b6566cb2ffa9fd211e98183ea56bfead4110402a0e37812afe9eb12ee0c5b711"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/000.wav",
+      "sha256": "7f6c435013328b0e0f57e0819a7919b702e117c1a90fe7ba122401f3f2aebc4c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/028.wav",
+      "sha256": "f723a60ae8cc99704fd6e8263d7d3e5cd31f4b0f32671f47917d946e735e3444"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/016.wav",
+      "sha256": "911d8ed59360c1021a31f65fb28ff9fae7c8cd540e735fd0b233159253fbc707"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/003.wav",
+      "sha256": "0939a0f59fe1bd2a91adc50e99a4d700c94d09e9495fab90ac9aa86cef954560"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/027.wav",
+      "sha256": "ab5cd19e84ad16d5532cbd8508fb36a1f10c9a5276a4aac7c8dfa5f66a129947"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/005.wav",
+      "sha256": "587e1f30cd86d2b834f00323d89d9e398633fd43d8452aa029da1a3723d2473c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/021.wav",
+      "sha256": "5a0bc886455fbc25ef9ae743a12bd696f19cbce2b83fc18a035296ca1e2e7b83"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/001.wav",
+      "sha256": "3394e9cfc2563827bd57c5539219a2f9cc7ead48ba3c1196db4379167da8be4a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/014.wav",
+      "sha256": "3524f69bc863ea82b958ebc8f76cc0831787a4c1b3810a2e33906e1b5e82ff75"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/026.wav",
+      "sha256": "327d000ba431d03fa3e520691d1078129c0ee0a176aa262feab30d10d92a6f91"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/011.wav",
+      "sha256": "9c62b31c99b1273e9859bf2cfca18a787c2067ca01d82362fde565114c07608b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/020.wav",
+      "sha256": "c3f9fcd0abfc7bbc7bea834c20a082d83b39c2d2bd60964e27c938e444926716"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/015.wav",
+      "sha256": "89376dca69480e03dcd8770fcc64a3503286d561ad2115db14c23e903f96297d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/006.wav",
+      "sha256": "c8036d87322fa8f14f444644779f5c8cab7114d36648be5695639380d787a662"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/007.wav",
+      "sha256": "26301f9b8e60d722810dc13f026303420200b34736c6990a1de7e1cf9af1ff37"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/010.wav",
+      "sha256": "59c2bb9843db71bf1359f5e8b03a9a71c886ece5232330e68c0e7a78134d59a6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/013.wav",
+      "sha256": "2e7134b4ff47b827adc9ecdecfbb8df8090a0ccdcb1985349b44bc892bb11f02"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/008.wav",
+      "sha256": "2d5cccdc3a285a3de73d4e61c918ab9b1cf309cf2cc0fd20ebd854001dcf8a6c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/029.wav",
+      "sha256": "404bda15cc4b4d8e4c2161add5c9636ff800fd7b758f1e5dca917b277047f556"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/009.wav",
+      "sha256": "70511d1fab75c668ffb35fd90c6fe8b87220d00afb4c1a428ecff36cb99346c2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/018.wav",
+      "sha256": "3a0a309ac0f028a07a8dbc2fba3b49638994d1753dd22c9260f5b9e13c560c12"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_rai/019.wav",
+      "sha256": "0169f30feb61d110f81b4d94d7e03cad1ccc5d33f8972460a420d210b2cc33ae"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/sequences/bgm/vs_shin/data.json",
+      "sha256": "a7c11b14551a6af3887060638ef0ca5ff5604c99ccc8e128ec58446450f49f12"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/sequences/bgm/vs_shin/sequence.s",
+      "sha256": "c21060fae0c0cb60f3ae8e0c9726364090d0e85ba75607be7ba250e420cfebe1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/banks/mus/wb_vs_shin/data.json",
+      "sha256": "b3a2354665152e173458208d5346c590666d8060099e62e9b18f12ad23578629"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/data.json",
+      "sha256": "5c7d0dc81d18e6a3f797f2b3637a886cc92e2d98140d1aabe5e8e517e485c250"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/017.wav",
+      "sha256": "fc2ddcfd013104c0be6e641693dac6878d9447c835802eb4c2ed582c707ae93f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/023.wav",
+      "sha256": "2d0c6acc7e8e2636e16098d6467ef146ffa0367a551e028f5f160fa7c8b85824"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/025.wav",
+      "sha256": "c9ff677c9d52e2cb8b04e9984725ac1125f2c0274025fc4b5887d93c70dd38a6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/004.wav",
+      "sha256": "74262a5a2107bcd3db50b08af6a4dead52a8235ff415a75ea889bfe82d98f5a7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/002.wav",
+      "sha256": "0a0c5cf8af2cc183c383d954845a07155d476b84fa2fa2c08de3a2f5998a2626"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/024.wav",
+      "sha256": "62b853117e1d6302966a6249d2b382b7b6be349d6b38dafeded367f288f83aed"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/022.wav",
+      "sha256": "b6566cb2ffa9fd211e98183ea56bfead4110402a0e37812afe9eb12ee0c5b711"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/000.wav",
+      "sha256": "7f6c435013328b0e0f57e0819a7919b702e117c1a90fe7ba122401f3f2aebc4c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/028.wav",
+      "sha256": "f723a60ae8cc99704fd6e8263d7d3e5cd31f4b0f32671f47917d946e735e3444"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/026.wav",
+      "sha256": "327d000ba431d03fa3e520691d1078129c0ee0a176aa262feab30d10d92a6f91"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/016.wav",
+      "sha256": "911d8ed59360c1021a31f65fb28ff9fae7c8cd540e735fd0b233159253fbc707"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/003.wav",
+      "sha256": "0939a0f59fe1bd2a91adc50e99a4d700c94d09e9495fab90ac9aa86cef954560"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/005.wav",
+      "sha256": "587e1f30cd86d2b834f00323d89d9e398633fd43d8452aa029da1a3723d2473c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/027.wav",
+      "sha256": "ab5cd19e84ad16d5532cbd8508fb36a1f10c9a5276a4aac7c8dfa5f66a129947"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/001.wav",
+      "sha256": "3394e9cfc2563827bd57c5539219a2f9cc7ead48ba3c1196db4379167da8be4a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/014.wav",
+      "sha256": "3524f69bc863ea82b958ebc8f76cc0831787a4c1b3810a2e33906e1b5e82ff75"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/011.wav",
+      "sha256": "9c62b31c99b1273e9859bf2cfca18a787c2067ca01d82362fde565114c07608b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/021.wav",
+      "sha256": "c3f9fcd0abfc7bbc7bea834c20a082d83b39c2d2bd60964e27c938e444926716"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/015.wav",
+      "sha256": "89376dca69480e03dcd8770fcc64a3503286d561ad2115db14c23e903f96297d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/006.wav",
+      "sha256": "c8036d87322fa8f14f444644779f5c8cab7114d36648be5695639380d787a662"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/007.wav",
+      "sha256": "26301f9b8e60d722810dc13f026303420200b34736c6990a1de7e1cf9af1ff37"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/010.wav",
+      "sha256": "59c2bb9843db71bf1359f5e8b03a9a71c886ece5232330e68c0e7a78134d59a6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/013.wav",
+      "sha256": "2e7134b4ff47b827adc9ecdecfbb8df8090a0ccdcb1985349b44bc892bb11f02"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/008.wav",
+      "sha256": "2d5cccdc3a285a3de73d4e61c918ab9b1cf309cf2cc0fd20ebd854001dcf8a6c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/029.wav",
+      "sha256": "404bda15cc4b4d8e4c2161add5c9636ff800fd7b758f1e5dca917b277047f556"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/009.wav",
+      "sha256": "70511d1fab75c668ffb35fd90c6fe8b87220d00afb4c1a428ecff36cb99346c2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/018.wav",
+      "sha256": "3a0a309ac0f028a07a8dbc2fba3b49638994d1753dd22c9260f5b9e13c560c12"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/019.wav",
+      "sha256": "0169f30feb61d110f81b4d94d7e03cad1ccc5d33f8972460a420d210b2cc33ae"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_shin/020.wav",
+      "sha256": "1f5e176e616a3d8c710177ebf47d8d326dc83a909182531a40282bba2332ee27"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/sequences/bgm/vs_mu/data.json",
+      "sha256": "5e4fa10079751dcc485c6bb2a6950c58c05b1a3d745c9d35c9d38228d8754821"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/sequences/bgm/vs_mu/sequence.s",
+      "sha256": "a3a3a43eaf84f4cad827840055e11dd0f2a237fd772577e961c68fe4f03e24f0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/banks/mus/wb_vs_mu/data.json",
+      "sha256": "a728d0743f23f7882e65938decdced9304372e4ce777110dc7001ae9ceb8ae5e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/data.json",
+      "sha256": "32d1bc3bef05530b100b116fc2e417c323820d47a488eaf550eface11e8b1549"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/017.wav",
+      "sha256": "fc2ddcfd013104c0be6e641693dac6878d9447c835802eb4c2ed582c707ae93f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/022.wav",
+      "sha256": "2d0c6acc7e8e2636e16098d6467ef146ffa0367a551e028f5f160fa7c8b85824"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/024.wav",
+      "sha256": "c9ff677c9d52e2cb8b04e9984725ac1125f2c0274025fc4b5887d93c70dd38a6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/004.wav",
+      "sha256": "74262a5a2107bcd3db50b08af6a4dead52a8235ff415a75ea889bfe82d98f5a7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/002.wav",
+      "sha256": "0a0c5cf8af2cc183c383d954845a07155d476b84fa2fa2c08de3a2f5998a2626"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/023.wav",
+      "sha256": "62b853117e1d6302966a6249d2b382b7b6be349d6b38dafeded367f288f83aed"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/021.wav",
+      "sha256": "b6566cb2ffa9fd211e98183ea56bfead4110402a0e37812afe9eb12ee0c5b711"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/000.wav",
+      "sha256": "7f6c435013328b0e0f57e0819a7919b702e117c1a90fe7ba122401f3f2aebc4c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/027.wav",
+      "sha256": "f723a60ae8cc99704fd6e8263d7d3e5cd31f4b0f32671f47917d946e735e3444"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/025.wav",
+      "sha256": "327d000ba431d03fa3e520691d1078129c0ee0a176aa262feab30d10d92a6f91"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/016.wav",
+      "sha256": "911d8ed59360c1021a31f65fb28ff9fae7c8cd540e735fd0b233159253fbc707"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/003.wav",
+      "sha256": "0939a0f59fe1bd2a91adc50e99a4d700c94d09e9495fab90ac9aa86cef954560"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/005.wav",
+      "sha256": "587e1f30cd86d2b834f00323d89d9e398633fd43d8452aa029da1a3723d2473c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/026.wav",
+      "sha256": "ab5cd19e84ad16d5532cbd8508fb36a1f10c9a5276a4aac7c8dfa5f66a129947"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/001.wav",
+      "sha256": "3394e9cfc2563827bd57c5539219a2f9cc7ead48ba3c1196db4379167da8be4a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/014.wav",
+      "sha256": "3524f69bc863ea82b958ebc8f76cc0831787a4c1b3810a2e33906e1b5e82ff75"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/011.wav",
+      "sha256": "9c62b31c99b1273e9859bf2cfca18a787c2067ca01d82362fde565114c07608b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/020.wav",
+      "sha256": "c3f9fcd0abfc7bbc7bea834c20a082d83b39c2d2bd60964e27c938e444926716"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/015.wav",
+      "sha256": "89376dca69480e03dcd8770fcc64a3503286d561ad2115db14c23e903f96297d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/006.wav",
+      "sha256": "c8036d87322fa8f14f444644779f5c8cab7114d36648be5695639380d787a662"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/007.wav",
+      "sha256": "26301f9b8e60d722810dc13f026303420200b34736c6990a1de7e1cf9af1ff37"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/010.wav",
+      "sha256": "59c2bb9843db71bf1359f5e8b03a9a71c886ece5232330e68c0e7a78134d59a6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/013.wav",
+      "sha256": "2e7134b4ff47b827adc9ecdecfbb8df8090a0ccdcb1985349b44bc892bb11f02"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/008.wav",
+      "sha256": "2d5cccdc3a285a3de73d4e61c918ab9b1cf309cf2cc0fd20ebd854001dcf8a6c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/028.wav",
+      "sha256": "404bda15cc4b4d8e4c2161add5c9636ff800fd7b758f1e5dca917b277047f556"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/009.wav",
+      "sha256": "70511d1fab75c668ffb35fd90c6fe8b87220d00afb4c1a428ecff36cb99346c2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/018.wav",
+      "sha256": "3a0a309ac0f028a07a8dbc2fba3b49638994d1753dd22c9260f5b9e13c560c12"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/019.wav",
+      "sha256": "0169f30feb61d110f81b4d94d7e03cad1ccc5d33f8972460a420d210b2cc33ae"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_mu/029.wav",
+      "sha256": "2c9725dadbcb81e933d711bfe74136dd7e63cef738c442158a75bc62a3e65405"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/sequences/bgm/vs_movepoke/data.json",
+      "sha256": "ca1b530371e8e76424b86e7a9f705c7449081c06c3d561d209d74dddce1ab6fe"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/sequences/bgm/vs_movepoke/sequence.s",
+      "sha256": "261955877566a1db6c2f4a73e14d863e3c55face481907a4ca6bfdb1620fc39f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/banks/mus/wb_vs_movepoke/data.json",
+      "sha256": "81b44797740b4719c6f2be191a38e3567337bbd1db4540105f8de2684fd9e1d6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/data.json",
+      "sha256": "e807fbf7c83ed75cc64e63ffeeca824320f8d4b5b7ca66d472c5dba68cd8fbdb"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/023.wav",
+      "sha256": "26a3bf3aaf5c2dbe0c3ffe2a267848b5e4688e0ad6adfc453329b3bbf11fac7a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/024.wav",
+      "sha256": "c97c0906e5a19de081552161eb131cb2d195801a2b9f8dbf56655e4306e94bee"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/017.wav",
+      "sha256": "fc2ddcfd013104c0be6e641693dac6878d9447c835802eb4c2ed582c707ae93f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/004.wav",
+      "sha256": "0a0c5cf8af2cc183c383d954845a07155d476b84fa2fa2c08de3a2f5998a2626"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/030.wav",
+      "sha256": "327d000ba431d03fa3e520691d1078129c0ee0a176aa262feab30d10d92a6f91"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/005.wav",
+      "sha256": "b2d891cd44dccd15e261dda7b847214081dfac408eb61dc6cb471c1cf57f72f3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/010.wav",
+      "sha256": "1256bc9a6c8003e73f8464163e1a81d6b62ed6e92f0ccf86a401fc5cd5a4a49a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/002.wav",
+      "sha256": "d398aa611b90d7c01c57704616bb2df9b083e377b6e90460014417acd06cfaec"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/001.wav",
+      "sha256": "3394e9cfc2563827bd57c5539219a2f9cc7ead48ba3c1196db4379167da8be4a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/003.wav",
+      "sha256": "65d04c58f360858acc1eb4d47133c93d2c9a699353be4d39cee4457d6cce8781"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/009.wav",
+      "sha256": "5f09609303c07f2f103b2900c3ce6554e3a358641de05d6cc198059f025e6cd4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/028.wav",
+      "sha256": "2cd25d67ce5e360b192048493700e5a0c7e428f67b3c65808f28c3684f50733c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/016.wav",
+      "sha256": "6993a178456b72ca0217126e2fe8a7a3c18cc59610333705745161d2490b6f49"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/008.wav",
+      "sha256": "587e1f30cd86d2b834f00323d89d9e398633fd43d8452aa029da1a3723d2473c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/006.wav",
+      "sha256": "0939a0f59fe1bd2a91adc50e99a4d700c94d09e9495fab90ac9aa86cef954560"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/007.wav",
+      "sha256": "74262a5a2107bcd3db50b08af6a4dead52a8235ff415a75ea889bfe82d98f5a7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/019.wav",
+      "sha256": "0169f30feb61d110f81b4d94d7e03cad1ccc5d33f8972460a420d210b2cc33ae"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/025.wav",
+      "sha256": "5884cc3e6fbfb5ad087b9e491947b8c2b8226fa18543c688c2f253b8cf82b09d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/027.wav",
+      "sha256": "b6566cb2ffa9fd211e98183ea56bfead4110402a0e37812afe9eb12ee0c5b711"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/018.wav",
+      "sha256": "3a0a309ac0f028a07a8dbc2fba3b49638994d1753dd22c9260f5b9e13c560c12"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/026.wav",
+      "sha256": "4e637789f4af3151d404971d0f419fd3f11112d9e75fb71e477467fbcbc09d6c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/020.wav",
+      "sha256": "5fbcac7fd82cd23a19c2aee8caa7bd1832911adcb7700c0cf9373637e9c1b112"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/014.wav",
+      "sha256": "efa38af5e03386f7019553e51bce9b2d7e5dbc7d0dca44a29c79d3ddf8077d42"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/011.wav",
+      "sha256": "ecf104ed73f7a1e322207077ac4b16b185af0ff78fce8eddc0704ed20967459b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/015.wav",
+      "sha256": "817100984ab0797b1a20c2d31d06ba28b122cfad2b87f610a818cc957d865cb1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/wb_vs_movepoke/013.wav",
+      "sha256": "12be6d4e51b3d60e80f44a035363a9c117422c41d776605770b08b1ab7a0defd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/sequences/bgm/vs_regi/data.json",
+      "sha256": "da924f42e4245aeee25b6fbbdd0108f9eca7e0092ef5c887e1422db26dcab284"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/sequences/bgm/vs_regi/sequence.s",
+      "sha256": "e1a086421a85d0c078c8ff809bfd8a3e432831a1d49c4f8789bfcfca0bc49829"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/banks/mus/sw_vs_regi/data.json",
+      "sha256": "df30865b13b2276b32e51392e02b1549920d1df3f9e4474f7ffd413183a58ad5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/data.json",
+      "sha256": "ed6633a87b6865155bfd127849075019ad83a19c55e58283c2696c15f6b5e8cd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/015.wav",
+      "sha256": "fe08f4c6d5fab1f14848d24d9f414144b0c5be34023c9707d35d9078479b7900"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/014.wav",
+      "sha256": "2d0c6acc7e8e2636e16098d6467ef146ffa0367a551e028f5f160fa7c8b85824"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/023.wav",
+      "sha256": "10aef38bb6c35d2edc61aa4afde95f51d34cee0f22fe4dd89112f50d2cd8cbac"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/008.wav",
+      "sha256": "12be6d4e51b3d60e80f44a035363a9c117422c41d776605770b08b1ab7a0defd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/012.wav",
+      "sha256": "2ed5cab60ffd02dd48d09d3fa23ff64281ae20ec7c5a28740d6820c3db043e0a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/018.wav",
+      "sha256": "a9697d27cd7c5ea0671b4da5b99748b5a3ea69a91c76f612409077b6c8e2d656"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/020.wav",
+      "sha256": "24ced806cc035057aaf18ba1bd77a47376eaacdae3b81dad8e5d3e116befcc6a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/000.wav",
+      "sha256": "d398aa611b90d7c01c57704616bb2df9b083e377b6e90460014417acd06cfaec"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/019.wav",
+      "sha256": "04f228369cc78a55e0f130ec79e0d5df0d2f41395fe1c35e6c8f0ed73594b973"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/001.wav",
+      "sha256": "0939a0f59fe1bd2a91adc50e99a4d700c94d09e9495fab90ac9aa86cef954560"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/022.wav",
+      "sha256": "b6982e00ed7d00de63c9a0cf5cc70d89729598cfa44bcc2038017ed2856a2630"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/013.wav",
+      "sha256": "b9f89b6f85983d9c30dedf2006cf308d923de3d57c20d834ce4dcf74b8c679ad"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/011.wav",
+      "sha256": "328c2ce5c4d5bf0d27af2a76238db2718260af60d80622439bb26ef663407f12"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/002.wav",
+      "sha256": "6b59a7999e26a0729b7088d9ef1efba057198cf06ada67fef5b944ebca4e0366"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/027.wav",
+      "sha256": "621189405b5fa27db9b07c61eecbd677ff3fccf2d55587193c6ead973e190e2d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/009.wav",
+      "sha256": "efa38af5e03386f7019553e51bce9b2d7e5dbc7d0dca44a29c79d3ddf8077d42"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/007.wav",
+      "sha256": "14bbd1603cff0f6c6b255702cfdae7f71d8e4abd66138f0c2e341ad064710f87"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/004.wav",
+      "sha256": "02b53576fb03cc85307bc50b7aebb4f7101b98dc3f894eb2f496d301d7ef53b3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/006.wav",
+      "sha256": "3312c34f00d6179ac6d1133cfdc015f3c6e6d0b966f1ea2ab6c7229c50d65d9a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/005.wav",
+      "sha256": "9c62b31c99b1273e9859bf2cfca18a787c2067ca01d82362fde565114c07608b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/017.wav",
+      "sha256": "c9ff677c9d52e2cb8b04e9984725ac1125f2c0274025fc4b5887d93c70dd38a6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_regi/016.wav",
+      "sha256": "62b853117e1d6302966a6249d2b382b7b6be349d6b38dafeded367f288f83aed"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/sequences/bgm/vs_dplegend/data.json",
+      "sha256": "2cfdbcbb3ebfb7b8d694840bd68d73a83cf44b937839421aa85861bf11013004"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/sequences/bgm/vs_dplegend/sequence.s",
+      "sha256": "c0facc221c1c67aafbcd32067cac4a1ed8042f792939a3987bb1236fc6c49b75"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/banks/mus/sw_vs_dplegend/data.json",
+      "sha256": "d415c7df0a3a06dafaf084594a5fa5838f2ae96277b045253fc92134c7600d50"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_dplegend/data.json",
+      "sha256": "f44d457d26649e2f7950c33e215f01a0196539216e61664d196f5e3e446f7774"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_dplegend/015.wav",
+      "sha256": "d495102d32a9e4389bc47bec753f134c96c75e31070bf5a86e11ae2c8a675d95"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_dplegend/018.wav",
+      "sha256": "11432a71dbf25ad2b852e47470ca17b7f09d2b4b131134ee38356a1a0a68941d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_dplegend/007.wav",
+      "sha256": "86578e20dafc3ecde51a525ee5c2738655e3c27a35966a57c58926e8e4d5c1c2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_dplegend/019.wav",
+      "sha256": "8cc740965e1f65d9be16a43539fbba427adedb876727c38b54c8d417f53049c8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_dplegend/008.wav",
+      "sha256": "510be39c9313106e5fd0765358c38c1dcc35fac6006e41634aaebb77cef972d7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_dplegend/010.wav",
+      "sha256": "eac1b8da70be1efaa091e6bb9fc33d9414439c9757420cc2144f2ac968aba431"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_dplegend/003.wav",
+      "sha256": "817100984ab0797b1a20c2d31d06ba28b122cfad2b87f610a818cc957d865cb1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_dplegend/000.wav",
+      "sha256": "c92a488141c409dc66cf7df2f04c8f372ffdb706b2ea6ca48e13cd72fb4d5e28"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_dplegend/013.wav",
+      "sha256": "597a9f0c99a58c832a075fb81dacb5d98bf78c157e857e88a901bb937dd99f0c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_dplegend/001.wav",
+      "sha256": "fbcf6c86a4c5045b9fa072dd5649ab56a608293bf769ed3715f4556a720ad423"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_dplegend/005.wav",
+      "sha256": "5d40b6bf20dad21a5575d09adf87d86ab44bdf52873fe68b0c49f6374bdb22b4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_dplegend/004.wav",
+      "sha256": "683ba2a914b6bdb86ec1fc0ac011ef692742b276187799da468b72cdeedb69a5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_dplegend/012.wav",
+      "sha256": "31689878e837da15c1c4492cd1a47693f9e4a7e30d9f03131da1e640025e6a8f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_dplegend/011.wav",
+      "sha256": "ab5cd19e84ad16d5532cbd8508fb36a1f10c9a5276a4aac7c8dfa5f66a129947"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_dplegend/002.wav",
+      "sha256": "6bd82afcf3be9d5255356ca0abf9457715b09ba314c025af3320fc1023ae9c75"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_dplegend/006.wav",
+      "sha256": "02ef1a9755cb3aa257484329a690f36ddefc256bf2f7c47a75a7260718b86016"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/sequences/bgm/vs_uma/data.json",
+      "sha256": "d6a97958a4b4d6ac3e9b693be8fe6339d25710ff14d9a9d0be6835f288d6a50a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/sequences/bgm/vs_uma/sequence.s",
+      "sha256": "b3b46b82c3dc4f3df3a1546ac0aa583f7748ab8a00457ce67c8a33e54100bc0f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/banks/mus/sw_vs_uma/data.json",
+      "sha256": "b411017891909285e4b997f0f5232841c99a919a2ce987ea91ea037515bdd249"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/data.json",
+      "sha256": "844b88c530f5cfa6c5a205066001fce0e70b2cff323abf4d10df008d16713788"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/015.wav",
+      "sha256": "3411465b4064e9dd32c1fdddf7e91c6aa31031dc7b72400c05b5900aced8a391"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/003.wav",
+      "sha256": "590e203b2768d5b3483516d7b6454d19041d89bc626e4f59d0490b26ca95e87a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/025.wav",
+      "sha256": "fd02b73869d4177a16cbdbd2b61777906689febc97a9f6e4ac36dbc42aadca80"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/042.wav",
+      "sha256": "7c2f3e6b51db7078323a11ad211e396e9b076782e5d119524b78c88107372757"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/004.wav",
+      "sha256": "b5165829452dc8713d6455a6b9494268eccb9b645af82d2e878020b32a7dfded"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/012.wav",
+      "sha256": "683ba2a914b6bdb86ec1fc0ac011ef692742b276187799da468b72cdeedb69a5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/007.wav",
+      "sha256": "f55d5f028d76da76f1c908f8219540ac563408714d1af05786b79eb4707386d1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/024.wav",
+      "sha256": "c1c7155f920caab7ddef2a2e4b9cd8313db26e2464b83a66f891dc64f9edc38e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/058.wav",
+      "sha256": "bc71c90df432c06884e23d7516252c5b6dd94c40d7721f614f2537f3b5052a4e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/059.wav",
+      "sha256": "7a934e85732bbbbd6d5d2cbaeeef3b14d5dbc47d42fabe9860d1d44349e7fd13"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/005.wav",
+      "sha256": "57c251c85ccad46c9bd797560cd2ecdc85edfc145273939df349d9a05a694875"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/023.wav",
+      "sha256": "fc3015ddb21b96df5cf9e1fc9fd9f5b8fb4b89a40128c572ed6898ac46b4d4b8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/010.wav",
+      "sha256": "0ca0287d5241f9a8c0326fe7a51cba01f96dcca8cabf1eabac2f6b51c757e9c5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/030.wav",
+      "sha256": "595b66a85bc2bf2a180d36cd006e7f5545bcfaba828536d7d2850e120dfdf5a5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/029.wav",
+      "sha256": "510be39c9313106e5fd0765358c38c1dcc35fac6006e41634aaebb77cef972d7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/013.wav",
+      "sha256": "65bab9e6b1ff3a66f383818b4979a553e17521146f1d503f5dbdaea59c61b955"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/041.wav",
+      "sha256": "d64aa638c19545aa8dc95e72f1feef4fa8ba9c4b6747db89854343229b8bede7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/053.wav",
+      "sha256": "6bcde43b6d9d3f5faaf992f17d7ab91680473462e5b8d8afb7fb964db2776f21"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/052.wav",
+      "sha256": "fa13726975ee8b4fd85c3c86168168cfaa743e974efd874e18edbea2e22a20c5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/028.wav",
+      "sha256": "86578e20dafc3ecde51a525ee5c2738655e3c27a35966a57c58926e8e4d5c1c2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/043.wav",
+      "sha256": "e25fe15387279566b548605f4f91b7d07526fefb39271e299a70ea891f0a6914"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/014.wav",
+      "sha256": "67c75bfea5f768c81a38badf4fed1b3cd3814814b6c98ab3a2218ca9886e749d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/045.wav",
+      "sha256": "31689878e837da15c1c4492cd1a47693f9e4a7e30d9f03131da1e640025e6a8f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/048.wav",
+      "sha256": "7f49bd4a37f119dcb703066544ad3237906391814fb2a3bed843526cda95d34a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/022.wav",
+      "sha256": "818c88dca99ea6cce4957152bca65ed828c6471163b1220fc6ba0548d39eddf7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/017.wav",
+      "sha256": "3dbf0de3046479534a4588740ca8d2050f42edbe3856fa261dec6a96054a14ef"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/sound/wave_archives/mus/sw_vs_uma/021.wav",
+      "sha256": "1f98b46b3b64e4658a69f4e1250372abb28c57aaabb99fc261309e7a5a28f0b2"
     }
   ]
 }
