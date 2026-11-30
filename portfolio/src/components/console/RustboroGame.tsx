@@ -6,6 +6,8 @@ import { cry, se } from "./gen3-audio";
 import { play as playMusic, songFor, stop as stopMusic } from "./music";
 import gen3 from "@/data/gen3-ui.json";
 import dexCard from "@/data/dex-card.json";
+import extras from "@/data/extras.json";
+import { drawTitle, TITLE_READY } from "./title";
 import { art, drawDialog, drawPopup, drawMenu, drawText, drawWindow, INK, ITEM_INDEX, measure, pages, wrap } from "./gen3-text";
 import { BADGES, FOLK_SPECIAL, FOLLOWER_LINES, folkLine, HOST_LINES, PARTY, POCKETS, signLine, stats } from "./rustboro-content";
 
@@ -46,7 +48,8 @@ type Ui =
   | { kind: "summary"; mon: number; page: number; ribbon: number }
   | { kind: "bag"; pocket: number; cursor: number; scroll: number; action: number | null }
   | { kind: "card"; badge: number | null }
-  | { kind: "dex"; cursor: number; entry: boolean; era: number };
+  | { kind: "dex"; cursor: number; entry: boolean; era: number }
+  | { kind: "title"; t: number };
 
 const ROOMS: Record<string, Room> = { town: town as unknown as Room, ...(town.interiors as unknown as Record<string, Room>) };
 const T = town.tile, VIEW_W = 240, VIEW_H = 160, FRAME = town.rosa.frame;
@@ -73,6 +76,17 @@ const CARD = dexCard.card as unknown as { bg: string; portrait: string; badges: 
   layout: { name: { pos: number[] }; id: { y: number; center: number[] }; money: { pos: number[]; right: number; y: number };
     pokedex: { pos: number[]; right: number; y: number }; time: { pos: number[]; y: number; hours: number; colon: number; minutes: number };
     portrait: { pos: number[] }; badges: number[][]; stars: { pos: number[]; step: number } } };
+const DEX_TEXT = extras.dexText as Record<string, string>;
+const NAME_WORDS = new Set(Object.keys((town as unknown as { mons: Record<string, unknown> }).mons).filter(k => !k.includes("_")));
+const dexCache = new Map<string, string[]>();
+function dexLines(species: string) {
+  let lines = dexCache.get(species);
+  if (!lines) {
+    lines = (DEX_TEXT[species] ?? "").split("\n").map(l => l.replace(/[A-Za-zéÉ]+/g, w => NAME_WORDS.has(w.toLowerCase()) ? w.toUpperCase() : w));
+    dexCache.set(species, lines);
+  }
+  return lines;
+}
 /** The sprite a Pokédex entry shows for one of the eras it was seen in. */
 const dexSprite = (species: string, era: string): string | undefined => {
   if (era === "gen3") return `${DEX.sprites.gen3}${species}.png`;
@@ -87,6 +101,14 @@ const LEGEND_ROOMS = Object.keys(ROOMS).filter(k => k.startsWith("legend-"));
  *  likely. */
 const ROOMS_BY_LEGEND = LEGEND_ROOMS.reduce<Record<string, string[]>>((acc, k) => { (acc[ROOMS[k].legend!] ??= []).push(k); return acc; }, {});
 const PORTALS_MIN = 2, PORTALS_MAX = 3;
+/** Door animations (field_door.c): per Rustboro door, its strip of 16x32 frames and the open/close sequences
+ *  ([frame, game frames]; frame -1 is the map's own closed door). Doors are always on a building's south face. */
+type DoorAnim = { x: number; y: number; src: string; open: number[][]; close: number[][]; sound: string };
+const DOOR_ANIMS = new Map((extras.doors as DoorAnim[]).map(d => [`${d.x},${d.y}`, d]));
+const seqLength = (seq: number[][]) => seq.reduce((a, [, d]) => a + d, 0);
+const seqFrame = (seq: number[][], t: number) => { let acc = 0; for (const [f, d] of seq) { if (t < acc + d) return f; acc += d; } return seq[seq.length - 1][0]; };
+/** Sapphire's title screen shows once per visit to the page; reopening the 3DS goes straight back to the game. */
+let titleShown = false;
 /** Hopping a ledge (event_object_movement.c): JUMP_DISTANCE_FAR over 32 frames, height sJumpY_High[timer >> 1]. */
 const JUMP_Y = [-4, -6, -8, -10, -11, -12, -12, -12, -11, -10, -9, -8, -6, -4, 0, 0];
 const HOP: Record<Dir, string> = { up: "n", down: "s", left: "w", right: "e" };
@@ -173,7 +195,7 @@ function fresh() {
     playFrames: 0,
     pet: { x: town.start[0], y: town.start[1], dir: "down", moving: null, t: 0, shown: false } as Pet,
     portals: [] as Portal[], back: null as { x: number; y: number; dir: Dir } | null,
-    bumped: -99, jumpSteps: 0, surfing: false, landing: false, climbing: false, popup: null as { name: string; theme: string; t: number } | null, ripples: [] as { x: number; y: number; t: number }[],
+    bumped: -99, jumpSteps: 0, door: null as { anim: DoorAnim; t: number; mode: "open" | "in" | "opened" | "close"; then?: () => void } | null, surfing: false, landing: false, climbing: false, popup: null as { name: string; theme: string; t: number } | null, ripples: [] as { x: number; y: number; t: number }[],
     grassFx: [] as { x: number; y: number; kind: string; t: number }[],
   };
 }
@@ -263,6 +285,7 @@ const dirTo = (dx: number, dy: number): Dir => (dx > 0 ? "right" : dx < 0 ? "lef
 const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => void; onLink: (href: string) => void }>(function RustboroGame({ onSection, onLink }, ref) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const s = useRef(load()).current;
+  if (!titleShown) { titleShown = true; s.ui = { kind: "title", t: 0 }; }
   const team = () => s.order.map(i => PARTY[i]);
   /** The Pokédex list: every species seen, in National Dex order. */
   const dexList = () => Object.keys(s.seen).filter(k => DEX.species[k]).sort((a, b) => DEX.species[a].num - DEX.species[b].num);
@@ -278,15 +301,17 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
 
   const enter = (door: (typeof town.doors)[number]) => {
     if (!door.section || !ROOMS[door.section]) { se("select"); say("It's locked. Nobody seems to be home…"); return; }
-    se("door");  // field_door.c
-    const section = door.section;
-    fadeTo(() => {
+    const section = door.section, anim = DOOR_ANIMS.get(`${door.x},${door.y}`);
+    se(anim?.sound === "sliding_door" ? "sliding_door" : "door");  // field_door.c: GetDoorSoundEffect
+    const warp = () => fadeTo(() => {
       const r = ROOMS[section], mat = r.exits![door.to] ?? r.exits![0];
       Object.assign(s, { map: section, x: mat.x, y: mat.y, dir: "up", moving: null, folk: spawnFolk(r) });
       s.pet = { x: mat.x, y: mat.y, dir: "up", moving: null, t: 0, shown: false }; s.surfing = s.climbing = s.landing = false; save(s);
       s.queue = ["up"];
       if (s.goal === section) s.queue.push(...toHost());
     });
+    // The door opens, Seofon walks into the doorway, then the warp (Task_DoDoorWarp).
+    if (anim) { s.queue = []; s.held = null; s.door = { anim, t: 0, mode: "open", then: warp }; } else warp();
   };
   const leave = (mat: { to: number }) => {
     se("exit");  // field_screen_effect.c DoWarp
@@ -294,6 +319,8 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       const door = town.doors[mat.to];
       Object.assign(s, { map: "town", x: door.x, y: door.y, dir: "down", moving: null, folk: spawnFolk(town as Room) });
       s.pet = { x: door.x, y: door.y, dir: "down", moving: null, t: 0, shown: false }; s.surfing = s.climbing = s.landing = false; save(s);
+      const anim = DOOR_ANIMS.get(`${door.x},${door.y}`);
+      if (anim) s.door = { anim, t: seqLength(anim.open), mode: "opened" };
       s.queue = ["down"];
       const next = s.goal && town.doors.find(d => d.section === s.goal);
       if (next) s.queue.push(...path(town as Room, [door.x, door.y + 1], (x, y) => x === next.x && y === next.y, (x, y) => x === next.x && y === next.y));
@@ -317,7 +344,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     s.dir = dir;
     const r = room(), nx = s.x + DELTA[dir][0], ny = s.y + DELTA[dir][1];
     if (s.map !== "town" && dir === "down" && exitAt(r, s.x, s.y)) { leave(exitAt(r, s.x, s.y)!); return; }
-    if (s.map === "town") { const door = town.doors.find(d => d.x === nx && d.y === ny); if (door) { enter(door); return; } }
+    if (s.map === "town" && !s.door) { const door = town.doors.find(d => d.x === nx && d.y === ny); if (door) { enter(door); return; } }
     if (closedAt(r, nx, ny)) { say("The upper floors are closed to visitors today."); return; }
     if (portalAt(nx, ny)) { s.queue = []; return; }
     // A ledge you face the way it drops: hop over it to the tile beyond (PlayerJumpLedge), with SE_LEDGE.
@@ -484,6 +511,11 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
   const press = (key: Button) => {
     const ui = s.ui;
     if (s.fade) return;
+    if (ui.kind === "title") {  // A / START skips the intro, then starts the game
+      if (key !== "a" && key !== "start") return;
+      if (ui.t < TITLE_READY) { ui.t = TITLE_READY; return; }
+      se("select"); fadeTo(() => { s.ui = { kind: "none" }; }); return;
+    }
     if (ui.kind === "none") {
       if (key === "a" && !s.moving) interact();
       if (key === "start") { s.queue = []; s.held = null; s.goal = null; s.ui = { kind: "start", cursor: 0 }; se("win_open"); }
@@ -613,6 +645,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       if (px >= 168 && py >= 8 && py < 8 + START_ITEMS.length * 16) { ui.cursor = row(8); press("a"); } else press("b");
       return;
     }
+    if (ui.kind === "title") { press("a"); return; }
     if (ui.kind === "card") {
       const hit = CARD.layout.badges.findIndex(([bx, by]) => px >= bx - 2 && px < bx + 18 && py >= by - 2 && py < by + 18);
       if (hit >= 0) { ui.badge = hit; se("select"); } else press("b");
@@ -727,6 +760,15 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
           for (const [f, d] of seq) { if (rp.t < acc + d) { fr = f; break; } acc += d; }
           const sx = vertical ? 0 : fr * 16, sy = vertical ? fr * 16 : 0;
           ctx.drawImage(ripple, sx, sy, 16, 16, rp.x * T - cam.x, rp.y * T - cam.y + 2, 16, 16);
+        }
+      }
+      // An opening or closing door, drawn over the map before anyone walks through it.
+      let doorRect: number[] | null = null;
+      if (s.door && s.map === "town") {
+        const { anim, t, mode } = s.door, frame = seqFrame(mode === "close" ? anim.close : anim.open, t), sheet = img(anim.src);
+        if (frame >= 0 && ready(sheet)) {
+          doorRect = [anim.x * T - cam.x, (anim.y - 1) * T - cam.y];
+          ctx.drawImage(sheet, frame * 16, 0, 16, 32, doorRect[0], doorRect[1], 16, 32);
         }
       }
       // Sprites, back to front by their feet.
@@ -848,8 +890,13 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         if (!had?.includes(era)) { s.seen[f.id] = [...(had ?? []), era]; save(s); }
       }
       sprites.sort((a, b) => a.y - b.y).forEach(sp => sp.draw());
-      // pokeemerald's BG1: the top half of NORMAL and SPLIT metatiles, over every sprite (field_camera.c).
-      if (ready(above)) ctx.drawImage(above, -cam.x, -cam.y);
+      // pokeemerald's BG1: the top half of NORMAL and SPLIT metatiles, over every sprite (field_camera.c). While a
+      // door is animating its frame replaces both layers of its two cells, so the above layer skips them.
+      if (ready(above)) {
+        if (doorRect) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VIEW_W, VIEW_H); ctx.rect(doorRect[0], doorRect[1], 16, 32); ctx.clip("evenodd"); }
+        ctx.drawImage(above, -cam.x, -cam.y);
+        if (doorRect) ctx.restore();
+      }
     };
 
     const drawParty = (ui: Extract<Ui, { kind: "party" }>) => {
@@ -1017,8 +1064,10 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       drawText(ctx, `${info.category} POKéMON`, LI.category[0], LI.category[1], D, DS);
       drawText(ctx, "HT", LI.heightLabel[0], LI.heightLabel[1], D, DS); drawText(ctx, info.height, LI.height[0], LI.height[1], D, DS);
       drawText(ctx, "WT", LI.weightLabel[0], LI.weightLabel[1], D, DS); drawText(ctx, info.weight, LI.weight[0], LI.weight[1], D, DS);
-      const lines = [`Seen in: ${eras.map(e => ERA_NAMES[e]).join(", ")}`, eras.length > 1 ? `← → ${ERA_NAMES[era]} sprite` : "Meet it in other games for more sprites."];
-      lines.forEach((l, i) => { const w = wrap(l, 224)[0]; drawText(ctx, w, Math.floor((240 - measure(w)) / 2), LI.description.y + i * 16, D, DS); });
+      // The Pokédex's own entry text (Emerald's for No.1-386, the expansion's after), centred four lines; the game
+      // prints Pokémon names in capitals, so later entries' names are capitalised to match.
+      dexLines(species).forEach((l, i) => drawText(ctx, l, Math.floor((240 - measure(l)) / 2), LI.description.y + i * 16, D, DS));
+      if (eras.length > 1) { const tag = `← ${ERA_NAMES[era]} →`; drawText(ctx, tag, Math.max(2, 48 - Math.floor(measure(tag, "small") / 2)), 78, D, DS, "small"); }
     };
 
     const drawBag = (ui: Extract<Ui, { kind: "bag" }>) => {
@@ -1044,7 +1093,8 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
 
     const loop = (now: number) => {
       const dt = Math.min(3, (now - last) / (1000 / 60)); last = now;
-      if (area !== s.map) { area = s.map; playMusic(songFor(s.map)); }  // each area's own song
+      const want = s.ui.kind === "title" ? "title" : s.map;  // the title song, then each area's own song
+      if (area !== want) { area = want; playMusic(want === "title" ? "title" : songFor(s.map)); }
       s.tick += dt; s.playFrames += dt;
       const ui = s.ui;
       if (s.fade) {
@@ -1062,6 +1112,8 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
             s.x += DELTA[s.moving][0]; s.y += DELTA[s.moving][1]; s.moving = null; s.t = 0; s.walked++;
             if (s.landing) { s.surfing = false; s.landing = false; Object.assign(s.pet, { x: s.x, y: s.y, shown: false, moving: null }); save(s); }
             if (s.climbing && waterAt(s.x, s.y) !== "f" && !s.queue.length) s.climbing = false;
+            if (s.door?.mode === "in") { const then = s.door.then; s.door = null; then?.(); }
+            else if (s.door?.mode === "opened") { s.door.mode = "close"; s.door.t = 0; }
             if (s.jumpSteps > 1) { s.jumpSteps--; s.moving = s.dir; s.t = carry; carry = 0; }
             else if (s.jumpSteps === 1) { s.jumpSteps = 0; Object.assign(s.pet, { x: s.x, y: s.y, shown: false, moving: null }); rustle(s.x, s.y); }
           }
@@ -1074,7 +1126,13 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
           if (pet.t >= speed) { petCarry = pet.t - speed; pet.x += DELTA[pet.moving][0]; pet.y += DELTA[pet.moving][1]; pet.moving = null; pet.t = 0; }
         }
         if (s.pause > 0) s.pause -= dt;
-        if (!s.moving && !s.fade && ui.kind === "none" && s.pause <= 0) {
+        const d = s.door;
+        if (d) {
+          d.t += dt;
+          if (d.mode === "open" && d.t >= seqLength(d.anim.open)) { d.mode = "in"; s.moving = "up"; s.dir = "up"; s.t = 0; }
+          if (d.mode === "close" && d.t >= seqLength(d.anim.close)) s.door = null;
+        }
+        if (!s.moving && !s.fade && ui.kind === "none" && s.pause <= 0 && !(s.door && s.door.mode !== "opened")) {
           const queued = !s.held && s.queue.length > 0;
           const next = s.held ?? s.queue.shift();
           if (next) step(next, queued);
@@ -1085,7 +1143,8 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         }
         updateFolk(dt);
       }
-      if (ui.kind === "party") drawParty(ui);
+      if (ui.kind === "title") { drawTitle(ctx, ui.t, img, ready); ui.t += dt; }
+      else if (ui.kind === "party") drawParty(ui);
       else if (ui.kind === "summary") drawSummary(ui);
       else if (ui.kind === "card") drawCard(ui);
       else if (ui.kind === "dex") drawDex(ui);
