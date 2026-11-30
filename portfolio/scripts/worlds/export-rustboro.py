@@ -76,8 +76,10 @@ FRLG = {
     'fr-power-plant': ('PowerPlant', 'zapdos', 'POWER PLANT'),
     'fr-cerulean-cave': ('CeruleanCave_B1F', 'mewtwo', 'CERULEAN CAVE'),
 }
-# Legendaries from the DS era and later meet you in a fitting Gen 3 map instead: BW2's own field sprites where the
-# BW2 decomp has them, otherwise the expansion's Gen 3-style follower sprites. key: (Emerald map, species, sprite, place)
+# Diamond/Pearl and Black 2/White 2 legendaries meet you in their own games' maps, rendered top-down from the DS
+# models (scripts/worlds/export-ds-maps.py -> src/data/ds-maps.json), with their own field sprites. Later legendaries
+# (no pixel overworld art of their own) wait in a fitting Gen 3 map with the expansion's sprites.
+# key: (Emerald map, species, sprite, place)
 MODERN = {
     'xerneas': ('PetalburgWoods', 'xerneas', 'mon', 'PETALBURG WOODS'),
     'yveltal': ('MtPyre_Summit', 'yveltal', 'mon', 'MT. PYRE'),
@@ -85,21 +87,6 @@ MODERN = {
     'eternatus': ('SeafloorCavern_Room9', 'eternatus', 'mon', 'SEAFLOOR CAVERN'),
     'miraidon': ('NewMauville_Inside', 'miraidon', 'mon', 'NEW MAUVILLE'),
     'lunala': ('MeteorFalls_StevensCave', 'lunala', 'mon', 'METEOR FALLS'),
-    'regigigas': ('SealedChamber_InnerRoom', 'regigigas', 'bw2', 'SEALED CHAMBER'),
-    'heatran': ('FieryPath', 'heatran', 'bw2', 'FIERY PATH'),
-    'cresselia': ('SouthernIsland_Exterior', 'cresselia', 'bw2', 'SOUTHERN ISLAND'),
-    'volcarona': ('MagmaHideout_4F', 'volcarona', 'bw2', 'MAGMA HIDEOUT'),
-    'cobalion': ('Route119', 'cobalion', 'bw2', 'ROUTE 119'),
-    # Diamond/Pearl's own field sprites (scripts/worlds/export-dp-legends.py -> src/data/dp-legends.json)
-    'dialga': ('SkyPillar_Outside', 'dialga', 'dp', 'SKY PILLAR'),
-    'palkia': ('SeafloorCavern_Entrance', 'palkia', 'dp', 'SEAFLOOR CAVERN'),
-    'giratina': ('MtPyre_6F', 'giratina', 'dp', 'MT. PYRE'),
-    'arceus': ('SkyPillar_5F', 'arceus', 'dp', 'SKY PILLAR'),
-    'darkrai': ('MirageTower_4F', 'darkrai', 'dp', 'MIRAGE TOWER'),
-    'uxie': ('ShoalCave_LowTideEntranceRoom', 'uxie', 'dp', 'SHOAL CAVE'),
-    'mesprit': ('VictoryRoad_1F', 'mesprit', 'dp', 'VICTORY ROAD'),
-    'azelf': ('GraniteCave_1F', 'azelf', 'dp', 'GRANITE CAVE'),
-    'shaymin': ('AlteringCave', 'shaymin', 'dp', 'ALTERING CAVE'),
 }
 EXPANSION = 'https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/'
 EXPANSION_TREE = 'https://api.github.com/repos/rh-hideout/pokeemerald-expansion/git/trees/f878591dfb6ae73b1da1eee27115a0461a5c8ffa?recursive=1'
@@ -721,6 +708,25 @@ def main():
         else:
             folk = dict(id=species, x=x, y=y, src=f'/rustboro/mons/{species}.png', h=32, facing='down', moves=False, looks=False, mon=True)
         room.update(name=place, exits=[], closed=[], ring=ring, arrive=arrive, legend=species, folk=[folk])
+        legends[f'legend-{key}'] = room
+    ds = json.loads((PORTFOLIO / 'src/data/ds-maps.json').read_text())
+    dp_sprites = json.loads((PORTFOLIO / 'src/data/dp-legends.json').read_text())
+    bw2_actors = {'volcarona', 'cobalion', 'terrakion', 'virizion', 'heatran', 'regigigas', 'cresselia'}
+    for key, m in ds.items():
+        if key == 'sources': continue
+        room = dict(width=m['width'], height=m['height'], ground=m['ground'], above=m['above'], blocked=m['blocked'])
+        if m.get('water'): room['water'] = m['water']
+        ring, arrive = ring_and_arrival(room, [tuple(m['arrive'])])
+        species, (x, y) = m['legend'], m['spot']
+        if m['game'] == 'dp' and species in dp_sprites:
+            d = dp_sprites[species]
+            folk = dict(id=species, x=x, y=y, src=d['src'], h=d['frame'][1], fw=d['frame'][0], frames=d['frames'], facing='down', moves=False, looks=False, dp=True)
+        elif m['game'] == 'bw2' and species in bw2_actors:
+            bw2(get(BW2, f'res/field/actors/{species}/sprite.png')).save(OUT / 'bw2' / f'{species}.png', optimize=True)
+            folk = dict(id=species, x=x, y=y, src=f'/rustboro/bw2/{species}.png', h=32, facing='down', moves=False, looks=False, bw2=True)
+        else:
+            folk = dict(id=species, x=x, y=y, src=f'/rustboro/mons/{species}.png', h=32, facing='down', moves=False, looks=False, mon=True)
+        room.update(name=m['name'], exits=[], closed=[], ring=ring, arrive=arrive, legend=species, era=m['game'], folk=[folk])
         legends[f'legend-{key}'] = room
     for key, room in legends.items(): perch_reachably(room)
     signs = [dict(x=s['x'], y=s['y'] + oy, script=s['script']) for s in events.get('bg_events', []) if s.get('type', 'sign') == 'sign']
