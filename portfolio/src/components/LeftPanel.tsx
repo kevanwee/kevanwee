@@ -8,6 +8,10 @@ import ResumeModal from "@/components/ResumeModal";
 import SshLauncher from "@/components/SshLauncher";
 import { ENTERED_EVENT, OPEN_RECORD_EVENT } from "@/components/AdventureRecord";
 import PokeballRow from "@/components/PokeballRow";
+import dynamic from "next/dynamic";
+
+/** The 3DS pop-up loads only when its button is pressed. */
+const Console3DS = dynamic(() => import("@/components/console/Console3DS"), { ssr: false });
 
 // The question both assistants open with, built from the same data as the page
 const ASK = `Tell me about ${personal.fullName}: ${personal.title} at ${personal.institution} (${personal.tagline}). Read https://kevanwee.vercel.app and summarise the experience, projects and media appearances there.`;
@@ -25,6 +29,7 @@ interface LeftPanelProps {
 
 export default function LeftPanel({ activeSection, onNavClick }: LeftPanelProps) {
   const [showResume, setShowResume] = useState(false);
+  const [showConsole, setShowConsole] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   // The entrance plays as the Adventure Record lifts off the page (or at once when it is skipped),
@@ -145,6 +150,11 @@ export default function LeftPanel({ activeSection, onNavClick }: LeftPanelProps)
               Resume / CV
             </button>
             <SshLauncher className="ssh-launcher inline-flex items-center gap-1.5 rounded-full border border-cream-200 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-warm-400 transition-all duration-200 hover:border-sage-300 hover:text-sage-600" />
+            {/* The owner's own red X/Y 3DS XL (pixel art traced from their photo): opens the game pop-up. */}
+            <button type="button" className="ds-launcher" onClick={() => setShowConsole(true)} aria-label="Play on Kevan's 3DS" title="Play">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/ds/cover-icon.png" alt="" width={72} height={42} />
+            </button>
           </div>
 
           {/* Opens either assistant with a question about this portfolio already typed in */}
@@ -247,6 +257,7 @@ export default function LeftPanel({ activeSection, onNavClick }: LeftPanelProps)
       </div>
 
       {showResume && <ResumeModal onClose={() => setShowResume(false)} />}
+      {showConsole && <Console3DS onClose={() => setShowConsole(false)} />}
     </>
   );
 }
