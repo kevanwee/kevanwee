@@ -111,7 +111,14 @@ const GRASS_FX: Record<string, { src: string; seq: [number, number][] }> = {
 };
 /** Which game's Pokédex sprite a sighting earns: the room's era (Red/Blue, FireRed, DP, BW2) or Gen 3. */
 const eraOf = (r: Room) => (r as Room & { era?: string }).era ?? "gen3";
-const monName = (species: string) => species.replace(/_/g, " ").toUpperCase();
+/** Species names as the games print them (folder names lose their hyphens, dots and symbols). */
+const NAMES: Record<string, string> = {
+  ho_oh: "HO-OH", porygon_z: "PORYGON-Z", jangmo_o: "JANGMO-O", hakamo_o: "HAKAMO-O", kommo_o: "KOMMO-O",
+  chi_yu: "CHI-YU", chien_pao: "CHIEN-PAO", ting_lu: "TING-LU", wo_chien: "WO-CHIEN", mr_mime: "MR. MIME", mr_rime: "MR. RIME",
+  mime_jr: "MIME JR.", type_null: "TYPE: NULL", farfetchd: "FARFETCH’D", sirfetchd: "SIRFETCH’D", flabebe: "FLABéBé",
+  nidoran_f: "NIDORAN♀", nidoran_m: "NIDORAN♂",
+};
+const monName = (species: string) => NAMES[species] ?? species.replace(/_/g, " ").toUpperCase();
 /** Wild POKéMON roaming town and the routes: up to WILD_MAX around Seofon, turning up between WILD_MIN and
  *  WILD_NEAR tiles away and wandering off home once WILD_FAR behind. */
 const WILD_MAX = 5, WILD_MIN = 6, WILD_NEAR = 14, WILD_FAR = 20, WILD_RATE = 0.03;
@@ -933,12 +940,15 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       if (!ui.entry) {
         const bg = img(DEX.list), digits = img(DEX.digits), LL = DEX.layout.list;
         if (ready(bg)) ctx.drawImage(bg, 0, 0);
+        // Rows scroll inside the yellow panel only (its inside: x 134-235, y 14-145), as the game's window clips them.
+        ctx.save(); ctx.beginPath(); ctx.rect(134, 14, 102, 132); ctx.clip();
         LL.rows.forEach((y, r) => {
           const i = ui.cursor + r - LL.selectedRow, k = list[i];
           if (i < 0 || i >= list.length || !k) return;
           drawText(ctx, `No${String(DEX.species[k].num).padStart(3, "0")}`, LL.number, y, D, DS, "narrow");
           drawText(ctx, monName(k), LL.name, y, D, DS, "narrow");
         });
+        ctx.restore();
         const path = species ? dexSprite(species, "gen3") : undefined, sprite = path ? img(path) : null;
         if (sprite && ready(sprite)) ctx.drawImage(sprite, 64, 48, 64, 64);
         const counts: [number[][], number][] = [[LL.seen.digits, list.length], [LL.own.digits, PARTY.length]];
