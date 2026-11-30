@@ -63,3 +63,32 @@
 .ds-hot { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 3px; }
 .ds-hot:hover { background: #ffffff1f; }
 .ds-hot:active { background: #ffffff38; }
+
+/* Rustboro (RustboroGame.tsx): the 240x160 canvas fills the top screen at whole-pixel scale. */
+.rb-game { position: absolute; inset: 0; }
+.rb-canvas { width: 100%; height: 100%; image-rendering: pixelated; cursor: pointer; touch-action: none; }
+/* A Gen 3-style text box along the bottom of the screen: white, with a blue double border. */
+.rb-talk {
+  position: absolute; left: calc(3 * var(--ds)); right: calc(3 * var(--ds)); bottom: calc(3 * var(--ds));
+  padding: calc(4 * var(--ds)) calc(6 * var(--ds)); background: #f8f8f8; color: #303030;
+  border: calc(1 * var(--ds)) solid #4878c8; box-shadow: 0 0 0 calc(1 * var(--ds)) #f8f8f8, 0 0 0 calc(2 * var(--ds)) #283860;
+  border-radius: calc(2 * var(--ds)); font: calc(5.5 * var(--ds))/1.45 "Pixelify Sans", monospace; text-shadow: none;
+}
+.rb-talk p { margin: 0; }
+.rb-talk b { color: #2860a8; }
+.rb-talk ul { list-style: none; margin: calc(2 * var(--ds)) 0 0; padding: 0; display: flex; gap: calc(8 * var(--ds)); }
+.rb-talk button { position: relative; padding: 0 0 0 calc(5 * var(--ds)); border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.rb-talk button[data-active]::before {
+  content: ""; position: absolute; left: 0; top: 50%; translate: 0 -50%;
+  border: calc(2 * var(--ds)) solid transparent; border-left: calc(3 * var(--ds)) solid #303030; border-right: 0;
+}
+/* The touch screen while playing: the buildings, tap one to walk there. */
+.rb-map { position: absolute; inset: 0; padding: calc(3 * var(--ds)) calc(4 * var(--ds)); font: calc(4.5 * var(--ds))/1.3 "Pixelify Sans", monospace; }
+.rb-map p { margin: 0 0 calc(2 * var(--ds)); color: #f8e058; font-size: calc(5.5 * var(--ds)); }
+.rb-map ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: calc(1.5 * var(--ds)); }
+.rb-map button {
+  width: 100%; display: grid; padding: calc(1.5 * var(--ds)) calc(2 * var(--ds)); text-align: left; cursor: pointer;
+  border: 1px solid #34477c; border-radius: calc(1.5 * var(--ds)); background: #060b1d; color: #f8f8f8; font: inherit;
+}
+.rb-map button span { color: #8f9ac2; font-size: calc(3.5 * var(--ds)); text-transform: capitalize; }
+.rb-map button:hover { border-color: #a9bce4; }

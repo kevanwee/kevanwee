@@ -39,3 +39,4 @@ __pycache__/
 
 # Third-party source cache for the export scripts (outputs are committed; sources are re-fetchable).
 scripts/.cache/
+scripts/worlds/.cache/
