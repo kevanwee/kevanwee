@@ -24,6 +24,8 @@ type Room = { width: number; height: number; ground: string; above: string; bloc
   anim?: { src: string; frames: number; ticks: number; cells: number[][] } | null;
   /** Water: "w" where you'd SURF, "f" up a waterfall, "." elsewhere (water is blocked to walkers). */
   water?: string[];
+  /** Grass that rustles underfoot: "t" tall grass, "l" long grass, "." elsewhere. */
+  grass?: string[];
   /** Map name pop-up theme shown on arrival (town and the legendary rooms; buildings show none, as in the game). */
   popup?: string };
 type Folk = { id: string; src: string; h: number; x: number; y: number; dir: Dir; moving: Dir | null; t: number; step: number;
@@ -78,6 +80,12 @@ const MONS = (town as unknown as { mons: Record<string, [number, boolean]> }).mo
 /** Species that wait behind a Hoopa ring never roam the overworld, so meeting them stays a surprise. */
 const LEGENDARY = new Set(Object.values(ROOMS).map(r => r.legend).filter(Boolean) as string[]);
 const SPECIES = Object.keys(MONS).filter(m => !LEGENDARY.has(m));
+/** Grass field effects (field_effect_objects.h): tall grass plays frames 1,2,3,4,0 for 10 frames each, long grass
+ *  1,2,0,3,0,3,0; afterwards frame 0 stays in front of whoever stands in it. */
+const GRASS_FX: Record<string, { src: string; seq: [number, number][] }> = {
+  t: { src: "/rustboro/tall-grass.png", seq: [[1, 10], [2, 10], [3, 10], [4, 10], [0, 10]] },
+  l: { src: "/rustboro/long-grass.png", seq: [[1, 3], [2, 3], [0, 4], [3, 4], [0, 4], [3, 4], [0, 4]] },
+};
 /** Which game's Pokédex sprite a sighting earns: the room's era (Red/Blue, FireRed, DP, BW2) or Gen 3. */
 const eraOf = (r: Room) => (r as Room & { era?: string }).era ?? "gen3";
 const monName = (species: string) => species.replace(/_/g, " ").toUpperCase();
@@ -122,6 +130,7 @@ function fresh() {
     pet: { x: town.start[0], y: town.start[1], dir: "down", moving: null, t: 0, shown: false } as Pet,
     portals: [] as Portal[], back: null as { x: number; y: number; dir: Dir } | null,
     surfing: false, landing: false, climbing: false, popup: null as { name: string; theme: string; t: number } | null, ripples: [] as { x: number; y: number; t: number }[],
+    grassFx: [] as { x: number; y: number; kind: string; t: number }[],
   };
 }
 /** A Hoopa ring somewhere on the big map, leading to one legendary room. */
@@ -258,13 +267,13 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       return;
     }
     if (folkAt(nx, ny)) { if (queued) { s.queue.unshift(dir); s.pause = 10; } return; }
-    if (tileOpen(r, nx, ny)) { s.moving = dir; s.t = 0; follow(); } else s.queue = [];
+    if (tileOpen(r, nx, ny)) { s.moving = dir; s.t = 0; follow(); rustle(nx, ny); } else s.queue = [];
   };
   /** Seofon is leaving (s.x, s.y): the follower comes out there, or walks into it if it's next to it. */
   const follow = () => {
     const p = s.pet, dx = s.x - p.x, dy = s.y - p.y;
     if (!p.shown || Math.abs(dx) + Math.abs(dy) > 1) { Object.assign(p, { x: s.x, y: s.y, dir: s.dir, moving: null, shown: true }); return; }
-    if (dx || dy) { p.moving = dirTo(dx, dy); p.dir = p.moving; p.t = 0; }
+    if (dx || dy) { p.moving = dirTo(dx, dy); p.dir = p.moving; p.t = 0; rustle(s.x, s.y); }
   };
   /** The ring at a tile: in town one of the scattered rings, in a legendary room the ring home. */
   const portalAt = (x: number, y: number): Portal | null => {
@@ -292,6 +301,12 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
   /** Show the place's name the way Emerald does on arriving somewhere new. */
   const announce = () => { const r = room(); if (r.popup && r.name) s.popup = { name: r.name, theme: r.popup, t: 0 }; };
   const waterAt = (x: number, y: number) => room().water?.[y]?.[x] ?? ".";
+  /** Someone is stepping onto (x, y): if it's grass, it rustles. */
+  const rustle = (x: number, y: number) => {
+    const kind = room().grass?.[y]?.[x];
+    if (!kind || kind === ".") return;
+    s.grassFx = s.grassFx.filter(g => g.x !== x || g.y !== y); s.grassFx.push({ x, y, kind, t: 0 });
+  };
   const swimmer = () => team().find(m => SWIMMERS.includes(m.species)) ?? team()[0];
   const petAt = (x: number, y: number) => s.pet.shown && ((s.pet.x === x && s.pet.y === y) ||
     (s.pet.moving !== null && s.pet.x + DELTA[s.pet.moving][0] === x && s.pet.y + DELTA[s.pet.moving][1] === y));
@@ -568,7 +583,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
             : f.roam ? nx >= f.roam[0] && ny >= f.roam[1] && nx <= f.roam[2] && ny <= f.roam[3]
             : Math.abs(nx - f.home[0]) <= 2 && Math.abs(ny - f.home[1]) <= 2;
           const rosaHere = (s.x === nx && s.y === ny) || (s.moving && s.x + DELTA[s.moving][0] === nx && s.y + DELTA[s.moving][1] === ny);
-          if (near && tileOpen(r, nx, ny) && !exitAt(r, nx, ny) && !rosaHere && !folkAt(nx, ny) && !petAt(nx, ny) && !nearRing(nx, ny)) { f.moving = dir; f.t = 0; }
+          if (near && tileOpen(r, nx, ny) && !exitAt(r, nx, ny) && !rosaHere && !folkAt(nx, ny) && !petAt(nx, ny) && !nearRing(nx, ny)) { f.moving = dir; f.t = 0; rustle(nx, ny); }
         } else if (f.looks) f.dir = dir;
       }
     };
@@ -690,6 +705,18 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         const x = ring.x * T - cam.x, y = ring.y * T - cam.y;
         if (x < -32 || y < -32 || x > VIEW_W + 32 || y > VIEW_H + 32) continue;
         sprites.push({ y, draw: () => ctx.drawImage(ringFrame(s.tick), x + 8 - RING_W / 2, y + 16 - RING_H) });
+      }
+      // Grass rustling, drawn just in front of whoever stands in it; it stays (frame 0) while someone is there.
+      const standing = (x: number, y: number) => (s.x === x && s.y === y) || (s.moving !== null && s.x + DELTA[s.moving][0] === x && s.y + DELTA[s.moving][1] === y)
+        || (s.pet.shown && s.pet.x === x && s.pet.y === y) || s.folk.some(f => f.x === x && f.y === y);
+      s.grassFx = s.grassFx.filter(g => g.t < GRASS_FX[g.kind].seq.reduce((a, [, d]) => a + d, 0) || standing(g.x, g.y));
+      for (const g of s.grassFx) {
+        const fx = GRASS_FX[g.kind], sheet = img(fx.src);
+        if (!ready(sheet)) continue;
+        let acc = 0, fr = 0;
+        for (const [f, d] of fx.seq) { if (g.t < acc + d) { fr = f; break; } acc += d; fr = 0; }
+        const gx = g.x * T - cam.x, gy = g.y * T - cam.y;
+        sprites.push({ y: gy + 0.5, draw: () => ctx.drawImage(sheet, fr * 16, 0, 16, 16, gx, gy, 16, 16) });
       }
       // Pokédex: every POKéMON that comes on screen is seen (legendaries earn their room's era sprite).
       for (const f of s.folk) {
@@ -844,6 +871,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
           }
         }
         for (const rp of s.ripples) rp.t += dt;
+        for (const g of s.grassFx) g.t += dt;
         const pet = s.pet;
         if (pet.moving) {
           pet.t += dt;
