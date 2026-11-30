@@ -1,153 +1,825 @@
 "use client";
 
-import { useEffect, useImperativeHandle, useRef, useState, forwardRef } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import town from "@/data/rustboro.json";
 import { playSfx } from "@/lib/pmd-sfx";
+import { play as playMusic, songFor, stop as stopMusic } from "./music";
+import gen3 from "@/data/gen3-ui.json";
+import { art, drawDialog, drawMenu, drawText, drawWindow, INK, ITEM_INDEX, measure, pages, wrap } from "./gen3-text";
+import { FOLK_SPECIAL, FOLLOWER_LINES, folkLine, HOST_LINES, PARTY, POCKETS, signLine, stats } from "./rustboro-content";
 
-/* Rustboro City on the 3DS's top screen (240x160, the GBA's own size): Rosa walks the real pokeemerald map
-   (scripts/worlds/export-rustboro.py) on its tile grid, the camera follows her, and walking into a door opens
-   that building's section. Input comes from the console (keyboard, its D-pad and A/B) and from taps. */
+/* Rustboro City on the 3DS's top screen (240x160, the GBA's own size). Seofon walks pokeemerald's real map and the
+   six buildings the portfolio uses (scripts/worlds/export-rustboro.py) on their tile grids. Townsfolk wander and
+   talk; each building's host sums up a section from the site's data and offers Read more. START opens Emerald's
+   menu with the POKéMON and BAG screens drawn from the decomp's art (scripts/worlds/export-gen3-ui.py).
+   Everything is drawn on the canvas, text included, with the game's own font. */
 export type Dir = "up" | "down" | "left" | "right";
-export type GameHandle = { hold: (dir: Dir | null) => void; press: (key: "a" | "b") => void; walkTo: (section: string) => void };
-type Door = (typeof town.doors)[number];
+export type Button = "a" | "b" | "start" | "select";
+export type GameHandle = { hold: (dir: Dir | null) => void; press: (key: Button) => void; run: (on: boolean) => void; walkTo: (section: string) => void };
+type Room = { width: number; height: number; ground: string; above: string; blocked: string[]; folk: ((typeof town.folk)[number] & { bw2?: boolean; mon?: boolean; roam?: number[]; gen1?: boolean; single?: boolean; dp?: boolean; fw?: number; frames?: number })[];
+  exits?: { x: number; y: number; to: number }[]; closed?: number[][]; host?: number; name?: string | null;
+  /** Legendary rooms: the return ring's tile, where Seofon arrives, and the legendary waiting there. */
+  ring?: number[]; arrive?: number[]; legend?: string;
+  /** Tileset animation: each animated 16px cell's frames, one atlas row per cell; a step every `ticks` frames. */
+  anim?: { src: string; frames: number; ticks: number; cells: number[][] } | null };
+type Folk = { id: string; src: string; h: number; x: number; y: number; dir: Dir; moving: Dir | null; t: number; step: number;
+  home: [number, number]; wait: number; moves: boolean; looks: boolean; bw2: boolean;
+  /** A POKéMON (follower sprite), where it may wander ([x0, y0, x1, y1]), and whether it's a wild one roaming free. */
+  mon: boolean; roam: number[] | null; wild: boolean;
+  /** Legendary sprites from other games: Red/Blue (16x16 frames), a single front frame (FireRed, Regigigas), or
+   *  Diamond/Pearl (fw x h frames: a two-frame idle, or Shaymin's walking sheet). */
+  sheet: "gen1" | "single" | "dp" | null; fw: number; frames: number };
+type Ui =
+  | { kind: "none" }
+  | { kind: "talk"; pages: string[][]; page: number; section?: string; cursor: number; act?: (choice: number) => void }
+  | { kind: "start"; cursor: number }
+  | { kind: "party"; cursor: number; note: string | null; menu: number | null; switching: number | null }
+  | { kind: "summary"; mon: number; page: number; ribbon: number }
+  | { kind: "bag"; pocket: number; cursor: number; scroll: number; action: number | null };
 
+const ROOMS: Record<string, Room> = { town: town as unknown as Room, ...(town.interiors as unknown as Record<string, Room>) };
 const T = town.tile, VIEW_W = 240, VIEW_H = 160, FRAME = town.rosa.frame;
-const STEP_FRAMES = 16;                                  // one tile in 16 frames: the Gen 3 walking pace
+const WALK = 16, RUN = 8;                                  // frames per tile: Gen 3 walking and running pace
 const DELTA: Record<Dir, [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+const BACK: Record<Dir, Dir> = { up: "down", down: "up", left: "right", right: "left" };
+const DIRS: Dir[] = ["up", "down", "left", "right"];
 const ROW: Record<Dir, number> = Object.fromEntries(town.rosa.order.map((d, i) => [d, i])) as Record<Dir, number>;
-/** What each building holds (interiors with someone to talk to come next). */
-const SECTION_LINE: Record<string, string> = {
-  projects: "Kevan's projects are on display inside.", research: "Kevan's research papers are on the board.",
-  experience: "Kevan's experience is on the wall.", contact: "Leave Kevan a message at the counter.",
-  media: "Kevan's media appearances are on the shelves.", about: "Kevan lives here. Come say hi!",
-};
-const doorAt = (x: number, y: number) => town.doors.find(d => d.x === x && d.y === y);
-const open = (x: number, y: number) => x >= 0 && y >= 0 && x < town.width && y < town.height && town.blocked[y][x] === "0";
+/** Gen 3 people sheets: face down/up/left, then two walking frames each; right is left mirrored. */
+const FOLK_STAND: Record<Dir, number> = { down: 0, up: 1, left: 2, right: 2 };
+const FOLK_WALK: Record<Dir, number> = { down: 3, up: 5, left: 7, right: 7 };
+const START_ITEMS = ["POKéMON", "BAG", "EXIT"];
+const CHOICES = ["READ MORE", "KEEP EXPLORING"];
+const YES_NO = ["YES", "NO"];
+const LEGEND_ROOMS = Object.keys(ROOMS).filter(k => k.startsWith("legend-"));
+const PORTALS_MIN = 2, PORTALS_MAX = 3;
+const BAG_ROWS = 8;
+const PARTY_ACTIONS = ["SUMMARY", "SWITCH", "CANCEL"];
+const STAT_NAMES = [["HP", "ATTACK", "DEFENSE"], ["SP. ATK", "SP. DEF", "SPEED"]];
 
-/** Shortest walk (4-way) to a tile next to `goal` from below, avoiding blocked tiles; doors end the path. */
-function path(from: [number, number], goal: [number, number]): Dir[] {
-  const key = (x: number, y: number) => y * town.width + x;
+const inside = (r: Room, x: number, y: number) => x >= 0 && y >= 0 && x < r.width && y < r.height;
+const tileOpen = (r: Room, x: number, y: number) => inside(r, x, y) && r.blocked[y][x] === "0";
+const exitAt = (r: Room, x: number, y: number) => r.exits?.find(e => e.x === x && e.y === y);
+const closedAt = (r: Room, x: number, y: number) => r.closed?.some(([cx, cy]) => cx === x && cy === y);
+const spawnFolk = (r: Room): Folk[] => r.folk.map(f => ({
+  id: f.id, src: f.src, h: f.h, x: f.x, y: f.y, dir: f.facing as Dir, moving: null, t: 0, step: 0,
+  home: [f.x, f.y], wait: 60 + Math.random() * 180, moves: f.moves, looks: f.looks, bw2: Boolean(f.bw2),
+  mon: Boolean(f.mon), roam: f.roam ?? null, wild: false,
+  sheet: f.gen1 ? "gen1" : f.single ? "single" : f.dp ? "dp" : null, fw: f.fw ?? 16, frames: f.frames ?? 1 }));
+/** Follower-style POKéMON never stand still: their two frames loop like sAnim_Go*2F (0,1,1,0), faster on the move. */
+const monStep = (tick: number, moving: boolean) => [0, 1, 1, 0][Math.floor(tick / (moving ? 6 : 10)) % 4];
+/** Every species' follower sprite: [frame size, asymmetric]. */
+const MONS = (town as unknown as { mons: Record<string, [number, boolean]> }).mons;
+const SPECIES = Object.keys(MONS);
+const monName = (species: string) => species.replace(/_/g, " ").toUpperCase();
+/** Wild POKéMON roaming town and the routes: up to WILD_MAX around Seofon, turning up between WILD_MIN and
+ *  WILD_NEAR tiles away and wandering off home once WILD_FAR behind. */
+const WILD_MAX = 5, WILD_MIN = 6, WILD_NEAR = 14, WILD_FAR = 20, WILD_RATE = 0.03;
+
+/** Shortest 4-way walk on `room` from `from` to any tile where `goal` holds. Returns the steps. */
+function path(room: Room, from: [number, number], goal: (x: number, y: number) => boolean, through?: (x: number, y: number) => boolean): Dir[] {
+  const key = (x: number, y: number) => y * room.width + x;
   const prev = new Map<number, [number, Dir] | null>([[key(...from), null]]);
   const queue: [number, number][] = [from];
   while (queue.length) {
     const [x, y] = queue.shift()!;
-    if (x === goal[0] && y === goal[1]) {
+    if (goal(x, y)) {
       const dirs: Dir[] = []; let k = key(x, y);
       for (let p = prev.get(k); p; p = prev.get(k)) { dirs.unshift(p[1]); k = p[0]; }
       return dirs;
     }
-    for (const dir of ["up", "down", "left", "right"] as Dir[]) {
+    for (const dir of DIRS) {
       const nx = x + DELTA[dir][0], ny = y + DELTA[dir][1];
-      const isGoal = nx === goal[0] && ny === goal[1];
-      if ((open(nx, ny) || isGoal) && !prev.has(key(nx, ny))) { prev.set(key(nx, ny), [key(x, y), dir]); queue.push([nx, ny]); }
+      if (!prev.has(key(nx, ny)) && (tileOpen(room, nx, ny) || through?.(nx, ny))) { prev.set(key(nx, ny), [key(x, y), dir]); queue.push([nx, ny]); }
     }
   }
   return [];
 }
 
-const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => void; onExit: () => void }>(function RustboroGame({ onSection, onExit }, ref) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const state = useRef({ x: town.start[0], y: town.start[1], dir: "down" as Dir, moving: null as Dir | null, t: 0, held: null as Dir | null, queue: [] as Dir[], walked: 0 });
-  const [talk, setTalk] = useState<{ door: Door; choice: 0 | 1 } | null>(null);
-  const talkRef = useRef(talk); talkRef.current = talk;
+/** The lead POKéMON walking behind Seofon (pokeemerald-expansion's followers): it steps into the tile Seofon
+ *  just left, and comes out of its ball on the first step after a door. */
+type Pet = { x: number; y: number; dir: Dir; moving: Dir | null; t: number; shown: boolean };
+type Save = { map: string; x: number; y: number; dir: Dir; order: number[] };
+const SAVE_KEY = "kevan-3ds-sapphire-v2"; // v2: routes stitched on (town coordinates moved)
+const FOLLOW = gen3.followers as Record<string, { size: number; asym: boolean }>;
+function fresh() {
+  return {
+    map: "town", x: town.start[0], y: town.start[1], dir: "down" as Dir, moving: null as Dir | null, t: 0, walked: 0,
+    held: null as Dir | null, queue: [] as Dir[], running: false, goal: null as string | null, pause: 0,
+    folk: spawnFolk(town as Room), fade: null as { t: number; then: () => void; done: boolean } | null, tick: 0,
+    ui: { kind: "none" } as Ui, order: PARTY.map((_, i) => i), target: null as Folk | null,
+    pet: { x: town.start[0], y: town.start[1], dir: "down", moving: null, t: 0, shown: false } as Pet,
+    portals: [] as Portal[], back: null as { x: number; y: number; dir: Dir } | null,
+  };
+}
+/** A Hoopa ring somewhere on the big map, leading to one legendary room. */
+type Portal = { x: number; y: number; to: string };
+/** 2-3 rings at random open tiles anywhere on the map (not by doors or where someone stands), each to a random
+ *  legendary room. Placed afresh on every visit. */
+function placePortals(): Portal[] {
+  const out: Portal[] = [], r = ROOMS.town;
+  const count = PORTALS_MIN + Math.floor(Math.random() * (PORTALS_MAX - PORTALS_MIN + 1));
+  for (let tries = 0; out.length < count && tries < 2000; tries++) {
+    const x = Math.floor(Math.random() * r.width), y = Math.floor(Math.random() * r.height);
+    const clear = tileOpen(r, x, y) && tileOpen(r, x, y + 1) && !town.doors.some(d => Math.abs(d.x - x) + Math.abs(d.y - y) < 3)
+      && !r.folk.some(f => f.x === x && f.y === y) && !(x === town.start[0] && y === town.start[1])
+      && !out.some(o => Math.abs(o.x - x) + Math.abs(o.y - y) < 12);
+    if (clear) out.push({ x, y, to: LEGEND_ROOMS[Math.floor(Math.random() * LEGEND_ROOMS.length)] });
+  }
+  return out;
+}
+type State = ReturnType<typeof fresh>;
+/** One game for the whole visit: closing the 3DS (or following Read more) and opening it again carries on. The
+ *  map, position and party order also survive a reload. */
+let game: State | null = null;
+function load(): State {
+  if (game) return game;
+  game = fresh();
+  game.portals = placePortals();
+  // Dev only: lets browser tests reach the game state (stripped from production builds).
+  if (process.env.NODE_ENV !== "production") (window as unknown as { __sapphire: State }).__sapphire = game;
+  try {
+    const saved = JSON.parse(localStorage.getItem(SAVE_KEY) ?? "null") as Save | null;
+    const r = saved && !saved.map.startsWith("legend-") && ROOMS[saved.map];  // a legendary room's ring moves each visit
+    if (saved && r && inside(r, saved.x, saved.y) && saved.order?.length === PARTY.length && [...saved.order].sort().join() === PARTY.map((_, i) => i).join()) {
+      Object.assign(game, { map: saved.map, x: saved.x, y: saved.y, dir: saved.dir, order: saved.order, folk: spawnFolk(r) });
+      game.pet = { x: saved.x, y: saved.y, dir: saved.dir, moving: null, t: 0, shown: false };
+    }
+  } catch { /* storage unavailable: start fresh */ }
+  return game;
+}
+function save(g: State) {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ map: g.map, x: g.x, y: g.y, dir: g.dir, order: g.order } satisfies Save)); } catch { /* ignore */ }
+}
+/** Settle anything mid-step or mid-fade so the game resumes cleanly, then save. */
+function settle(g: State) {
+  if (g.moving) { g.x += DELTA[g.moving][0]; g.y += DELTA[g.moving][1]; g.moving = null; g.t = 0; }
+  if (g.pet.moving) { g.pet.x += DELTA[g.pet.moving][0]; g.pet.y += DELTA[g.pet.moving][1]; g.pet.moving = null; }
+  if (g.fade) { if (!g.fade.done) g.fade.then(); g.fade = null; if (g.moving) settle(g); }
+  g.held = null; g.queue = []; g.running = false; g.goal = null;
+  if (g.ui.kind === "talk") g.ui = { kind: "none" };
+  save(g);
+}
+const dirTo = (dx: number, dy: number): Dir => (dx > 0 ? "right" : dx < 0 ? "left" : dy > 0 ? "down" : "up");
 
-  const step = (dir: Dir) => {
-    const s = state.current;
+const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => void; onLink: (href: string) => void }>(function RustboroGame({ onSection, onLink }, ref) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const s = useRef(load()).current;
+  const team = () => s.order.map(i => PARTY[i]);
+  const handlers = useRef({ onSection, onLink }); handlers.current = { onSection, onLink };
+
+  const room = () => ROOMS[s.map];
+  const folkAt = (x: number, y: number) => s.folk.find(f => (f.x === x && f.y === y) ||
+    (f.moving && f.x + DELTA[f.moving][0] === x && f.y + DELTA[f.moving][1] === y));
+  const say = (text: string | string[], section?: string, act?: (choice: number) => void) => {
+    s.queue = []; s.held = null; s.ui = { kind: "talk", pages: pages(text), page: 0, section, cursor: 0, act };
+  };
+  const fadeTo = (then: () => void) => { s.fade = { t: 0, then, done: false }; s.queue = []; s.held = null; };
+
+  const enter = (door: (typeof town.doors)[number]) => {
+    if (!door.section || !ROOMS[door.section]) { playSfx("cancel"); say("It's locked. Nobody seems to be home…"); return; }
+    playSfx("confirm");
+    const section = door.section;
+    fadeTo(() => {
+      const r = ROOMS[section], mat = r.exits![door.to] ?? r.exits![0];
+      Object.assign(s, { map: section, x: mat.x, y: mat.y, dir: "up", moving: null, folk: spawnFolk(r) });
+      s.pet = { x: mat.x, y: mat.y, dir: "up", moving: null, t: 0, shown: false }; save(s);
+      s.queue = ["up"];
+      if (s.goal === section) s.queue.push(...toHost());
+    });
+  };
+  const leave = (mat: { to: number }) => {
+    playSfx("cancel");
+    fadeTo(() => {
+      const door = town.doors[mat.to];
+      Object.assign(s, { map: "town", x: door.x, y: door.y, dir: "down", moving: null, folk: spawnFolk(town as Room) });
+      s.pet = { x: door.x, y: door.y, dir: "down", moving: null, t: 0, shown: false }; save(s);
+      s.queue = ["down"];
+      const next = s.goal && town.doors.find(d => d.section === s.goal);
+      if (next) s.queue.push(...path(town as Room, [door.x, door.y + 1], (x, y) => x === next.x && y === next.y, (x, y) => x === next.x && y === next.y));
+    });
+  };
+  /** Steps from the mat to where Seofon can speak to the host (beside them, or across a counter). */
+  const toHost = (): Dir[] => {
+    const r = room(), host = r.host !== undefined ? s.folk[r.host] : null;
+    if (!host) return [];
+    const from = s.queue.length ? [s.x, s.y - 1] as [number, number] : [s.x, s.y] as [number, number];
+    const reach = (x: number, y: number) => DIRS.some(d => {
+      const [dx, dy] = DELTA[d];
+      return (x + dx === host.x && y + dy === host.y) || (!tileOpen(r, x + dx, y + dy) && x + 2 * dx === host.x && y + 2 * dy === host.y);
+    });
+    const steps = path(r, from, reach);
+    s.goal = "talk";
+    return steps;
+  };
+
+  const step = (dir: Dir, queued: boolean) => {
     s.dir = dir;
-    const nx = s.x + DELTA[dir][0], ny = s.y + DELTA[dir][1];
-    const door = doorAt(nx, ny);
-    if (door) { s.queue = []; s.held = null; playSfx("confirm"); setTalk({ door, choice: 0 }); return; }
-    if (open(nx, ny)) { s.moving = dir; s.t = 0; } else s.queue = [];
+    const r = room(), nx = s.x + DELTA[dir][0], ny = s.y + DELTA[dir][1];
+    if (s.map !== "town" && dir === "down" && exitAt(r, s.x, s.y)) { leave(exitAt(r, s.x, s.y)!); return; }
+    if (s.map === "town") { const door = town.doors.find(d => d.x === nx && d.y === ny); if (door) { enter(door); return; } }
+    if (closedAt(r, nx, ny)) { say("The upper floors are closed to visitors today."); return; }
+    if (portalAt(nx, ny)) { s.queue = []; return; }
+    if (folkAt(nx, ny)) { if (queued) { s.queue.unshift(dir); s.pause = 10; } return; }
+    if (tileOpen(r, nx, ny)) { s.moving = dir; s.t = 0; follow(); } else s.queue = [];
+  };
+  /** Seofon is leaving (s.x, s.y): the follower comes out there, or walks into it if it's next to it. */
+  const follow = () => {
+    const p = s.pet, dx = s.x - p.x, dy = s.y - p.y;
+    if (!p.shown || Math.abs(dx) + Math.abs(dy) > 1) { Object.assign(p, { x: s.x, y: s.y, dir: s.dir, moving: null, shown: true }); return; }
+    if (dx || dy) { p.moving = dirTo(dx, dy); p.dir = p.moving; p.t = 0; }
+  };
+  /** The ring at a tile: in town one of the scattered rings, in a legendary room the ring home. */
+  const portalAt = (x: number, y: number): Portal | null => {
+    const r = room();
+    if (r.ring) return r.ring[0] === x && r.ring[1] === y ? { x, y, to: "town" } : null;
+    return s.map === "town" ? s.portals.find(p => p.x === x && p.y === y) ?? null : null;
+  };
+  /** On or right beside a ring: kept clear so nobody stands in front of it. */
+  const nearRing = (x: number, y: number) => [[0, 0], [0, 1], [0, -1], [1, 0], [-1, 0]].some(([dx, dy]) => portalAt(x + dx, y + dy));
+  const travel = (portal: Portal) => {
+    playSfx("confirm");
+    fadeTo(() => {
+      if (portal.to === "town") {
+        const back = s.back ?? { x: town.start[0], y: town.start[1], dir: "down" as Dir };
+        Object.assign(s, { map: "town", x: back.x, y: back.y, dir: back.dir, moving: null, folk: spawnFolk(ROOMS.town) });
+      } else {
+        const r = ROOMS[portal.to], [ax, ay] = r.arrive!, [rx, ry] = r.ring!;
+        s.back = { x: s.x, y: s.y, dir: BACK[s.dir] };
+        Object.assign(s, { map: portal.to, x: ax, y: ay, dir: dirTo(ax - rx, ay - ry), moving: null, folk: spawnFolk(r) });
+      }
+      s.pet = { x: s.x, y: s.y, dir: s.dir, moving: null, t: 0, shown: false }; save(s);
+    });
+  };
+  const petAt = (x: number, y: number) => s.pet.shown && ((s.pet.x === x && s.pet.y === y) ||
+    (s.pet.moving !== null && s.pet.x + DELTA[s.pet.moving][0] === x && s.pet.y + DELTA[s.pet.moving][1] === y));
+
+  /** A: talk to whoever Seofon faces (also across a counter), or read the sign ahead. */
+  const interact = () => {
+    const r = room(), [dx, dy] = DELTA[s.dir], fx = s.x + dx, fy = s.y + dy;
+    const who = folkAt(fx, fy) ?? (!tileOpen(r, fx, fy) ? folkAt(fx + dx, fy + dy) : undefined);
+    if (who) {
+      who.dir = BACK[s.dir]; who.wait = 120;
+      playSfx("confirm");
+      const index = s.folk.indexOf(who);
+      if (s.map !== "town" && index === r.host) say(HOST_LINES[s.map], s.map);
+      else if (who.wild) say(`The wild ${monName(who.id)} is looking at you curiously.`);
+      else if (r.legend && who.id === r.legend) say([`${monName(who.id)} is waiting at ${r.name}.`, "It gazes at you calmly… as if it always knew you would come."]);
+      else say(FOLK_SPECIAL[who.id] ?? folkLine(s.map, index));
+      return;
+    }
+    const ring = portalAt(fx, fy);
+    if (ring) {
+      playSfx("confirm");
+      if (ring.to === "town") say(["The golden ring hums softly. Through it, the streets of RUSTBORO CITY shimmer.", "Go back through the ring?"], undefined, c => { if (c === 0) travel(ring); });
+      else say(["A golden ring is floating in midair… It swirls with a strange, faraway power.", "Something seems to be waiting on the other side. Step through the ring?"], undefined, c => { if (c === 0) travel(ring); });
+      return;
+    }
+    if (petAt(fx, fy)) {
+      const lead = team()[0], line = FOLLOWER_LINES[Math.floor(Math.random() * FOLLOWER_LINES.length)];
+      s.pet.dir = BACK[s.dir]; playSfx("confirm"); say(line.replace("{NAME}", lead.name)); return;
+    }
+    const sign = s.map === "town" && town.signs.find(g => g.x === fx && g.y === fy);
+    if (sign) { playSfx("confirm"); say(signLine(sign.script)); }
+  };
+
+  const moveCursor = (dir: Dir) => {
+    const ui = s.ui, v = dir === "up" ? -1 : dir === "down" ? 1 : 0;
+    if (ui.kind === "talk" && (ui.section || ui.act) && ui.page === ui.pages.length - 1 && v) { ui.cursor = ui.cursor ? 0 : 1; playSfx("move"); }
+    else if (ui.kind === "start" && v) { ui.cursor = (ui.cursor + v + START_ITEMS.length) % START_ITEMS.length; playSfx("move"); }
+    else if (ui.kind === "party" && ui.menu !== null) { if (v) { ui.menu = (ui.menu + v + PARTY_ACTIONS.length) % PARTY_ACTIONS.length; playSfx("move"); } }
+    else if (ui.kind === "summary") {
+      const ribbons = team()[ui.mon].ribbons ?? [];
+      if (v && ui.page === 2) { ui.ribbon = (ui.ribbon + v + ribbons.length) % ribbons.length; playSfx("move"); }
+      else if (v) { ui.mon = (ui.mon + v + PARTY.length) % PARTY.length; ui.ribbon = 0; if (ui.page === 2 && !team()[ui.mon].ribbons) ui.page = 1; playSfx("move"); }
+      else {
+        // INFO, SKILLS, and RIBBONS for a POKéMON that has any.
+        const page = Math.max(0, Math.min(ribbons.length ? 2 : 1, ui.page + (dir === "right" ? 1 : -1)));
+        if (page !== ui.page) { ui.page = page; ui.ribbon = 0; playSfx("move"); }
+      }
+    }
+    else if (ui.kind === "party") {
+      // Emerald's party grid: the big slot on the left, five on the right, CANCEL below.
+      const c = ui.cursor;
+      let next = c;
+      if (dir === "left" && c >= 1 && c <= 5) next = 0;
+      else if (dir === "right" && c === 0) next = 1;
+      else if (v) next = (c + v + 7) % 7;
+      if (next !== c) { ui.cursor = next; if (ui.switching === null) ui.note = null; playSfx("move"); }
+    } else if (ui.kind === "bag") {
+      if (ui.action !== null) { if (v) { ui.action = ui.action ? 0 : 1; playSfx("move"); } return; }
+      const rows = POCKETS[ui.pocket].items.length + 1;
+      if (v) {
+        ui.cursor = Math.max(0, Math.min(rows - 1, ui.cursor + v));
+        ui.scroll = Math.max(Math.min(ui.scroll, ui.cursor), ui.cursor - BAG_ROWS + 1);
+        playSfx("move");
+      } else {
+        ui.pocket = (ui.pocket + (dir === "left" ? -1 : 1) + POCKETS.length) % POCKETS.length;
+        ui.cursor = 0; ui.scroll = 0; playSfx("move");
+      }
+    }
+  };
+
+  const press = (key: Button) => {
+    const ui = s.ui;
+    if (s.fade) return;
+    if (ui.kind === "none") {
+      if (key === "a" && !s.moving) interact();
+      if (key === "start") { s.queue = []; s.held = null; s.goal = null; s.ui = { kind: "start", cursor: 0 }; playSfx("confirm"); }
+      return;
+    }
+    if (ui.kind === "talk") {
+      const last = ui.page === ui.pages.length - 1;
+      if (!last) { if (key === "a" || key === "b") { ui.page++; playSfx("move"); } return; }
+      if (ui.act && (key === "a" || key === "b")) {
+        const act = ui.act, choice = key === "b" ? 1 : ui.cursor;
+        s.ui = { kind: "none" }; if (choice) playSfx("cancel"); act(choice); return;
+      }
+      if (ui.section && key === "a" && ui.cursor === 0) { playSfx("confirm"); s.ui = { kind: "none" }; handlers.current.onSection(ui.section); return; }
+      if (key === "a" || key === "b") { playSfx(key === "a" ? "confirm" : "cancel"); s.ui = { kind: "none" }; }
+      return;
+    }
+    if (ui.kind === "start") {
+      if (key === "b" || key === "start" || (key === "a" && ui.cursor === 2)) { playSfx("cancel"); s.ui = { kind: "none" }; }
+      else if (key === "a") { playSfx("confirm"); s.ui = ui.cursor === 0 ? { kind: "party", cursor: 0, note: null, menu: null, switching: null } : { kind: "bag", pocket: 0, cursor: 0, scroll: 0, action: null }; }
+      return;
+    }
+    if (ui.kind === "party") {
+      if (ui.menu !== null) {
+        if (key === "b" || (key === "a" && ui.menu === 2)) { playSfx("cancel"); ui.menu = null; ui.note = null; }
+        else if (key === "a" && ui.menu === 0) { playSfx("confirm"); s.ui = { kind: "summary", mon: ui.cursor, page: 0, ribbon: 0 }; }
+        else if (key === "a") { playSfx("confirm"); ui.menu = null; ui.switching = ui.cursor; ui.note = "Move to where?"; }
+        return;
+      }
+      if (ui.switching !== null) {
+        if (key === "b" || (key === "a" && ui.cursor === 6)) { playSfx("cancel"); ui.switching = null; ui.note = null; return; }
+        if (key === "a") {
+          const a = ui.switching, b = ui.cursor;
+          [s.order[a], s.order[b]] = [s.order[b], s.order[a]];
+          ui.switching = null; ui.note = null; playSfx("confirm"); save(s);
+        }
+        return;
+      }
+      if (key === "b" || (key === "a" && ui.cursor === 6)) { playSfx("cancel"); s.ui = { kind: "start", cursor: 0 }; }
+      else if (key === "a") { playSfx("confirm"); ui.menu = 0; ui.note = "Do what with this POKéMON?"; }
+      return;
+    }
+    if (ui.kind === "summary") {
+      if (key === "b") { playSfx("cancel"); s.ui = { kind: "party", cursor: ui.mon, note: null, menu: null, switching: null }; }
+      else if (key === "a") moveCursor("right");
+      return;
+    }
+    if (ui.kind === "bag") {
+      const items = POCKETS[ui.pocket].items;
+      if (ui.action !== null) {
+        if (key === "b" || (key === "a" && ui.action === 1)) { playSfx("cancel"); ui.action = null; return; }
+        if (key === "a") {
+          const item = items[ui.cursor]; playSfx("confirm"); s.ui = { kind: "none" };
+          if (item.href) handlers.current.onLink(item.href); else if (item.section) handlers.current.onSection(item.section);
+        }
+        return;
+      }
+      if (key === "b" || (key === "a" && ui.cursor === items.length)) { playSfx("cancel"); s.ui = { kind: "start", cursor: 1 }; }
+      else if (key === "a") { playSfx("confirm"); ui.action = 0; }
+    }
   };
 
   useImperativeHandle(ref, () => ({
     hold: dir => {
-      const t = talkRef.current;
-      if (t) {                                             // in a dialogue, up/down picks an option
-        if (t.door.section && (dir === "up" || dir === "down")) { setTalk({ ...t, choice: t.choice ? 0 : 1 }); playSfx("move"); }
+      if (s.ui.kind !== "none") { if (dir) moveCursor(dir); return; }
+      // Gen 3: a tap in a new direction only turns on the spot; holding it walks after a short beat.
+      if (dir && dir !== s.dir && !s.moving && !s.held) { s.dir = dir; s.pause = 8; }
+      s.held = dir; if (dir) { s.queue = []; s.goal = null; }
+    },
+    press,
+    run: on => { s.running = on; },
+    walkTo: section => {
+      if (s.ui.kind !== "none" || s.fade) return;
+      s.goal = section;
+      if (s.map === section) { s.queue = toHost(); return; }
+      if (s.map !== "town") { const mat = room().exits?.[0]; if (mat) leave(mat); return; }
+      const door = town.doors.find(d => d.section === section);
+      if (door) s.queue = path(town as Room, [s.x, s.y], (x, y) => x === door.x && y === door.y, (x, y) => x === door.x && y === door.y);
+    },
+  }));
+
+  // Taps on the top screen: walk there, or work the window under the finger.
+  const tap = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width * VIEW_W, py = (e.clientY - rect.top) / rect.height * VIEW_H;
+    const ui = s.ui, row = (top: number) => Math.floor((py - top) / 16);
+    if (ui.kind === "none") {
+      const cam = camera(s, room());
+      const tx = Math.floor((cam.x + px) / T), ty = Math.floor((cam.y + py) / T);
+      const r = room(), door = s.map === "town" && town.doors.find(d => d.x === tx && d.y === ty);
+      const who = folkAt(tx, ty);
+      if (who) {  // tap someone: walk up beside them and talk
+        s.queue = path(r, [s.x, s.y], (x, y) => Math.abs(x - who.x) + Math.abs(y - who.y) === 1);
+        s.goal = "talk"; s.target = who;
         return;
       }
-      state.current.held = dir; if (dir) state.current.queue = [];
-    },
-    press: key => {
-      const t = talkRef.current;
-      if (!t) { if (key === "b") onExit(); return; }
-      if (key === "a" && t.door.section && t.choice === 0) { playSfx("confirm"); onSection(t.door.section); return; }
-      playSfx("cancel"); setTalk(null);                    // Keep exploring / close a message
-    },
-    walkTo: section => {
-      const door = town.doors.find(d => d.section === section);
-      if (!door || talkRef.current) return;
-      state.current.queue = path([state.current.x, state.current.y], [door.x, door.y]);
-    },
-  }), [onExit, onSection]);
-
-  // Tap the top screen to walk there.
-  const tap = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (talkRef.current) return;
-    const rect = e.currentTarget.getBoundingClientRect(), s = state.current;
-    const cam = camera(s);
-    const tx = Math.floor((cam.x + (e.clientX - rect.left) / rect.width * VIEW_W) / T);
-    const ty = Math.floor((cam.y + (e.clientY - rect.top) / rect.height * VIEW_H) / T);
-    s.queue = path([s.x, s.y], [tx, ty]);
+      s.goal = null;
+      s.queue = path(r, [s.x, s.y], (x, y) => x === tx && y === ty, door ? (x, y) => x === tx && y === ty : undefined);
+      return;
+    }
+    if (ui.kind === "talk") {
+      const last = ui.page === ui.pages.length - 1;
+      if ((ui.section && px >= 136 || ui.act && px >= 192) && last && py >= 72 && py < 104) ui.cursor = Math.max(0, Math.min(1, row(72)));
+      press("a"); return;
+    }
+    if (ui.kind === "start") {
+      if (px >= 168 && py >= 8 && py < 8 + START_ITEMS.length * 16) { ui.cursor = row(8); press("a"); } else press("b");
+      return;
+    }
+    if (ui.kind === "summary") {
+      if (px < 80) press("b");
+      else if (ui.page === 2 && py >= 25 && py < 45 && px >= 90) ui.ribbon = Math.max(0, Math.min((team()[ui.mon].ribbons?.length ?? 1) - 1, Math.floor((px - 90) / 20)));
+      else moveCursor(py < 16 && px < 160 ? "left" : "right");
+      return;
+    }
+    if (ui.kind === "party" && ui.menu !== null) {
+      if (px >= 184 && py >= 96 && py < 144) { ui.menu = row(96); press("a"); } else press("b");
+      return;
+    }
+    if (ui.kind === "party") {
+      const slot = px < 92 && py >= 24 && py < 80 ? 0 : px >= 96 && py >= 8 && py < 128 ? 1 + Math.floor((py - 8) / 24) : px >= 184 && py >= 136 ? 6 : -1;
+      if (slot < 0) return;
+      if (slot === ui.cursor) press("a"); else { ui.cursor = slot; if (ui.switching === null) ui.note = null; playSfx("move"); }
+      return;
+    }
+    if (ui.kind === "bag") {
+      if (ui.action !== null) { if (px >= 168 && py >= 112 && py < 144) { ui.action = row(112); press("a"); } else press("b"); return; }
+      if (py < 24 && px < 112) { moveCursor(px < 64 ? "left" : "right"); return; }
+      if (px >= 112 && py >= 16 && py < 16 + BAG_ROWS * 16) {
+        const i = ui.scroll + row(16), rows = POCKETS[ui.pocket].items.length + 1;
+        if (i >= rows) return;
+        if (i === ui.cursor) press("a"); else { ui.cursor = i; playSfx("move"); }
+      }
+    }
   };
 
   useEffect(() => {
     const ctx = canvas.current!.getContext("2d")!;
     ctx.imageSmoothingEnabled = false;
-    const load = (src: string) => Object.assign(new Image(), { src });
-    const ground = load("/rustboro/ground.png"), above = load("/rustboro/above.png"), rosa = load(town.rosa.src);
-    let raf = 0, last = performance.now();
+    const images = new Map<string, HTMLImageElement>();
+    const img = (src: string) => { let i = images.get(src); if (!i) { i = Object.assign(new Image(), { src }); images.set(src, i); } return i; };
+    Object.values(ROOMS).forEach(r => { img(r.ground); img(r.above); r.folk.forEach(f => img(f.src)); });
+    const rosa = img(town.rosa.src);
+    PARTY.forEach(m => img(`/rustboro/ui/follow-${m.species}.png`));
+    const ready = (i: HTMLImageElement) => i.complete && i.naturalWidth > 0;
+    let raf = 0, last = performance.now(), area = "";
+
+    /** Wild POKéMON: any species from any region, roaming anywhere Seofon can walk. */
+    const updateWild = () => {
+      if (s.map !== "town") return;
+      s.folk = s.folk.filter(f => !f.wild || f.moving || Math.abs(f.x - s.x) + Math.abs(f.y - s.y) <= WILD_FAR);
+      if (s.folk.filter(f => f.wild).length >= WILD_MAX || Math.random() > WILD_RATE) return;
+      const x = s.x + Math.round((Math.random() * 2 - 1) * WILD_NEAR), y = s.y + Math.round((Math.random() * 2 - 1) * WILD_NEAR);
+      const d = Math.abs(x - s.x) + Math.abs(y - s.y);
+      if (d < WILD_MIN || d > WILD_NEAR || !tileOpen(room(), x, y) || folkAt(x, y) || petAt(x, y) || nearRing(x, y)) return;
+      const species = SPECIES[Math.floor(Math.random() * SPECIES.length)];
+      s.folk.push({ id: species, src: `/rustboro/mons/${species}.png`, h: MONS[species][0], x, y, dir: DIRS[Math.floor(Math.random() * 4)],
+        moving: null, t: 0, step: 0, home: [x, y], wait: 30 + Math.random() * 120, moves: true, looks: false, bw2: false, mon: true, roam: null, wild: true,
+        sheet: null, fw: 32, frames: 1 });
+    };
+
+    const updateFolk = (dt: number) => {
+      updateWild();
+      const r = room();
+      for (const f of s.folk) {
+        if (f.moving) {
+          f.t += dt;
+          if (f.t >= WALK) { f.x += DELTA[f.moving][0]; f.y += DELTA[f.moving][1]; f.moving = null; f.t = 0; f.step++; }
+          continue;
+        }
+        if (s.ui.kind === "talk") continue;
+        f.wait -= dt;
+        if (f.wait > 0) continue;
+        f.wait = 70 + Math.random() * 200;
+        const dir = DIRS[Math.floor(Math.random() * 4)];
+        if (f.moves) {
+          f.dir = dir;
+          const nx = f.x + DELTA[dir][0], ny = f.y + DELTA[dir][1];
+          const near = f.wild ? true
+            : f.roam ? nx >= f.roam[0] && ny >= f.roam[1] && nx <= f.roam[2] && ny <= f.roam[3]
+            : Math.abs(nx - f.home[0]) <= 2 && Math.abs(ny - f.home[1]) <= 2;
+          const rosaHere = (s.x === nx && s.y === ny) || (s.moving && s.x + DELTA[s.moving][0] === nx && s.y + DELTA[s.moving][1] === ny);
+          if (near && tileOpen(r, nx, ny) && !exitAt(r, nx, ny) && !rosaHere && !folkAt(nx, ny) && !petAt(nx, ny) && !nearRing(nx, ny)) { f.moving = dir; f.t = 0; }
+        } else if (f.looks) f.dir = dir;
+      }
+    };
+
+    const drawWorld = () => {
+      const r = room(), cam = camera(s, r);
+      ctx.fillStyle = "#000"; ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+      const ground = img(r.ground), above = img(r.above);
+      if (ready(ground)) ctx.drawImage(ground, -cam.x, -cam.y);
+      const tiles = r.anim, anim = tiles && img(tiles.src);  // every map's own tileset animation
+      if (tiles && anim && ready(anim)) {
+        const frame = Math.floor(s.tick / tiles.ticks) % tiles.frames;
+        tiles.cells.forEach(([cx, cy], i) => {
+          const x = cx * T - cam.x, y = cy * T - cam.y;
+          if (x > -T && y > -T && x < VIEW_W && y < VIEW_H) ctx.drawImage(anim, frame * T, i * T, T, T, x, y, T, T);
+        });
+      }
+      // Sprites, back to front by their feet.
+      const sprites: { y: number; draw: () => void }[] = [];
+      for (const f of s.folk) {
+        const sheet = img(f.src);
+        if (!ready(sheet)) continue;
+        const off = f.moving ? (f.t / WALK) * T : 0;
+        const x = Math.round(f.x * T + (f.moving ? DELTA[f.moving][0] * off : 0) - cam.x);
+        const y = Math.round(f.y * T + (f.moving ? DELTA[f.moving][1] * off : 0) - cam.y);
+        if (f.sheet) {
+          const w = f.sheet === "single" ? sheet.naturalWidth : f.fw, h = f.sheet === "single" ? sheet.naturalHeight : f.h;
+          // Red/Blue: down, up, left (right mirrored), drawn 4px up like the GB does. Diamond/Pearl: an idle loop,
+          // or for a walking sheet (up, down, left, right x4) the first "down" frame.
+          const fr = f.sheet === "gen1" ? { down: 0, up: 1, left: 2, right: 2 }[f.dir]
+            : f.sheet === "dp" ? (f.frames >= 16 ? 4 : Math.floor(s.tick / 30) % f.frames) : 0;
+          const flip = f.sheet === "gen1" && f.dir === "right";
+          const dx = x + 8 - w / 2, dy = y + 16 - h - (f.sheet === "gen1" ? 4 : 0);
+          sprites.push({ y, draw: () => {
+            ctx.save();
+            if (flip) { ctx.translate(dx + w, 0); ctx.scale(-1, 1); ctx.drawImage(sheet, fr * w, 0, w, h, 0, dy, w, h); }
+            else ctx.drawImage(sheet, fr * w, 0, w, h, dx, dy, w, h);
+            ctx.restore();
+          } });
+          continue;
+        }
+        if (f.mon) {  // a POKéMON: follower sheet, frames 0-1 down, 2-3 up, 4-5 left, right mirrored or 6-7
+          const [size, asym] = MONS[f.id] ?? [32, false];
+          const base = { down: 0, up: 2, left: 4, right: asym ? 6 : 4 }[f.dir];
+          const fr = base + monStep(s.tick, Boolean(f.moving));
+          const mx = x + 8 - size / 2, my = y + 16 - size, flip = f.dir === "right" && !asym;
+          sprites.push({ y, draw: () => {
+            ctx.save();
+            if (flip) { ctx.translate(mx + size, 0); ctx.scale(-1, 1); ctx.drawImage(sheet, fr * size, 0, size, size, 0, my, size, size); }
+            else ctx.drawImage(sheet, fr * size, 0, size, size, mx, my, size, size);
+            ctx.restore();
+          } });
+          continue;
+        }
+        if (f.bw2) {  // a BW2 walker (Elesa): 32x32 frames, three per direction like Seofon's sheet
+          const bwFrame = ROW[f.dir] * 3 + (f.moving && f.t < WALK / 2 ? 1 + (f.step % 2) : 0);
+          sprites.push({ y, draw: () => ctx.drawImage(sheet, bwFrame * FRAME, 0, FRAME, FRAME, x - 8, y - 16, FRAME, FRAME) });
+          continue;
+        }
+        const frame = f.moving && f.t >= WALK / 4 && f.t < (WALK * 3) / 4 ? FOLK_WALK[f.dir] + (f.step % 2) : FOLK_STAND[f.dir];
+        sprites.push({ y, draw: () => {
+          ctx.save();
+          if (f.dir === "right") { ctx.translate(x + 16, 0); ctx.scale(-1, 1); ctx.drawImage(sheet, frame * 16, 0, 16, f.h, 0, y + 16 - f.h, 16, f.h); }
+          else ctx.drawImage(sheet, frame * 16, 0, 16, f.h, x, y + 16 - f.h, 16, f.h);
+          ctx.restore();
+        } });
+      }
+      const speed = s.running ? RUN : WALK;
+      const off = s.moving ? (s.t / speed) * T : 0;
+      const px = Math.round(s.x * T + (s.moving ? DELTA[s.moving][0] * off : 0) - cam.x);
+      const py = Math.round(s.y * T + (s.moving ? DELTA[s.moving][1] * off : 0) - cam.y);
+      // Seofon, drawn with the BW2 heroine sheet: three frames per direction (stand, step, step), running frames after walking.
+      const stepFrame = s.moving && s.t < speed / 2 ? 1 + (s.walked % 2) : 0;
+      const sheetFrame = (s.running && s.moving ? town.rosa.run : 0) + ROW[s.dir] * town.rosa.steps + stepFrame;
+      if (ready(rosa)) sprites.push({ y: py, draw: () => ctx.drawImage(rosa, sheetFrame * FRAME, 0, FRAME, FRAME, px - 8, py - 16, FRAME, FRAME) });
+      // The follower: frames 0-1 down, 2-3 up, 4-5 left, right mirrored (or 6-7 on an asymmetric sheet);
+      // walking cycles 0,1,1,0 every 6 frames like sAnim_Go*2F. Feet on the tile's bottom edge.
+      const p = s.pet, lead = team()[0], meta = FOLLOW[lead.species], sheet = img(`/rustboro/ui/follow-${lead.species}.png`);
+      if (p.shown && meta && ready(sheet)) {
+        const poff = p.moving ? (p.t / speed) * T : 0, size = meta.size;
+        const fx = Math.round(p.x * T + (p.moving ? DELTA[p.moving][0] * poff : 0) - cam.x) + 8 - size / 2;
+        const fy = Math.round(p.y * T + (p.moving ? DELTA[p.moving][1] * poff : 0) - cam.y) + 16 - size;
+        const flip = p.dir === "right" && !meta.asym;
+        const base = { down: 0, up: 2, left: 4, right: meta.asym ? 6 : 4 }[p.dir];
+        const frame = base + monStep(s.tick, Boolean(p.moving));
+        sprites.push({ y: fy + size - 16, draw: () => {
+          ctx.save();
+          if (flip) { ctx.translate(fx + size, 0); ctx.scale(-1, 1); ctx.drawImage(sheet, frame * size, 0, size, size, 0, fy, size, size); }
+          else ctx.drawImage(sheet, frame * size, 0, size, size, fx, fy, size, size);
+          ctx.restore();
+        } });
+      }
+      const rings: Portal[] = r.ring ? [{ x: r.ring[0], y: r.ring[1], to: "town" }] : s.map === "town" ? s.portals : [];
+      for (const ring of rings) {
+        const x = ring.x * T - cam.x, y = ring.y * T - cam.y;
+        if (x < -32 || y < -32 || x > VIEW_W + 32 || y > VIEW_H + 32) continue;
+        sprites.push({ y, draw: () => ctx.drawImage(ringFrame(s.tick), x + 8 - RING_W / 2, y + 16 - RING_H) });
+      }
+      sprites.sort((a, b) => a.y - b.y).forEach(sp => sp.draw());
+      // pokeemerald's BG1: the top half of NORMAL and SPLIT metatiles, over every sprite (field_camera.c).
+      if (ready(above)) ctx.drawImage(above, -cam.x, -cam.y);
+    };
+
+    const drawParty = (ui: Extract<Ui, { kind: "party" }>) => {
+      if (ready(art.party)) ctx.drawImage(art.party, 0, 0);
+      const slotArt = (i: number, main: HTMLImageElement, wide: HTMLImageElement) => {
+        if (i === 0 && ready(main)) ctx.drawImage(main, 8, 24);
+        if (i >= 1 && i <= 5 && ready(wide)) ctx.drawImage(wide, 96, 8 + (i - 1) * 24);
+      };
+      if (ui.switching !== null) slotArt(ui.switching, art.mainSwitch, art.wideSwitch);
+      if (ui.cursor === 0 && ready(art.mainSel)) ctx.drawImage(art.mainSel, 8, 24);
+      if (ui.cursor >= 1 && ui.cursor <= 5 && ready(art.wideSel)) ctx.drawImage(art.wideSel, 96, 8 + (ui.cursor - 1) * 24);
+      if (ui.cursor === 6 && ready(art.cancelSel)) ctx.drawImage(art.cancelSel, 184, 136);
+      // Cancel: the small font beside the Poké Ball sprite CreatePokeballButtonSprite puts at (198,148), open while selected.
+      if (ready(art.pokeball)) ctx.drawImage(art.pokeball, 0, ui.cursor === 6 ? 32 : 0, 32, 32, 198 - 16, 148 - 16, 32, 32);
+      // Centred in the pill beside the ball (x 204-235, y 138-149; small glyphs use rows 4-11 of their cell).
+      drawText(ctx, "CANCEL", 204 + Math.floor((32 - measure("CANCEL", "small")) / 2), 138 + 2 - 4, INK.partyFg, INK.partyShadow, "small");
+      // sPartyMenuSpriteCoords (icon, pokeball) and sPartyBoxInfoRects, single-battle layout.
+      const coords = [[16, 40, 16, 34], [104, 18, 102, 25], [104, 42, 102, 49], [104, 66, 102, 73], [104, 90, 102, 97], [104, 114, 102, 121]];
+      team().forEach((mon, i) => {
+        const [ix, iy, bx, by] = coords[i], left = i === 0;
+        const ox = left ? 8 : 96, oy = left ? 24 : 8 + (i - 1) * 24;
+        const sel = ui.cursor === i;
+        if (ready(art.pokeball)) ctx.drawImage(art.pokeball, 0, sel ? 32 : 0, 32, 32, bx - 16, by - 16, 32, 32);
+        const icon = art.icons[mon.species], frame = Math.floor(s.tick / (sel ? 8 : 16)) % 2;
+        if (icon && ready(icon)) ctx.drawImage(icon, 0, frame * 32, 32, 32, ix - 16, iy - 16 - (sel && frame ? 4 : 0), 32, 32);
+        const [nx, ny, lx, ly, gx, gy, , hy, mx, my, barX, barY] = left
+          ? [24, 11, 32, 20, 64, 20, 38, 37, 53, 37, 24, 35] : [22, 3, 30, 12, 62, 12, 102, 12, 117, 12, 88, 10];
+        drawText(ctx, mon.name, ox + nx, oy + ny - 3, INK.partyFg, INK.partyShadow, "small");
+        drawText(ctx, `Lv${mon.level}`, ox + lx, oy + ly - 3, INK.partyFg, INK.partyShadow, "small");
+        if (mon.gender) drawText(ctx, mon.gender, ox + gx, oy + gy - 3, mon.gender === "♂" ? INK.male : INK.female, INK.partyShadow, "small");
+        const maxHp = stats(mon).values[0], hp = String(maxHp);
+        drawText(ctx, hp, ox + mx - measure(hp, "small"), oy + hy - 3, INK.partyFg, INK.partyShadow, "small"); // ends where "/max" starts
+        drawText(ctx, `/${maxHp}`, ox + mx, oy + my - 3, INK.partyFg, INK.partyShadow, "small");
+        ctx.fillStyle = "rgb(115,255,172)"; ctx.fillRect(ox + barX, oy + barY, 48, 1);
+        ctx.fillStyle = "rgb(90,213,131)"; ctx.fillRect(ox + barX, oy + barY + 1, 48, 2);
+      });
+      if (ui.menu !== null) drawMenu(ctx, 184, 96, 48, PARTY_ACTIONS, ui.menu);
+      const note = ui.note ? wrap(ui.note, 160) : ["Choose a POKéMON."];
+      const h = note.length * 16;
+      drawWindow(ctx, 8, 152 - h, 168, h);
+      note.forEach((l, i) => drawText(ctx, l, 8, 152 - h + i * 16 + 1));
+    };
+
+    /** Emerald's summary screen: POKéMON INFO and POKéMON SKILLS, laid out by sSummaryTemplate / sPage*Template,
+     *  plus a RIBBONS list (Emerald keeps ribbons in the POKéNAV) for a POKéMON that has them. */
+    const drawSummary = (ui: Extract<Ui, { kind: "summary" }>) => {
+      const mon = team()[ui.mon], st = stats(mon), page = ui.page ? art.summarySkills : art.summaryInfo;
+      const W = INK.partyFg, WS = INK.partyShadow, D = INK.dark, DS = INK.light;
+      if (ready(page)) ctx.drawImage(page, 0, 0);
+      drawText(ctx, ["POKéMON INFO", "POKéMON SKILLS", "RIBBONS"][ui.page], 2, 1, W, WS);
+      drawText(ctx, "←→PAGE", 184, 1, W, WS);
+      drawText(ctx, `No${String(mon.dex).padStart(3, "0")}`, 10, 17, W, WS);
+      const front = art.fronts[mon.species];
+      if (front && ready(front)) ctx.drawImage(front, 8, 31);
+      drawText(ctx, `Lv${mon.level}`, 9, 97, W, WS);
+      if (mon.gender) drawText(ctx, mon.gender, 64, 97, mon.gender === "♂" ? INK.male : INK.female, WS);
+      drawText(ctx, mon.name, 9, 113, W, WS);
+      drawText(ctx, `/${mon.name}`, 9, 129, W, WS);
+      if (ui.page === 0) {
+        drawText(ctx, "OT/SEOFON", 90, 31, D, DS);
+        drawText(ctx, "IDNo27054", 178, 31, D, DS);
+        drawText(ctx, "TYPE/", 90, 47, D, DS);
+        mon.types.forEach((t, i) => { const icon = art.types[t]; if (icon && ready(icon)) ctx.drawImage(icon, 124 + i * 34, 47); });
+        drawText(ctx, mon.ability[0], 90, 71, D, DS);
+        drawText(ctx, mon.ability[1], 90, 87, D, DS);
+        drawText(ctx, `${mon.nature} nature.`, 90, 111, D, DS);
+        drawText(ctx, "Moved across time and", 90, 127, D, DS);
+        drawText(ctx, "space to be with you.", 90, 143, D, DS);
+      } else if (ui.page === 1) {
+        const font = measure(mon.item) > 76 ? "small" : "normal";
+        drawText(ctx, mon.item, 82, font === "small" ? 35 : 33, D, DS, font);
+        drawText(ctx, mon.ribbons ? String(mon.ribbons.length) : "NONE", 162, 33, D, DS);
+        STAT_NAMES.forEach((col, c) => col.forEach((name, r) => {
+          drawText(ctx, name, c ? 178 : 82, 57 + r * 16, W, WS);
+          const v = c ? String(st.values[3 + r]) : r === 0 ? `${st.values[0]}/${st.values[0]}` : String(st.values[r]);
+          drawText(ctx, v, (c ? 238 : 174) - measure(v), 57 + r * 16, D, DS);
+        }));
+        drawText(ctx, "EXP. POINTS", 82, 113, W, WS);
+        drawText(ctx, "NEXT LV.", 82, 129, W, WS);
+        for (const [v, y] of [[String(st.exp), 113], [String(st.next), 129]] as const) drawText(ctx, v, 238 - measure(v), y, D, DS);
+      } else {
+        // Laid out like the POKéNAV's ribbon summary: the case of small icons, then the chosen ribbon big with its
+        // name and description.
+        const ribbons = mon.ribbons ?? [], at = (icon: string) => gen3.ribbons.indexOf(icon) * 32;
+        drawWindow(ctx, 88, 24, 144, 128);
+        ribbons.forEach(([, , icon], i) => {
+          const x = 92 + i * 20, y = 27;
+          if (i === ui.ribbon) { ctx.fillStyle = "rgb(255,213,82)"; ctx.fillRect(x - 2, y - 2, 20, 20); ctx.fillStyle = "#fff"; ctx.fillRect(x - 1, y - 1, 18, 18); }
+          if (ready(art.ribbons)) ctx.drawImage(art.ribbons, at(icon), 0, 32, 32, x, y, 16, 16);
+        });
+        const [name, text, icon] = ribbons[ui.ribbon] ?? ["", "", ""];
+        if (icon && ready(art.ribbons)) ctx.drawImage(art.ribbons, at(icon), 0, 32, 32, 92, 50, 32, 32);
+        drawText(ctx, name, 128, 52, D, DS, "small");
+        drawText(ctx, "RIBBON", 128, 64, D, DS, "small");
+        wrap(text, 138, "small").forEach((l, i) => drawText(ctx, l, 90, 88 + i * 12, D, DS, "small"));
+      }
+    };
+
+    const drawBag = (ui: Extract<Ui, { kind: "bag" }>) => {
+      const pocket = POCKETS[ui.pocket];
+      if (ready(art.bag)) ctx.drawImage(art.bag, 0, 0);
+      if (ready(art.bagSprite)) ctx.drawImage(art.bagSprite, 0, pocket.frame * 64, 64, 64, 36, 34, 64, 64);
+      drawText(ctx, pocket.name, 32 + (64 - measure(pocket.name)) / 2, 9, INK.bagFg, INK.bagTan);
+      drawText(ctx, "←", 22, 9, INK.bagFg, INK.bagTan); drawText(ctx, "→", 100, 9, INK.bagFg, INK.bagTan);
+      const rows = [...pocket.items.map(i => i.name), "CLOSE BAG"];
+      rows.slice(ui.scroll, ui.scroll + BAG_ROWS).forEach((name, k) => {
+        const i = ui.scroll + k, y = 16 + k * 16 + 1, item = pocket.items[i];
+        if (i === ui.cursor) drawText(ctx, "▶", 112, y, INK.bagFg, INK.bagShadow);
+        drawText(ctx, name, 120, y, INK.bagFg, INK.bagShadow);
+        if (item?.count) drawText(ctx, `×${item.count}`, 216, y, INK.bagFg, INK.bagShadow);
+      });
+      const item = pocket.items[ui.cursor];
+      if (item && ready(art.items)) ctx.drawImage(art.items, ITEM_INDEX[item.icon] * 24, 0, 24, 24, 8, 72, 24, 24);
+      const desc = item ? (ui.action !== null ? [`${item.name} is`, "selected."] : wrap(item.text, 104).slice(0, 3)) : ["CLOSE BAG", "Return to the", "field."];
+      if (item && ui.action === null && wrap(item.text, 104).length > 3) desc[2] = `${desc[2].replace(/\W*$/, "")}…`;
+      desc.forEach((l, i) => drawText(ctx, l, 3, 105 + i * 16, INK.bagFg, INK.bagShadow));
+      if (ui.action !== null) drawMenu(ctx, 168, 112, 56, [item?.href ? "OPEN" : "CHECK", "CANCEL"], ui.action);
+    };
+
     const loop = (now: number) => {
       const dt = Math.min(3, (now - last) / (1000 / 60)); last = now;
-      const s = state.current;
-      if (s.moving) {
-        s.t += dt;
-        if (s.t >= STEP_FRAMES) { s.x += DELTA[s.moving][0]; s.y += DELTA[s.moving][1]; s.moving = null; s.t = 0; s.walked++; }
+      if (area !== s.map) { area = s.map; playMusic(songFor(s.map)); }  // each area's own song
+      s.tick += dt;
+      const ui = s.ui;
+      if (s.fade) {
+        s.fade.t += dt;
+        if (!s.fade.done && s.fade.t >= 12) { s.fade.done = true; s.fade.then(); }
+        if (s.fade.t >= 24) s.fade = null;
       }
-      if (!s.moving && !talkRef.current) {
-        const next = s.held ?? s.queue.shift();
-        if (next) step(next);
+      if (ui.kind === "none" || ui.kind === "talk") {
+        const speed = s.running ? RUN : WALK;
+        if (s.moving) {
+          s.t += dt;
+          if (s.t >= speed) { s.x += DELTA[s.moving][0]; s.y += DELTA[s.moving][1]; s.moving = null; s.t = 0; s.walked++; }
+        }
+        const pet = s.pet;
+        if (pet.moving) {
+          pet.t += dt;
+          if (pet.t >= speed) { pet.x += DELTA[pet.moving][0]; pet.y += DELTA[pet.moving][1]; pet.moving = null; pet.t = 0; }
+        }
+        if (s.pause > 0) s.pause -= dt;
+        if (!s.moving && !s.fade && ui.kind === "none" && s.pause <= 0) {
+          const queued = !s.held && s.queue.length > 0;
+          const next = s.held ?? s.queue.shift();
+          if (next) step(next, queued);
+          else if (s.goal === "talk") { s.goal = null; const host = room().host; const f = s.target ?? (host !== undefined ? s.folk[host] : null); s.target = null;
+            if (f) { const dx = Math.sign(f.x - s.x), dy = Math.sign(f.y - s.y); s.dir = Math.abs(f.x - s.x) > Math.abs(f.y - s.y) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"); interact(); } }
+        }
+        updateFolk(dt);
       }
-      const cam = camera(s);
-      ctx.clearRect(0, 0, VIEW_W, VIEW_H);
-      if (ground.complete) ctx.drawImage(ground, -cam.x, -cam.y);
-      // Rosa: feet on the bottom of her tile; a walking frame mid-step, standing otherwise.
-      const off = s.moving ? (s.t / STEP_FRAMES) * T : 0;
-      const px = s.x * T + (s.moving ? DELTA[s.moving][0] * off : 0), py = s.y * T + (s.moving ? DELTA[s.moving][1] * off : 0);
-      const frame = s.moving ? (s.walked % 2) * 2 + (s.t < STEP_FRAMES / 2 ? 1 : 0) : 0;
-      if (rosa.complete) ctx.drawImage(rosa, (ROW[s.dir] * town.rosa.steps + frame) * FRAME, 0, FRAME, FRAME, Math.round(px - 8 - cam.x), Math.round(py - 16 - cam.y), FRAME, FRAME);
-      if (above.complete) ctx.drawImage(above, -cam.x, -cam.y);
+      if (ui.kind === "party") drawParty(ui);
+      else if (ui.kind === "summary") drawSummary(ui);
+      else if (ui.kind === "bag") drawBag(ui);
+      else {
+        drawWorld();
+        if (ui.kind === "talk") {
+          const last = ui.page === ui.pages.length - 1;
+          drawDialog(ctx, ui.pages[ui.page], !last, s.tick);
+          if (last && ui.section) drawMenu(ctx, 136, 72, 96, CHOICES, ui.cursor);
+          else if (last && ui.act) drawMenu(ctx, 192, 72, 40, YES_NO, ui.cursor);
+        }
+        if (ui.kind === "start") drawMenu(ctx, 176, 8, 56, START_ITEMS, ui.cursor);
+      }
+      if (s.fade) { ctx.fillStyle = `rgba(0,0,0,${Math.min(1, s.fade.t < 12 ? s.fade.t / 12 : (24 - s.fade.t) / 12)})`; ctx.fillRect(0, 0, VIEW_W, VIEW_H); }
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); settle(s); stopMusic(); };
+    // The loop reads everything through the state ref.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
     <div className="rb-game">
-      <canvas ref={canvas} width={VIEW_W} height={VIEW_H} className="rb-canvas" onPointerDown={tap} aria-label="Rustboro City. Walk Rosa into a building to open that section." />
-      {talk && (
-        <div className="rb-talk" role="dialog" aria-live="polite">
-          {talk.door.section ? <>
-            <p><b>{talk.door.name}</b> · {SECTION_LINE[talk.door.section] ?? "Come on in!"}</p>
-            <ul>{(["Read more", "Keep exploring"] as const).map((label, i) => (
-              <li key={label}><button type="button" data-active={talk.choice === i || undefined}
-                onPointerEnter={() => setTalk({ ...talk, choice: i as 0 | 1 })}
-                onClick={() => (i === 0 ? onSection(talk.door.section!) : setTalk(null))}>{label}</button></li>
-            ))}</ul>
-          </> : <p>Nobody seems to be home…</p>}
-        </div>
-      )}
+      <canvas ref={canvas} width={VIEW_W} height={VIEW_H} className="rb-canvas" onPointerDown={tap}
+        aria-label="Rustboro City. Walk Seofon into a building to look inside; press Start for the menu." />
     </div>
   );
 });
 export default RustboroGame;
 
-/** Camera centred on Rosa (her tile plus the step in progress), clamped to the map. */
-function camera(s: { x: number; y: number; moving: Dir | null; t: number }) {
-  const off = s.moving ? (s.t / STEP_FRAMES) * T : 0;
-  const cx = s.x * T + (s.moving ? DELTA[s.moving][0] * off : 0) + T / 2 - VIEW_W / 2;
-  const cy = s.y * T + (s.moving ? DELTA[s.moving][1] * off : 0) + T / 2 - VIEW_H / 2;
-  return { x: Math.round(Math.max(0, Math.min(town.width * T - VIEW_W, cx))), y: Math.round(Math.max(0, Math.min(town.height * T - VIEW_H, cy))) };
+/** A Hoopa-style ring, drawn pixel by pixel: a gold band (lit from the top left) around a purple swirl that turns. */
+const RING_W = 24, RING_H = 30;
+let ringCanvas: HTMLCanvasElement | null = null, ringTick = -1;
+function ringFrame(tick: number) {
+  const step = Math.floor(tick / 4);
+  if (ringCanvas && ringTick === step) return ringCanvas;
+  ringCanvas ??= Object.assign(document.createElement("canvas"), { width: RING_W, height: RING_H });
+  ringTick = step;
+  const ctx = ringCanvas.getContext("2d")!, img = ctx.createImageData(RING_W, RING_H), d = img.data;
+  const cx = RING_W / 2 - 0.5, cy = RING_H / 2 - 1.5, rx = RING_W / 2 - 1, ry = RING_H / 2 - 2;
+  const GOLD = [[255, 230, 120], [240, 190, 60], [200, 140, 30], [140, 90, 20]];
+  const SWIRL = [[40, 10, 70], [90, 30, 140], [150, 70, 210], [210, 150, 255]];
+  for (let y = 0; y < RING_H; y++) for (let x = 0; x < RING_W; x++) {
+    const dx = (x - cx) / rx, dy = (y - cy) / ry, e = dx * dx + dy * dy, i = (y * RING_W + x) * 4;
+    if (e > 1) continue;
+    let c: number[];
+    if (e > 0.62) c = GOLD[Math.min(3, Math.max(0, Math.round(1.5 + (dx + dy) * 1.2 + (e > 0.9 ? 1 : 0))))];
+    else {
+      const a = Math.atan2(dy, dx), band = Math.floor(((a / (Math.PI * 2)) * 4 + Math.sqrt(e) * 3 - step * 0.15) * 2) & 3;
+      c = SWIRL[e < 0.05 ? 3 : band];
+    }
+    d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  return ringCanvas;
+}
+
+/** Camera on Seofon (the player tile plus the step in progress), clamped to the map; rooms smaller than the screen sit centred. */
+function camera(s: { x: number; y: number; moving: Dir | null; t: number; running: boolean }, r: Room) {
+  const off = s.moving ? (s.t / (s.running ? RUN : WALK)) * T : 0;
+  const axis = (pos: number, d: number, size: number, view: number) => {
+    if (size * T <= view) return Math.round((size * T - view) / 2);
+    const c = pos * T + d * off + T / 2 - view / 2;
+    return Math.round(Math.max(0, Math.min(size * T - view, c)));
+  };
+  return { x: axis(s.x, s.moving ? DELTA[s.moving][0] : 0, r.width, VIEW_W), y: axis(s.y, s.moving ? DELTA[s.moving][1] : 0, r.height, VIEW_H) };
 }
