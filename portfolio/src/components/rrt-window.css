@@ -57,12 +57,16 @@
 .rrt-done p { margin: 0; justify-self: stretch; }
 
 /* Team base scene (TeamBase.tsx). */
-.team-base { margin: 0; max-width: 560px; }
+.team-base { margin: 0; max-width: 720px; }
 .team-base-frame { position: relative; overflow: hidden; border-radius: 16px; border: 1px solid #ece4d6; background: #8fcf7f; }
 .team-base-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; image-rendering: pixelated; background-repeat: no-repeat; }
 .team-base-layer, .team-base-sprite { position: absolute; left: 0; top: 0; background-repeat: no-repeat; image-rendering: pixelated; pointer-events: none; }
 .team-base-layer { transform: none; }
-.team-base-mailbox { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 3px; }
+.team-base-mailbox { position: absolute; z-index: 3000; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 3px; }
+/* A flyer's ground shadow and the letter Pelipper carries off. */
+.team-base-shadow { position: absolute; left: 0; top: 0; z-index: 1; width: 18px; height: 6px; border-radius: 50%; background: #0000003d; pointer-events: none; transform-origin: 50% 50%; }
+.team-base-envelope { position: absolute; left: 0; top: 0; z-index: 901; font-size: 8px; line-height: 1; color: #fff; pointer-events: none;
+  text-shadow: 0 0 1px #2c5244, 0 1px 0 #2c5244; }
 /* Hugs the mailbox (the site-wide focus ring is far too big at the yard's scale). */
 .team-base-mailbox:hover, .portfolio-home .team-base-mailbox:focus-visible { outline: 1px solid #fff; outline-offset: 1px; background: #ffffff33; }
 .team-base-hint {
