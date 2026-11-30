@@ -75,7 +75,11 @@ const spawnFolk = (r: Room): Folk[] => r.folk.map(f => ({
 const monStep = (tick: number, moving: boolean) => [0, 1, 1, 0][Math.floor(tick / (moving ? 6 : 10)) % 4];
 /** Every species' follower sprite: [frame size, asymmetric]. */
 const MONS = (town as unknown as { mons: Record<string, [number, boolean]> }).mons;
-const SPECIES = Object.keys(MONS);
+/** Species that wait behind a Hoopa ring never roam the overworld, so meeting them stays a surprise. */
+const LEGENDARY = new Set(Object.values(ROOMS).map(r => r.legend).filter(Boolean) as string[]);
+const SPECIES = Object.keys(MONS).filter(m => !LEGENDARY.has(m));
+/** Which game's Pokédex sprite a sighting earns: the room's era (Red/Blue, FireRed, DP, BW2) or Gen 3. */
+const eraOf = (r: Room) => (r as Room & { era?: string }).era ?? "gen3";
 const monName = (species: string) => species.replace(/_/g, " ").toUpperCase();
 /** Wild POKéMON roaming town and the routes: up to WILD_MAX around Seofon, turning up between WILD_MIN and
  *  WILD_NEAR tiles away and wandering off home once WILD_FAR behind. */
@@ -104,7 +108,7 @@ function path(room: Room, from: [number, number], goal: (x: number, y: number) =
 /** The lead POKéMON walking behind Seofon (pokeemerald-expansion's followers): it steps into the tile Seofon
  *  just left, and comes out of its ball on the first step after a door. */
 type Pet = { x: number; y: number; dir: Dir; moving: Dir | null; t: number; shown: boolean };
-type Save = { map: string; x: number; y: number; dir: Dir; order: number[]; surf?: boolean };
+type Save = { map: string; x: number; y: number; dir: Dir; order: number[]; surf?: boolean; seen?: Record<string, string[]> };
 const SAVE_KEY = "kevan-3ds-sapphire-v2"; // v2: routes stitched on (town coordinates moved)
 const FOLLOW = gen3.followers as Record<string, { size: number; asym: boolean }>;
 function fresh() {
@@ -113,6 +117,8 @@ function fresh() {
     held: null as Dir | null, queue: [] as Dir[], running: false, goal: null as string | null, pause: 0,
     folk: spawnFolk(town as Room), fade: null as { t: number; then: () => void; done: boolean } | null, tick: 0,
     ui: { kind: "none" } as Ui, order: PARTY.map((_, i) => i), target: null as Folk | null,
+    /** Pokédex: species seen, with the eras of the sprites earned (gen3, gen1, frlg, dp, bw2). The party counts. */
+    seen: Object.fromEntries(PARTY.map(m => [m.species, ["gen3"]])) as Record<string, string[]>,
     pet: { x: town.start[0], y: town.start[1], dir: "down", moving: null, t: 0, shown: false } as Pet,
     portals: [] as Portal[], back: null as { x: number; y: number; dir: Dir } | null,
     surfing: false, landing: false, climbing: false, popup: null as { name: string; theme: string; t: number } | null, ripples: [] as { x: number; y: number; t: number }[],
@@ -164,11 +170,12 @@ function load(): State {
         surfing: Boolean(saved.surf && r.water?.[saved.y]?.[saved.x] !== "." && r.water) });
       game.pet = { x: saved.x, y: saved.y, dir: saved.dir, moving: null, t: 0, shown: false };
     }
+    if (saved?.seen) for (const [k, eras] of Object.entries(saved.seen)) game.seen[k] = [...new Set([...(game.seen[k] ?? []), ...eras])];
   } catch { /* storage unavailable: start fresh */ }
   return game;
 }
 function save(g: State) {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ map: g.map, x: g.x, y: g.y, dir: g.dir, order: g.order, surf: g.surfing } satisfies Save)); } catch { /* ignore */ }
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ map: g.map, x: g.x, y: g.y, dir: g.dir, order: g.order, surf: g.surfing, seen: g.seen } satisfies Save)); } catch { /* ignore */ }
 }
 /** Settle anything mid-step or mid-fade so the game resumes cleanly, then save. */
 function settle(g: State) {
@@ -683,6 +690,14 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         const x = ring.x * T - cam.x, y = ring.y * T - cam.y;
         if (x < -32 || y < -32 || x > VIEW_W + 32 || y > VIEW_H + 32) continue;
         sprites.push({ y, draw: () => ctx.drawImage(ringFrame(s.tick), x + 8 - RING_W / 2, y + 16 - RING_H) });
+      }
+      // Pokédex: every POKéMON that comes on screen is seen (legendaries earn their room's era sprite).
+      for (const f of s.folk) {
+        if (!f.mon && !f.sheet && !(f.bw2 && r.legend === f.id)) continue;
+        const sx = f.x * T - cam.x, sy = f.y * T - cam.y;
+        if (sx < -T || sy < -T || sx > VIEW_W || sy > VIEW_H) continue;
+        const era = r.legend === f.id ? eraOf(r) : "gen3", had = s.seen[f.id];
+        if (!had?.includes(era)) { s.seen[f.id] = [...(had ?? []), era]; save(s); }
       }
       sprites.sort((a, b) => a.y - b.y).forEach(sp => sp.draw());
       // pokeemerald's BG1: the top half of NORMAL and SPLIT metatiles, over every sprite (field_camera.c).
