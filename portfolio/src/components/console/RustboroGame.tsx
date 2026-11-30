@@ -5,7 +5,7 @@ import town from "@/data/rustboro.json";
 import { playSfx } from "@/lib/pmd-sfx";
 import { play as playMusic, songFor, stop as stopMusic } from "./music";
 import gen3 from "@/data/gen3-ui.json";
-import { art, drawDialog, drawMenu, drawText, drawWindow, INK, ITEM_INDEX, measure, pages, wrap } from "./gen3-text";
+import { art, drawDialog, drawPopup, drawMenu, drawText, drawWindow, INK, ITEM_INDEX, measure, pages, wrap } from "./gen3-text";
 import { FOLK_SPECIAL, FOLLOWER_LINES, folkLine, HOST_LINES, PARTY, POCKETS, signLine, stats } from "./rustboro-content";
 
 /* Rustboro City on the 3DS's top screen (240x160, the GBA's own size). Seofon walks pokeemerald's real map and the
@@ -23,7 +23,9 @@ type Room = { width: number; height: number; ground: string; above: string; bloc
   /** Tileset animation: each animated 16px cell's frames, one atlas row per cell; a step every `ticks` frames. */
   anim?: { src: string; frames: number; ticks: number; cells: number[][] } | null;
   /** Water: "w" where you'd SURF, "f" up a waterfall, "." elsewhere (water is blocked to walkers). */
-  water?: string[] };
+  water?: string[];
+  /** Map name pop-up theme shown on arrival (town and the legendary rooms; buildings show none, as in the game). */
+  popup?: string };
 type Folk = { id: string; src: string; h: number; x: number; y: number; dir: Dir; moving: Dir | null; t: number; step: number;
   home: [number, number]; wait: number; moves: boolean; looks: boolean; bw2: boolean;
   /** A POKéMON (follower sprite), where it may wander ([x0, y0, x1, y1]), and whether it's a wild one roaming free. */
@@ -113,7 +115,7 @@ function fresh() {
     ui: { kind: "none" } as Ui, order: PARTY.map((_, i) => i), target: null as Folk | null,
     pet: { x: town.start[0], y: town.start[1], dir: "down", moving: null, t: 0, shown: false } as Pet,
     portals: [] as Portal[], back: null as { x: number; y: number; dir: Dir } | null,
-    surfing: false, landing: false, climbing: false, ripples: [] as { x: number; y: number; t: number }[],
+    surfing: false, landing: false, climbing: false, popup: null as { name: string; theme: string; t: number } | null, ripples: [] as { x: number; y: number; t: number }[],
   };
 }
 /** A Hoopa ring somewhere on the big map, leading to one legendary room. */
@@ -121,14 +123,26 @@ type Portal = { x: number; y: number; to: string };
 /** 2-3 rings at random open tiles anywhere on the map (not by doors or where someone stands), each to a random
  *  legendary room. Placed afresh on every visit. */
 function placePortals(): Portal[] {
-  const out: Portal[] = [], r = ROOMS.town;
+  const out: Portal[] = [], r = ROOMS.town, w = r.width;
+  // Only where Seofon can walk to from the start (no fenced pockets, ledge tops or islands), with open ground on
+  // all sides so a ring never plugs a path, and the tile in front of it reachable too.
+  const reach = new Set<number>([town.start[1] * w + town.start[0]]), queue = [town.start as [number, number]];
+  while (queue.length) {
+    const [x, y] = queue.shift()!;
+    for (const [dx, dy] of Object.values(DELTA)) {
+      const nx = x + dx, ny = y + dy, k = ny * w + nx;
+      if (!reach.has(k) && tileOpen(r, nx, ny)) { reach.add(k); queue.push([nx, ny]); }
+    }
+  }
+  const reachable = (x: number, y: number) => reach.has(y * w + x);
+  const roomy = (x: number, y: number) => [-1, 0, 1].every(dx => [-1, 0, 1].every(dy => reachable(x + dx, y + dy)));
+  const spots = [...reach].map(k => [k % w, Math.floor(k / w)]).filter(([x, y]) => roomy(x, y) && reachable(x, y + 2)
+    && !town.doors.some(d => Math.abs(d.x - x) + Math.abs(d.y - y) < 3) && !r.folk.some(f => Math.abs(f.x - x) + Math.abs(f.y - y) < 2)
+    && Math.abs(x - town.start[0]) + Math.abs(y - town.start[1]) > 3);
   const count = PORTALS_MIN + Math.floor(Math.random() * (PORTALS_MAX - PORTALS_MIN + 1));
-  for (let tries = 0; out.length < count && tries < 2000; tries++) {
-    const x = Math.floor(Math.random() * r.width), y = Math.floor(Math.random() * r.height);
-    const clear = tileOpen(r, x, y) && tileOpen(r, x, y + 1) && !town.doors.some(d => Math.abs(d.x - x) + Math.abs(d.y - y) < 3)
-      && !r.folk.some(f => f.x === x && f.y === y) && !(x === town.start[0] && y === town.start[1])
-      && !out.some(o => Math.abs(o.x - x) + Math.abs(o.y - y) < 12);
-    if (clear) out.push({ x, y, to: LEGEND_ROOMS[Math.floor(Math.random() * LEGEND_ROOMS.length)] });
+  for (let tries = 0; out.length < count && tries < 500 && spots.length; tries++) {
+    const [x, y] = spots[Math.floor(Math.random() * spots.length)];
+    if (!out.some(o => Math.abs(o.x - x) + Math.abs(o.y - y) < 12)) out.push({ x, y, to: LEGEND_ROOMS[Math.floor(Math.random() * LEGEND_ROOMS.length)] });
   }
   return out;
 }
@@ -265,8 +279,11 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         Object.assign(s, { map: portal.to, x: ax, y: ay, dir: dirTo(ax - rx, ay - ry), moving: null, folk: spawnFolk(r) });
       }
       s.pet = { x: s.x, y: s.y, dir: s.dir, moving: null, t: 0, shown: false }; s.surfing = s.climbing = s.landing = false; save(s);
+      announce();
     });
   };
+  /** Show the place's name the way Emerald does on arriving somewhere new. */
+  const announce = () => { const r = room(); if (r.popup && r.name) s.popup = { name: r.name, theme: r.popup, t: 0 }; };
   const waterAt = (x: number, y: number) => room().water?.[y]?.[x] ?? ".";
   const swimmer = () => team().find(m => SWIMMERS.includes(m.species)) ?? team()[0];
   const petAt = (x: number, y: number) => s.pet.shown && ((s.pet.x === x && s.pet.y === y) ||
@@ -507,6 +524,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     PARTY.forEach(m => img(`/rustboro/ui/follow-${m.species}.png`));
     const ready = (i: HTMLImageElement) => i.complete && i.naturalWidth > 0;
     let raf = 0, last = performance.now(), area = "";
+    if (!s.popup) announce();  // the place's name when the game starts
 
     /** Wild POKéMON: any species from any region, roaming anywhere Seofon can walk. */
     const updateWild = () => {
@@ -800,9 +818,11 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       }
       if (ui.kind === "none" || ui.kind === "talk") {
         const speed = s.running || s.surfing ? RUN : WALK;
+        let carry = 0, petCarry = 0;
         if (s.moving) {
           s.t += dt;
           if (s.t >= speed) {
+            carry = s.t - speed;  // progress past the tile, handed to the next step so walking never pauses a frame
             s.x += DELTA[s.moving][0]; s.y += DELTA[s.moving][1]; s.moving = null; s.t = 0; s.walked++;
             if (s.landing) { s.surfing = false; s.landing = false; Object.assign(s.pet, { x: s.x, y: s.y, shown: false, moving: null }); save(s); }
             if (s.climbing && waterAt(s.x, s.y) !== "f" && !s.queue.length) s.climbing = false;
@@ -812,13 +832,15 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         const pet = s.pet;
         if (pet.moving) {
           pet.t += dt;
-          if (pet.t >= speed) { pet.x += DELTA[pet.moving][0]; pet.y += DELTA[pet.moving][1]; pet.moving = null; pet.t = 0; }
+          if (pet.t >= speed) { petCarry = pet.t - speed; pet.x += DELTA[pet.moving][0]; pet.y += DELTA[pet.moving][1]; pet.moving = null; pet.t = 0; }
         }
         if (s.pause > 0) s.pause -= dt;
         if (!s.moving && !s.fade && ui.kind === "none" && s.pause <= 0) {
           const queued = !s.held && s.queue.length > 0;
           const next = s.held ?? s.queue.shift();
           if (next) step(next, queued);
+          if (s.moving && s.t === 0) s.t = carry;                       // seamless from tile to tile
+          if (s.pet.moving && s.pet.t === 0) s.pet.t = petCarry;
           else if (s.goal === "talk") { s.goal = null; const host = room().host; const f = s.target ?? (host !== undefined ? s.folk[host] : null); s.target = null;
             if (f) { const dx = Math.sign(f.x - s.x), dy = Math.sign(f.y - s.y); s.dir = Math.abs(f.x - s.x) > Math.abs(f.y - s.y) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"); interact(); } }
         }
@@ -836,6 +858,10 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
           else if (last && ui.act) drawMenu(ctx, 192, 72, 40, YES_NO, ui.cursor);
         }
         if (ui.kind === "start") drawMenu(ctx, 176, 8, 56, START_ITEMS, ui.cursor);
+      }
+      if (s.popup && (ui.kind === "none" || ui.kind === "talk")) {
+        drawPopup(ctx, s.popup.theme, s.popup.name, s.popup.t);
+        s.popup.t += dt; if (s.popup.t >= 160) s.popup = null;
       }
       if (s.fade) { ctx.fillStyle = `rgba(0,0,0,${Math.min(1, s.fade.t < 12 ? s.fade.t / 12 : (24 - s.fade.t) / 12)})`; ctx.fillRect(0, 0, VIEW_W, VIEW_H); }
       raf = requestAnimationFrame(loop);
@@ -883,8 +909,9 @@ function ringFrame(tick: number) {
 }
 
 /** Camera on Seofon (the player tile plus the step in progress), clamped to the map; rooms smaller than the screen sit centred. */
-function camera(s: { x: number; y: number; moving: Dir | null; t: number; running: boolean }, r: Room) {
-  const off = s.moving ? (s.t / (s.running ? RUN : WALK)) * T : 0;
+function camera(s: { x: number; y: number; moving: Dir | null; t: number; running: boolean; surfing: boolean }, r: Room) {
+  // Same pace as the step itself (surfing moves at running speed), or the camera lags and snaps each tile.
+  const off = s.moving ? (s.t / (s.running || s.surfing ? RUN : WALK)) * T : 0;
   const axis = (pos: number, d: number, size: number, view: number) => {
     if (size * T <= view) return Math.round((size * T - view) / 2);
     const c = pos * T + d * off + T / 2 - view / 2;

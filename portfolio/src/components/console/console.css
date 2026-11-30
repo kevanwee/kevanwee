@@ -1,12 +1,14 @@
 /* The 3DS pop-up (Console3DS.tsx). Art is drawn at --ds pixels per art pixel; screens sit behind the shell's
    transparent holes. Game UI, so it keeps its colours in both themes. */
 .ds-overlay {
-  --ds: 2px;
+  /* One art pixel: as big as the viewport allows (the open console is 176 x 226 art px, plus the help line),
+     on any screen from a phone to a desktop. dvh keeps mobile browser bars out of the sum. */
+  --ds: clamp(1.5px, min(calc((100vh - 88px) / 226), calc((100vw - 32px) / 176)), 4.5px);
+  --ds: clamp(1.5px, min(calc((100dvh - 88px) / 226), calc((100vw - 32px) / 176)), 4.5px);
   position: fixed; inset: 0; z-index: 70; /* under the Pokemon cursor (80) */
   display: grid; place-items: center; align-content: center; gap: 14px; padding: 16px;
   background: #0b1016e0; outline: none; /* no backdrop blur: re-blurring the animated page under a moving canvas made it stutter */
 }
-@media (max-width: 400px) { .ds-overlay { --ds: 1.75px; } }
 .ds-close {
   position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%;
   border: 1px solid #ffffff40; background: #ffffff14; color: #fff; font-size: 16px; cursor: pointer;
