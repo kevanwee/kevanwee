@@ -36,7 +36,8 @@ export default function Console3DS({ onClose }: { onClose: () => void }) {
 
   // Lid opens, the screens boot, then the cartridge menu.
   useEffect(() => {
-    const steps: [Phase, number][] = still ? [["menu", 0]] : [["opening", 380], ["boot", 700], ["menu", 1500]];
+    // Closed for a beat, then the lid swings open (~0.9s) while the console settles, then the screens boot.
+    const steps: [Phase, number][] = still ? [["menu", 0]] : [["opening", 450], ["boot", 1450], ["menu", 2250]];
     const timers = steps.map(([p, at]) => window.setTimeout(() => setPhase(p), at));
     dialog.current?.focus();
     const overflow = document.documentElement.style.overflow;
@@ -75,34 +76,46 @@ export default function Console3DS({ onClose }: { onClose: () => void }) {
       onPointerDown={e => { if (e.target === e.currentTarget) close(); }}>
       <button type="button" className="ds-close" onClick={close} aria-label="Close the 3DS">✕</button>
       <div className="ds-stage" data-phase={phase}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="ds-cover" src="/ds/cover.png" alt="" />
         <div className="ds-console">
-          <div className="ds-screen ds-top" style={at(TOP)} aria-live="polite">
-            {phase === "boot" && <div className="ds-boot">Kevan&apos;s 3DS</div>}
-            {phase === "menu" && <div className="ds-insert"><span>Insert a Game Card</span><small>▼ choose below</small></div>}
-            {phase === "game" && game && <div className="ds-insert"><span>{game.title}</span><small>{game.id === "ruby" ? "Rustboro City comes next" : "Pokémon Square comes later"}</small></div>}
+          {/* Base: the touch screen and controls. The shell image is clipped to the part below the hinge line. */}
+          <div className="ds-base">
+            <div className="ds-screen ds-bottom" style={at(BOTTOM)}>
+              {(phase === "menu" || phase === "game") && (
+                <div className="ds-menu" role="listbox" aria-label="Game cards">
+                  {CARTRIDGES.map((cart, i) => (
+                    <button key={cart.id} type="button" role="option" aria-selected={i === cursor} data-active={i === cursor || undefined}
+                      className="ds-cart" style={{ ["--label" as string]: cart.label, ["--ink" as string]: cart.ink }}
+                      onPointerEnter={() => { if (phase === "menu" && i !== cursor) { setCursor(i); playSfx("move"); } }}
+                      onClick={() => { unlockSfx(); setCursor(i); playSfx("confirm"); setGame(cart); setPhase("game"); }}>
+                      <span className="ds-cart-label"><b>{cart.title}</b><i>{cart.subtitle}</i></span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="ds-shell ds-shell-base" src="/ds/inside.png" alt="" />
+            {(Object.keys(HOT) as Key[]).map(key => (
+              <button key={key} type="button" className="ds-hot" style={at(HOT[key])} aria-label={key === "home" ? "HOME (close)" : `${key} button`}
+                onClick={() => press(key)} />
+            ))}
           </div>
-          <div className="ds-screen ds-bottom" style={at(BOTTOM)}>
-            {(phase === "menu" || phase === "game") && (
-              <div className="ds-menu" role="listbox" aria-label="Game cards">
-                {CARTRIDGES.map((cart, i) => (
-                  <button key={cart.id} type="button" role="option" aria-selected={i === cursor} data-active={i === cursor || undefined}
-                    className="ds-cart" style={{ ["--label" as string]: cart.label, ["--ink" as string]: cart.ink }}
-                    onPointerEnter={() => { if (phase === "menu" && i !== cursor) { setCursor(i); playSfx("move"); } }}
-                    onClick={() => { unlockSfx(); setCursor(i); playSfx("confirm"); setGame(cart); setPhase("game"); }}>
-                    <span className="ds-cart-label"><b>{cart.title}</b><i>{cart.subtitle}</i></span>
-                  </button>
-                ))}
+          {/* Lid: swings on the hinge. Inside, the top screen; outside, the cover (it faces you while closed). */}
+          <div className="ds-lid">
+            <div className="ds-lid-inner">
+              <div className="ds-screen ds-top" style={at(TOP)} aria-live="polite">
+                {phase === "boot" && <div className="ds-boot">Kevan&apos;s 3DS</div>}
+                {phase === "menu" && <div className="ds-insert"><span>Insert a Game Card</span><small>▼ choose below</small></div>}
+                {phase === "game" && game && <div className="ds-insert"><span>{game.title}</span><small>{game.id === "ruby" ? "Rustboro City comes next" : "Pokémon Square comes later"}</small></div>}
               </div>
-            )}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="ds-shell" src="/ds/inside.png" alt="" />
+            </div>
+            <div className="ds-lid-outer">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/ds/cover.png" alt="" />
+            </div>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="ds-shell" src="/ds/inside.png" alt="" />
-          {(Object.keys(HOT) as Key[]).map(key => (
-            <button key={key} type="button" className="ds-hot" style={at(HOT[key])} aria-label={key === "home" ? "HOME (close)" : `${key} button`}
-              onClick={() => press(key)} />
-          ))}
         </div>
       </div>
       <p className="ds-help">Arrows/WASD to choose · Enter or A to play · Esc or HOME to close</p>
