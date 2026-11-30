@@ -5,7 +5,7 @@ import town from "@/data/rustboro.json";
 import { playSfx } from "@/lib/pmd-sfx";
 import { play as playMusic, songFor, stop as stopMusic } from "./music";
 import gen3 from "@/data/gen3-ui.json";
-import { art, drawDialog, drawMenu, drawText, drawWindow, INK, ITEM_INDEX, measure, pages, wrap } from "./gen3-text";
+import { art, drawDialog, drawPopup, drawMenu, drawText, drawWindow, INK, ITEM_INDEX, measure, pages, wrap } from "./gen3-text";
 import { FOLK_SPECIAL, FOLLOWER_LINES, folkLine, HOST_LINES, PARTY, POCKETS, signLine, stats } from "./rustboro-content";
 
 /* Rustboro City on the 3DS's top screen (240x160, the GBA's own size). Seofon walks pokeemerald's real map and the
@@ -23,7 +23,9 @@ type Room = { width: number; height: number; ground: string; above: string; bloc
   /** Tileset animation: each animated 16px cell's frames, one atlas row per cell; a step every `ticks` frames. */
   anim?: { src: string; frames: number; ticks: number; cells: number[][] } | null;
   /** Water: "w" where you'd SURF, "f" up a waterfall, "." elsewhere (water is blocked to walkers). */
-  water?: string[] };
+  water?: string[];
+  /** Map name pop-up theme shown on arrival (town and the legendary rooms; buildings show none, as in the game). */
+  popup?: string };
 type Folk = { id: string; src: string; h: number; x: number; y: number; dir: Dir; moving: Dir | null; t: number; step: number;
   home: [number, number]; wait: number; moves: boolean; looks: boolean; bw2: boolean;
   /** A POKéMON (follower sprite), where it may wander ([x0, y0, x1, y1]), and whether it's a wild one roaming free. */
@@ -113,7 +115,7 @@ function fresh() {
     ui: { kind: "none" } as Ui, order: PARTY.map((_, i) => i), target: null as Folk | null,
     pet: { x: town.start[0], y: town.start[1], dir: "down", moving: null, t: 0, shown: false } as Pet,
     portals: [] as Portal[], back: null as { x: number; y: number; dir: Dir } | null,
-    surfing: false, landing: false, climbing: false, ripples: [] as { x: number; y: number; t: number }[],
+    surfing: false, landing: false, climbing: false, popup: null as { name: string; theme: string; t: number } | null, ripples: [] as { x: number; y: number; t: number }[],
   };
 }
 /** A Hoopa ring somewhere on the big map, leading to one legendary room. */
@@ -277,8 +279,11 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         Object.assign(s, { map: portal.to, x: ax, y: ay, dir: dirTo(ax - rx, ay - ry), moving: null, folk: spawnFolk(r) });
       }
       s.pet = { x: s.x, y: s.y, dir: s.dir, moving: null, t: 0, shown: false }; s.surfing = s.climbing = s.landing = false; save(s);
+      announce();
     });
   };
+  /** Show the place's name the way Emerald does on arriving somewhere new. */
+  const announce = () => { const r = room(); if (r.popup && r.name) s.popup = { name: r.name, theme: r.popup, t: 0 }; };
   const waterAt = (x: number, y: number) => room().water?.[y]?.[x] ?? ".";
   const swimmer = () => team().find(m => SWIMMERS.includes(m.species)) ?? team()[0];
   const petAt = (x: number, y: number) => s.pet.shown && ((s.pet.x === x && s.pet.y === y) ||
@@ -519,6 +524,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     PARTY.forEach(m => img(`/rustboro/ui/follow-${m.species}.png`));
     const ready = (i: HTMLImageElement) => i.complete && i.naturalWidth > 0;
     let raf = 0, last = performance.now(), area = "";
+    if (!s.popup) announce();  // the place's name when the game starts
 
     /** Wild POKéMON: any species from any region, roaming anywhere Seofon can walk. */
     const updateWild = () => {
@@ -852,6 +858,10 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
           else if (last && ui.act) drawMenu(ctx, 192, 72, 40, YES_NO, ui.cursor);
         }
         if (ui.kind === "start") drawMenu(ctx, 176, 8, 56, START_ITEMS, ui.cursor);
+      }
+      if (s.popup && (ui.kind === "none" || ui.kind === "talk")) {
+        drawPopup(ctx, s.popup.theme, s.popup.name, s.popup.t);
+        s.popup.t += dt; if (s.popup.t >= 160) s.popup = null;
       }
       if (s.fade) { ctx.fillStyle = `rgba(0,0,0,${Math.min(1, s.fade.t < 12 ? s.fade.t / 12 : (24 - s.fade.t) / 12)})`; ctx.fillRect(0, 0, VIEW_W, VIEW_H); }
       raf = requestAnimationFrame(loop);

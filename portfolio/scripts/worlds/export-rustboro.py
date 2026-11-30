@@ -728,6 +728,20 @@ def main():
             folk = dict(id=species, x=x, y=y, src=f'/rustboro/mons/{species}.png', h=32, facing='down', moves=False, looks=False, mon=True)
         room.update(name=m['name'], exits=[], closed=[], ring=ring, arrive=arrive, legend=species, era=m['game'], folk=[folk])
         legends[f'legend-{key}'] = room
+    # Each place's map name pop-up theme: Emerald's maps from map_name_popup.c (sMapSectionToThemeId, by the map's
+    # region_map_section); the rest picked to suit (caves stone, buildings marble, islands and fields wood).
+    popup_src = get(EMERALD, 'src/map_name_popup.c').read_text()
+    themes = {m.group(1): m.group(2).lower() for m in re.finditer(r'\[(MAPSEC_\w+)(?: - KANTO_MAPSEC_COUNT)?\] = MAPPOPUP_THEME_(\w+)', popup_src)}
+    em_maps = {**{f'legend-{k}': v[0] for k, v in LEGENDS.items()}, **{f'legend-{k}': v[0] for k, v in MODERN.items()}}
+    other = {'power-plant': 'marble', 'hall-of-origin': 'marble', 'spear-pillar': 'stone2', 'fullmoon': 'wood', 'newmoon': 'wood',
+             'flower-paradise': 'wood', 'moor': 'wood', 'relic-castle': 'brick'}
+    for key, room in legends.items():
+        if key in em_maps:
+            sec = json.loads(get(EMERALD, f'data/maps/{em_maps[key]}/map.json').read_text())['region_map_section']
+            room['popup'] = themes.get(sec, 'stone')
+        else:
+            room['popup'] = next((t for k, t in other.items() if k in key), 'stone')
+    town['popup'] = themes.get('MAPSEC_RUSTBORO_CITY', 'marble'); town['name'] = 'RUSTBORO CITY'
     for key, room in legends.items(): perch_reachably(room)
     signs = [dict(x=s['x'], y=s['y'] + oy, script=s['script']) for s in events.get('bg_events', []) if s.get('type', 'sign') == 'sign']
 
