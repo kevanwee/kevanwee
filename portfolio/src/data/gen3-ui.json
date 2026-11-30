@@ -1,0 +1,3907 @@
+{
+ "charmap": {
+  " ": 0,
+  "À": 1,
+  "Á": 2,
+  "Â": 3,
+  "Ç": 4,
+  "È": 5,
+  "É": 6,
+  "Ê": 7,
+  "Ë": 8,
+  "Ì": 9,
+  "Î": 11,
+  "Ï": 12,
+  "Ò": 13,
+  "Ó": 14,
+  "Ô": 15,
+  "Œ": 16,
+  "Ù": 17,
+  "Ú": 18,
+  "Û": 19,
+  "Ñ": 20,
+  "ß": 21,
+  "à": 22,
+  "á": 23,
+  "ç": 25,
+  "è": 26,
+  "é": 27,
+  "ê": 28,
+  "ë": 29,
+  "ì": 30,
+  "î": 32,
+  "ï": 33,
+  "ò": 34,
+  "ó": 35,
+  "ô": 36,
+  "œ": 37,
+  "ù": 38,
+  "ú": 39,
+  "û": 40,
+  "ñ": 41,
+  "º": 42,
+  "ª": 43,
+  "&": 45,
+  "+": 46,
+  "=": 53,
+  ";": 54,
+  "¿": 81,
+  "¡": 82,
+  "Í": 90,
+  "%": 91,
+  "(": 92,
+  ")": 93,
+  "â": 104,
+  "í": 111,
+  "<": 133,
+  ">": 134,
+  "0": 161,
+  "1": 162,
+  "2": 163,
+  "3": 164,
+  "4": 165,
+  "5": 166,
+  "6": 167,
+  "7": 168,
+  "8": 169,
+  "9": 170,
+  "!": 171,
+  "?": 172,
+  ".": 173,
+  "-": 174,
+  "·": 175,
+  "…": 176,
+  "“": 177,
+  "”": 178,
+  "‘": 179,
+  "’": 180,
+  "'": 180,
+  "♂": 181,
+  "♀": 182,
+  "¥": 183,
+  ",": 184,
+  "×": 185,
+  "/": 186,
+  "A": 187,
+  "B": 188,
+  "C": 189,
+  "D": 190,
+  "E": 191,
+  "F": 192,
+  "G": 193,
+  "H": 194,
+  "I": 195,
+  "J": 196,
+  "K": 197,
+  "L": 198,
+  "M": 199,
+  "N": 200,
+  "O": 201,
+  "P": 202,
+  "Q": 203,
+  "R": 204,
+  "S": 205,
+  "T": 206,
+  "U": 207,
+  "V": 208,
+  "W": 209,
+  "X": 210,
+  "Y": 211,
+  "Z": 212,
+  "a": 213,
+  "b": 214,
+  "c": 215,
+  "d": 216,
+  "e": 217,
+  "f": 218,
+  "g": 219,
+  "h": 220,
+  "i": 221,
+  "j": 222,
+  "k": 223,
+  "l": 224,
+  "m": 225,
+  "n": 226,
+  "o": 227,
+  "p": 228,
+  "q": 229,
+  "r": 230,
+  "s": 231,
+  "t": 232,
+  "u": 233,
+  "v": 234,
+  "w": 235,
+  "x": 236,
+  "y": 237,
+  "z": 238,
+  "▶": 239,
+  ":": 240,
+  "Ä": 241,
+  "Ö": 242,
+  "Ü": 243,
+  "ä": 244,
+  "ö": 245,
+  "ü": 246,
+  "$": 255,
+  "あ": 1,
+  "い": 2,
+  "う": 3,
+  "え": 4,
+  "お": 5,
+  "か": 6,
+  "き": 7,
+  "く": 8,
+  "け": 9,
+  "こ": 10,
+  "さ": 11,
+  "し": 12,
+  "す": 13,
+  "せ": 14,
+  "そ": 15,
+  "た": 16,
+  "ち": 17,
+  "つ": 18,
+  "て": 19,
+  "と": 20,
+  "な": 21,
+  "に": 22,
+  "ぬ": 23,
+  "ね": 24,
+  "の": 25,
+  "は": 26,
+  "ひ": 27,
+  "ふ": 28,
+  "へ": 29,
+  "ほ": 30,
+  "ま": 31,
+  "み": 32,
+  "む": 33,
+  "め": 34,
+  "も": 35,
+  "や": 36,
+  "ゆ": 37,
+  "よ": 38,
+  "ら": 39,
+  "り": 40,
+  "る": 41,
+  "れ": 42,
+  "ろ": 43,
+  "わ": 44,
+  "を": 45,
+  "ん": 46,
+  "ぁ": 47,
+  "ぃ": 48,
+  "ぅ": 49,
+  "ぇ": 50,
+  "ぉ": 51,
+  "ゃ": 52,
+  "ゅ": 53,
+  "ょ": 54,
+  "が": 55,
+  "ぎ": 56,
+  "ぐ": 57,
+  "げ": 58,
+  "ご": 59,
+  "ざ": 60,
+  "じ": 61,
+  "ず": 62,
+  "ぜ": 63,
+  "ぞ": 64,
+  "だ": 65,
+  "ぢ": 66,
+  "づ": 67,
+  "で": 68,
+  "ど": 69,
+  "ば": 70,
+  "び": 71,
+  "ぶ": 72,
+  "べ": 73,
+  "ぼ": 74,
+  "ぱ": 75,
+  "ぴ": 76,
+  "ぷ": 77,
+  "ぺ": 78,
+  "ぽ": 79,
+  "っ": 80,
+  "ア": 81,
+  "イ": 82,
+  "ウ": 83,
+  "エ": 84,
+  "オ": 85,
+  "カ": 86,
+  "キ": 87,
+  "ク": 88,
+  "ケ": 89,
+  "コ": 90,
+  "サ": 91,
+  "シ": 92,
+  "ス": 93,
+  "セ": 94,
+  "ソ": 95,
+  "タ": 96,
+  "チ": 97,
+  "ツ": 98,
+  "テ": 99,
+  "ト": 100,
+  "ナ": 101,
+  "ニ": 102,
+  "ヌ": 103,
+  "ネ": 104,
+  "ノ": 105,
+  "ハ": 106,
+  "ヒ": 107,
+  "フ": 108,
+  "ヘ": 109,
+  "ホ": 110,
+  "マ": 111,
+  "ミ": 112,
+  "ム": 113,
+  "メ": 114,
+  "モ": 115,
+  "ヤ": 116,
+  "ユ": 117,
+  "ヨ": 118,
+  "ラ": 119,
+  "リ": 120,
+  "ル": 121,
+  "レ": 122,
+  "ロ": 123,
+  "ワ": 124,
+  "ヲ": 125,
+  "ン": 126,
+  "ァ": 127,
+  "ィ": 128,
+  "ゥ": 129,
+  "ェ": 130,
+  "ォ": 131,
+  "ャ": 132,
+  "ュ": 133,
+  "ョ": 134,
+  "ガ": 135,
+  "ギ": 136,
+  "グ": 137,
+  "ゲ": 138,
+  "ゴ": 139,
+  "ザ": 140,
+  "ジ": 141,
+  "ズ": 142,
+  "ゼ": 143,
+  "ゾ": 144,
+  "ダ": 145,
+  "ヂ": 146,
+  "ヅ": 147,
+  "デ": 148,
+  "ド": 149,
+  "バ": 150,
+  "ビ": 151,
+  "ブ": 152,
+  "ベ": 153,
+  "ボ": 154,
+  "パ": 155,
+  "ピ": 156,
+  "プ": 157,
+  "ペ": 158,
+  "ポ": 159,
+  "ッ": 160,
+  "　": 0,
+  "！": 171,
+  "？": 172,
+  "。": 173,
+  "ー": 174,
+  "⋯": 176
+ },
+ "widths": {
+  "normal": [
+   3,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   3,
+   6,
+   6,
+   6,
+   6,
+   6,
+   8,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   3,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   3,
+   6,
+   6,
+   6,
+   6,
+   6,
+   8,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   9,
+   7,
+   6,
+   3,
+   3,
+   3,
+   3,
+   3,
+   10,
+   8,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   6,
+   6,
+   4,
+   8,
+   8,
+   8,
+   7,
+   8,
+   8,
+   4,
+   6,
+   6,
+   4,
+   4,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   6,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   6,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   6,
+   3,
+   7,
+   7,
+   7,
+   7,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   6,
+   6,
+   6,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   8,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   4,
+   6,
+   3,
+   6,
+   3,
+   6,
+   6,
+   6,
+   3,
+   3,
+   6,
+   6,
+   6,
+   3,
+   7,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   4,
+   5,
+   6,
+   4,
+   6,
+   6,
+   6,
+   6,
+   6,
+   5,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   8,
+   3,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "small": [
+   3,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   4,
+   3,
+   4,
+   4,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   3,
+   5,
+   5,
+   5,
+   5,
+   5,
+   4,
+   3,
+   4,
+   4,
+   5,
+   5,
+   5,
+   6,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   8,
+   7,
+   8,
+   3,
+   3,
+   3,
+   3,
+   3,
+   8,
+   8,
+   7,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   5,
+   5,
+   5,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   4,
+   7,
+   5,
+   5,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   5,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   4,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   5,
+   3,
+   8,
+   8,
+   8,
+   8,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   5,
+   7,
+   7,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   8,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   4,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   8,
+   5,
+   8,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   4,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   4,
+   5,
+   5,
+   5,
+   5,
+   4,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   4,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   8,
+   7,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ]
+ },
+ "items": [
+  "NUGGET",
+  "STAR_PIECE",
+  "AMULET_COIN",
+  "RARE_CANDY",
+  "EXP_SHARE",
+  "SOOTHE_BELL",
+  "LUCKY_EGG",
+  "MASTER_BALL",
+  "ULTRA_BALL",
+  "GREAT_BALL",
+  "POKE_BALL",
+  "PREMIER_BALL",
+  "LUXURY_BALL",
+  "TIMER_BALL",
+  "DIVE_BALL",
+  "NEST_BALL",
+  "REPEAT_BALL",
+  "NET_BALL",
+  "SAFARI_BALL",
+  "TM01",
+  "TM06",
+  "TM24",
+  "TM29",
+  "ORAN_BERRY",
+  "SITRUS_BERRY",
+  "PECHA_BERRY",
+  "CHERI_BERRY",
+  "CHESTO_BERRY",
+  "RAWST_BERRY",
+  "LUM_BERRY",
+  "LEPPA_BERRY",
+  "PERSIM_BERRY",
+  "WEPEAR_BERRY",
+  "DEVON_GOODS",
+  "DEVON_SCOPE",
+  "MACH_BIKE",
+  "ACRO_BIKE",
+  "TOWN_MAP",
+  "SCANNER",
+  "CARD_KEY",
+  "POKEBLOCK_CASE",
+  "LETTER",
+  "SS_TICKET",
+  "CONTEST_PASS",
+  "GO_GOGGLES"
+ ],
+ "party": [
+  "diancie",
+  "yveltal",
+  "ceruledge",
+  "greninja",
+  "dragonite",
+  "fuecoco"
+ ],
+ "types": [
+  "rock",
+  "fairy",
+  "dark",
+  "flying",
+  "fire",
+  "ghost",
+  "water",
+  "dragon"
+ ],
+ "followers": {
+  "diancie": {
+   "size": 32,
+   "asym": false
+  },
+  "yveltal": {
+   "size": 64,
+   "asym": false
+  },
+  "ceruledge": {
+   "size": 32,
+   "asym": false
+  },
+  "greninja": {
+   "size": 32,
+   "asym": true
+  },
+  "dragonite": {
+   "size": 32,
+   "asym": false
+  },
+  "fuecoco": {
+   "size": 32,
+   "asym": false
+  }
+ },
+ "ribbons": [
+  "kaloschampionribbon",
+  "hoennchampionribbon",
+  "alolachampionribbon",
+  "effortribbon",
+  "bestfriendsribbon"
+ ],
+ "stdText": [
+  [
+   98,
+   98,
+   98
+  ],
+  [
+   213,
+   213,
+   205
+  ]
+ ],
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/charmap.txt",
+   "sha256": "e70b91cf9341d7c78239b14bd14e8f67be675d4f1b65d270fdb13d9a413c68d4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/fonts/latin_normal.png",
+   "sha256": "53450bb6bc813c0fca71a5ccf2945a422515f8785e70f251a1dc26e7ac310076"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/fonts.c",
+   "sha256": "b3c8acf550b483e3c2503891b2bfd6955c6ee70bf68a7c29909f71974dbae062"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/fonts/latin_small.png",
+   "sha256": "98a042076d6761862db6356068ff502b8e1965283bd68a48182aa3fd3c82f62a"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/fonts.c",
+   "sha256": "b3c8acf550b483e3c2503891b2bfd6955c6ee70bf68a7c29909f71974dbae062"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/message_box.png",
+   "sha256": "0afd15ce1af21d6ff5baf9c72cb92437701019117fe4811c3eedb56ccc4e3f8f"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/text_window/1.png",
+   "sha256": "54dd874e861667c55797ea31bc1e173d0804ccc23c7c26d6373f4f6d2139fac4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/interface/std_menu.pal",
+   "sha256": "fca57f40d5fc4f3766e243e46a915cf231194d4cb86d1bd97f0eef1407977882"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/party_menu/bg.png",
+   "sha256": "73c0cdbcaa8f3d9cb31fceafef44eba31eef7771d1e728ed9d65a9827c7d88d3"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/party_menu/bg.bin",
+   "sha256": "a14ed626ff3008b23714aff36ecccddf37c6fe994dad0b83b66be99f2c85c462"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/party_menu/slot_main.bin",
+   "sha256": "6591dd598cbae166631be97b7da6313b14cf5a0bb001c9969619c08e5acf9338"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/party_menu/slot_wide.bin",
+   "sha256": "7682d4ab9206543301a43036e0b283a5c528bfccc56eb9703ece395802291d7b"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/party_menu/slot_wide.bin",
+   "sha256": "7682d4ab9206543301a43036e0b283a5c528bfccc56eb9703ece395802291d7b"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/party_menu/slot_wide.bin",
+   "sha256": "7682d4ab9206543301a43036e0b283a5c528bfccc56eb9703ece395802291d7b"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/party_menu/slot_wide.bin",
+   "sha256": "7682d4ab9206543301a43036e0b283a5c528bfccc56eb9703ece395802291d7b"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/party_menu/slot_wide.bin",
+   "sha256": "7682d4ab9206543301a43036e0b283a5c528bfccc56eb9703ece395802291d7b"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/party_menu/slot_main.bin",
+   "sha256": "6591dd598cbae166631be97b7da6313b14cf5a0bb001c9969619c08e5acf9338"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/party_menu/slot_wide.bin",
+   "sha256": "7682d4ab9206543301a43036e0b283a5c528bfccc56eb9703ece395802291d7b"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/party_menu/slot_main.bin",
+   "sha256": "6591dd598cbae166631be97b7da6313b14cf5a0bb001c9969619c08e5acf9338"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/party_menu/slot_wide.bin",
+   "sha256": "7682d4ab9206543301a43036e0b283a5c528bfccc56eb9703ece395802291d7b"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/party_menu/bg.bin",
+   "sha256": "a14ed626ff3008b23714aff36ecccddf37c6fe994dad0b83b66be99f2c85c462"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/party_menu/pokeball.png",
+   "sha256": "7edae3f63ec923bcd25c771174b2de7ac8b555658f5e2df1d06ed0faa745d397"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/diancie/icon.png",
+   "sha256": "9d4e27aaf46513ad0104e5b81ea63a3662e98abadb13895968e23dd9dccaf77e"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/yveltal/icon.png",
+   "sha256": "b1a255553e2857decafea64d7f436482f35b6ff308bef0766246331070d7888a"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/ceruledge/icon.png",
+   "sha256": "b419822cd1c7fd07402b962005dd479a27c978c48162740a6914fe69a384dc9a"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/greninja/icon.png",
+   "sha256": "bce152272ccb256cf4e7f4ce40a9cc8e156f020466b8f80bcce9e9e83cc049e8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/dragonite/icon.png",
+   "sha256": "d164f18a80582a563ef7fccbbd8a5acbf3e8ea1947aa6b8e301719dbbd0a7327"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/fuecoco/icon.png",
+   "sha256": "71eb77f4a87d2c766271e8a0cdd5a2be548433999dafa95aee1df9e35ea31a8b"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/bag/menu.png",
+   "sha256": "03ec62a14910e5202c3939bfff3be896db57650258097d3894c343ee08ec7bc8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/bag/menu_female.pal",
+   "sha256": "8249cad79363c6c79b6c44825d7e9fc26f094704c2321cf646e83f0e81b4e2cb"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/bag/menu.bin",
+   "sha256": "13c94db483c8b287298b8a1747e8501b219002a8abe19de9b2b31e3ee1c05f29"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/bag/bag_female.png",
+   "sha256": "143b7a9fc6aa1fe5517ea2af7d985e35edab698bbeaa0e66de795a173ce257a1"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/bag/bag.pal",
+   "sha256": "7ca5c73838d54e9438454ec6a67f131c7e9911a37ac71b1fd9e7c81060b8581f"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/data/item_icon_table.h",
+   "sha256": "7aea358620f2bd2a5e3ee8d769c741372fe8c123c10adaacc904dbd92a9e4bbe"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/data/graphics/items.h",
+   "sha256": "4d90191c1ddb2938a960720276a589164f0d1e8ecdf6ac2fc2c65126bb45e466"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/nugget.png",
+   "sha256": "7394252a71e81a677ea57927223eb5afb95bffe99b17bfeaa0171f90f749a4d8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/nugget.pal",
+   "sha256": "ac891bc0e31163caeffad03f1c6ce5e7153861c744b91d3b197cfbe1103031c6"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/star_piece.png",
+   "sha256": "61cecf17e06a698a3f5ee57497e531b644248910ef552728c8e06e31923dda02"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/star.pal",
+   "sha256": "76dbd57e3776795be102469f56b33d1a6bbcccb4be39fc1ac4e94484ae97a7f2"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/amulet_coin.png",
+   "sha256": "a629a260652ebbc44fa814693efe04f44993db7323b897df45189f2555981d8b"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/amulet_coin.pal",
+   "sha256": "374202683e50dd2d79ca2529eddbca284b8e369837ad05d91847d343b7a6ca15"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/rare_candy.png",
+   "sha256": "1cb7027d2c9ada3a884269c7289fdfdfc4d00d44a17c7d9d7e26ff7cd3bc6bf5"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/rare_candy.pal",
+   "sha256": "3646d57bd3c90e1f58460dc08c39730aedab1471b468834693972ec58b742d77"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/exp_share.png",
+   "sha256": "461d962edec7a896572dd5a3b1d7ea76008e65e1d55c6f9ce6a2de2108e044d7"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/exp_share.pal",
+   "sha256": "5454fcbcc083bf07818c5bb71f21ed2c765b556e9d75300d8a72c19c06a0dcb9"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/soothe_bell.png",
+   "sha256": "582c795d3d4f1305032d7bfb333998553c0654e89eba40d69724245fd8fbcae3"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/soothe_bell.pal",
+   "sha256": "c414a560235b5a09761922101d5141cb6a05131a49bc766502b563302d9cb5a1"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/lucky_egg.png",
+   "sha256": "1c5e1b4e043d0be608a4dccdc97f33f0584d652d565d70d49563df7c24621178"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/lucky_egg.pal",
+   "sha256": "a514129335fe65589ab5ad7df987a2bad2f1e26e86d93c75813474c791b2fe1f"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/master_ball.png",
+   "sha256": "182fb9ea128ecd5ceec2574fdb785e9a90bda2d451b548aa9d08ad0d43b60e37"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/master_ball.pal",
+   "sha256": "008d49fad319b94a937a0865ed578c7762d0f1a1b66aefae543de4275df2de6d"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/ultra_ball.png",
+   "sha256": "6a3826159eae5a0647148763d4ec632963f560c0bb2fa518797055e7ee1da809"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/ultra_ball.pal",
+   "sha256": "03834a754721fad068abaabb0a256a9035c1a1cc2468ad674fbea35f1f90a5c7"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/great_ball.png",
+   "sha256": "d7a91997f1b8bfb713146098aa25153c0c853a666f52760a234d436ede3ba8ca"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/great_ball.pal",
+   "sha256": "1b798a5dfa531ca3cb277b2eacd26d710a432fa1b69caf8f5d29794546fb30e6"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/poke_ball.png",
+   "sha256": "d2676faca26163d59bab3580b4135735007fd45be26585610d3e0f12d967f0e8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/poke_ball.pal",
+   "sha256": "d8d938676e0444334da099292969d8e347454cde528e84fd065ab7b073188a05"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/premier_ball.png",
+   "sha256": "524c52e5ad1b86e5800967938d3b528408e1a536c3cc36e53ee4e3d1be30812d"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/luxury_ball.pal",
+   "sha256": "1b42e7f754536175eaae35d3457933252b073c1ee05d36c089005e41a602308d"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/luxury_ball.png",
+   "sha256": "724593c5d1bfd5b92c066d1485a90602cd5ad3f910eb6d70c799f6f1ef7720d0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/luxury_ball.pal",
+   "sha256": "1b42e7f754536175eaae35d3457933252b073c1ee05d36c089005e41a602308d"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/timer_ball.png",
+   "sha256": "865c9e036949c817577e0add6f26f9820c831c151ca12dda36b36dc255d1a603"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/repeat_ball.pal",
+   "sha256": "992cc961c877287c29a0e316921991f6bf72464398b29bfedf057e737104f32a"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/dive_ball.png",
+   "sha256": "aefedafbaed4dc42d43c170faf06fb2d6d710b8c0afad6c947f38416e0fe703a"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/dive_ball.pal",
+   "sha256": "c0cbb5b75cdc29aab4783aefd0114b4cbd291950f80e2a5422eaae15f10c69af"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/nest_ball.png",
+   "sha256": "7b0c162fbfaa0aff12d7309b183499c84a7aea00802585d07dd974cb3ba1aaa2"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/nest_ball.pal",
+   "sha256": "f1b194f0901a1fabe35f4b17503fc0d5c9e7dd5e689e86970a3eed35ecbc70d5"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/repeat_ball.png",
+   "sha256": "9154b31ad406d337f4b2af996942e38ad9f2af90c7d391e7c3e507181cdb0362"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/repeat_ball.pal",
+   "sha256": "992cc961c877287c29a0e316921991f6bf72464398b29bfedf057e737104f32a"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/net_ball.png",
+   "sha256": "3dc1f627b6b4deba7588a3a1d90031e2f8d40b071266134596d6e898e52b8b11"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/net_ball.pal",
+   "sha256": "0cc72feb821d8f1e681d84b574e3021e8e885b445af7fdea42165f3e55243317"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/safari_ball.png",
+   "sha256": "c6bedcb5b727722345be16703188d2f5e2f59733a1417ed8eea82dc60591e062"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/safari_ball.pal",
+   "sha256": "f2121f0ecf3188ccad36a6c701f3e060e28b22a37dbd2f8bd3802ff5bbe14405"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/tm.png",
+   "sha256": "ad43897b481aa49e13dd85f205fe5fe9496212e47266eb3e9359113ad03d77bf"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/fighting_tm_hm.pal",
+   "sha256": "3a31e2b8849e55a9bc7913c7b77b79be27a5c34d2389ce2bfbda64f6f370f635"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/tm.png",
+   "sha256": "ad43897b481aa49e13dd85f205fe5fe9496212e47266eb3e9359113ad03d77bf"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/poison_tm_hm.pal",
+   "sha256": "f3d6cc907fe87fbaef0c326db380dfa02ae6332804c63f07b260becc70993003"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/tm.png",
+   "sha256": "ad43897b481aa49e13dd85f205fe5fe9496212e47266eb3e9359113ad03d77bf"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/electric_tm_hm.pal",
+   "sha256": "1f23275340a37d78164095a72a2e9628467992c27f29256369b7d3b4fc193d04"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/tm.png",
+   "sha256": "ad43897b481aa49e13dd85f205fe5fe9496212e47266eb3e9359113ad03d77bf"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/psychic_tm_hm.pal",
+   "sha256": "99e712cd1cf60879d6b5792c7f742f2acc4082d82df3ead4ece55c884d217308"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/oran_berry.png",
+   "sha256": "aff49f199fe0bf1b661cacba57c69a7ef7bdeeeed583a603a36130b3d0a03404"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/oran_berry.pal",
+   "sha256": "b8af1e5b601c199e9d23a9e6e31def9fe8aa2e5e9e4c4a43b599ffe70dd01233"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/sitrus_berry.png",
+   "sha256": "1ea1d0027ca149ab2384a237c0d7e7e1e171b23d1beac20baee9146058be90cf"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/sitrus_berry.pal",
+   "sha256": "c1ef39f8e4c3918c99637b26ed47a066303d9c7b65d7ea00146214ebe2e78863"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/pecha_berry.png",
+   "sha256": "d6793bf91042c478b2b59619a27585e5041dde0b08afaef4945ef790a584179e"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/pecha_berry.pal",
+   "sha256": "c09e2c1b4113dc03372a57b4eb589433a49b77bd7a4b64b643ea7acbae3950a4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/cheri_berry.png",
+   "sha256": "cb1cafbcb09420dc8bf6b16c279b3a71feac5ded2439b3952d108106ed1143e1"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/cheri_berry.pal",
+   "sha256": "8a897333be06ec6c75d78b337640a0d9c63e79fb134dbfaf179b4ac610ead56c"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/chesto_berry.png",
+   "sha256": "20a6083e8cc4a2a7882b562125be7a57877fb52653978926c38f493f33f0db64"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/chesto_berry.pal",
+   "sha256": "0494ccbef57a82de2a950fc7d484e8c8f4ce7357b2c70f8be2a4513a1e5645b2"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/rawst_berry.png",
+   "sha256": "d9aec5b98afd2e3d6dbeb37d9bfce562717c068fde2c635fd0716d3f8dc1d738"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/rawst_berry.pal",
+   "sha256": "f239adbc93cfbe63c7cd868875f3a33e45315fbeb0003879054fc0c27639a979"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/lum_berry.png",
+   "sha256": "14e05f4e60b9ea6d792369cac6fb292515eba3f1e3da641ea9bb6ae91e9def66"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/lum_berry.pal",
+   "sha256": "3952c2f77a97447c00f19016ce9b0e4ba44c5f50ce73908f7d8827201e7d204e"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/leppa_berry.png",
+   "sha256": "64441d46c54d180d7c6e1b8ac837f964fb05b1b76def06ad56c5eac609da994d"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/leppa_berry.pal",
+   "sha256": "7aae5781300296216953c4da325a38c39df278810a1bd352c66cd1291ecf8d4d"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/persim_berry.png",
+   "sha256": "09736a13d683cee3a65b9f384b013bfa01146c540001e49c87cdb5e0e69d8c27"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/persim_berry.pal",
+   "sha256": "52e57b9a4b8bd05950309db4f9545ffe4c9f98aca35dbeef62ef184a0d4470be"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/wepear_berry.png",
+   "sha256": "3df8a7fea511db9e02516db22d0afc78a4f15fe40e753ed01b27e1bc5bdb50c3"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/wepear_berry.pal",
+   "sha256": "0d7e3d744d53453a69d75cfd3ad843c5bceef367e95979b47cdcffccd751ee14"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/devon_goods.png",
+   "sha256": "5a91b1f67bd700b5b37994f72fdf6cf536d89903d97b8b21523702d6048068f0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/devon_goods.pal",
+   "sha256": "857aeaa76f57ee52e7b284452a1a552199e3dbaf3d25af4881128164dd3b9ecb"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/devon_scope.png",
+   "sha256": "b15e46be3a6592d50fb896495f1d77dc73457b5e825f6b134d160b37e8e13032"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/devon_scope.pal",
+   "sha256": "9400c15c73dba89615feef1017bfd2c379531eec678a72bd5c0516196c07b05b"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/mach_bike.png",
+   "sha256": "cedd1da798204c8dfa0c32bf30abad6956f552e5295075af930c0c153189be7c"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/mach_bike.pal",
+   "sha256": "8be480eac81bb6aec7ddc7af349d9ab57ac47cbf9926ab79b2a55e93b4d1be80"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/acro_bike.png",
+   "sha256": "e8e73f962c9239ffbe864109a7c865e602311cd932529f348d9b7671bb6fb119"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/acro_bike.pal",
+   "sha256": "26f8d27c8c5e57eeeb42c7ab634169461958971e87806a2d57dc01c3419bc162"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/town_map.png",
+   "sha256": "d0a185a9b7af56c7e78fc503d8fed8619556f41cf6c1cd228132fd6f3904b244"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/town_map.pal",
+   "sha256": "f91a933c41c53f7e7a354137005bef79806a878e25a5f9ca14c51d0beb044ded"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/scanner.png",
+   "sha256": "0582ca6c3c6ee1844a65cd357d4ae30935dacb6d8b311f2e96f30d092792ee31"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/scanner.pal",
+   "sha256": "6345e6dad3ca7f9421696053054d4e1131c1f26ade056136638528bbb2d7ecbb"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/card_key.png",
+   "sha256": "97f0de5634a8d9f44eba275f0bc6c9ebe48ce650311e2c381de0f76f116c4eeb"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/card_key.pal",
+   "sha256": "0d9d8787e3fb4be9f6bd4f10b8571c8cd30ee4be6d437204a81eaf69bc026dbb"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/pokeblock_case.png",
+   "sha256": "86fdc224f4e8bc98c8e0f20832eeba7fc1482cd4e0639494c0a2d846d6f49faf"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/pokeblock_case.pal",
+   "sha256": "26a358b2cd223dc1cde5f246103eb075ed7c3287f7998303cf2bceb5a2207af1"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/letter.png",
+   "sha256": "ce98c06f7e943d9ab342fe4ab6551e9e9ed31962c64f4371b8db354766cb1c6d"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/lava_cookie_and_letter.pal",
+   "sha256": "4085764dc8046187f665a3fc9266f5d057e737dbb5d58583dd130df4f8aaab42"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/ss_ticket.png",
+   "sha256": "95190375b5938ec3604018612e1470f3d18bc8573677258f16e87002023e624f"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/ss_ticket.pal",
+   "sha256": "e0b5be9608654bc70cdeab196d7ea1c5a2bbe61612fba01258d9a1e8d2988a9c"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/contest_pass.png",
+   "sha256": "22142129973c2cdacf29b9d2bc2c58d6c9fd5a6ea45ff00ea403635d6f49a9aa"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/contest_pass.pal",
+   "sha256": "f7eb9f296607570a0ddb84155b464485ffcb6aad6e91f0774230a0228523b3d0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icons/go_goggles.png",
+   "sha256": "c4bef95500c569f8bcf7553cbff85208c72312b82f1192daa51b0a89f637d795"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/items/icon_palettes/go_goggles.pal",
+   "sha256": "f9d14831b221eeb079b4e024e89defc4d4927cb78f214b63c6468f9734e70434"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/summary_screen/tiles.png",
+   "sha256": "bc610103272790e201924025f4c704e116447905f9f6d3101d74099ab1670870"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/summary_screen/page_info.bin",
+   "sha256": "56a726f2709bcf095001c49e82ed2d350941fc6b0b1ba96d12476ac2b2fac0f9"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/summary_screen/page_skills.bin",
+   "sha256": "0c67cf8deaa894ac7b3ff6514391fc0c9769e293f7e8631bfa03fb95338507c6"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/diancie/anim_front.png",
+   "sha256": "800cc42639340093ebd1e7d73dda26e888113d15aefaad1b90a14154a844c809"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/diancie/normal.pal",
+   "sha256": "1312192b1dd8739fbb462fb3fa5080ef4b132dd021b0cf780c7f1b3f5547059c"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/yveltal/anim_front.png",
+   "sha256": "b458c466b5fc400940507c402b04107d08432e79eac14475edea0267b1c2ff6f"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/yveltal/shiny.pal",
+   "sha256": "b6a77f80ebcf8463cd63aa356cc694782208f16e73b5904ab1d2e1a09aa4faa1"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/ceruledge/front.png",
+   "sha256": "6d21ff5b7fadc3f758c094ff531acedd412759d14e3df3578db9b77754fcc5db"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/ceruledge/shiny.pal",
+   "sha256": "96fc4b96cb6c3f4b3b931ed855865b1d27ba7076b5f3bb3f74ba17c0685a934b"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/greninja/anim_front.png",
+   "sha256": "16164ff21b8ad95011aa5574699f269f0047f906a360a99025bafdb02b9b3c82"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/greninja/shiny.pal",
+   "sha256": "224ac3da3a62776e5fc56c4f2527309156e3c8039a1d2f5cb37d610342423028"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/dragonite/anim_front.png",
+   "sha256": "a9daf6e6676f6cfd35c0e8a6cd64a4161e919a503c48cf548cf82aa910c4b6a5"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/dragonite/shiny.pal",
+   "sha256": "d834e9205bae7ec663b169c18be14d19b130d8d34a32da41d80d6806cb8f1972"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/fuecoco/front.png",
+   "sha256": "d78b20364bf649df9460ef7577e2882ce12c2cc094dae663ed0f3026c6350b42"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/fuecoco/shiny.pal",
+   "sha256": "142f3216a7316e10a86aa393211669287edf7b8dc316f184e2f64a38b5a0e67c"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/types/rock.png",
+   "sha256": "f28f7268de101f1d37da23815a65089afa05176b5e375e545df459303eba5d40"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/types/fairy.png",
+   "sha256": "567c048996b206842bef1457b318b5932bf299c291c65c63903dbfa24a97275e"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/types/dark.png",
+   "sha256": "83862e0d33110fa25c2998bb26ad065b89c5d8dd229ef904295339c8913e2a87"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/types/flying.png",
+   "sha256": "ac3bb7430b5defa5c11aa3fb6aac8871be66c15930851a4e0f0d4742a5b354bc"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/types/fire.png",
+   "sha256": "860d24d56b9c065c3d5a85573ce99600c11b68e92ae81aef4bc49c64608dd9dc"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/types/ghost.png",
+   "sha256": "1fc80eb7b1596d873c8a416aff0f36b320d22bf19fa6b5e349f906e6830ac5e5"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/types/water.png",
+   "sha256": "1e4c6145a8611fb88403dad0288244277289dfbf6c8df8a00a1a2b2637d4a148"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/types/dragon.png",
+   "sha256": "48eab58f2b1c9293ae2082bac64f9ea5c8346a52ce5286ef86f1dcc1b7ede510"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/diancie/overworld.png",
+   "sha256": "d6548fbc7b2d6b38771b6489e42391aeb7ee1784eb3ad3eb7e5ceb6bfdde9084"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/diancie/overworld_normal.pal",
+   "sha256": "1c56c0434d37b6de3d62d12b3ed85f0c2a896a93871144912418831f721c68d6"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/yveltal/overworld.png",
+   "sha256": "dd588f1a1a0c9c059c8faf7aa78ead7a069cde109dcfb75c7446b94b69d83c7b"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/yveltal/overworld_shiny.pal",
+   "sha256": "1472171bdcae5efc23afadf765e2965180e3e603fe5352c89429793025c7bd70"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/ceruledge/overworld.png",
+   "sha256": "5496bd9c93d38837c65494869fd7b2ddac7e5a28221f98926b23ab32d007f696"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/ceruledge/overworld_shiny.pal",
+   "sha256": "e9edc3c2019c2b8c9f4c19f3059512aa5a7a2fe3b9710a9767fc84b9669fc7de"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/greninja/overworld.png",
+   "sha256": "d07c00b7200b1e0dab7ab5e15439c6e004ae7f2de8ac1aff5863a176d4fceef5"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/greninja/overworld_shiny.pal",
+   "sha256": "b6294955e8942f95ab810c6e45ba6c3a87ac5814d9fb4921060f78c4ce075e4f"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/dragonite/overworld.png",
+   "sha256": "6d362f9f1485e07c54cbee8777efecdefa1ce7944e0ab1b5dbc4c57032cd0754"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/dragonite/overworld_shiny.pal",
+   "sha256": "774c984104d42e09d0308dda9d41a4398ea21aba5a0691a1fe968681c26988a2"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/fuecoco/overworld.png",
+   "sha256": "15bf3a3b65142ecb145280e7eb1aa3ba0454c6b1c03e17831077150e20286dcc"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/fuecoco/overworld_shiny.pal",
+   "sha256": "a084c5f13bb0717d87c1573764c992ace1b566a26057a6dd66e9a7870a67ec20"
+  },
+  {
+   "url": "https://www.serebii.net/swordshield/ribbons/kaloschampionribbon.png",
+   "sha256": "9eb48192cb1119ed69e65fca722ddb63db4e96597b751511ef393f51aedfab55"
+  },
+  {
+   "url": "https://www.serebii.net/swordshield/ribbons/hoennchampionribbon.png",
+   "sha256": "0b1d70115e4e569bcf05353990b23e3a61c31b27af12a80ab54b8d9888835176"
+  },
+  {
+   "url": "https://www.serebii.net/swordshield/ribbons/alolachampionribbon.png",
+   "sha256": "2debd3d4d5376ea1135b527450c29713029639fb8d8f3cada3ec262154b267bc"
+  },
+  {
+   "url": "https://www.serebii.net/swordshield/ribbons/effortribbon.png",
+   "sha256": "20649ddd08ead44b4acd0fcb180fa08c9724db4f0d5f94e099dd7109fe2f25df"
+  },
+  {
+   "url": "https://www.serebii.net/swordshield/ribbons/bestfriendsribbon.png",
+   "sha256": "f52c13f1bf0ee6d6fd6567a2c79e8e6191caf1160bb6a0183028287d26d623e2"
+  }
+ ]
+}

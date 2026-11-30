@@ -1,0 +1,300 @@
+{
+  "songs": {
+    "mus_rustboro": {
+      "src": "/rustboro/music/mus_rustboro.mp3",
+      "loopStart": 2.8266,
+      "loopEnd": 63.1002
+    },
+    "mus_school": {
+      "src": "/rustboro/music/mus_school.mp3",
+      "loopStart": 1.0518,
+      "loopEnd": 38.4717
+    },
+    "mus_gym": {
+      "src": "/rustboro/music/mus_gym.mp3",
+      "loopStart": 0.8327,
+      "loopEnd": 34.7366
+    },
+    "mus_poke_center": {
+      "src": "/rustboro/music/mus_poke_center.mp3",
+      "loopStart": 3.7632,
+      "loopEnd": 40.8481
+    },
+    "mus_poke_mart": {
+      "src": "/rustboro/music/mus_poke_mart.mp3",
+      "loopStart": 6.5407,
+      "loopEnd": 45.8022
+    }
+  },
+  "maps": {
+    "town": "mus_rustboro",
+    "projects": "mus_rustboro",
+    "research": "mus_school",
+    "experience": "mus_gym",
+    "contact": "mus_poke_center",
+    "media": "mus_poke_mart",
+    "about": "mus_rustboro"
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/m4a_tables.c",
+      "sha256": "6d407283c29e707f8dfb85be4eaee3111af4b393d8f2fb370e2390c87ddf09c6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/tools/mid2agb/tables.cpp",
+      "sha256": "a32ff9842af8874ea268b445f20dfb8d353860d9036e11d7425681086d049382"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_data.inc",
+      "sha256": "b6e66cea067fc3f30feb232013d7dc783161a1ee467c3b703a6670fdede09bab"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/programmable_wave_data.inc",
+      "sha256": "cbf72acfdeb72cb5e38c4d910deffcc30690534c6f95c5c61b240a6cc570d966"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/keysplit_tables.inc",
+      "sha256": "f8c7071439563375995c4385e53357cb442269f65899413a5afa610e37161352"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/data/maps/RustboroCity/map.json",
+      "sha256": "72db80f88de45b45dec9d2e589510ebe716e32c6470852d6a9993aa0b3fc2186"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/data/maps/RustboroCity_DevonCorp_1F/map.json",
+      "sha256": "c6e155e276a99d63856feb211682331cfc89a409fe566f860615d2773cd5b193"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/data/maps/RustboroCity_PokemonSchool/map.json",
+      "sha256": "d79f2803b48b51a4a9b7a079690f1cd7a71d652b285fc0acb7af2fb8ef9fe9a1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/data/maps/RustboroCity_Gym/map.json",
+      "sha256": "1dab794623cf0d1eecd07abf2e4836071cd5386eb3daeb71bb6aac2f4b234fcf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/data/maps/RustboroCity_PokemonCenter_1F/map.json",
+      "sha256": "4a930f5c5005f281ba9ffa721a72c19fb99918e79b8dfc86d568853602b00853"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/data/maps/RustboroCity_Mart/map.json",
+      "sha256": "aae893adb06834ab25b25323fb1316a7d3934568eac57628b8721a5bea9a7c92"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/data/maps/RustboroCity_CuttersHouse/map.json",
+      "sha256": "c9a9f4477cd3a913bd4e5736cf17c82551c1d48d307b21294494241cf5355326"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/songs/midi/midi.cfg",
+      "sha256": "2a8258360375a167c0f4c231b14d15e601d28afa79b145938bf37efd4e6eb2fa"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/rustboro.inc",
+      "sha256": "712a75e01e6bbdabf2492d6e1eafde8c60bcf60d4853132aeea0aa144317e333"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/programmable_wave_samples/01.pcm",
+      "sha256": "85edeb4416944af34b6ba35476463fea79e588e09a1bb888e63b9a0a7faf4fd6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/programmable_wave_samples/04.pcm",
+      "sha256": "63d4573c0602af8957cc293d1e583f71e98228095d89b37c2422c16b59cf0bc2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_organ2.wav",
+      "sha256": "e18fa2ffc78a1cd592509e752d8c03b1eb1951e65070ed4e96dc6b9c82584850"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_fretless_bass.wav",
+      "sha256": "358a8f81fd5a1cadb3c1492e9a5fb572acbd002fff39f627d08268004caa1e47"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_flute.wav",
+      "sha256": "b7ce264def48662a4aec00f47b0ff12d333c6947ddabcc03aa92641479adac03"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/songs/midi/mus_rustboro.mid",
+      "sha256": "f802de67020533239ea07ea8a284a64e6f556d52d0aba00664e87f013a8296f1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/drumsets/rs.inc",
+      "sha256": "7f43a5b8486a92320eb94f1f6d515361fb7ca8611f94488c26dfb3b12aa72f3d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_rnd_kick.wav",
+      "sha256": "76e09bf3934b184892ec3e3ee5b2c27893b46e589b5274e4f17e58f5a43222aa"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_rnd_snare.wav",
+      "sha256": "8224fcfb6ae79bb6e72e64a4ffa94f799a1084963bf2f9f645f20eb08ae0a751"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_tr909_hand_clap.wav",
+      "sha256": "320084825a422ea761ee6511253c7b9436f3e96ec7a1e63b4e9e6c6e1e57a152"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_orchestra_snare.wav",
+      "sha256": "93226433c4d370c4b416fcc0f71ee2f65501c425a97369bea9f3000b80863e30"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/unused_sc55_tom.wav",
+      "sha256": "70ebb29206507beebd4d220418d6e98e440334483ec5435b4dcd38f317853700"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/unknown_close_hihat.wav",
+      "sha256": "4cac42f9da051770d8f2d17dfcc5f5e7eb8766cb870ae0cd0e97cba67a86fdbb"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/unknown_open_hihat.wav",
+      "sha256": "9796d38ec01b9f983f5faee92314db631798221ee378ea2acc5cad284b31cd22"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/unknown_bell.wav",
+      "sha256": "b315a23d650be1d63933673e4f1c9d0521e5450ab6eea744c5a498758403de5e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_tambourine.wav",
+      "sha256": "138461c3a9bb4e188df941306e47bdb3737c2cc868bc1d7fcbc70bd4da6bc1d5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/trinity_cymbal_crash.wav",
+      "sha256": "b65a38fe5da9975756bd618638da199dcf852dd1d1a22f140f48353e2ad2511e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_orchestra_cymbal_crash.wav",
+      "sha256": "1706f2e7b6bfcb0d2d7be83e952f9f8c16daad5f37aba9b5e6219cb8af5bcd8c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_mute_high_conga.wav",
+      "sha256": "241ebb4145db296d886cd747611c48e61a4136da03bc4ee08aea46be95465efe"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_open_low_conga.wav",
+      "sha256": "3ef5ad7af39ac31f476ad646a0a5cca971eb63bdf8be29061a7e40e1c5b15b75"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/keysplits/strings.inc",
+      "sha256": "45a32fc40f04351fec4b6af485dca92b480e6f6461e516436ea3d70449cffcfd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_string_ensemble_60.wav",
+      "sha256": "393da5125fb3857e2d14217da62740f1add3bcf307f3e07bf2ef612eb88945cd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_string_ensemble_72.wav",
+      "sha256": "7d1af5489685eb818fb3b8f9b75991f11c84605644c8ee3eb0beb1196ad654d9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_string_ensemble_84.wav",
+      "sha256": "7740cd5deb701dccf035697ac3738ded51a8a53a2284551647bfe3c0e2dc01a6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/keysplits/piano.inc",
+      "sha256": "5b281a0b41d95b7191c147b9ae93fd6934c690a843ec6c04429c1504c0a8c1d9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_piano1_48.wav",
+      "sha256": "b0cb2e14960306c036189eef408bd6c9f694ef0eaf8b2c0b506e9690b78f0953"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_piano1_60.wav",
+      "sha256": "dfd2fe00fb4c2aa3e491854b6bd36250ff55b050c74a2ccca15af5b45df9288f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_piano1_72.wav",
+      "sha256": "0afdf8a64a9b0677f05aa8b533eb02bc6c82bdaa1d3b71e76209a8b8bb7a637a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_piano1_84.wav",
+      "sha256": "74d1488c97c3743c78b5e4106797cd607f85a76224bf395a031fab2f2b84b097"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/school.inc",
+      "sha256": "387dc32d64f3ea06a2ad41e2c7501654332cabc9fa2de656b7057bbd582952e0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/songs/midi/mus_school.mid",
+      "sha256": "a57484b818f4c2256f68d3537fa39ed5a2df5b1dcdf9958816fff14bb94ea1b7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/gym.inc",
+      "sha256": "0ba64fc87970bc5700c6dedc2c39415ab45cf9c7a50720ba79081d51470dff72"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_timpani.wav",
+      "sha256": "084694b94465a50176c67dcb8ccc8f49329cc9e186ede117e57b76dbf1e59826"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/programmable_wave_samples/07.pcm",
+      "sha256": "116dc30321c2a2b10ef08ce88c80be11f15c45f8a7092ba8689ee5fde6199dc7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/songs/midi/mus_gym.mid",
+      "sha256": "5edce3bdd6668174c3633d6cff1c72c939889487df9f583f05093dd103331fed"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/keysplits/trumpet.inc",
+      "sha256": "0e0f1cb7421baada60e6e25c8d2a919172a19d6f568928fb79e930c87a7748b9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_trumpet_60.wav",
+      "sha256": "4a017c49a922fcda6e49c92c55fd2409541ac4627bab1abfbc072f0f289e05d5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_trumpet_72.wav",
+      "sha256": "51a63ccd20b4daef40a15843b5211d095827d999ed3632413a083f7e3a92f323"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_trumpet_84.wav",
+      "sha256": "9f550b79b95c1da18834b679c9e64409610c931b93a6c6e2292cb8adc0d97439"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/keysplits/french_horn.inc",
+      "sha256": "cc76fe8cc74b4431836706b04538831e1916fc6bcf08ab7544471ec7955f37f7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_french_horn_60.wav",
+      "sha256": "ee06d8e1bf1a94b707763113a04fba1ef91ab69668a4a3ab02b7cb4f2b497859"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_french_horn_72.wav",
+      "sha256": "7f51af6a4b0efb68aa0f50cb96e49e7fab2f214f4f719fd77255e2930c2e3997"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/poke_center.inc",
+      "sha256": "4cc59b05f69ba6a420289e716d1d2ddb39688b4c68cade72df07fe61c8aab1a0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/programmable_wave_samples/14.pcm",
+      "sha256": "9383a8d09c8aafd18de9a4549a7f3b255afdd5a92a263b39d9ab57b242b15e01"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/programmable_wave_samples/03.pcm",
+      "sha256": "5df9fb8172e62116d42bd4719d9da1da3c443f1aca770725bd1b4554adba6adf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_pizzicato_strings.wav",
+      "sha256": "e81caf77b8adaab319e45dc96170e198adcab8fa63addc033f1fd61f5c0580f5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/songs/midi/mus_poke_center.mid",
+      "sha256": "56c65ab5029d8b3df825fb1145e59232fd356c6faa010a4cd366abf494867dc1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/poke_mart.inc",
+      "sha256": "ab88f4b2393ef95ab63faa73b210734db5f726edcf577b93067141a11e5302f1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/direct_sound_samples/sc88pro_harp.wav",
+      "sha256": "127492fcf8d7aa3ebe929ad20af2d6044d56c6f404ab6fc8e22ec54964cd42a1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/programmable_wave_samples/06.pcm",
+      "sha256": "b6a9c29beef4283ec7a5543977d9cb8f4e0034c4f9b222fbcb89c8800b7f276e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/songs/midi/mus_poke_mart.mid",
+      "sha256": "407a4163c5ba9f97336fd80ee8579782a9a98c2beb2f1da1b7f839d52d352a23"
+    }
+  ]
+}
