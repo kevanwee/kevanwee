@@ -800,9 +800,11 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       }
       if (ui.kind === "none" || ui.kind === "talk") {
         const speed = s.running || s.surfing ? RUN : WALK;
+        let carry = 0, petCarry = 0;
         if (s.moving) {
           s.t += dt;
           if (s.t >= speed) {
+            carry = s.t - speed;  // progress past the tile, handed to the next step so walking never pauses a frame
             s.x += DELTA[s.moving][0]; s.y += DELTA[s.moving][1]; s.moving = null; s.t = 0; s.walked++;
             if (s.landing) { s.surfing = false; s.landing = false; Object.assign(s.pet, { x: s.x, y: s.y, shown: false, moving: null }); save(s); }
             if (s.climbing && waterAt(s.x, s.y) !== "f" && !s.queue.length) s.climbing = false;
@@ -812,13 +814,15 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         const pet = s.pet;
         if (pet.moving) {
           pet.t += dt;
-          if (pet.t >= speed) { pet.x += DELTA[pet.moving][0]; pet.y += DELTA[pet.moving][1]; pet.moving = null; pet.t = 0; }
+          if (pet.t >= speed) { petCarry = pet.t - speed; pet.x += DELTA[pet.moving][0]; pet.y += DELTA[pet.moving][1]; pet.moving = null; pet.t = 0; }
         }
         if (s.pause > 0) s.pause -= dt;
         if (!s.moving && !s.fade && ui.kind === "none" && s.pause <= 0) {
           const queued = !s.held && s.queue.length > 0;
           const next = s.held ?? s.queue.shift();
           if (next) step(next, queued);
+          if (s.moving && s.t === 0) s.t = carry;                       // seamless from tile to tile
+          if (s.pet.moving && s.pet.t === 0) s.pet.t = petCarry;
           else if (s.goal === "talk") { s.goal = null; const host = room().host; const f = s.target ?? (host !== undefined ? s.folk[host] : null); s.target = null;
             if (f) { const dx = Math.sign(f.x - s.x), dy = Math.sign(f.y - s.y); s.dir = Math.abs(f.x - s.x) > Math.abs(f.y - s.y) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"); interact(); } }
         }
@@ -883,8 +887,9 @@ function ringFrame(tick: number) {
 }
 
 /** Camera on Seofon (the player tile plus the step in progress), clamped to the map; rooms smaller than the screen sit centred. */
-function camera(s: { x: number; y: number; moving: Dir | null; t: number; running: boolean }, r: Room) {
-  const off = s.moving ? (s.t / (s.running ? RUN : WALK)) * T : 0;
+function camera(s: { x: number; y: number; moving: Dir | null; t: number; running: boolean; surfing: boolean }, r: Room) {
+  // Same pace as the step itself (surfing moves at running speed), or the camera lags and snaps each tile.
+  const off = s.moving ? (s.t / (s.running || s.surfing ? RUN : WALK)) * T : 0;
   const axis = (pos: number, d: number, size: number, view: number) => {
     if (size * T <= view) return Math.round((size * T - view) / 2);
     const c = pos * T + d * off + T / 2 - view / 2;
