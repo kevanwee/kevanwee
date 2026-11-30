@@ -561,6 +561,15 @@ def main():
         for x in range(blob.width):
             if bi[x, y]: bp[x, y] = (*may[bi[x, y]], 255)
     rgba.save(OUT / 'surf-blob.png', optimize=True)
+    # Grass field effects (tall and long grass rustling as someone steps in; general palette 1, 16x16 frames).
+    for name in ('tall_grass', 'long_grass'):
+        pic = Image.open(get(EMERALD, f'graphics/field_effects/pics/{name}.png'))
+        gp = legacy.parse_jasc_pal(get(EMERALD, 'graphics/field_effects/palettes/general_1.pal'))
+        img = Image.new('RGBA', pic.size, (0, 0, 0, 0)); ip = img.load(); pi = pic.load()
+        for y in range(pic.height):
+            for x in range(pic.width):
+                if pi[x, y]: ip[x, y] = (*gp[pi[x, y]], 255)
+        img.save(OUT / f'{name.replace("_", "-")}.png', optimize=True)
     # Ripples left on the water behind the blob: the ripple field effect (five 16x16 frames, general palette 1).
     rip = Image.open(get(EMERALD, 'graphics/field_effects/pics/ripple.png')); pal = legacy.parse_jasc_pal(get(EMERALD, 'graphics/field_effects/palettes/general_1.pal'))
     out = Image.new('RGBA', rip.size, (0, 0, 0, 0)); op = out.load(); ri = rip.load()
@@ -624,6 +633,9 @@ def main():
                    blocked=[''.join('1' if b else '0' for b in row) for row in blocked], folk=folk_of(events))
         water = water_rows(w, h, lambda x, y: (meta(x, y)[1] & 0xFF) if meta(x, y)[0] else -1, EM_SURF, EM_WATERFALL)
         if any(c != '.' for row in water for c in row): out['water'] = water
+        # Grass that rustles underfoot: 't' tall grass (MB_TALL_GRASS), 'l' long grass (MB_LONG_GRASS).
+        grass = [''.join({2: 't', 3: 'l'}.get(meta(x, y)[1] & 0xFF if meta(x, y)[0] else -1, '.') for x in range(w)) for y in range(h)]
+        if any(c != '.' for row in grass for c in row): out['grass'] = grass
         anim = dict(cells=cells, frames=frames)
         # The layout's border block: 2x2 metatiles the engine repeats beyond the map's edges (fieldmap.c).
         border_ids = struct.unpack('<4H', get(EMERALD, layout['border_filepath']).read_bytes()[:8])
@@ -653,6 +665,7 @@ def main():
     big_above = Image.new('RGBA', (w * 16, h * 16), (0, 0, 0, 0))
     blocked = [['1'] * w for _ in range(h)]
     water = [['.'] * w for _ in range(h)]
+    grass = [['.'] * w for _ in range(h)]
     cells, frames = [], []
     steps = 1
     for *_, ranim, _a, _c, _at in parts: steps = math.lcm(steps, len(ranim['frames'][0]) if ranim['frames'] else 1)
@@ -664,6 +677,7 @@ def main():
             for x in range(x0, x1):
                 blocked[ay + y - y0][ax + x - x0] = r['blocked'][y][x]
                 if r.get('water'): water[ay + y - y0][ax + x - x0] = r['water'][y][x]
+                if r.get('grass'): grass[ay + y - y0][ax + x - x0] = r['grass'][y][x]
         for (cx, cy), cf in zip(ranim['cells'], ranim['frames']):
             if x0 <= cx < x1 and y0 <= cy < y1:
                 cells.append((ax + cx - x0, ay + cy - y0)); frames.append([cf[k % len(cf)] for k in range(steps)])
@@ -683,6 +697,7 @@ def main():
     big_ground.save(OUT / 'ground.png', optimize=True)
     big_above.save(OUT / 'above.png', optimize=True)
     town.update(width=w, height=h, blocked=[''.join(row) for row in blocked], water=[''.join(row) for row in water],
+                grass=[''.join(row) for row in grass],
                 anim=save_anim('', cells, frames, ANIM_STEP))
     for f in town['folk']: f['y'] += oy
 
