@@ -34,10 +34,14 @@ SECTIONS = {
     'MAP_RUSTBORO_CITY_GYM': ('Rustboro Gym', 'experience', 'RustboroCity_Gym', 'ROXANNE'),
     'MAP_RUSTBORO_CITY_POKEMON_CENTER_1F': ('Pokémon Center', 'contact', 'RustboroCity_PokemonCenter_1F', 'NURSE'),
     'MAP_RUSTBORO_CITY_MART': ('Poké Mart', 'media', 'RustboroCity_Mart', 'MART_EMPLOYEE'),
-    'MAP_RUSTBORO_CITY_CUTTERS_HOUSE': ("Cutter's House", 'about', 'RustboroCity_CuttersHouse', 'POKEFAN_M'),
+    'MAP_RUSTBORO_CITY_CUTTERS_HOUSE': ("Seofon's House", 'about', 'RustboroCity_CuttersHouse', 'POKEFAN_M'),
 }
-# Cutter's House is about Kevan, so Brendan (pokeemerald's player character) hosts it instead of Mr. Cutter.
-HOST_SPRITE = {'about': ('BRENDAN', 'graphics/object_events/pics/people/brendan/walking.png')}
+# Cutter's House is Seofon's House here, about Kevan. Its host is a Pokémon instead of Mr. Cutter (HOST_MON: Teddiursa,
+# in his spot, staying put so it can always be found), and the house's other resident gives way to Froakie, who
+# wanders the room (HOUSE_MONS). Both shiny, like the owner's (Adventure Record).
+HOST_MON = {'about': 'teddiursa'}
+HOUSE_MONS = {'about': ['froakie']}
+HOST_SPRITE = {}
 # Rustboro's own neighbours (its map.json connections), stitched on for room to roam: the south end of Route 115
 # above, the north end of Route 104 below and the west end of Route 116 to the right. How much of each is kept:
 NORTH_ROWS, SOUTH_ROWS, EAST_COLS = 24, 30, 40
@@ -500,6 +504,12 @@ def export_mons():
         return name, [sheet.height, sheet.width // sheet.height >= 8]
     with ThreadPoolExecutor(16) as pool:
         mons = {k: v for k, v in pool.map(one, names) if v}
+    for name in {n for ns in HOUSE_MONS.values() for n in ns} | set(HOST_MON.values()):  # shiny sheets for the house Pokémon
+        sheet = Image.open(get(EXPANSION, f'graphics/pokemon/{name}/overworld.png'))
+        lines = get(EXPANSION, f'graphics/pokemon/{name}/overworld_shiny.pal').read_text().split()
+        pal = [int(v) for v in lines[3:3 + int(lines[2]) * 3]]
+        out = sheet.copy(); out.putpalette(pal + [0] * (768 - len(pal)))
+        out.save(OUT / 'mons' / f'{name}-shiny.png', optimize=True, transparency=0, bits=4)
     return mons
 
 
@@ -551,6 +561,15 @@ def main():
         for x in range(blob.width):
             if bi[x, y]: bp[x, y] = (*may[bi[x, y]], 255)
     rgba.save(OUT / 'surf-blob.png', optimize=True)
+    # Grass field effects (tall and long grass rustling as someone steps in; general palette 1, 16x16 frames).
+    for name in ('tall_grass', 'long_grass'):
+        pic = Image.open(get(EMERALD, f'graphics/field_effects/pics/{name}.png'))
+        gp = legacy.parse_jasc_pal(get(EMERALD, 'graphics/field_effects/palettes/general_1.pal'))
+        img = Image.new('RGBA', pic.size, (0, 0, 0, 0)); ip = img.load(); pi = pic.load()
+        for y in range(pic.height):
+            for x in range(pic.width):
+                if pi[x, y]: ip[x, y] = (*gp[pi[x, y]], 255)
+        img.save(OUT / f'{name.replace("_", "-")}.png', optimize=True)
     # Ripples left on the water behind the blob: the ripple field effect (five 16x16 frames, general palette 1).
     rip = Image.open(get(EMERALD, 'graphics/field_effects/pics/ripple.png')); pal = legacy.parse_jasc_pal(get(EMERALD, 'graphics/field_effects/palettes/general_1.pal'))
     out = Image.new('RGBA', rip.size, (0, 0, 0, 0)); op = out.load(); ri = rip.load()
@@ -614,6 +633,9 @@ def main():
                    blocked=[''.join('1' if b else '0' for b in row) for row in blocked], folk=folk_of(events))
         water = water_rows(w, h, lambda x, y: (meta(x, y)[1] & 0xFF) if meta(x, y)[0] else -1, EM_SURF, EM_WATERFALL)
         if any(c != '.' for row in water for c in row): out['water'] = water
+        # Grass that rustles underfoot: 't' tall grass (MB_TALL_GRASS), 'l' long grass (MB_LONG_GRASS).
+        grass = [''.join({2: 't', 3: 'l'}.get(meta(x, y)[1] & 0xFF if meta(x, y)[0] else -1, '.') for x in range(w)) for y in range(h)]
+        if any(c != '.' for row in grass for c in row): out['grass'] = grass
         anim = dict(cells=cells, frames=frames)
         # The layout's border block: 2x2 metatiles the engine repeats beyond the map's edges (fieldmap.c).
         border_ids = struct.unpack('<4H', get(EMERALD, layout['border_filepath']).read_bytes()[:8])
@@ -643,6 +665,7 @@ def main():
     big_above = Image.new('RGBA', (w * 16, h * 16), (0, 0, 0, 0))
     blocked = [['1'] * w for _ in range(h)]
     water = [['.'] * w for _ in range(h)]
+    grass = [['.'] * w for _ in range(h)]
     cells, frames = [], []
     steps = 1
     for *_, ranim, _a, _c, _at in parts: steps = math.lcm(steps, len(ranim['frames'][0]) if ranim['frames'] else 1)
@@ -654,6 +677,7 @@ def main():
             for x in range(x0, x1):
                 blocked[ay + y - y0][ax + x - x0] = r['blocked'][y][x]
                 if r.get('water'): water[ay + y - y0][ax + x - x0] = r['water'][y][x]
+                if r.get('grass'): grass[ay + y - y0][ax + x - x0] = r['grass'][y][x]
         for (cx, cy), cf in zip(ranim['cells'], ranim['frames']):
             if x0 <= cx < x1 and y0 <= cy < y1:
                 cells.append((ax + cx - x0, ay + cy - y0)); frames.append([cf[k % len(cf)] for k in range(steps)])
@@ -673,6 +697,7 @@ def main():
     big_ground.save(OUT / 'ground.png', optimize=True)
     big_above.save(OUT / 'above.png', optimize=True)
     town.update(width=w, height=h, blocked=[''.join(row) for row in blocked], water=[''.join(row) for row in water],
+                grass=[''.join(row) for row in grass],
                 anim=save_anim('', cells, frames, ANIM_STEP))
     for f in town['folk']: f['y'] += oy
 
@@ -693,6 +718,19 @@ def main():
         if section in HOST_SPRITE:  # a different face for the host (same spot, facing and behaviour)
             pic, src, fh = person(HOST_SPRITE[section][0], HOST_SPRITE[section][1])
             room['folk'][index].update(id=pic, src=src, h=fh)
+        if section in HOST_MON:  # a Pokémon hosts: same spot and facing, no wandering
+            species = HOST_MON[section]
+            room['folk'][index].update(id=species, src=f'/rustboro/mons/{species}-shiny.png', h=32, mon=True, moves=False, looks=False)
+        if section in HOUSE_MONS:  # just the host, plus the house Pokémon roaming the room
+            host_folk = room['folk'][index]; room['folk'] = [host_folk]; index = 0
+            taken = {(host_folk['x'], host_folk['y'])} | {(e['x'], e['y']) for e in exits}
+            spots = [(x, y) for y in range(1, room['height'] - 2) for x in range(1, room['width'] - 1)
+                     if room['blocked'][y][x] == '0' and all(abs(x - a) + abs(y - b) > 1 for a, b in taken)]
+            for k, species in enumerate(HOUSE_MONS[section]):
+                x, y = spots[(k * len(spots)) // len(HOUSE_MONS[section]) + len(spots) // 4]
+                taken.add((x, y))
+                room['folk'].append(dict(id=species, x=x, y=y, src=f'/rustboro/mons/{species}-shiny.png', h=32, facing='down',
+                                         moves=True, looks=False, mon=True, roam=[0, 0, room['width'] - 1, room['height'] - 1]))
         room.update(name=name, exits=exits, closed=closed, host=index)
         interiors[section] = room
     # Legendary rooms: the return ring stands on the map's entrance warp and Seofon arrives on the open tile beside it.

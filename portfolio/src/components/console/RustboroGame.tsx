@@ -2,11 +2,12 @@
 
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import town from "@/data/rustboro.json";
-import { playSfx } from "@/lib/pmd-sfx";
+import { cry, se } from "./gen3-audio";
 import { play as playMusic, songFor, stop as stopMusic } from "./music";
 import gen3 from "@/data/gen3-ui.json";
+import dexCard from "@/data/dex-card.json";
 import { art, drawDialog, drawPopup, drawMenu, drawText, drawWindow, INK, ITEM_INDEX, measure, pages, wrap } from "./gen3-text";
-import { FOLK_SPECIAL, FOLLOWER_LINES, folkLine, HOST_LINES, PARTY, POCKETS, signLine, stats } from "./rustboro-content";
+import { BADGES, FOLK_SPECIAL, FOLLOWER_LINES, folkLine, HOST_LINES, PARTY, POCKETS, signLine, stats } from "./rustboro-content";
 
 /* Rustboro City on the 3DS's top screen (240x160, the GBA's own size). Seofon walks pokeemerald's real map and the
    six buildings the portfolio uses (scripts/worlds/export-rustboro.py) on their tile grids. Townsfolk wander and
@@ -24,6 +25,8 @@ type Room = { width: number; height: number; ground: string; above: string; bloc
   anim?: { src: string; frames: number; ticks: number; cells: number[][] } | null;
   /** Water: "w" where you'd SURF, "f" up a waterfall, "." elsewhere (water is blocked to walkers). */
   water?: string[];
+  /** Grass that rustles underfoot: "t" tall grass, "l" long grass, "." elsewhere. */
+  grass?: string[];
   /** Map name pop-up theme shown on arrival (town and the legendary rooms; buildings show none, as in the game). */
   popup?: string };
 type Folk = { id: string; src: string; h: number; x: number; y: number; dir: Dir; moving: Dir | null; t: number; step: number;
@@ -39,7 +42,9 @@ type Ui =
   | { kind: "start"; cursor: number }
   | { kind: "party"; cursor: number; note: string | null; menu: number | null; switching: number | null }
   | { kind: "summary"; mon: number; page: number; ribbon: number }
-  | { kind: "bag"; pocket: number; cursor: number; scroll: number; action: number | null };
+  | { kind: "bag"; pocket: number; cursor: number; scroll: number; action: number | null }
+  | { kind: "card"; badge: number | null }
+  | { kind: "dex"; cursor: number; entry: boolean; era: number };
 
 const ROOMS: Record<string, Room> = { town: town as unknown as Room, ...(town.interiors as unknown as Record<string, Room>) };
 const T = town.tile, VIEW_W = 240, VIEW_H = 160, FRAME = town.rosa.frame;
@@ -51,7 +56,27 @@ const ROW: Record<Dir, number> = Object.fromEntries(town.rosa.order.map((d, i) =
 /** Gen 3 people sheets: face down/up/left, then two walking frames each; right is left mirrored. */
 const FOLK_STAND: Record<Dir, number> = { down: 0, up: 1, left: 2, right: 2 };
 const FOLK_WALK: Record<Dir, number> = { down: 3, up: 5, left: 7, right: 7 };
-const START_ITEMS = ["POKéMON", "BAG", "EXIT"];
+/** Emerald's Start menu order (start_menu.c), with the player's entry under Seofon's name. */
+const START_ITEMS = ["POKéDEX", "POKéMON", "BAG", "SEOFON", "EXIT"];
+const START_INDEX = (item: string) => START_ITEMS.indexOf(item);
+const ERA_NAMES: Record<string, string> = { gen3: "EMERALD", gen1: "RED/BLUE", frlg: "FIRERED", dp: "DIAMOND/PEARL", bw2: "BLACK 2/WHITE 2" };
+const DEX = dexCard.dex as unknown as {
+  list: string; info: string; digits: string;
+  layout: { list: { rows: number[]; selectedRow: number; number: number; name: number; seen: { digits: number[][] }; own: { digits: number[][] } };
+    info: { number: number[]; name: number[]; category: number[]; heightLabel: number[]; height: number[]; weightLabel: number[]; weight: number[]; description: { y: number } } };
+  sprites: Record<string, string | Record<string, string | { src: string }>>;
+  species: Record<string, { num: number; category: string; height: string; weight: string }>;
+};
+const CARD = dexCard.card as unknown as { bg: string; portrait: string; badges: string; star: string;
+  layout: { name: { pos: number[] }; id: { y: number; center: number[] }; money: { pos: number[]; right: number; y: number };
+    pokedex: { pos: number[]; right: number; y: number }; time: { pos: number[]; y: number; hours: number; colon: number; minutes: number };
+    portrait: { pos: number[] }; badges: number[][]; stars: { pos: number[]; step: number } } };
+/** The sprite a Pokédex entry shows for one of the eras it was seen in. */
+const dexSprite = (species: string, era: string): string | undefined => {
+  if (era === "gen3") return `${DEX.sprites.gen3}${species}.png`;
+  const entry = (DEX.sprites[era] as Record<string, string | { src: string }>)?.[species];  // a path, or { src, ... } (Red/Blue)
+  return typeof entry === "string" ? entry : entry?.src;
+};
 const CHOICES = ["READ MORE", "KEEP EXPLORING"];
 const YES_NO = ["YES", "NO"];
 const LEGEND_ROOMS = Object.keys(ROOMS).filter(k => k.startsWith("legend-"));
@@ -75,7 +100,17 @@ const spawnFolk = (r: Room): Folk[] => r.folk.map(f => ({
 const monStep = (tick: number, moving: boolean) => [0, 1, 1, 0][Math.floor(tick / (moving ? 6 : 10)) % 4];
 /** Every species' follower sprite: [frame size, asymmetric]. */
 const MONS = (town as unknown as { mons: Record<string, [number, boolean]> }).mons;
-const SPECIES = Object.keys(MONS);
+/** Species that wait behind a Hoopa ring never roam the overworld, so meeting them stays a surprise. */
+const LEGENDARY = new Set(Object.values(ROOMS).map(r => r.legend).filter(Boolean) as string[]);
+const SPECIES = Object.keys(MONS).filter(m => !LEGENDARY.has(m));
+/** Grass field effects (field_effect_objects.h): tall grass plays frames 1,2,3,4,0 for 10 frames each, long grass
+ *  1,2,0,3,0,3,0; afterwards frame 0 stays in front of whoever stands in it. */
+const GRASS_FX: Record<string, { src: string; seq: [number, number][] }> = {
+  t: { src: "/rustboro/tall-grass.png", seq: [[1, 10], [2, 10], [3, 10], [4, 10], [0, 10]] },
+  l: { src: "/rustboro/long-grass.png", seq: [[1, 3], [2, 3], [0, 4], [3, 4], [0, 4], [3, 4], [0, 4]] },
+};
+/** Which game's Pokédex sprite a sighting earns: the room's era (Red/Blue, FireRed, DP, BW2) or Gen 3. */
+const eraOf = (r: Room) => (r as Room & { era?: string }).era ?? "gen3";
 const monName = (species: string) => species.replace(/_/g, " ").toUpperCase();
 /** Wild POKéMON roaming town and the routes: up to WILD_MAX around Seofon, turning up between WILD_MIN and
  *  WILD_NEAR tiles away and wandering off home once WILD_FAR behind. */
@@ -104,7 +139,7 @@ function path(room: Room, from: [number, number], goal: (x: number, y: number) =
 /** The lead POKéMON walking behind Seofon (pokeemerald-expansion's followers): it steps into the tile Seofon
  *  just left, and comes out of its ball on the first step after a door. */
 type Pet = { x: number; y: number; dir: Dir; moving: Dir | null; t: number; shown: boolean };
-type Save = { map: string; x: number; y: number; dir: Dir; order: number[]; surf?: boolean };
+type Save = { map: string; x: number; y: number; dir: Dir; order: number[]; surf?: boolean; seen?: Record<string, string[]>; time?: number };
 const SAVE_KEY = "kevan-3ds-sapphire-v2"; // v2: routes stitched on (town coordinates moved)
 const FOLLOW = gen3.followers as Record<string, { size: number; asym: boolean }>;
 function fresh() {
@@ -113,9 +148,13 @@ function fresh() {
     held: null as Dir | null, queue: [] as Dir[], running: false, goal: null as string | null, pause: 0,
     folk: spawnFolk(town as Room), fade: null as { t: number; then: () => void; done: boolean } | null, tick: 0,
     ui: { kind: "none" } as Ui, order: PARTY.map((_, i) => i), target: null as Folk | null,
+    /** Pokédex: species seen, with the eras of the sprites earned (gen3, gen1, frlg, dp, bw2). The party counts. */
+    seen: Object.fromEntries(PARTY.map(m => [m.species, ["gen3"]])) as Record<string, string[]>,
+    playFrames: 0,
     pet: { x: town.start[0], y: town.start[1], dir: "down", moving: null, t: 0, shown: false } as Pet,
     portals: [] as Portal[], back: null as { x: number; y: number; dir: Dir } | null,
-    surfing: false, landing: false, climbing: false, popup: null as { name: string; theme: string; t: number } | null, ripples: [] as { x: number; y: number; t: number }[],
+    bumped: -99, surfing: false, landing: false, climbing: false, popup: null as { name: string; theme: string; t: number } | null, ripples: [] as { x: number; y: number; t: number }[],
+    grassFx: [] as { x: number; y: number; kind: string; t: number }[],
   };
 }
 /** A Hoopa ring somewhere on the big map, leading to one legendary room. */
@@ -164,11 +203,13 @@ function load(): State {
         surfing: Boolean(saved.surf && r.water?.[saved.y]?.[saved.x] !== "." && r.water) });
       game.pet = { x: saved.x, y: saved.y, dir: saved.dir, moving: null, t: 0, shown: false };
     }
+    if (saved?.time) game.playFrames = saved.time;
+    if (saved?.seen) for (const [k, eras] of Object.entries(saved.seen)) game.seen[k] = [...new Set([...(game.seen[k] ?? []), ...eras])];
   } catch { /* storage unavailable: start fresh */ }
   return game;
 }
 function save(g: State) {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ map: g.map, x: g.x, y: g.y, dir: g.dir, order: g.order, surf: g.surfing } satisfies Save)); } catch { /* ignore */ }
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ map: g.map, x: g.x, y: g.y, dir: g.dir, order: g.order, surf: g.surfing, seen: g.seen, time: Math.floor(g.playFrames) } satisfies Save)); } catch { /* ignore */ }
 }
 /** Settle anything mid-step or mid-fade so the game resumes cleanly, then save. */
 function settle(g: State) {
@@ -186,6 +227,8 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
   const canvas = useRef<HTMLCanvasElement>(null);
   const s = useRef(load()).current;
   const team = () => s.order.map(i => PARTY[i]);
+  /** The Pokédex list: every species seen, in National Dex order. */
+  const dexList = () => Object.keys(s.seen).filter(k => DEX.species[k]).sort((a, b) => DEX.species[a].num - DEX.species[b].num);
   const handlers = useRef({ onSection, onLink }); handlers.current = { onSection, onLink };
 
   const room = () => ROOMS[s.map];
@@ -197,8 +240,8 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
   const fadeTo = (then: () => void) => { s.fade = { t: 0, then, done: false }; s.queue = []; s.held = null; };
 
   const enter = (door: (typeof town.doors)[number]) => {
-    if (!door.section || !ROOMS[door.section]) { playSfx("cancel"); say("It's locked. Nobody seems to be home…"); return; }
-    playSfx("confirm");
+    if (!door.section || !ROOMS[door.section]) { se("select"); say("It's locked. Nobody seems to be home…"); return; }
+    se("door");  // field_door.c
     const section = door.section;
     fadeTo(() => {
       const r = ROOMS[section], mat = r.exits![door.to] ?? r.exits![0];
@@ -209,7 +252,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     });
   };
   const leave = (mat: { to: number }) => {
-    playSfx("cancel");
+    se("exit");  // field_screen_effect.c DoWarp
     fadeTo(() => {
       const door = town.doors[mat.to];
       Object.assign(s, { map: "town", x: door.x, y: door.y, dir: "down", moving: null, folk: spawnFolk(town as Room) });
@@ -251,13 +294,14 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       return;
     }
     if (folkAt(nx, ny)) { if (queued) { s.queue.unshift(dir); s.pause = 10; } return; }
-    if (tileOpen(r, nx, ny)) { s.moving = dir; s.t = 0; follow(); } else s.queue = [];
+    if (tileOpen(r, nx, ny)) { s.moving = dir; s.t = 0; follow(); rustle(nx, ny); }
+    else { s.queue = []; if (s.tick - s.bumped > 24) { se("wall_hit"); s.bumped = s.tick; } s.pause = 12; }
   };
   /** Seofon is leaving (s.x, s.y): the follower comes out there, or walks into it if it's next to it. */
   const follow = () => {
     const p = s.pet, dx = s.x - p.x, dy = s.y - p.y;
-    if (!p.shown || Math.abs(dx) + Math.abs(dy) > 1) { Object.assign(p, { x: s.x, y: s.y, dir: s.dir, moving: null, shown: true }); return; }
-    if (dx || dy) { p.moving = dirTo(dx, dy); p.dir = p.moving; p.t = 0; }
+    if (!p.shown || Math.abs(dx) + Math.abs(dy) > 1) { if (!p.shown) cry(team()[0].species); Object.assign(p, { x: s.x, y: s.y, dir: s.dir, moving: null, shown: true }); return; }
+    if (dx || dy) { p.moving = dirTo(dx, dy); p.dir = p.moving; p.t = 0; rustle(s.x, s.y); }
   };
   /** The ring at a tile: in town one of the scattered rings, in a legendary room the ring home. */
   const portalAt = (x: number, y: number): Portal | null => {
@@ -268,8 +312,9 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
   /** On or right beside a ring: kept clear so nobody stands in front of it. */
   const nearRing = (x: number, y: number) => [[0, 0], [0, 1], [0, -1], [1, 0], [-1, 0]].some(([dx, dy]) => portalAt(x + dx, y + dy));
   const travel = (portal: Portal) => {
-    playSfx("confirm");
+    se("warp_in");
     fadeTo(() => {
+      window.setTimeout(() => se("warp_out"), 250);
       if (portal.to === "town") {
         const back = s.back ?? { x: town.start[0], y: town.start[1], dir: "down" as Dir };
         Object.assign(s, { map: "town", x: back.x, y: back.y, dir: back.dir, moving: null, folk: spawnFolk(ROOMS.town) });
@@ -285,6 +330,12 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
   /** Show the place's name the way Emerald does on arriving somewhere new. */
   const announce = () => { const r = room(); if (r.popup && r.name) s.popup = { name: r.name, theme: r.popup, t: 0 }; };
   const waterAt = (x: number, y: number) => room().water?.[y]?.[x] ?? ".";
+  /** Someone is stepping onto (x, y): if it's grass, it rustles. */
+  const rustle = (x: number, y: number) => {
+    const kind = room().grass?.[y]?.[x];
+    if (!kind || kind === ".") return;
+    s.grassFx = s.grassFx.filter(g => g.x !== x || g.y !== y); s.grassFx.push({ x, y, kind, t: 0 });
+  };
   const swimmer = () => team().find(m => SWIMMERS.includes(m.species)) ?? team()[0];
   const petAt = (x: number, y: number) => s.pet.shown && ((s.pet.x === x && s.pet.y === y) ||
     (s.pet.moving !== null && s.pet.x + DELTA[s.pet.moving][0] === x && s.pet.y + DELTA[s.pet.moving][1] === y));
@@ -295,7 +346,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     const who = folkAt(fx, fy) ?? (!tileOpen(r, fx, fy) ? folkAt(fx + dx, fy + dy) : undefined);
     if (who) {
       who.dir = BACK[s.dir]; who.wait = 120;
-      playSfx("confirm");
+      if (who.mon || who.sheet || r.legend === who.id) cry(who.id); else se("select");  // Pokémon cry when spoken to
       const index = s.folk.indexOf(who);
       if (s.map !== "town" && index === r.host) say(HOST_LINES[s.map], s.map);
       else if (who.wild) say(`The wild ${monName(who.id)} is looking at you curiously.`);
@@ -305,15 +356,15 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     }
     const wt = waterAt(fx, fy);
     if (!s.surfing && wt === "w" && !folkAt(fx, fy)) {
-      playSfx("confirm");
+      se("select");
       say(["The water is dyed a deep blue…", `Would you like to use SURF? ${swimmer().name} can carry you.`], undefined, c => {
         if (c) return;
-        playSfx("confirm"); s.surfing = true; s.pet.shown = false; s.moving = s.dir; s.t = 0;
+        cry(swimmer().species); s.surfing = true; s.pet.shown = false; s.moving = s.dir; s.t = 0;  // FldEff_UseSurf plays its cry
       });
       return;
     }
     if (wt === "f") {
-      playSfx("confirm");
+      se("select");
       if (!s.surfing || s.dir !== "up") { say("It's a large waterfall."); return; }
       say(["It's a large waterfall.", `Would you like to use WATERFALL? ${swimmer().name} can climb it.`], undefined, c => {
         if (c) return;
@@ -324,32 +375,43 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     }
     const ring = portalAt(fx, fy);
     if (ring) {
-      playSfx("confirm");
+      se("select");
       if (ring.to === "town") say(["The golden ring hums softly. Through it, the streets of RUSTBORO CITY shimmer.", "Go back through the ring?"], undefined, c => { if (c === 0) travel(ring); });
       else say(["A golden ring is floating in midair… It swirls with a strange, faraway power.", "Something seems to be waiting on the other side. Step through the ring?"], undefined, c => { if (c === 0) travel(ring); });
       return;
     }
     if (petAt(fx, fy) && !s.surfing) {
       const lead = team()[0], line = FOLLOWER_LINES[Math.floor(Math.random() * FOLLOWER_LINES.length)];
-      s.pet.dir = BACK[s.dir]; playSfx("confirm"); say(line.replace("{NAME}", lead.name)); return;
+      s.pet.dir = BACK[s.dir]; cry(lead.species); say(line.replace("{NAME}", lead.name)); return;
     }
     const sign = s.map === "town" && town.signs.find(g => g.x === fx && g.y === fy);
-    if (sign) { playSfx("confirm"); say(signLine(sign.script)); }
+    if (sign) { se("select"); say(signLine(sign.script)); }
   };
 
   const moveCursor = (dir: Dir) => {
     const ui = s.ui, v = dir === "up" ? -1 : dir === "down" ? 1 : 0;
-    if (ui.kind === "talk" && (ui.section || ui.act) && ui.page === ui.pages.length - 1 && v) { ui.cursor = ui.cursor ? 0 : 1; playSfx("move"); }
-    else if (ui.kind === "start" && v) { ui.cursor = (ui.cursor + v + START_ITEMS.length) % START_ITEMS.length; playSfx("move"); }
-    else if (ui.kind === "party" && ui.menu !== null) { if (v) { ui.menu = (ui.menu + v + PARTY_ACTIONS.length) % PARTY_ACTIONS.length; playSfx("move"); } }
+    if (ui.kind === "talk" && (ui.section || ui.act) && ui.page === ui.pages.length - 1 && v) { ui.cursor = ui.cursor ? 0 : 1; se("select"); }
+    else if (ui.kind === "start" && v) { ui.cursor = (ui.cursor + v + START_ITEMS.length) % START_ITEMS.length; se("select"); }
+    else if (ui.kind === "card") {
+      if (!v) { ui.badge = ((ui.badge ?? -1) + (dir === "right" ? 1 : -1) + BADGES.length) % BADGES.length; se("select"); }
+    }
+    else if (ui.kind === "dex") {
+      const list = dexList();
+      if (v && list.length) { ui.cursor = (ui.cursor + v + list.length) % list.length; ui.era = 0; se("select"); }
+      else if (!v && ui.entry) {
+        const eras = s.seen[list[ui.cursor]] ?? ["gen3"];
+        if (eras.length > 1) { ui.era = (ui.era + (dir === "right" ? 1 : -1) + eras.length) % eras.length; se("select"); }
+      }
+    }
+    else if (ui.kind === "party" && ui.menu !== null) { if (v) { ui.menu = (ui.menu + v + PARTY_ACTIONS.length) % PARTY_ACTIONS.length; se("select"); } }
     else if (ui.kind === "summary") {
       const ribbons = team()[ui.mon].ribbons ?? [];
-      if (v && ui.page === 2) { ui.ribbon = (ui.ribbon + v + ribbons.length) % ribbons.length; playSfx("move"); }
-      else if (v) { ui.mon = (ui.mon + v + PARTY.length) % PARTY.length; ui.ribbon = 0; if (ui.page === 2 && !team()[ui.mon].ribbons) ui.page = 1; playSfx("move"); }
+      if (v && ui.page === 2) { ui.ribbon = (ui.ribbon + v + ribbons.length) % ribbons.length; se("select"); }
+      else if (v) { ui.mon = (ui.mon + v + PARTY.length) % PARTY.length; ui.ribbon = 0; if (ui.page === 2 && !team()[ui.mon].ribbons) ui.page = 1; se("select"); }
       else {
         // INFO, SKILLS, and RIBBONS for a POKéMON that has any.
         const page = Math.max(0, Math.min(ribbons.length ? 2 : 1, ui.page + (dir === "right" ? 1 : -1)));
-        if (page !== ui.page) { ui.page = page; ui.ribbon = 0; playSfx("move"); }
+        if (page !== ui.page) { ui.page = page; ui.ribbon = 0; se("select"); }
       }
     }
     else if (ui.kind === "party") {
@@ -359,17 +421,17 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       if (dir === "left" && c >= 1 && c <= 5) next = 0;
       else if (dir === "right" && c === 0) next = 1;
       else if (v) next = (c + v + 7) % 7;
-      if (next !== c) { ui.cursor = next; if (ui.switching === null) ui.note = null; playSfx("move"); }
+      if (next !== c) { ui.cursor = next; if (ui.switching === null) ui.note = null; se("select"); }
     } else if (ui.kind === "bag") {
-      if (ui.action !== null) { if (v) { ui.action = ui.action ? 0 : 1; playSfx("move"); } return; }
+      if (ui.action !== null) { if (v) { ui.action = ui.action ? 0 : 1; se("select"); } return; }
       const rows = POCKETS[ui.pocket].items.length + 1;
       if (v) {
         ui.cursor = Math.max(0, Math.min(rows - 1, ui.cursor + v));
         ui.scroll = Math.max(Math.min(ui.scroll, ui.cursor), ui.cursor - BAG_ROWS + 1);
-        playSfx("move");
+        se("select");
       } else {
         ui.pocket = (ui.pocket + (dir === "left" ? -1 : 1) + POCKETS.length) % POCKETS.length;
-        ui.cursor = 0; ui.scroll = 0; playSfx("move");
+        ui.cursor = 0; ui.scroll = 0; se("select");
       }
     }
   };
@@ -379,62 +441,81 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     if (s.fade) return;
     if (ui.kind === "none") {
       if (key === "a" && !s.moving) interact();
-      if (key === "start") { s.queue = []; s.held = null; s.goal = null; s.ui = { kind: "start", cursor: 0 }; playSfx("confirm"); }
+      if (key === "start") { s.queue = []; s.held = null; s.goal = null; s.ui = { kind: "start", cursor: 0 }; se("win_open"); }
       return;
     }
     if (ui.kind === "talk") {
       const last = ui.page === ui.pages.length - 1;
-      if (!last) { if (key === "a" || key === "b") { ui.page++; playSfx("move"); } return; }
+      if (!last) { if (key === "a" || key === "b") { ui.page++; se("select"); } return; }
       if (ui.act && (key === "a" || key === "b")) {
         const act = ui.act, choice = key === "b" ? 1 : ui.cursor;
-        s.ui = { kind: "none" }; if (choice) playSfx("cancel"); act(choice); return;
+        s.ui = { kind: "none" }; if (choice) se("select"); act(choice); return;
       }
-      if (ui.section && key === "a" && ui.cursor === 0) { playSfx("confirm"); s.ui = { kind: "none" }; handlers.current.onSection(ui.section); return; }
-      if (key === "a" || key === "b") { playSfx(key === "a" ? "confirm" : "cancel"); s.ui = { kind: "none" }; }
+      if (ui.section && key === "a" && ui.cursor === 0) { se("select"); s.ui = { kind: "none" }; handlers.current.onSection(ui.section); return; }
+      if (key === "a" || key === "b") { se("select"); s.ui = { kind: "none" }; }
       return;
     }
     if (ui.kind === "start") {
-      if (key === "b" || key === "start" || (key === "a" && ui.cursor === 2)) { playSfx("cancel"); s.ui = { kind: "none" }; }
-      else if (key === "a") { playSfx("confirm"); s.ui = ui.cursor === 0 ? { kind: "party", cursor: 0, note: null, menu: null, switching: null } : { kind: "bag", pocket: 0, cursor: 0, scroll: 0, action: null }; }
+      const item = START_ITEMS[ui.cursor];
+      if (key === "b" || key === "start" || (key === "a" && item === "EXIT")) { se("select"); s.ui = { kind: "none" }; }
+      else if (key === "a") {
+        se("select");
+        s.ui = item === "POKéDEX" ? { kind: "dex", cursor: 0, entry: false, era: 0 }
+          : item === "POKéMON" ? { kind: "party", cursor: 0, note: null, menu: null, switching: null }
+          : item === "BAG" ? { kind: "bag", pocket: 0, cursor: 0, scroll: 0, action: null }
+          : { kind: "card", badge: null };
+      }
       return;
     }
     if (ui.kind === "party") {
       if (ui.menu !== null) {
-        if (key === "b" || (key === "a" && ui.menu === 2)) { playSfx("cancel"); ui.menu = null; ui.note = null; }
-        else if (key === "a" && ui.menu === 0) { playSfx("confirm"); s.ui = { kind: "summary", mon: ui.cursor, page: 0, ribbon: 0 }; }
-        else if (key === "a") { playSfx("confirm"); ui.menu = null; ui.switching = ui.cursor; ui.note = "Move to where?"; }
+        if (key === "b" || (key === "a" && ui.menu === 2)) { se("select"); ui.menu = null; ui.note = null; }
+        else if (key === "a" && ui.menu === 0) { se("select"); s.ui = { kind: "summary", mon: ui.cursor, page: 0, ribbon: 0 }; }
+        else if (key === "a") { se("select"); ui.menu = null; ui.switching = ui.cursor; ui.note = "Move to where?"; }
         return;
       }
       if (ui.switching !== null) {
-        if (key === "b" || (key === "a" && ui.cursor === 6)) { playSfx("cancel"); ui.switching = null; ui.note = null; return; }
+        if (key === "b" || (key === "a" && ui.cursor === 6)) { se("select"); ui.switching = null; ui.note = null; return; }
         if (key === "a") {
           const a = ui.switching, b = ui.cursor;
           [s.order[a], s.order[b]] = [s.order[b], s.order[a]];
-          ui.switching = null; ui.note = null; playSfx("confirm"); save(s);
+          ui.switching = null; ui.note = null; se("select"); save(s);
         }
         return;
       }
-      if (key === "b" || (key === "a" && ui.cursor === 6)) { playSfx("cancel"); s.ui = { kind: "start", cursor: 0 }; }
-      else if (key === "a") { playSfx("confirm"); ui.menu = 0; ui.note = "Do what with this POKéMON?"; }
+      if (key === "b" || (key === "a" && ui.cursor === 6)) { se("select"); s.ui = { kind: "start", cursor: START_INDEX("POKéMON") }; }
+      else if (key === "a") { se("select"); ui.menu = 0; ui.note = "Do what with this POKéMON?"; }
       return;
     }
     if (ui.kind === "summary") {
-      if (key === "b") { playSfx("cancel"); s.ui = { kind: "party", cursor: ui.mon, note: null, menu: null, switching: null }; }
+      if (key === "b") { se("select"); s.ui = { kind: "party", cursor: ui.mon, note: null, menu: null, switching: null }; }
       else if (key === "a") moveCursor("right");
+      return;
+    }
+    if (ui.kind === "card") {
+      // A picks a badge to read; left/right moves between them; B steps back.
+      if (key === "b") { se("select"); if (ui.badge !== null) ui.badge = null; else s.ui = { kind: "start", cursor: START_INDEX("SEOFON") }; }
+      else if (key === "a") { se("select"); ui.badge = ui.badge === null ? 0 : (ui.badge + 1) % BADGES.length; }
+      return;
+    }
+    if (ui.kind === "dex") {
+      const list = dexList();
+      if (key === "b") { se("select"); if (ui.entry) ui.entry = false; else s.ui = { kind: "start", cursor: START_INDEX("POKéDEX") }; }
+      else if (key === "a" && list.length && !ui.entry) { se("select"); ui.entry = true; ui.era = 0; }
       return;
     }
     if (ui.kind === "bag") {
       const items = POCKETS[ui.pocket].items;
       if (ui.action !== null) {
-        if (key === "b" || (key === "a" && ui.action === 1)) { playSfx("cancel"); ui.action = null; return; }
+        if (key === "b" || (key === "a" && ui.action === 1)) { se("select"); ui.action = null; return; }
         if (key === "a") {
-          const item = items[ui.cursor]; playSfx("confirm"); s.ui = { kind: "none" };
+          const item = items[ui.cursor]; se("select"); s.ui = { kind: "none" };
           if (item.href) handlers.current.onLink(item.href); else if (item.section) handlers.current.onSection(item.section);
         }
         return;
       }
-      if (key === "b" || (key === "a" && ui.cursor === items.length)) { playSfx("cancel"); s.ui = { kind: "start", cursor: 1 }; }
-      else if (key === "a") { playSfx("confirm"); ui.action = 0; }
+      if (key === "b" || (key === "a" && ui.cursor === items.length)) { se("select"); s.ui = { kind: "start", cursor: START_INDEX("BAG") }; }
+      else if (key === "a") { se("select"); ui.action = 0; }
     }
   };
 
@@ -487,6 +568,17 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       if (px >= 168 && py >= 8 && py < 8 + START_ITEMS.length * 16) { ui.cursor = row(8); press("a"); } else press("b");
       return;
     }
+    if (ui.kind === "card") {
+      const hit = CARD.layout.badges.findIndex(([bx, by]) => px >= bx - 2 && px < bx + 18 && py >= by - 2 && py < by + 18);
+      if (hit >= 0) { ui.badge = hit; se("select"); } else press("b");
+      return;
+    }
+    if (ui.kind === "dex") {
+      if (ui.entry) { if (px < 96) moveCursor(ui.era ? "left" : "right"); else press("b"); return; }
+      if (px >= 130) { const r = Math.floor((py + 7) / 16) - DEX.layout.list.selectedRow; if (r === 0) press("a"); else moveCursor(r < 0 ? "up" : "down"); }
+      else press("b");
+      return;
+    }
     if (ui.kind === "summary") {
       if (px < 80) press("b");
       else if (ui.page === 2 && py >= 25 && py < 45 && px >= 90) ui.ribbon = Math.max(0, Math.min((team()[ui.mon].ribbons?.length ?? 1) - 1, Math.floor((px - 90) / 20)));
@@ -500,7 +592,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     if (ui.kind === "party") {
       const slot = px < 92 && py >= 24 && py < 80 ? 0 : px >= 96 && py >= 8 && py < 128 ? 1 + Math.floor((py - 8) / 24) : px >= 184 && py >= 136 ? 6 : -1;
       if (slot < 0) return;
-      if (slot === ui.cursor) press("a"); else { ui.cursor = slot; if (ui.switching === null) ui.note = null; playSfx("move"); }
+      if (slot === ui.cursor) press("a"); else { ui.cursor = slot; if (ui.switching === null) ui.note = null; se("select"); }
       return;
     }
     if (ui.kind === "bag") {
@@ -509,7 +601,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       if (px >= 112 && py >= 16 && py < 16 + BAG_ROWS * 16) {
         const i = ui.scroll + row(16), rows = POCKETS[ui.pocket].items.length + 1;
         if (i >= rows) return;
-        if (i === ui.cursor) press("a"); else { ui.cursor = i; playSfx("move"); }
+        if (i === ui.cursor) press("a"); else { ui.cursor = i; se("select"); }
       }
     }
   };
@@ -561,7 +653,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
             : f.roam ? nx >= f.roam[0] && ny >= f.roam[1] && nx <= f.roam[2] && ny <= f.roam[3]
             : Math.abs(nx - f.home[0]) <= 2 && Math.abs(ny - f.home[1]) <= 2;
           const rosaHere = (s.x === nx && s.y === ny) || (s.moving && s.x + DELTA[s.moving][0] === nx && s.y + DELTA[s.moving][1] === ny);
-          if (near && tileOpen(r, nx, ny) && !exitAt(r, nx, ny) && !rosaHere && !folkAt(nx, ny) && !petAt(nx, ny) && !nearRing(nx, ny)) { f.moving = dir; f.t = 0; }
+          if (near && tileOpen(r, nx, ny) && !exitAt(r, nx, ny) && !rosaHere && !folkAt(nx, ny) && !petAt(nx, ny) && !nearRing(nx, ny)) { f.moving = dir; f.t = 0; rustle(nx, ny); }
         } else if (f.looks) f.dir = dir;
       }
     };
@@ -684,6 +776,26 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         if (x < -32 || y < -32 || x > VIEW_W + 32 || y > VIEW_H + 32) continue;
         sprites.push({ y, draw: () => ctx.drawImage(ringFrame(s.tick), x + 8 - RING_W / 2, y + 16 - RING_H) });
       }
+      // Grass rustling, drawn just in front of whoever stands in it; it stays (frame 0) while someone is there.
+      const standing = (x: number, y: number) => (s.x === x && s.y === y) || (s.moving !== null && s.x + DELTA[s.moving][0] === x && s.y + DELTA[s.moving][1] === y)
+        || (s.pet.shown && s.pet.x === x && s.pet.y === y) || s.folk.some(f => f.x === x && f.y === y);
+      s.grassFx = s.grassFx.filter(g => g.t < GRASS_FX[g.kind].seq.reduce((a, [, d]) => a + d, 0) || standing(g.x, g.y));
+      for (const g of s.grassFx) {
+        const fx = GRASS_FX[g.kind], sheet = img(fx.src);
+        if (!ready(sheet)) continue;
+        let acc = 0, fr = 0;
+        for (const [f, d] of fx.seq) { if (g.t < acc + d) { fr = f; break; } acc += d; fr = 0; }
+        const gx = g.x * T - cam.x, gy = g.y * T - cam.y;
+        sprites.push({ y: gy + 0.5, draw: () => ctx.drawImage(sheet, fr * 16, 0, 16, 16, gx, gy, 16, 16) });
+      }
+      // Pokédex: every POKéMON that comes on screen is seen (legendaries earn their room's era sprite).
+      for (const f of s.folk) {
+        if (!f.mon && !f.sheet && !(f.bw2 && r.legend === f.id)) continue;
+        const sx = f.x * T - cam.x, sy = f.y * T - cam.y;
+        if (sx < -T || sy < -T || sx > VIEW_W || sy > VIEW_H) continue;
+        const era = r.legend === f.id ? eraOf(r) : "gen3", had = s.seen[f.id];
+        if (!had?.includes(era)) { s.seen[f.id] = [...(had ?? []), era]; save(s); }
+      }
       sprites.sort((a, b) => a.y - b.y).forEach(sp => sp.draw());
       // pokeemerald's BG1: the top half of NORMAL and SPLIT metatiles, over every sprite (field_camera.c).
       if (ready(above)) ctx.drawImage(above, -cam.x, -cam.y);
@@ -785,6 +897,76 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       }
     };
 
+    /** Emerald's Trainer Card (trainer_card.c), front: Rosa's portrait, Seofon's name, ID, money, POKéDEX count
+     *  (species seen), play time with the blinking colon, the badges and stars. Badges are the owner's milestones. */
+    const drawCard = (ui: Extract<Ui, { kind: "card" }>) => {
+      const L = CARD.layout, D = INK.dark, DS = INK.light;
+      const bg = img(CARD.bg), portrait = img(CARD.portrait), badges = img(CARD.badges), star = img(CARD.star);
+      if (ready(bg)) ctx.drawImage(bg, 0, 0);
+      if (ready(portrait)) ctx.drawImage(portrait, L.portrait.pos[0], L.portrait.pos[1]);
+      const id = "IDNo.27054";
+      drawText(ctx, id, L.id.center[0] + Math.floor((L.id.center[1] - measure(id)) / 2), L.id.y, D, DS);
+      drawText(ctx, "NAME: SEOFON", L.name.pos[0], L.name.pos[1], D, DS);
+      drawText(ctx, "MONEY", L.money.pos[0], L.money.y, D, DS);
+      const money = "¥2027"; drawText(ctx, money, L.money.right - measure(money), L.money.y, D, DS);
+      drawText(ctx, "POKéDEX", L.pokedex.pos[0], L.pokedex.y, D, DS);
+      const count = String(Object.keys(s.seen).length); drawText(ctx, count, L.pokedex.right - measure(count), L.pokedex.y, D, DS);
+      drawText(ctx, "TIME", L.time.pos[0], L.time.y, D, DS);
+      const mins = Math.floor(s.playFrames / 3600), hh = String(Math.min(999, Math.floor(mins / 60))), mm = String(mins % 60).padStart(2, "0");
+      drawText(ctx, hh, L.time.hours + 18 - measure(hh), L.time.y, D, DS);
+      if (Math.floor(s.tick / 60) % 2 === 0) drawText(ctx, ":", L.time.colon, L.time.y, D, DS);
+      drawText(ctx, mm, L.time.minutes, L.time.y, D, DS);
+      if (ready(star)) for (let i = 0; i < 4; i++) ctx.drawImage(star, L.stars.pos[0] + i * L.stars.step, L.stars.pos[1]);
+      L.badges.forEach(([bx, by], i) => {
+        if (ready(badges)) ctx.drawImage(badges, i * 16, 0, 16, 16, bx, by, 16, 16);
+        if (ui.badge === i) { ctx.strokeStyle = "rgb(230,8,8)"; ctx.lineWidth = 1; ctx.strokeRect(bx - 1.5, by - 1.5, 19, 19); }
+      });
+      if (ui.badge !== null) drawDialog(ctx, wrap(BADGES[ui.badge], 208).slice(0, 2), false, s.tick);
+    };
+
+    /** Emerald's Pokédex (pokedex.c): the list of species seen in National Dex order with the selected one's sprite,
+     *  SEEN / OWN counts, and an entry page (number, name, category, height, weight). An entry shows the sprite of
+     *  every game it was met in (left/right to switch). */
+    const drawDex = (ui: Extract<Ui, { kind: "dex" }>) => {
+      const list = dexList(), D = INK.dark, DS = INK.light;
+      const species = list[ui.cursor], info = species ? DEX.species[species] : null;
+      if (!ui.entry) {
+        const bg = img(DEX.list), digits = img(DEX.digits), LL = DEX.layout.list;
+        if (ready(bg)) ctx.drawImage(bg, 0, 0);
+        LL.rows.forEach((y, r) => {
+          const i = ui.cursor + r - LL.selectedRow, k = list[i];
+          if (i < 0 || i >= list.length || !k) return;
+          drawText(ctx, `No${String(DEX.species[k].num).padStart(3, "0")}`, LL.number, y, D, DS, "narrow");
+          drawText(ctx, monName(k), LL.name, y, D, DS, "narrow");
+        });
+        const path = species ? dexSprite(species, "gen3") : undefined, sprite = path ? img(path) : null;
+        if (sprite && ready(sprite)) ctx.drawImage(sprite, 64, 48, 64, 64);
+        const counts: [number[][], number][] = [[LL.seen.digits, list.length], [LL.own.digits, PARTY.length]];
+        if (ready(digits)) for (const [slots, n] of counts) {
+          String(n).padStart(slots.length, " ").slice(-slots.length).split("").forEach((ch, j) => {
+            if (ch !== " ") ctx.drawImage(digits, Number(ch) * 8, 0, 8, 16, slots[j][0], slots[j][1], 8, 16);
+          });
+        }
+        return;
+      }
+      const bg = img(DEX.info), LI = DEX.layout.info;
+      if (ready(bg)) ctx.drawImage(bg, 0, 0);
+      if (!species || !info) return;
+      const eras = s.seen[species] ?? ["gen3"], era = eras[ui.era % eras.length];
+      const spritePath = dexSprite(species, era) ?? dexSprite(species, "gen3"), sprite = spritePath ? img(spritePath) : null;
+      if (sprite && ready(sprite)) {  // fit the era's sprite (56px Gen 1 up to 96px BW2) into the 64x64 frame
+        const k = Math.min(1, 64 / Math.max(sprite.naturalWidth, sprite.naturalHeight)), w = sprite.naturalWidth * k, h = sprite.naturalHeight * k;
+        ctx.drawImage(sprite, Math.round(48 - w / 2), Math.round(56 - h / 2), Math.round(w), Math.round(h));
+      }
+      drawText(ctx, `No.${String(info.num).padStart(3, "0")}`, LI.number[0], LI.number[1], D, DS);
+      drawText(ctx, monName(species), LI.name[0], LI.name[1], D, DS);
+      drawText(ctx, `${info.category} POKéMON`, LI.category[0], LI.category[1], D, DS);
+      drawText(ctx, "HT", LI.heightLabel[0], LI.heightLabel[1], D, DS); drawText(ctx, info.height, LI.height[0], LI.height[1], D, DS);
+      drawText(ctx, "WT", LI.weightLabel[0], LI.weightLabel[1], D, DS); drawText(ctx, info.weight, LI.weight[0], LI.weight[1], D, DS);
+      const lines = [`Seen in: ${eras.map(e => ERA_NAMES[e]).join(", ")}`, eras.length > 1 ? `← → ${ERA_NAMES[era]} sprite` : "Meet it in other games for more sprites."];
+      lines.forEach((l, i) => { const w = wrap(l, 224)[0]; drawText(ctx, w, Math.floor((240 - measure(w)) / 2), LI.description.y + i * 16, D, DS); });
+    };
+
     const drawBag = (ui: Extract<Ui, { kind: "bag" }>) => {
       const pocket = POCKETS[ui.pocket];
       if (ready(art.bag)) ctx.drawImage(art.bag, 0, 0);
@@ -809,7 +991,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     const loop = (now: number) => {
       const dt = Math.min(3, (now - last) / (1000 / 60)); last = now;
       if (area !== s.map) { area = s.map; playMusic(songFor(s.map)); }  // each area's own song
-      s.tick += dt;
+      s.tick += dt; s.playFrames += dt;
       const ui = s.ui;
       if (s.fade) {
         s.fade.t += dt;
@@ -829,6 +1011,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
           }
         }
         for (const rp of s.ripples) rp.t += dt;
+        for (const g of s.grassFx) g.t += dt;
         const pet = s.pet;
         if (pet.moving) {
           pet.t += dt;
@@ -848,6 +1031,8 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       }
       if (ui.kind === "party") drawParty(ui);
       else if (ui.kind === "summary") drawSummary(ui);
+      else if (ui.kind === "card") drawCard(ui);
+      else if (ui.kind === "dex") drawDex(ui);
       else if (ui.kind === "bag") drawBag(ui);
       else {
         drawWorld();
@@ -857,7 +1042,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
           if (last && ui.section) drawMenu(ctx, 136, 72, 96, CHOICES, ui.cursor);
           else if (last && ui.act) drawMenu(ctx, 192, 72, 40, YES_NO, ui.cursor);
         }
-        if (ui.kind === "start") drawMenu(ctx, 176, 8, 56, START_ITEMS, ui.cursor);
+        if (ui.kind === "start") drawMenu(ctx, 168, 8, 64, START_ITEMS, ui.cursor);
       }
       if (s.popup && (ui.kind === "none" || ui.kind === "talk")) {
         drawPopup(ctx, s.popup.theme, s.popup.name, s.popup.t);
