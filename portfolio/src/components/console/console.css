@@ -4,7 +4,7 @@
   --ds: 2px;
   position: fixed; inset: 0; z-index: 70; /* under the Pokemon cursor (80) */
   display: grid; place-items: center; align-content: center; gap: 14px; padding: 16px;
-  background: #0b1016b8; backdrop-filter: blur(3px); outline: none;
+  background: #0b1016e0; outline: none; /* no backdrop blur: re-blurring the animated page under a moving canvas made it stutter */
 }
 @media (max-width: 400px) { .ds-overlay { --ds: 1.75px; } }
 .ds-close {

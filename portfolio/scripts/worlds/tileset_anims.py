@@ -31,7 +31,8 @@ def parse(get, base, num_primary):
     """{tileset symbol: [entry]} where entry = dict(dest, count, frames=[png path or None], P, k, D, mod)."""
     src = get(base, 'src/tileset_anims.c').read_text()
     headers = get(base, 'src/data/tilesets/headers.h').read_text()
-    frame_png = {m.group(1): m.group(2) + '.png' for m in re.finditer(r'(?:static )?const u16 (\w+)\[\] = INCBIN_U16\("([^"]+)\.4bpp"\)', src)}
+    # Frames: INCBIN_U16("x.4bpp") (pokefirered) or INCGFX_U16("x.png", ".4bpp") (pokeemerald); the PNG sits beside it.
+    frame_png = {m.group(1): m.group(2) + '.png' for m in re.finditer(r'(?:static )?const u16 (\w+)\[\] = INC(?:BIN|GFX)_U16\("([^"]+?)\.(?:4bpp|png)"', src)}
     arrays = {}
     for m in re.finditer(r'(?:static )?const u16 \*const (\w+)\[\] =\s*\{([^}]*)\}', src):
         arrays[m.group(1)] = [None if n.strip() == 'NULL' else frame_png.get(n.strip()) for n in m.group(2).split(',') if n.strip()]
