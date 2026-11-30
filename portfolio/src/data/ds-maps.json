@@ -71,6 +71,7 @@
    13,
    16
   ],
+  "props": [],
   "source": {
    "map": "MAP_MOUNT_CORONET_SPEAR_PILLAR",
    "matrix": 22,
@@ -79,6 +80,252 @@
    "crop": [
     18,
     5
+   ],
+   "invisibleWalls": [
+    [
+     7,
+     9
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     19,
+     9
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     6,
+     15
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     8,
+     15
+    ],
+    [
+     9,
+     15
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     11,
+     15
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     16,
+     15
+    ],
+    [
+     17,
+     15
+    ],
+    [
+     18,
+     15
+    ],
+    [
+     19,
+     15
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     21,
+     15
+    ],
+    [
+     9,
+     17
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     10,
+     21
+    ],
+    [
+     11,
+     21
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     16,
+     21
+    ],
+    [
+     5,
+     23
+    ],
+    [
+     6,
+     23
+    ],
+    [
+     8,
+     23
+    ],
+    [
+     9,
+     23
+    ],
+    [
+     17,
+     24
+    ],
+    [
+     18,
+     24
+    ],
+    [
+     19,
+     25
+    ],
+    [
+     9,
+     26
+    ],
+    [
+     10,
+     26
+    ],
+    [
+     7,
+     28
+    ],
+    [
+     8,
+     28
+    ],
+    [
+     10,
+     29
+    ],
+    [
+     11,
+     29
+    ],
+    [
+     16,
+     30
+    ],
+    [
+     17,
+     30
+    ],
+    [
+     19,
+     30
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     5,
+     32
+    ],
+    [
+     6,
+     32
+    ],
+    [
+     10,
+     33
+    ],
+    [
+     11,
+     33
+    ],
+    [
+     15,
+     33
+    ],
+    [
+     16,
+     33
+    ],
+    [
+     21,
+     33
+    ],
+    [
+     17,
+     35
+    ],
+    [
+     16,
+     39
+    ],
+    [
+     17,
+     39
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     10,
+     40
+    ],
+    [
+     19,
+     40
+    ],
+    [
+     20,
+     40
+    ],
+    [
+     5,
+     41
+    ],
+    [
+     6,
+     41
+    ]
    ]
   }
  },
@@ -154,6 +401,7 @@
    13,
    16
   ],
+  "props": [],
   "source": {
    "map": "MAP_MOUNT_CORONET_SPEAR_PILLAR",
    "matrix": 22,
@@ -162,6 +410,252 @@
    "crop": [
     18,
     5
+   ],
+   "invisibleWalls": [
+    [
+     7,
+     9
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     19,
+     9
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     6,
+     15
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     8,
+     15
+    ],
+    [
+     9,
+     15
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     11,
+     15
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     16,
+     15
+    ],
+    [
+     17,
+     15
+    ],
+    [
+     18,
+     15
+    ],
+    [
+     19,
+     15
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     21,
+     15
+    ],
+    [
+     9,
+     17
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     10,
+     21
+    ],
+    [
+     11,
+     21
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     16,
+     21
+    ],
+    [
+     5,
+     23
+    ],
+    [
+     6,
+     23
+    ],
+    [
+     8,
+     23
+    ],
+    [
+     9,
+     23
+    ],
+    [
+     17,
+     24
+    ],
+    [
+     18,
+     24
+    ],
+    [
+     19,
+     25
+    ],
+    [
+     9,
+     26
+    ],
+    [
+     10,
+     26
+    ],
+    [
+     7,
+     28
+    ],
+    [
+     8,
+     28
+    ],
+    [
+     10,
+     29
+    ],
+    [
+     11,
+     29
+    ],
+    [
+     16,
+     30
+    ],
+    [
+     17,
+     30
+    ],
+    [
+     19,
+     30
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     5,
+     32
+    ],
+    [
+     6,
+     32
+    ],
+    [
+     10,
+     33
+    ],
+    [
+     11,
+     33
+    ],
+    [
+     15,
+     33
+    ],
+    [
+     16,
+     33
+    ],
+    [
+     21,
+     33
+    ],
+    [
+     17,
+     35
+    ],
+    [
+     16,
+     39
+    ],
+    [
+     17,
+     39
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     10,
+     40
+    ],
+    [
+     19,
+     40
+    ],
+    [
+     20,
+     40
+    ],
+    [
+     5,
+     41
+    ],
+    [
+     6,
+     41
+    ]
    ]
   }
  },
@@ -209,6 +703,7 @@
    11,
    14
   ],
+  "props": [],
   "source": {
    "map": "MAP_TURNBACK_CAVE_GIRATINA_ROOM",
    "matrix": 63,
@@ -277,6 +772,7 @@
    10,
    7
   ],
+  "props": [],
   "source": {
    "map": "MAP_HALL_OF_ORIGIN",
    "matrix": 241,
@@ -285,6 +781,148 @@
    "crop": [
     21,
     20
+   ],
+   "invisibleWalls": [
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     11,
+     4
+    ],
+    [
+     12,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     14,
+     6
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     14,
+     8
+    ],
+    [
+     14,
+     9
+    ],
+    [
+     6,
+     11
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     12,
+     16
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     12,
+     17
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     12,
+     18
+    ],
+    [
+     8,
+     21
+    ],
+    [
+     12,
+     21
+    ],
+    [
+     8,
+     22
+    ],
+    [
+     12,
+     22
+    ],
+    [
+     8,
+     23
+    ],
+    [
+     12,
+     23
+    ],
+    [
+     8,
+     24
+    ],
+    [
+     12,
+     24
+    ],
+    [
+     8,
+     25
+    ],
+    [
+     12,
+     25
+    ],
+    [
+     8,
+     26
+    ],
+    [
+     12,
+     26
+    ],
+    [
+     8,
+     27
+    ],
+    [
+     12,
+     27
+    ],
+    [
+     8,
+     28
+    ],
+    [
+     12,
+     28
+    ]
    ]
   }
  },
@@ -328,6 +966,7 @@
    7,
    6
   ],
+  "props": [],
   "source": {
    "map": "MAP_STARK_MOUNTAIN_INTERIOR_3",
    "matrix": 59,
@@ -380,6 +1019,7 @@
    11,
    12
   ],
+  "props": [],
   "source": {
    "map": "MAP_SNOWPOINT_TEMPLE_B5F",
    "matrix": 73,
@@ -431,6 +1071,7 @@
    11,
    10
   ],
+  "props": [],
   "source": {
    "map": "MAP_FULLMOON_ISLAND_INTERIOR",
    "matrix": 53,
@@ -482,6 +1123,7 @@
    10,
    8
   ],
+  "props": [],
   "source": {
    "map": "MAP_NEWMOON_ISLAND_INTERIOR",
    "matrix": 110,
@@ -543,6 +1185,7 @@
    12,
    13
   ],
+  "props": [],
   "source": {
    "map": "MAP_VERITY_CAVERN",
    "matrix": 103,
@@ -604,6 +1247,7 @@
    16,
    14
   ],
+  "props": [],
   "source": {
    "map": "MAP_VALOR_CAVERN",
    "matrix": 106,
@@ -665,6 +1309,7 @@
    14,
    10
   ],
+  "props": [],
   "source": {
    "map": "MAP_ACUITY_CAVERN",
    "matrix": 109,
@@ -750,6 +1395,7 @@
    14,
    6
   ],
+  "props": [],
   "source": {
    "map": "MAP_FLOWER_PARADISE",
    "matrix": 0,
@@ -811,6 +1457,48 @@
    10,
    5
   ],
+  "props": [
+   [
+    7,
+    5,
+    "boulder"
+   ],
+   [
+    13,
+    5,
+    "boulder"
+   ],
+   [
+    7,
+    6,
+    "boulder"
+   ],
+   [
+    8,
+    6,
+    "boulder"
+   ],
+   [
+    12,
+    6,
+    "boulder"
+   ],
+   [
+    13,
+    6,
+    "boulder"
+   ],
+   [
+    8,
+    7,
+    "boulder"
+   ],
+   [
+    12,
+    7,
+    "boulder"
+   ]
+  ],
   "source": {
    "zone": "relic_castle_23",
    "chunks": [
@@ -823,6 +1511,178 @@
    "crop": [
     6,
     0
+   ],
+   "placedProps": [
+    {
+     "tile": [
+      12,
+      6
+     ],
+     "resId": 43,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       12,
+       6
+      ]
+     ]
+    },
+    {
+     "tile": [
+      13,
+      5
+     ],
+     "resId": 43,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       5
+      ]
+     ]
+    },
+    {
+     "tile": [
+      8,
+      6
+     ],
+     "resId": 43,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       8,
+       6
+      ]
+     ]
+    },
+    {
+     "tile": [
+      7,
+      5
+     ],
+     "resId": 43,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       7,
+       5
+      ]
+     ]
+    },
+    {
+     "tile": [
+      13,
+      6
+     ],
+     "resId": 44,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       5
+      ],
+      [
+       13,
+       6
+      ]
+     ]
+    },
+    {
+     "tile": [
+      12,
+      7
+     ],
+     "resId": 44,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       12,
+       6
+      ],
+      [
+       12,
+       7
+      ]
+     ]
+    },
+    {
+     "tile": [
+      7,
+      6
+     ],
+     "resId": 44,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       7,
+       5
+      ],
+      [
+       7,
+       6
+      ]
+     ]
+    },
+    {
+     "tile": [
+      8,
+      7
+     ],
+     "resId": 44,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       8,
+       6
+      ],
+      [
+       8,
+       7
+      ]
+     ]
+    }
+   ],
+   "invisibleWalls": [
+    [
+     5,
+     26
+    ],
+    [
+     6,
+     26
+    ],
+    [
+     7,
+     26
+    ],
+    [
+     8,
+     26
+    ],
+    [
+     12,
+     26
+    ],
+    [
+     13,
+     26
+    ],
+    [
+     14,
+     26
+    ],
+    [
+     15,
+     26
+    ]
    ]
   }
  },
@@ -876,6 +1736,58 @@
    6,
    18
   ],
+  "props": [
+   [
+    2,
+    2,
+    "rock"
+   ],
+   [
+    9,
+    2,
+    "rock"
+   ],
+   [
+    17,
+    3,
+    "rock"
+   ],
+   [
+    9,
+    5,
+    "rock"
+   ],
+   [
+    28,
+    7,
+    "rock"
+   ],
+   [
+    7,
+    9,
+    "rock"
+   ],
+   [
+    6,
+    11,
+    "rock"
+   ],
+   [
+    10,
+    22,
+    "rock"
+   ],
+   [
+    3,
+    26,
+    "rock"
+   ],
+   [
+    16,
+    28,
+    "rock"
+   ]
+  ],
   "source": {
    "zone": "guidance_chamber",
    "chunks": [
@@ -888,6 +1800,158 @@
    "crop": [
     0,
     0
+   ],
+   "placedProps": [
+    {
+     "tile": [
+      2,
+      2
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    {
+     "tile": [
+      17,
+      3
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       17,
+       3
+      ]
+     ]
+    },
+    {
+     "tile": [
+      6,
+      11
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       6,
+       11
+      ]
+     ]
+    },
+    {
+     "tile": [
+      10,
+      22
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       10,
+       22
+      ]
+     ]
+    },
+    {
+     "tile": [
+      28,
+      7
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       28,
+       7
+      ]
+     ]
+    },
+    {
+     "tile": [
+      9,
+      5
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       9,
+       5
+      ]
+     ]
+    },
+    {
+     "tile": [
+      3,
+      26
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       3,
+       26
+      ]
+     ]
+    },
+    {
+     "tile": [
+      7,
+      9
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       7,
+       9
+      ]
+     ]
+    },
+    {
+     "tile": [
+      9,
+      2
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       9,
+       2
+      ]
+     ]
+    },
+    {
+     "tile": [
+      16,
+      28
+     ],
+     "resId": 85,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       16,
+       28
+      ]
+     ]
+    }
    ]
   }
  },
@@ -959,6 +2023,13 @@
    14,
    13
   ],
+  "props": [
+   [
+    17,
+    44,
+    "rock"
+   ]
+  ],
   "source": {
    "zone": "giant_chasm_6",
    "chunks": [
@@ -971,6 +2042,29 @@
    "crop": [
     0,
     1
+   ],
+   "placedProps": [
+    {
+     "tile": [
+      17,
+      44
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       17,
+       44
+      ]
+     ]
+    }
+   ],
+   "invisibleWalls": [
+    [
+     15,
+     45
+    ]
    ]
   }
  },
@@ -1023,6 +2117,7 @@
    15,
    11
   ],
+  "props": [],
   "source": {
    "zone": "dragonspiral_tower_9",
    "chunks": [
@@ -1087,6 +2182,7 @@
    15,
    11
   ],
+  "props": [],
   "source": {
    "zone": "dragonspiral_tower_9",
    "chunks": [
@@ -1234,6 +2330,7 @@
    16,
    6
   ],
+  "props": [],
   "source": {
    "zone": "abundant_shrine",
    "chunks": [
@@ -1246,6 +2343,92 @@
    "crop": [
     4,
     5
+   ],
+   "placedProps": [
+    {
+     "tile": [
+      18,
+      6
+     ],
+     "resId": 177,
+     "model": "d19_shirne01",
+     "rendered": true,
+     "footprint": [
+      [
+       18,
+       6
+      ]
+     ]
+    },
+    {
+     "tile": [
+      33,
+      40
+     ],
+     "resId": 178,
+     "model": "d19_house01",
+     "rendered": true,
+     "footprint": [
+      [
+       33,
+       39
+      ],
+      [
+       33,
+       40
+      ]
+     ]
+    }
+   ],
+   "invisibleWalls": [
+    [
+     28,
+     12
+    ],
+    [
+     30,
+     12
+    ],
+    [
+     32,
+     12
+    ],
+    [
+     34,
+     12
+    ],
+    [
+     42,
+     17
+    ],
+    [
+     39,
+     43
+    ],
+    [
+     43,
+     43
+    ],
+    [
+     45,
+     43
+    ],
+    [
+     19,
+     44
+    ],
+    [
+     19,
+     45
+    ],
+    [
+     19,
+     46
+    ],
+    [
+     19,
+     47
+    ]
    ]
   }
  },
@@ -1299,6 +2482,218 @@
    14,
    5
   ],
+  "props": [
+   [
+    13,
+    1,
+    "boulder"
+   ],
+   [
+    14,
+    1,
+    "boulder"
+   ],
+   [
+    15,
+    1,
+    "boulder"
+   ],
+   [
+    16,
+    1,
+    "boulder"
+   ],
+   [
+    13,
+    2,
+    "boulder"
+   ],
+   [
+    11,
+    3,
+    "boulder"
+   ],
+   [
+    19,
+    3,
+    "boulder"
+   ],
+   [
+    8,
+    4,
+    "boulder"
+   ],
+   [
+    9,
+    4,
+    "boulder"
+   ],
+   [
+    10,
+    4,
+    "boulder"
+   ],
+   [
+    11,
+    4,
+    "boulder"
+   ],
+   [
+    19,
+    4,
+    "boulder"
+   ],
+   [
+    20,
+    4,
+    "boulder"
+   ],
+   [
+    8,
+    5,
+    "boulder"
+   ],
+   [
+    9,
+    5,
+    "boulder"
+   ],
+   [
+    21,
+    5,
+    "boulder"
+   ],
+   [
+    21,
+    6,
+    "rock"
+   ],
+   [
+    13,
+    7,
+    "rock"
+   ],
+   [
+    14,
+    10,
+    "rock"
+   ],
+   [
+    16,
+    11,
+    "rock"
+   ],
+   [
+    16,
+    12,
+    "rock"
+   ],
+   [
+    25,
+    13,
+    "boulder"
+   ],
+   [
+    26,
+    13,
+    "boulder"
+   ],
+   [
+    25,
+    14,
+    "boulder"
+   ],
+   [
+    26,
+    14,
+    "boulder"
+   ],
+   [
+    15,
+    15,
+    "boulder"
+   ],
+   [
+    16,
+    15,
+    "boulder"
+   ],
+   [
+    20,
+    15,
+    "rock"
+   ],
+   [
+    15,
+    16,
+    "boulder"
+   ],
+   [
+    16,
+    16,
+    "boulder"
+   ],
+   [
+    27,
+    16,
+    "rock"
+   ],
+   [
+    25,
+    17,
+    "rock"
+   ],
+   [
+    7,
+    18,
+    "rock"
+   ],
+   [
+    16,
+    18,
+    "rock"
+   ],
+   [
+    25,
+    22,
+    "rock"
+   ],
+   [
+    25,
+    23,
+    "rock"
+   ],
+   [
+    15,
+    24,
+    "boulder"
+   ],
+   [
+    16,
+    24,
+    "boulder"
+   ],
+   [
+    15,
+    25,
+    "boulder"
+   ],
+   [
+    16,
+    25,
+    "boulder"
+   ],
+   [
+    4,
+    26,
+    "rock"
+   ],
+   [
+    13,
+    28,
+    "rock"
+   ]
+  ],
   "source": {
    "zone": "twist_mountain_8",
    "chunks": [
@@ -1311,6 +2706,443 @@
    "crop": [
     0,
     0
+   ],
+   "placedProps": [
+    {
+     "tile": [
+      26,
+      14
+     ],
+     "resId": 39,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       25,
+       13
+      ],
+      [
+       26,
+       13
+      ],
+      [
+       25,
+       14
+      ],
+      [
+       26,
+       14
+      ]
+     ]
+    },
+    {
+     "tile": [
+      16,
+      16
+     ],
+     "resId": 39,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       15,
+       15
+      ],
+      [
+       16,
+       15
+      ],
+      [
+       15,
+       16
+      ],
+      [
+       16,
+       16
+      ]
+     ]
+    },
+    {
+     "tile": [
+      16,
+      25
+     ],
+     "resId": 39,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       15,
+       24
+      ],
+      [
+       16,
+       24
+      ],
+      [
+       15,
+       25
+      ],
+      [
+       16,
+       25
+      ]
+     ]
+    },
+    {
+     "tile": [
+      13,
+      28
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       28
+      ]
+     ]
+    },
+    {
+     "tile": [
+      4,
+      26
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       4,
+       26
+      ]
+     ]
+    },
+    {
+     "tile": [
+      25,
+      23
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       25,
+       23
+      ]
+     ]
+    },
+    {
+     "tile": [
+      25,
+      22
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       25,
+       22
+      ]
+     ]
+    },
+    {
+     "tile": [
+      21,
+      5
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       21,
+       5
+      ],
+      [
+       20,
+       4
+      ]
+     ]
+    },
+    {
+     "tile": [
+      21,
+      6
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       21,
+       6
+      ]
+     ]
+    },
+    {
+     "tile": [
+      7,
+      18
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       7,
+       18
+      ]
+     ]
+    },
+    {
+     "tile": [
+      16,
+      18
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       16,
+       18
+      ]
+     ]
+    },
+    {
+     "tile": [
+      27,
+      16
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       27,
+       16
+      ]
+     ]
+    },
+    {
+     "tile": [
+      13,
+      7
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       7
+      ]
+     ]
+    },
+    {
+     "tile": [
+      13,
+      2
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       2
+      ]
+     ]
+    },
+    {
+     "tile": [
+      9,
+      5
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       9,
+       5
+      ],
+      [
+       10,
+       4
+      ],
+      [
+       11,
+       3
+      ],
+      [
+       11,
+       4
+      ]
+     ]
+    },
+    {
+     "tile": [
+      14,
+      10
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       14,
+       10
+      ]
+     ]
+    },
+    {
+     "tile": [
+      25,
+      17
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       25,
+       17
+      ]
+     ]
+    },
+    {
+     "tile": [
+      20,
+      15
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       20,
+       15
+      ]
+     ]
+    },
+    {
+     "tile": [
+      16,
+      12
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       16,
+       12
+      ]
+     ]
+    },
+    {
+     "tile": [
+      16,
+      11
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       16,
+       11
+      ]
+     ]
+    },
+    {
+     "tile": [
+      14,
+      2
+     ],
+     "resId": 220,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       1
+      ],
+      [
+       14,
+       1
+      ],
+      [
+       13,
+       2
+      ],
+      [
+       15,
+       1
+      ],
+      [
+       16,
+       1
+      ]
+     ]
+    },
+    {
+     "tile": [
+      9,
+      5
+     ],
+     "resId": 221,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       8,
+       4
+      ],
+      [
+       9,
+       4
+      ],
+      [
+       8,
+       5
+      ],
+      [
+       9,
+       5
+      ]
+     ]
+    },
+    {
+     "tile": [
+      19,
+      5
+     ],
+     "resId": 222,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       19,
+       4
+      ],
+      [
+       19,
+       3
+      ]
+     ]
+    }
+   ],
+   "invisibleWalls": [
+    [
+     15,
+     29
+    ]
    ]
   }
  },
@@ -1391,6 +3223,203 @@
    15,
    9
   ],
+  "props": [
+   [
+    13,
+    4,
+    "boulder"
+   ],
+   [
+    14,
+    4,
+    "boulder"
+   ],
+   [
+    15,
+    4,
+    "boulder"
+   ],
+   [
+    16,
+    4,
+    "boulder"
+   ],
+   [
+    13,
+    7,
+    "rock"
+   ],
+   [
+    17,
+    7,
+    "rock"
+   ],
+   [
+    11,
+    8,
+    "rock"
+   ],
+   [
+    19,
+    8,
+    "rock"
+   ],
+   [
+    11,
+    10,
+    "rock"
+   ],
+   [
+    19,
+    10,
+    "rock"
+   ],
+   [
+    11,
+    12,
+    "rock"
+   ],
+   [
+    19,
+    12,
+    "rock"
+   ],
+   [
+    13,
+    13,
+    "rock"
+   ],
+   [
+    17,
+    13,
+    "rock"
+   ],
+   [
+    7,
+    32,
+    "rock"
+   ],
+   [
+    3,
+    34,
+    "rock"
+   ],
+   [
+    5,
+    34,
+    "rock"
+   ],
+   [
+    7,
+    34,
+    "rock"
+   ],
+   [
+    9,
+    34,
+    "rock"
+   ],
+   [
+    11,
+    34,
+    "rock"
+   ],
+   [
+    7,
+    36,
+    "rock"
+   ],
+   [
+    8,
+    45,
+    "boulder"
+   ],
+   [
+    9,
+    45,
+    "boulder"
+   ],
+   [
+    13,
+    45,
+    "boulder"
+   ],
+   [
+    14,
+    45,
+    "boulder"
+   ],
+   [
+    15,
+    45,
+    "boulder"
+   ],
+   [
+    16,
+    45,
+    "boulder"
+   ],
+   [
+    18,
+    45,
+    "boulder"
+   ],
+   [
+    19,
+    45,
+    "boulder"
+   ],
+   [
+    20,
+    45,
+    "boulder"
+   ],
+   [
+    8,
+    46,
+    "boulder"
+   ],
+   [
+    9,
+    46,
+    "boulder"
+   ],
+   [
+    13,
+    46,
+    "boulder"
+   ],
+   [
+    18,
+    46,
+    "boulder"
+   ],
+   [
+    19,
+    46,
+    "boulder"
+   ],
+   [
+    12,
+    48,
+    "rock"
+   ],
+   [
+    18,
+    48,
+    "rock"
+   ],
+   [
+    7,
+    50,
+    "rock"
+   ],
+   [
+    22,
+    50,
+    "rock"
+   ]
+  ],
   "source": {
    "zone": "iceberg_chamber",
    "chunks": [
@@ -1403,6 +3432,457 @@
    "crop": [
     0,
     5
+   ],
+   "placedProps": [
+    {
+     "tile": [
+      11,
+      10
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       11,
+       10
+      ]
+     ]
+    },
+    {
+     "tile": [
+      11,
+      8
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       11,
+       8
+      ]
+     ]
+    },
+    {
+     "tile": [
+      11,
+      12
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       11,
+       12
+      ]
+     ]
+    },
+    {
+     "tile": [
+      17,
+      13
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       17,
+       13
+      ]
+     ]
+    },
+    {
+     "tile": [
+      13,
+      13
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       13
+      ]
+     ]
+    },
+    {
+     "tile": [
+      17,
+      7
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       17,
+       7
+      ]
+     ]
+    },
+    {
+     "tile": [
+      13,
+      7
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       7
+      ]
+     ]
+    },
+    {
+     "tile": [
+      19,
+      8
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       19,
+       8
+      ]
+     ]
+    },
+    {
+     "tile": [
+      19,
+      12
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       19,
+       12
+      ]
+     ]
+    },
+    {
+     "tile": [
+      19,
+      10
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       19,
+       10
+      ]
+     ]
+    },
+    {
+     "tile": [
+      14,
+      5
+     ],
+     "resId": 221,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       4
+      ],
+      [
+       14,
+       4
+      ],
+      [
+       15,
+       4
+      ],
+      [
+       16,
+       4
+      ]
+     ]
+    },
+    {
+     "tile": [
+      12,
+      48
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       12,
+       48
+      ]
+     ]
+    },
+    {
+     "tile": [
+      7,
+      32
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       7,
+       32
+      ]
+     ]
+    },
+    {
+     "tile": [
+      18,
+      48
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       18,
+       48
+      ]
+     ]
+    },
+    {
+     "tile": [
+      22,
+      50
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       22,
+       50
+      ]
+     ]
+    },
+    {
+     "tile": [
+      7,
+      50
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       7,
+       50
+      ]
+     ]
+    },
+    {
+     "tile": [
+      7,
+      36
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       7,
+       36
+      ]
+     ]
+    },
+    {
+     "tile": [
+      5,
+      34
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       5,
+       34
+      ]
+     ]
+    },
+    {
+     "tile": [
+      3,
+      34
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       3,
+       34
+      ]
+     ]
+    },
+    {
+     "tile": [
+      9,
+      34
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       9,
+       34
+      ]
+     ]
+    },
+    {
+     "tile": [
+      7,
+      34
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       7,
+       34
+      ]
+     ]
+    },
+    {
+     "tile": [
+      11,
+      34
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       11,
+       34
+      ]
+     ]
+    },
+    {
+     "tile": [
+      14,
+      46
+     ],
+     "resId": 221,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       45
+      ],
+      [
+       14,
+       45
+      ],
+      [
+       13,
+       46
+      ],
+      [
+       15,
+       45
+      ],
+      [
+       16,
+       45
+      ]
+     ]
+    },
+    {
+     "tile": [
+      19,
+      46
+     ],
+     "resId": 223,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       18,
+       45
+      ],
+      [
+       19,
+       45
+      ],
+      [
+       18,
+       46
+      ],
+      [
+       19,
+       46
+      ],
+      [
+       20,
+       45
+      ]
+     ]
+    },
+    {
+     "tile": [
+      9,
+      46
+     ],
+     "resId": 223,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       8,
+       45
+      ],
+      [
+       9,
+       45
+      ],
+      [
+       8,
+       46
+      ],
+      [
+       9,
+       46
+      ]
+     ]
+    }
+   ],
+   "invisibleWalls": [
+    [
+     11,
+     45
+    ],
+    [
+     14,
+     56
+    ],
+    [
+     15,
+     56
+    ],
+    [
+     16,
+     56
+    ]
    ]
   }
  },
@@ -1483,6 +3963,203 @@
    15,
    9
   ],
+  "props": [
+   [
+    13,
+    4,
+    "boulder"
+   ],
+   [
+    14,
+    4,
+    "boulder"
+   ],
+   [
+    15,
+    4,
+    "boulder"
+   ],
+   [
+    16,
+    4,
+    "boulder"
+   ],
+   [
+    13,
+    7,
+    "rock"
+   ],
+   [
+    17,
+    7,
+    "rock"
+   ],
+   [
+    11,
+    8,
+    "rock"
+   ],
+   [
+    19,
+    8,
+    "rock"
+   ],
+   [
+    11,
+    10,
+    "rock"
+   ],
+   [
+    19,
+    10,
+    "rock"
+   ],
+   [
+    11,
+    12,
+    "rock"
+   ],
+   [
+    19,
+    12,
+    "rock"
+   ],
+   [
+    13,
+    13,
+    "rock"
+   ],
+   [
+    17,
+    13,
+    "rock"
+   ],
+   [
+    13,
+    29,
+    "rock"
+   ],
+   [
+    17,
+    29,
+    "rock"
+   ],
+   [
+    13,
+    31,
+    "rock"
+   ],
+   [
+    15,
+    31,
+    "rock"
+   ],
+   [
+    17,
+    31,
+    "rock"
+   ],
+   [
+    13,
+    33,
+    "rock"
+   ],
+   [
+    17,
+    33,
+    "rock"
+   ],
+   [
+    8,
+    45,
+    "boulder"
+   ],
+   [
+    9,
+    45,
+    "boulder"
+   ],
+   [
+    13,
+    45,
+    "boulder"
+   ],
+   [
+    14,
+    45,
+    "boulder"
+   ],
+   [
+    15,
+    45,
+    "boulder"
+   ],
+   [
+    16,
+    45,
+    "boulder"
+   ],
+   [
+    18,
+    45,
+    "boulder"
+   ],
+   [
+    19,
+    45,
+    "boulder"
+   ],
+   [
+    20,
+    45,
+    "boulder"
+   ],
+   [
+    8,
+    46,
+    "boulder"
+   ],
+   [
+    9,
+    46,
+    "boulder"
+   ],
+   [
+    13,
+    46,
+    "boulder"
+   ],
+   [
+    18,
+    46,
+    "boulder"
+   ],
+   [
+    19,
+    46,
+    "boulder"
+   ],
+   [
+    12,
+    48,
+    "rock"
+   ],
+   [
+    18,
+    48,
+    "rock"
+   ],
+   [
+    7,
+    50,
+    "rock"
+   ],
+   [
+    22,
+    50,
+    "rock"
+   ]
+  ],
   "source": {
    "zone": "rock_peak_chamber",
    "chunks": [
@@ -1495,6 +4172,457 @@
    "crop": [
     0,
     5
+   ],
+   "placedProps": [
+    {
+     "tile": [
+      11,
+      10
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       11,
+       10
+      ]
+     ]
+    },
+    {
+     "tile": [
+      11,
+      8
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       11,
+       8
+      ]
+     ]
+    },
+    {
+     "tile": [
+      11,
+      12
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       11,
+       12
+      ]
+     ]
+    },
+    {
+     "tile": [
+      17,
+      13
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       17,
+       13
+      ]
+     ]
+    },
+    {
+     "tile": [
+      13,
+      13
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       13
+      ]
+     ]
+    },
+    {
+     "tile": [
+      17,
+      7
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       17,
+       7
+      ]
+     ]
+    },
+    {
+     "tile": [
+      13,
+      7
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       7
+      ]
+     ]
+    },
+    {
+     "tile": [
+      19,
+      8
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       19,
+       8
+      ]
+     ]
+    },
+    {
+     "tile": [
+      19,
+      12
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       19,
+       12
+      ]
+     ]
+    },
+    {
+     "tile": [
+      19,
+      10
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       19,
+       10
+      ]
+     ]
+    },
+    {
+     "tile": [
+      14,
+      4
+     ],
+     "resId": 220,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       4
+      ],
+      [
+       14,
+       4
+      ],
+      [
+       15,
+       4
+      ],
+      [
+       16,
+       4
+      ]
+     ]
+    },
+    {
+     "tile": [
+      12,
+      48
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       12,
+       48
+      ]
+     ]
+    },
+    {
+     "tile": [
+      17,
+      33
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       17,
+       33
+      ]
+     ]
+    },
+    {
+     "tile": [
+      18,
+      48
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       18,
+       48
+      ]
+     ]
+    },
+    {
+     "tile": [
+      22,
+      50
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       22,
+       50
+      ]
+     ]
+    },
+    {
+     "tile": [
+      7,
+      50
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       7,
+       50
+      ]
+     ]
+    },
+    {
+     "tile": [
+      17,
+      31
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       17,
+       31
+      ]
+     ]
+    },
+    {
+     "tile": [
+      15,
+      31
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       15,
+       31
+      ]
+     ]
+    },
+    {
+     "tile": [
+      13,
+      33
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       33
+      ]
+     ]
+    },
+    {
+     "tile": [
+      13,
+      31
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       31
+      ]
+     ]
+    },
+    {
+     "tile": [
+      13,
+      29
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       29
+      ]
+     ]
+    },
+    {
+     "tile": [
+      17,
+      29
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       17,
+       29
+      ]
+     ]
+    },
+    {
+     "tile": [
+      14,
+      46
+     ],
+     "resId": 220,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       45
+      ],
+      [
+       14,
+       45
+      ],
+      [
+       13,
+       46
+      ],
+      [
+       15,
+       45
+      ],
+      [
+       16,
+       45
+      ]
+     ]
+    },
+    {
+     "tile": [
+      19,
+      46
+     ],
+     "resId": 223,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       18,
+       45
+      ],
+      [
+       19,
+       45
+      ],
+      [
+       18,
+       46
+      ],
+      [
+       19,
+       46
+      ],
+      [
+       20,
+       45
+      ]
+     ]
+    },
+    {
+     "tile": [
+      9,
+      46
+     ],
+     "resId": 223,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       8,
+       45
+      ],
+      [
+       9,
+       45
+      ],
+      [
+       8,
+       46
+      ],
+      [
+       9,
+       46
+      ]
+     ]
+    }
+   ],
+   "invisibleWalls": [
+    [
+     11,
+     45
+    ],
+    [
+     14,
+     56
+    ],
+    [
+     15,
+     56
+    ],
+    [
+     16,
+     56
+    ]
    ]
   }
  },
@@ -1575,6 +4703,203 @@
    15,
    9
   ],
+  "props": [
+   [
+    13,
+    4,
+    "boulder"
+   ],
+   [
+    14,
+    4,
+    "boulder"
+   ],
+   [
+    15,
+    4,
+    "boulder"
+   ],
+   [
+    16,
+    4,
+    "boulder"
+   ],
+   [
+    13,
+    7,
+    "rock"
+   ],
+   [
+    17,
+    7,
+    "rock"
+   ],
+   [
+    11,
+    8,
+    "rock"
+   ],
+   [
+    19,
+    8,
+    "rock"
+   ],
+   [
+    11,
+    10,
+    "rock"
+   ],
+   [
+    19,
+    10,
+    "rock"
+   ],
+   [
+    11,
+    12,
+    "rock"
+   ],
+   [
+    19,
+    12,
+    "rock"
+   ],
+   [
+    13,
+    13,
+    "rock"
+   ],
+   [
+    17,
+    13,
+    "rock"
+   ],
+   [
+    21,
+    32,
+    "rock"
+   ],
+   [
+    25,
+    32,
+    "rock"
+   ],
+   [
+    20,
+    34,
+    "rock"
+   ],
+   [
+    23,
+    34,
+    "rock"
+   ],
+   [
+    26,
+    34,
+    "rock"
+   ],
+   [
+    21,
+    36,
+    "rock"
+   ],
+   [
+    25,
+    36,
+    "rock"
+   ],
+   [
+    8,
+    45,
+    "boulder"
+   ],
+   [
+    9,
+    45,
+    "boulder"
+   ],
+   [
+    13,
+    45,
+    "boulder"
+   ],
+   [
+    14,
+    45,
+    "boulder"
+   ],
+   [
+    15,
+    45,
+    "boulder"
+   ],
+   [
+    16,
+    45,
+    "boulder"
+   ],
+   [
+    18,
+    45,
+    "boulder"
+   ],
+   [
+    19,
+    45,
+    "boulder"
+   ],
+   [
+    20,
+    45,
+    "boulder"
+   ],
+   [
+    8,
+    46,
+    "boulder"
+   ],
+   [
+    9,
+    46,
+    "boulder"
+   ],
+   [
+    13,
+    46,
+    "boulder"
+   ],
+   [
+    18,
+    46,
+    "boulder"
+   ],
+   [
+    19,
+    46,
+    "boulder"
+   ],
+   [
+    12,
+    48,
+    "rock"
+   ],
+   [
+    18,
+    48,
+    "rock"
+   ],
+   [
+    7,
+    50,
+    "rock"
+   ],
+   [
+    22,
+    50,
+    "rock"
+   ]
+  ],
   "source": {
    "zone": "iron_chamber",
    "chunks": [
@@ -1587,6 +4912,457 @@
    "crop": [
     0,
     5
+   ],
+   "placedProps": [
+    {
+     "tile": [
+      11,
+      10
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       11,
+       10
+      ]
+     ]
+    },
+    {
+     "tile": [
+      11,
+      8
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       11,
+       8
+      ]
+     ]
+    },
+    {
+     "tile": [
+      11,
+      12
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       11,
+       12
+      ]
+     ]
+    },
+    {
+     "tile": [
+      17,
+      13
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       17,
+       13
+      ]
+     ]
+    },
+    {
+     "tile": [
+      13,
+      13
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       13
+      ]
+     ]
+    },
+    {
+     "tile": [
+      17,
+      7
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       17,
+       7
+      ]
+     ]
+    },
+    {
+     "tile": [
+      13,
+      7
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       7
+      ]
+     ]
+    },
+    {
+     "tile": [
+      19,
+      8
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       19,
+       8
+      ]
+     ]
+    },
+    {
+     "tile": [
+      19,
+      12
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       19,
+       12
+      ]
+     ]
+    },
+    {
+     "tile": [
+      19,
+      10
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       19,
+       10
+      ]
+     ]
+    },
+    {
+     "tile": [
+      14,
+      5
+     ],
+     "resId": 222,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       4
+      ],
+      [
+       14,
+       4
+      ],
+      [
+       15,
+       4
+      ],
+      [
+       16,
+       4
+      ]
+     ]
+    },
+    {
+     "tile": [
+      12,
+      48
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       12,
+       48
+      ]
+     ]
+    },
+    {
+     "tile": [
+      25,
+      36
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       25,
+       36
+      ]
+     ]
+    },
+    {
+     "tile": [
+      18,
+      48
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       18,
+       48
+      ]
+     ]
+    },
+    {
+     "tile": [
+      22,
+      50
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       22,
+       50
+      ]
+     ]
+    },
+    {
+     "tile": [
+      7,
+      50
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       7,
+       50
+      ]
+     ]
+    },
+    {
+     "tile": [
+      26,
+      34
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       26,
+       34
+      ]
+     ]
+    },
+    {
+     "tile": [
+      21,
+      32
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       21,
+       32
+      ]
+     ]
+    },
+    {
+     "tile": [
+      20,
+      34
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       20,
+       34
+      ]
+     ]
+    },
+    {
+     "tile": [
+      21,
+      36
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       21,
+       36
+      ]
+     ]
+    },
+    {
+     "tile": [
+      25,
+      32
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       25,
+       32
+      ]
+     ]
+    },
+    {
+     "tile": [
+      23,
+      34
+     ],
+     "resId": 40,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       23,
+       34
+      ]
+     ]
+    },
+    {
+     "tile": [
+      14,
+      46
+     ],
+     "resId": 222,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       13,
+       45
+      ],
+      [
+       14,
+       45
+      ],
+      [
+       13,
+       46
+      ],
+      [
+       15,
+       45
+      ],
+      [
+       16,
+       45
+      ]
+     ]
+    },
+    {
+     "tile": [
+      19,
+      46
+     ],
+     "resId": 223,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       18,
+       45
+      ],
+      [
+       19,
+       45
+      ],
+      [
+       18,
+       46
+      ],
+      [
+       19,
+       46
+      ],
+      [
+       20,
+       45
+      ]
+     ]
+    },
+    {
+     "tile": [
+      9,
+      46
+     ],
+     "resId": 223,
+     "model": null,
+     "rendered": false,
+     "footprint": [
+      [
+       8,
+       45
+      ],
+      [
+       9,
+       45
+      ],
+      [
+       8,
+       46
+      ],
+      [
+       9,
+       46
+      ]
+     ]
+    }
+   ],
+   "invisibleWalls": [
+    [
+     11,
+     45
+    ],
+    [
+     14,
+     56
+    ],
+    [
+     15,
+     56
+    ],
+    [
+     16,
+     56
+    ]
    ]
   }
  },
@@ -1633,6 +5409,7 @@
    8,
    7
   ],
+  "props": [],
   "source": {
    "zone": "reversal_mountain_5",
    "chunks": [
@@ -1698,6 +5475,7 @@
    17,
    7
   ],
+  "props": [],
   "source": {
    "zone": "cave_of_being",
    "chunks": [
@@ -1710,6 +5488,12 @@
    "crop": [
     0,
     0
+   ],
+   "invisibleWalls": [
+    [
+     18,
+     30
+    ]
    ]
   }
  },
@@ -1763,6 +5547,7 @@
    9,
    16
   ],
+  "props": [],
   "source": {
    "zone": "cave_of_being",
    "chunks": [
@@ -1775,6 +5560,12 @@
    "crop": [
     0,
     0
+   ],
+   "invisibleWalls": [
+    [
+     18,
+     30
+    ]
    ]
   }
  },
@@ -1828,6 +5619,7 @@
    27,
    18
   ],
+  "props": [],
   "source": {
    "zone": "cave_of_being",
    "chunks": [
@@ -1840,6 +5632,12 @@
    "crop": [
     0,
     0
+   ],
+   "invisibleWalls": [
+    [
+     18,
+     30
+    ]
    ]
   }
  },
@@ -1885,6 +5683,7 @@
    12,
    18
   ],
+  "props": [],
   "source": {
    "zone": "celestial_tower",
    "chunks": [
@@ -1897,6 +5696,97 @@
    "crop": [
     4,
     4
+   ],
+   "placedProps": [
+    {
+     "tile": [
+      12,
+      5
+     ],
+     "resId": 290,
+     "model": "toh_bell01",
+     "rendered": true,
+     "footprint": [
+      [
+       12,
+       5
+      ]
+     ]
+    }
+   ],
+   "invisibleWalls": [
+    [
+     9,
+     7
+    ],
+    [
+     15,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     15,
+     8
+    ],
+    [
+     19,
+     8
+    ],
+    [
+     9,
+     9
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     15,
+     10
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     15,
+     11
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     14,
+     12
+    ],
+    [
+     5,
+     14
+    ],
+    [
+     19,
+     14
+    ],
+    [
+     9,
+     18
+    ],
+    [
+     15,
+     18
+    ]
    ]
   }
  },
@@ -1934,6 +5824,7 @@
    34,
    5
   ],
+  "props": [],
   "source": {
    "zone": "marvelous_bridge",
    "chunks": [
@@ -1946,6 +5837,275 @@
    "crop": [
     0,
     26
+   ],
+   "placedProps": [
+    {
+     "tile": [
+      0,
+      4
+     ],
+     "resId": 238,
+     "model": "h05_light",
+     "rendered": true,
+     "footprint": [
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ]
+    },
+    {
+     "tile": [
+      13,
+      4
+     ],
+     "resId": 238,
+     "model": "h05_light",
+     "rendered": true,
+     "footprint": [
+      [
+       13,
+       3
+      ],
+      [
+       13,
+       4
+      ]
+     ]
+    },
+    {
+     "tile": [
+      26,
+      4
+     ],
+     "resId": 238,
+     "model": "h05_light",
+     "rendered": true,
+     "footprint": [
+      [
+       26,
+       3
+      ],
+      [
+       26,
+       4
+      ]
+     ]
+    },
+    {
+     "tile": [
+      61,
+      5
+     ],
+     "resId": 212,
+     "model": "h05_panel",
+     "rendered": true,
+     "footprint": [
+      [
+       61,
+       4
+      ],
+      [
+       61,
+       5
+      ]
+     ]
+    },
+    {
+     "tile": [
+      39,
+      4
+     ],
+     "resId": 238,
+     "model": "h05_light",
+     "rendered": true,
+     "footprint": [
+      [
+       39,
+       3
+      ],
+      [
+       39,
+       4
+      ]
+     ]
+    },
+    {
+     "tile": [
+      52,
+      4
+     ],
+     "resId": 238,
+     "model": "h05_light",
+     "rendered": true,
+     "footprint": [
+      [
+       52,
+       3
+      ],
+      [
+       52,
+       4
+      ]
+     ]
+    },
+    {
+     "tile": [
+      65,
+      3
+     ],
+     "resId": 210,
+     "model": "h05_elevator",
+     "rendered": true,
+     "footprint": [
+      [
+       65,
+       3
+      ]
+     ]
+    }
+   ],
+   "invisibleWalls": [
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     11,
+     4
+    ],
+    [
+     12,
+     4
+    ],
+    [
+     14,
+     4
+    ],
+    [
+     15,
+     4
+    ],
+    [
+     16,
+     4
+    ],
+    [
+     17,
+     4
+    ],
+    [
+     18,
+     4
+    ],
+    [
+     31,
+     4
+    ],
+    [
+     32,
+     4
+    ],
+    [
+     45,
+     4
+    ],
+    [
+     46,
+     4
+    ],
+    [
+     47,
+     4
+    ],
+    [
+     48,
+     4
+    ],
+    [
+     49,
+     4
+    ],
+    [
+     50,
+     4
+    ],
+    [
+     51,
+     4
+    ],
+    [
+     53,
+     4
+    ],
+    [
+     54,
+     4
+    ],
+    [
+     55,
+     4
+    ],
+    [
+     56,
+     4
+    ],
+    [
+     57,
+     4
+    ],
+    [
+     58,
+     4
+    ],
+    [
+     59,
+     4
+    ],
+    [
+     60,
+     4
+    ],
+    [
+     62,
+     4
+    ],
+    [
+     68,
+     4
+    ]
    ]
   }
  },
@@ -2031,6 +6191,7 @@
    18,
    10
   ],
+  "props": [],
   "source": {
    "zone": "route_11",
    "chunks": [
@@ -2043,6 +6204,490 @@
    "crop": [
     2,
     0
+   ],
+   "placedProps": [
+    {
+     "tile": [
+      1,
+      15
+     ],
+     "resId": 1,
+     "model": "gate_01",
+     "rendered": true,
+     "footprint": [
+      [
+       0,
+       15
+      ],
+      [
+       1,
+       15
+      ]
+     ]
+    },
+    {
+     "tile": [
+      15,
+      27
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       14,
+       26
+      ],
+      [
+       15,
+       26
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       15,
+       27
+      ]
+     ]
+    },
+    {
+     "tile": [
+      24,
+      4
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       24,
+       4
+      ]
+     ]
+    },
+    {
+     "tile": [
+      25,
+      3
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       25,
+       3
+      ]
+     ]
+    },
+    {
+     "tile": [
+      26,
+      3
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       26,
+       3
+      ]
+     ]
+    },
+    {
+     "tile": [
+      27,
+      4
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       27,
+       4
+      ]
+     ]
+    },
+    {
+     "tile": [
+      28,
+      3
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       28,
+       3
+      ]
+     ]
+    },
+    {
+     "tile": [
+      13,
+      26
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       13,
+       26
+      ]
+     ]
+    },
+    {
+     "tile": [
+      12,
+      25
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       12,
+       25
+      ]
+     ]
+    },
+    {
+     "tile": [
+      11,
+      25
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       11,
+       25
+      ]
+     ]
+    },
+    {
+     "tile": [
+      16,
+      12
+     ],
+     "resId": 154,
+     "model": "sign04",
+     "rendered": true,
+     "footprint": [
+      [
+       16,
+       12
+      ]
+     ]
+    },
+    {
+     "tile": [
+      57,
+      15
+     ],
+     "resId": 1,
+     "model": "gate_01",
+     "rendered": true,
+     "footprint": [
+      [
+       56,
+       15
+      ],
+      [
+       57,
+       15
+      ]
+     ]
+    },
+    {
+     "tile": [
+      47,
+      26
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       46,
+       25
+      ],
+      [
+       47,
+       25
+      ],
+      [
+       46,
+       26
+      ],
+      [
+       47,
+       26
+      ]
+     ]
+    },
+    {
+     "tile": [
+      45,
+      25
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       45,
+       25
+      ]
+     ]
+    },
+    {
+     "tile": [
+      44,
+      25
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       44,
+       25
+      ]
+     ]
+    },
+    {
+     "tile": [
+      37,
+      11
+     ],
+     "resId": 112,
+     "model": "thouse_01",
+     "rendered": true,
+     "footprint": [
+      [
+       37,
+       10
+      ],
+      [
+       37,
+       11
+      ]
+     ]
+    },
+    {
+     "tile": [
+      34,
+      11
+     ],
+     "resId": 134,
+     "model": "cart_01",
+     "rendered": true,
+     "footprint": [
+      [
+       34,
+       10
+      ],
+      [
+       34,
+       11
+      ]
+     ]
+    },
+    {
+     "tile": [
+      49,
+      12
+     ],
+     "resId": 153,
+     "model": "sign03",
+     "rendered": true,
+     "footprint": [
+      [
+       49,
+       12
+      ]
+     ]
+    },
+    {
+     "tile": [
+      30,
+      9
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": []
+    }
+   ],
+   "invisibleWalls": [
+    [
+     57,
+     0
+    ],
+    [
+     40,
+     7
+    ],
+    [
+     40,
+     8
+    ],
+    [
+     37,
+     9
+    ],
+    [
+     14,
+     12
+    ],
+    [
+     18,
+     12
+    ],
+    [
+     20,
+     12
+    ],
+    [
+     21,
+     12
+    ],
+    [
+     22,
+     12
+    ],
+    [
+     40,
+     12
+    ],
+    [
+     48,
+     12
+    ],
+    [
+     50,
+     12
+    ],
+    [
+     51,
+     12
+    ],
+    [
+     52,
+     12
+    ],
+    [
+     6,
+     18
+    ],
+    [
+     7,
+     18
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     9,
+     18
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     11,
+     18
+    ],
+    [
+     12,
+     18
+    ],
+    [
+     13,
+     18
+    ],
+    [
+     14,
+     18
+    ],
+    [
+     15,
+     18
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     18,
+     18
+    ],
+    [
+     19,
+     18
+    ],
+    [
+     20,
+     18
+    ],
+    [
+     21,
+     18
+    ],
+    [
+     22,
+     18
+    ],
+    [
+     30,
+     18
+    ],
+    [
+     31,
+     18
+    ],
+    [
+     39,
+     18
+    ],
+    [
+     40,
+     18
+    ],
+    [
+     48,
+     18
+    ],
+    [
+     49,
+     18
+    ],
+    [
+     50,
+     18
+    ],
+    [
+     51,
+     18
+    ],
+    [
+     52,
+     18
+    ]
    ]
   }
  },
@@ -2194,6 +6839,7 @@
    44,
    30
   ],
+  "props": [],
   "source": {
    "zone": "route_13",
    "chunks": [
@@ -2206,6 +6852,1401 @@
    "crop": [
     0,
     0
+   ],
+   "placedProps": [
+    {
+     "tile": [
+      20,
+      22
+     ],
+     "resId": 0,
+     "model": "pc_01",
+     "rendered": true,
+     "footprint": [
+      [
+       20,
+       22
+      ]
+     ]
+    },
+    {
+     "tile": [
+      29,
+      10
+     ],
+     "resId": 152,
+     "model": "sign02",
+     "rendered": true,
+     "footprint": [
+      [
+       29,
+       10
+      ]
+     ]
+    },
+    {
+     "tile": [
+      26,
+      16
+     ],
+     "resId": 155,
+     "model": "out_vender01",
+     "rendered": true,
+     "footprint": [
+      [
+       25,
+       16
+      ],
+      [
+       26,
+       16
+      ]
+     ]
+    },
+    {
+     "tile": [
+      24,
+      16
+     ],
+     "resId": 156,
+     "model": "out_dust01",
+     "rendered": true,
+     "footprint": [
+      [
+       24,
+       16
+      ]
+     ]
+    },
+    {
+     "tile": [
+      18,
+      7
+     ],
+     "resId": 113,
+     "model": "tg_house01",
+     "rendered": true,
+     "footprint": [
+      [
+       18,
+       7
+      ]
+     ]
+    },
+    {
+     "tile": [
+      28,
+      3
+     ],
+     "resId": 113,
+     "model": "tg_house01",
+     "rendered": true,
+     "footprint": [
+      [
+       28,
+       3
+      ]
+     ]
+    },
+    {
+     "tile": [
+      9,
+      22
+     ],
+     "resId": 113,
+     "model": "tg_house01",
+     "rendered": true,
+     "footprint": [
+      [
+       9,
+       22
+      ]
+     ]
+    },
+    {
+     "tile": [
+      12,
+      6
+     ],
+     "resId": 114,
+     "model": "tg_house02",
+     "rendered": true,
+     "footprint": [
+      [
+       12,
+       6
+      ]
+     ]
+    },
+    {
+     "tile": [
+      9,
+      30
+     ],
+     "resId": 126,
+     "model": "tg_house04",
+     "rendered": true,
+     "footprint": [
+      [
+       9,
+       30
+      ]
+     ]
+    },
+    {
+     "tile": [
+      3,
+      30
+     ],
+     "resId": 126,
+     "model": "tg_house04",
+     "rendered": true,
+     "footprint": [
+      [
+       3,
+       30
+      ]
+     ]
+    },
+    {
+     "tile": [
+      3,
+      22
+     ],
+     "resId": 126,
+     "model": "tg_house04",
+     "rendered": true,
+     "footprint": [
+      [
+       3,
+       21
+      ],
+      [
+       3,
+       22
+      ]
+     ]
+    },
+    {
+     "tile": [
+      26,
+      30
+     ],
+     "resId": 126,
+     "model": "tg_house04",
+     "rendered": true,
+     "footprint": [
+      [
+       26,
+       30
+      ]
+     ]
+    },
+    {
+     "tile": [
+      51,
+      13
+     ],
+     "resId": 21,
+     "model": "rock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       50,
+       12
+      ],
+      [
+       51,
+       12
+      ],
+      [
+       50,
+       13
+      ],
+      [
+       51,
+       13
+      ]
+     ]
+    },
+    {
+     "tile": [
+      45,
+      11
+     ],
+     "resId": 21,
+     "model": "rock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       44,
+       10
+      ],
+      [
+       45,
+       10
+      ],
+      [
+       44,
+       11
+      ],
+      [
+       45,
+       11
+      ]
+     ]
+    },
+    {
+     "tile": [
+      63,
+      19
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       62,
+       18
+      ],
+      [
+       63,
+       18
+      ],
+      [
+       62,
+       19
+      ],
+      [
+       63,
+       19
+      ]
+     ]
+    },
+    {
+     "tile": [
+      62,
+      30
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       61,
+       29
+      ],
+      [
+       62,
+       29
+      ],
+      [
+       61,
+       30
+      ],
+      [
+       62,
+       30
+      ]
+     ]
+    },
+    {
+     "tile": [
+      59,
+      25
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       58,
+       25
+      ],
+      [
+       59,
+       25
+      ]
+     ]
+    },
+    {
+     "tile": [
+      63,
+      24
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       62,
+       23
+      ],
+      [
+       63,
+       23
+      ],
+      [
+       62,
+       24
+      ],
+      [
+       63,
+       24
+      ]
+     ]
+    },
+    {
+     "tile": [
+      62,
+      21
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       62,
+       21
+      ]
+     ]
+    },
+    {
+     "tile": [
+      61,
+      27
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       61,
+       27
+      ]
+     ]
+    },
+    {
+     "tile": [
+      63,
+      20
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       63,
+       20
+      ]
+     ]
+    },
+    {
+     "tile": [
+      60,
+      26
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       60,
+       26
+      ]
+     ]
+    },
+    {
+     "tile": [
+      61,
+      25
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       61,
+       25
+      ]
+     ]
+    },
+    {
+     "tile": [
+      63,
+      22
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       63,
+       22
+      ]
+     ]
+    },
+    {
+     "tile": [
+      59,
+      28
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       59,
+       28
+      ]
+     ]
+    },
+    {
+     "tile": [
+      42,
+      14
+     ],
+     "resId": 154,
+     "model": "sign04",
+     "rendered": true,
+     "footprint": [
+      [
+       42,
+       14
+      ]
+     ]
+    },
+    {
+     "tile": [
+      62,
+      17
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       62,
+       17
+      ]
+     ]
+    },
+    {
+     "tile": [
+      57,
+      24
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       57,
+       24
+      ]
+     ]
+    },
+    {
+     "tile": [
+      8,
+      52
+     ],
+     "resId": 25,
+     "model": "o_chair_01",
+     "rendered": true,
+     "footprint": [
+      [
+       8,
+       52
+      ]
+     ]
+    },
+    {
+     "tile": [
+      6,
+      52
+     ],
+     "resId": 25,
+     "model": "o_chair_01",
+     "rendered": true,
+     "footprint": [
+      [
+       6,
+       52
+      ]
+     ]
+    },
+    {
+     "tile": [
+      26,
+      56
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       25,
+       55
+      ],
+      [
+       26,
+       55
+      ],
+      [
+       25,
+       56
+      ],
+      [
+       26,
+       56
+      ]
+     ]
+    },
+    {
+     "tile": [
+      31,
+      56
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       30,
+       55
+      ],
+      [
+       31,
+       55
+      ],
+      [
+       30,
+       56
+      ],
+      [
+       31,
+       56
+      ]
+     ]
+    },
+    {
+     "tile": [
+      17,
+      60
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       16,
+       59
+      ],
+      [
+       17,
+       59
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       17,
+       60
+      ]
+     ]
+    },
+    {
+     "tile": [
+      29,
+      56
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       29,
+       56
+      ]
+     ]
+    },
+    {
+     "tile": [
+      8,
+      44
+     ],
+     "resId": 69,
+     "model": "plant_01",
+     "rendered": true,
+     "footprint": [
+      [
+       8,
+       44
+      ]
+     ]
+    },
+    {
+     "tile": [
+      15,
+      60
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       15,
+       59
+      ],
+      [
+       15,
+       60
+      ]
+     ]
+    },
+    {
+     "tile": [
+      5,
+      45
+     ],
+     "resId": 113,
+     "model": "tg_house01",
+     "rendered": true,
+     "footprint": [
+      [
+       5,
+       45
+      ]
+     ]
+    },
+    {
+     "tile": [
+      7,
+      52
+     ],
+     "resId": 291,
+     "model": "o_parasol_02",
+     "rendered": true,
+     "footprint": [
+      [
+       7,
+       52
+      ]
+     ]
+    },
+    {
+     "tile": [
+      32,
+      62
+     ],
+     "resId": 21,
+     "model": "rock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       31,
+       61
+      ],
+      [
+       32,
+       61
+      ],
+      [
+       31,
+       62
+      ],
+      [
+       32,
+       62
+      ]
+     ]
+    },
+    {
+     "tile": [
+      52,
+      33
+     ],
+     "resId": 21,
+     "model": "rock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       51,
+       32
+      ],
+      [
+       52,
+       32
+      ],
+      [
+       51,
+       33
+      ],
+      [
+       52,
+       33
+      ]
+     ]
+    },
+    {
+     "tile": [
+      58,
+      42
+     ],
+     "resId": 21,
+     "model": "rock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       57,
+       41
+      ],
+      [
+       58,
+       41
+      ],
+      [
+       57,
+       42
+      ],
+      [
+       58,
+       42
+      ]
+     ]
+    },
+    {
+     "tile": [
+      63,
+      46
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       62,
+       45
+      ],
+      [
+       63,
+       45
+      ],
+      [
+       62,
+       46
+      ],
+      [
+       63,
+       46
+      ]
+     ]
+    },
+    {
+     "tile": [
+      62,
+      48
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       61,
+       47
+      ],
+      [
+       62,
+       47
+      ],
+      [
+       61,
+       48
+      ],
+      [
+       62,
+       48
+      ]
+     ]
+    },
+    {
+     "tile": [
+      61,
+      53
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       60,
+       52
+      ],
+      [
+       61,
+       52
+      ],
+      [
+       60,
+       53
+      ],
+      [
+       61,
+       53
+      ]
+     ]
+    },
+    {
+     "tile": [
+      60,
+      40
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       59,
+       40
+      ],
+      [
+       60,
+       40
+      ]
+     ]
+    },
+    {
+     "tile": [
+      49,
+      51
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       48,
+       51
+      ],
+      [
+       49,
+       51
+      ]
+     ]
+    },
+    {
+     "tile": [
+      63,
+      63
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       62,
+       62
+      ],
+      [
+       63,
+       62
+      ],
+      [
+       62,
+       63
+      ],
+      [
+       63,
+       63
+      ]
+     ]
+    },
+    {
+     "tile": [
+      63,
+      60
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       62,
+       59
+      ],
+      [
+       63,
+       59
+      ],
+      [
+       62,
+       60
+      ],
+      [
+       63,
+       60
+      ]
+     ]
+    },
+    {
+     "tile": [
+      34,
+      57
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       33,
+       56
+      ],
+      [
+       34,
+       56
+      ],
+      [
+       33,
+       57
+      ],
+      [
+       34,
+       57
+      ]
+     ]
+    },
+    {
+     "tile": [
+      34,
+      60
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       33,
+       60
+      ],
+      [
+       34,
+       60
+      ]
+     ]
+    },
+    {
+     "tile": [
+      62,
+      55
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       61,
+       54
+      ],
+      [
+       62,
+       54
+      ],
+      [
+       61,
+       55
+      ],
+      [
+       62,
+       55
+      ]
+     ]
+    },
+    {
+     "tile": [
+      62,
+      58
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       61,
+       57
+      ],
+      [
+       62,
+       57
+      ],
+      [
+       61,
+       58
+      ],
+      [
+       62,
+       58
+      ]
+     ]
+    },
+    {
+     "tile": [
+      63,
+      50
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       62,
+       49
+      ],
+      [
+       63,
+       49
+      ],
+      [
+       62,
+       50
+      ],
+      [
+       63,
+       50
+      ]
+     ]
+    },
+    {
+     "tile": [
+      63,
+      61
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       63,
+       61
+      ]
+     ]
+    },
+    {
+     "tile": [
+      35,
+      58
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       35,
+       58
+      ]
+     ]
+    },
+    {
+     "tile": [
+      32,
+      56
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       32,
+       56
+      ]
+     ]
+    },
+    {
+     "tile": [
+      61,
+      41
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       61,
+       41
+      ]
+     ]
+    },
+    {
+     "tile": [
+      63,
+      43
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       63,
+       43
+      ]
+     ]
+    },
+    {
+     "tile": [
+      62,
+      44
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       62,
+       44
+      ]
+     ]
+    },
+    {
+     "tile": [
+      34,
+      59
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       34,
+       59
+      ]
+     ]
+    },
+    {
+     "tile": [
+      60,
+      56
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       60,
+       56
+      ]
+     ]
+    },
+    {
+     "tile": [
+      61,
+      51
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       61,
+       51
+      ]
+     ]
+    },
+    {
+     "tile": [
+      62,
+      42
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       62,
+       42
+      ]
+     ]
+    },
+    {
+     "tile": [
+      32,
+      42
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       32,
+       42
+      ]
+     ]
+    },
+    {
+     "tile": [
+      50,
+      50
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       50,
+       50
+      ]
+     ]
+    }
+   ],
+   "invisibleWalls": [
+    [
+     5,
+     7
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     22,
+     13
+    ],
+    [
+     23,
+     13
+    ],
+    [
+     24,
+     13
+    ],
+    [
+     25,
+     13
+    ],
+    [
+     26,
+     13
+    ],
+    [
+     27,
+     13
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     6,
+     15
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     8,
+     15
+    ],
+    [
+     9,
+     15
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     11,
+     15
+    ],
+    [
+     17,
+     15
+    ],
+    [
+     18,
+     15
+    ],
+    [
+     19,
+     15
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     21,
+     15
+    ],
+    [
+     2,
+     19
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     4,
+     19
+    ],
+    [
+     17,
+     23
+    ],
+    [
+     23,
+     23
+    ],
+    [
+     18,
+     24
+    ],
+    [
+     22,
+     24
+    ],
+    [
+     2,
+     28
+    ],
+    [
+     3,
+     28
+    ],
+    [
+     4,
+     28
+    ],
+    [
+     8,
+     28
+    ],
+    [
+     9,
+     28
+    ],
+    [
+     10,
+     28
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     26,
+     28
+    ],
+    [
+     27,
+     28
+    ],
+    [
+     61,
+     50
+    ]
    ]
   }
  },
@@ -2293,6 +8334,7 @@
    20,
    10
   ],
+  "props": [],
   "source": {
    "zone": "route_22",
    "chunks": [
@@ -2305,6 +8347,231 @@
    "crop": [
     1,
     0
+   ],
+   "placedProps": [
+    {
+     "tile": [
+      30,
+      28
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       30,
+       28
+      ]
+     ]
+    },
+    {
+     "tile": [
+      60,
+      16
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       59,
+       15
+      ],
+      [
+       60,
+       15
+      ],
+      [
+       59,
+       16
+      ],
+      [
+       60,
+       16
+      ]
+     ]
+    },
+    {
+     "tile": [
+      61,
+      10
+     ],
+     "resId": 54,
+     "model": "searock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       60,
+       9
+      ],
+      [
+       61,
+       9
+      ],
+      [
+       60,
+       10
+      ],
+      [
+       61,
+       10
+      ]
+     ]
+    },
+    {
+     "tile": [
+      59,
+      17
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       59,
+       17
+      ]
+     ]
+    },
+    {
+     "tile": [
+      59,
+      9
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       59,
+       9
+      ]
+     ]
+    },
+    {
+     "tile": [
+      59,
+      11
+     ],
+     "resId": 55,
+     "model": "searock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       59,
+       11
+      ]
+     ]
+    },
+    {
+     "tile": [
+      53,
+      9
+     ],
+     "resId": 154,
+     "model": "sign04",
+     "rendered": true,
+     "footprint": [
+      [
+       53,
+       9
+      ]
+     ]
+    },
+    {
+     "tile": [
+      58,
+      8
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       58,
+       8
+      ]
+     ]
+    },
+    {
+     "tile": [
+      53,
+      21
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       53,
+       21
+      ]
+     ]
+    },
+    {
+     "tile": [
+      58,
+      18
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       58,
+       18
+      ]
+     ]
+    },
+    {
+     "tile": [
+      57,
+      7
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       57,
+       7
+      ]
+     ]
+    }
+   ],
+   "invisibleWalls": [
+    [
+     4,
+     8
+    ],
+    [
+     33,
+     22
+    ],
+    [
+     33,
+     23
+    ],
+    [
+     33,
+     24
+    ],
+    [
+     13,
+     25
+    ],
+    [
+     13,
+     26
+    ],
+    [
+     13,
+     27
+    ],
+    [
+     13,
+     28
+    ]
    ]
   }
  },
@@ -2392,6 +8659,7 @@
    39,
    16
   ],
+  "props": [],
   "source": {
    "zone": "route_23",
    "chunks": [
@@ -2404,6 +8672,493 @@
    "crop": [
     1,
     0
+   ],
+   "placedProps": [
+    {
+     "tile": [
+      28,
+      4
+     ],
+     "resId": 21,
+     "model": "rock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       27,
+       3
+      ],
+      [
+       28,
+       3
+      ],
+      [
+       27,
+       4
+      ],
+      [
+       28,
+       4
+      ]
+     ]
+    },
+    {
+     "tile": [
+      26,
+      4
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       26,
+       4
+      ]
+     ]
+    },
+    {
+     "tile": [
+      7,
+      11
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       7,
+       11
+      ]
+     ]
+    },
+    {
+     "tile": [
+      15,
+      20
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       15,
+       20
+      ]
+     ]
+    },
+    {
+     "tile": [
+      18,
+      5
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       18,
+       5
+      ]
+     ]
+    },
+    {
+     "tile": [
+      27,
+      21
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       27,
+       21
+      ]
+     ]
+    },
+    {
+     "tile": [
+      40,
+      19
+     ],
+     "resId": 21,
+     "model": "rock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       39,
+       18
+      ],
+      [
+       40,
+       18
+      ],
+      [
+       39,
+       19
+      ],
+      [
+       40,
+       19
+      ]
+     ]
+    },
+    {
+     "tile": [
+      43,
+      31
+     ],
+     "resId": 21,
+     "model": "rock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       42,
+       30
+      ],
+      [
+       43,
+       30
+      ],
+      [
+       42,
+       31
+      ],
+      [
+       43,
+       31
+      ]
+     ]
+    },
+    {
+     "tile": [
+      46,
+      27
+     ],
+     "resId": 21,
+     "model": "rock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       45,
+       26
+      ],
+      [
+       46,
+       26
+      ],
+      [
+       45,
+       27
+      ],
+      [
+       46,
+       27
+      ]
+     ]
+    },
+    {
+     "tile": [
+      32,
+      26
+     ],
+     "resId": 21,
+     "model": "rock_01",
+     "rendered": true,
+     "footprint": [
+      [
+       31,
+       25
+      ],
+      [
+       32,
+       25
+      ],
+      [
+       31,
+       26
+      ],
+      [
+       32,
+       26
+      ]
+     ]
+    },
+    {
+     "tile": [
+      34,
+      20
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       34,
+       20
+      ]
+     ]
+    },
+    {
+     "tile": [
+      45,
+      29
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       45,
+       29
+      ]
+     ]
+    },
+    {
+     "tile": [
+      45,
+      25
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       45,
+       25
+      ]
+     ]
+    },
+    {
+     "tile": [
+      37,
+      23
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       37,
+       23
+      ]
+     ]
+    },
+    {
+     "tile": [
+      42,
+      22
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       42,
+       22
+      ]
+     ]
+    },
+    {
+     "tile": [
+      41,
+      23
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       41,
+       23
+      ]
+     ]
+    },
+    {
+     "tile": [
+      35,
+      31
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       35,
+       31
+      ]
+     ]
+    },
+    {
+     "tile": [
+      33,
+      24
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       33,
+       24
+      ]
+     ]
+    },
+    {
+     "tile": [
+      35,
+      23
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       35,
+       23
+      ]
+     ]
+    },
+    {
+     "tile": [
+      42,
+      25
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       42,
+       25
+      ]
+     ]
+    },
+    {
+     "tile": [
+      34,
+      22
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       34,
+       22
+      ]
+     ]
+    },
+    {
+     "tile": [
+      35,
+      18
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       35,
+       18
+      ]
+     ]
+    },
+    {
+     "tile": [
+      64,
+      0
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       64,
+       0
+      ]
+     ]
+    },
+    {
+     "tile": [
+      74,
+      23
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       74,
+       23
+      ]
+     ]
+    },
+    {
+     "tile": [
+      94,
+      19
+     ],
+     "resId": 258,
+     "model": "rock_02",
+     "rendered": true,
+     "footprint": [
+      [
+       94,
+       19
+      ]
+     ]
+    }
+   ],
+   "invisibleWalls": [
+    [
+     60,
+     17
+    ],
+    [
+     60,
+     18
+    ],
+    [
+     60,
+     19
+    ],
+    [
+     12,
+     20
+    ],
+    [
+     13,
+     20
+    ],
+    [
+     14,
+     20
+    ],
+    [
+     11,
+     21
+    ],
+    [
+     11,
+     22
+    ],
+    [
+     11,
+     23
+    ],
+    [
+     29,
+     25
+    ],
+    [
+     29,
+     26
+    ],
+    [
+     29,
+     27
+    ]
    ]
   }
  },
@@ -2457,6 +9212,7 @@
    36,
    8
   ],
+  "props": [],
   "source": {
    "zone": "nacrene_city",
    "chunks": [
@@ -2469,6 +9225,566 @@
    "crop": [
     0,
     0
+   ],
+   "placedProps": [
+    {
+     "tile": [
+      29,
+      19
+     ],
+     "resId": 0,
+     "model": "pc_01",
+     "rendered": true,
+     "footprint": [
+      [
+       29,
+       19
+      ]
+     ]
+    },
+    {
+     "tile": [
+      20,
+      6
+     ],
+     "resId": 25,
+     "model": "o_chair_01",
+     "rendered": true,
+     "footprint": [
+      [
+       20,
+       6
+      ]
+     ]
+    },
+    {
+     "tile": [
+      18,
+      6
+     ],
+     "resId": 25,
+     "model": "o_chair_01",
+     "rendered": true,
+     "footprint": [
+      [
+       18,
+       6
+      ]
+     ]
+    },
+    {
+     "tile": [
+      22,
+      6
+     ],
+     "resId": 25,
+     "model": "o_chair_01",
+     "rendered": true,
+     "footprint": [
+      [
+       22,
+       6
+      ]
+     ]
+    },
+    {
+     "tile": [
+      11,
+      9
+     ],
+     "resId": 25,
+     "model": "o_chair_01",
+     "rendered": true,
+     "footprint": [
+      [
+       11,
+       9
+      ]
+     ]
+    },
+    {
+     "tile": [
+      23,
+      7
+     ],
+     "resId": 25,
+     "model": "o_chair_01",
+     "rendered": true,
+     "footprint": [
+      [
+       23,
+       7
+      ]
+     ]
+    },
+    {
+     "tile": [
+      9,
+      9
+     ],
+     "resId": 25,
+     "model": "o_chair_01",
+     "rendered": true,
+     "footprint": [
+      [
+       9,
+       9
+      ]
+     ]
+    },
+    {
+     "tile": [
+      24,
+      6
+     ],
+     "resId": 25,
+     "model": "o_chair_01",
+     "rendered": true,
+     "footprint": [
+      [
+       24,
+       6
+      ]
+     ]
+    },
+    {
+     "tile": [
+      10,
+      9
+     ],
+     "resId": 26,
+     "model": "o_parasol_01",
+     "rendered": true,
+     "footprint": [
+      [
+       10,
+       9
+      ]
+     ]
+    },
+    {
+     "tile": [
+      19,
+      6
+     ],
+     "resId": 26,
+     "model": "o_parasol_01",
+     "rendered": true,
+     "footprint": [
+      [
+       19,
+       6
+      ]
+     ]
+    },
+    {
+     "tile": [
+      23,
+      6
+     ],
+     "resId": 26,
+     "model": "o_parasol_01",
+     "rendered": true,
+     "footprint": [
+      [
+       23,
+       6
+      ]
+     ]
+    },
+    {
+     "tile": [
+      23,
+      6
+     ],
+     "resId": 27,
+     "model": "o_table_01",
+     "rendered": true,
+     "footprint": [
+      [
+       23,
+       6
+      ]
+     ]
+    },
+    {
+     "tile": [
+      19,
+      6
+     ],
+     "resId": 27,
+     "model": "o_table_01",
+     "rendered": true,
+     "footprint": [
+      [
+       19,
+       6
+      ]
+     ]
+    },
+    {
+     "tile": [
+      10,
+      9
+     ],
+     "resId": 27,
+     "model": "o_table_01",
+     "rendered": true,
+     "footprint": [
+      [
+       10,
+       9
+      ]
+     ]
+    },
+    {
+     "tile": [
+      19,
+      20
+     ],
+     "resId": 13,
+     "model": "c2_build_01",
+     "rendered": true,
+     "footprint": [
+      [
+       19,
+       19
+      ],
+      [
+       19,
+       20
+      ]
+     ]
+    },
+    {
+     "tile": [
+      13,
+      20
+     ],
+     "resId": 14,
+     "model": "c2_build_02",
+     "rendered": true,
+     "footprint": [
+      [
+       13,
+       19
+      ],
+      [
+       13,
+       20
+      ]
+     ]
+    },
+    {
+     "tile": [
+      11,
+      5
+     ],
+     "resId": 15,
+     "model": "c2_build_03",
+     "rendered": true,
+     "footprint": [
+      [
+       10,
+       4
+      ],
+      [
+       11,
+       4
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       11,
+       5
+      ]
+     ]
+    },
+    {
+     "tile": [
+      15,
+      5
+     ],
+     "resId": 15,
+     "model": "c2_build_03",
+     "rendered": true,
+     "footprint": [
+      [
+       15,
+       4
+      ],
+      [
+       15,
+       5
+      ]
+     ]
+    },
+    {
+     "tile": [
+      15,
+      8
+     ],
+     "resId": 17,
+     "model": "c2_cafe_01",
+     "rendered": true,
+     "footprint": [
+      [
+       15,
+       8
+      ]
+     ]
+    },
+    {
+     "tile": [
+      59,
+      21
+     ],
+     "resId": 152,
+     "model": "sign02",
+     "rendered": true,
+     "footprint": [
+      [
+       59,
+       21
+      ]
+     ]
+    },
+    {
+     "tile": [
+      33,
+      6
+     ],
+     "resId": 153,
+     "model": "sign03",
+     "rendered": true,
+     "footprint": [
+      [
+       33,
+       6
+      ]
+     ]
+    },
+    {
+     "tile": [
+      50,
+      8
+     ],
+     "resId": 13,
+     "model": "c2_build_01",
+     "rendered": true,
+     "footprint": [
+      [
+       50,
+       7
+      ],
+      [
+       50,
+       8
+      ]
+     ]
+    },
+    {
+     "tile": [
+      41,
+      20
+     ],
+     "resId": 13,
+     "model": "c2_build_01",
+     "rendered": true,
+     "footprint": [
+      [
+       41,
+       19
+      ],
+      [
+       41,
+       20
+      ]
+     ]
+    },
+    {
+     "tile": [
+      50,
+      20
+     ],
+     "resId": 14,
+     "model": "c2_build_02",
+     "rendered": true,
+     "footprint": [
+      [
+       50,
+       19
+      ],
+      [
+       50,
+       20
+      ]
+     ]
+    },
+    {
+     "tile": [
+      36,
+      20
+     ],
+     "resId": 15,
+     "model": "c2_build_03",
+     "rendered": true,
+     "footprint": [
+      [
+       35,
+       19
+      ],
+      [
+       36,
+       19
+      ],
+      [
+       35,
+       20
+      ],
+      [
+       36,
+       20
+      ]
+     ]
+    },
+    {
+     "tile": [
+      55,
+      8
+     ],
+     "resId": 15,
+     "model": "c2_build_03",
+     "rendered": true,
+     "footprint": [
+      [
+       55,
+       7
+      ],
+      [
+       55,
+       8
+      ]
+     ]
+    },
+    {
+     "tile": [
+      55,
+      20
+     ],
+     "resId": 15,
+     "model": "c2_build_03",
+     "rendered": true,
+     "footprint": [
+      [
+       55,
+       19
+      ],
+      [
+       55,
+       20
+      ]
+     ]
+    },
+    {
+     "tile": [
+      36,
+      3
+     ],
+     "resId": 16,
+     "model": "c2_museum_01",
+     "rendered": true,
+     "footprint": [
+      [
+       36,
+       3
+      ]
+     ]
+    }
+   ],
+   "invisibleWalls": [
+    [
+     0,
+     11
+    ],
+    [
+     1,
+     11
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     11
+    ],
+    [
+     5,
+     11
+    ],
+    [
+     6,
+     11
+    ],
+    [
+     26,
+     16
+    ],
+    [
+     32,
+     16
+    ],
+    [
+     26,
+     20
+    ],
+    [
+     32,
+     20
+    ],
+    [
+     61,
+     20
+    ],
+    [
+     62,
+     20
+    ],
+    [
+     27,
+     21
+    ],
+    [
+     31,
+     21
+    ],
+    [
+     63,
+     21
+    ],
+    [
+     63,
+     22
+    ],
+    [
+     63,
+     23
+    ],
+    [
+     63,
+     24
+    ],
+    [
+     63,
+     25
+    ]
    ]
   }
  },
@@ -6768,6 +14084,18 @@
   {
    "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/include/constants/sprites.h",
    "sha256": "1b106d96249a58660485653a544561243b8fdec09bb50d4b41a91f5013ddde32"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/object_events/palettes/npc_1.pal",
+   "sha256": "d111d29894d946ae6641ebe27fa8fee15ac8b41ec891c0d8f78994b512a8742c"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/object_events/pics/misc/breakable_rock.png",
+   "sha256": "accf417ec0b1958af56e2964eda5dadd1ba97a52def6bbf6057d11f4a02be316"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/object_events/pics/misc/pushable_boulder.png",
+   "sha256": "9ff11e929fbc9c221dd5228e342be51a04b19591b7248ad12aa698e60221e663"
   }
  ]
 }
