@@ -80,6 +80,10 @@ const dexSprite = (species: string, era: string): string | undefined => {
 const CHOICES = ["READ MORE", "KEEP EXPLORING"];
 const YES_NO = ["YES", "NO"];
 const LEGEND_ROOMS = Object.keys(ROOMS).filter(k => k.startsWith("legend-"));
+/** Legendary rooms grouped by who waits there: some legendaries have several (the lake trio and Regis appear in
+ *  Emerald, DP and BW2), so rings pick a legendary first and then one of its rooms, keeping every legendary equally
+ *  likely. */
+const ROOMS_BY_LEGEND = LEGEND_ROOMS.reduce<Record<string, string[]>>((acc, k) => { (acc[ROOMS[k].legend!] ??= []).push(k); return acc; }, {});
 const PORTALS_MIN = 2, PORTALS_MAX = 3;
 /** Party members that can carry Seofon over water (SURF) and up waterfalls (WATERFALL). */
 const SWIMMERS = ["greninja", "dragonite"];
@@ -190,9 +194,15 @@ function placePortals(): Portal[] {
     && !town.doors.some(d => Math.abs(d.x - x) + Math.abs(d.y - y) < 3) && !r.folk.some(f => Math.abs(f.x - x) + Math.abs(f.y - y) < 2)
     && Math.abs(x - town.start[0]) + Math.abs(y - town.start[1]) > 3);
   const count = PORTALS_MIN + Math.floor(Math.random() * (PORTALS_MAX - PORTALS_MIN + 1));
-  for (let tries = 0; out.length < count && tries < 500 && spots.length; tries++) {
+  // A different legendary behind each ring, every legendary equally likely, then one of its rooms.
+  const legends = Object.keys(ROOMS_BY_LEGEND);
+  for (let i = legends.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [legends[i], legends[j]] = [legends[j], legends[i]]; }
+  legends.length = Math.min(count, legends.length);
+  for (let tries = 0; out.length < legends.length && tries < 500 && spots.length; tries++) {
     const [x, y] = spots[Math.floor(Math.random() * spots.length)];
-    if (!out.some(o => Math.abs(o.x - x) + Math.abs(o.y - y) < 12)) out.push({ x, y, to: LEGEND_ROOMS[Math.floor(Math.random() * LEGEND_ROOMS.length)] });
+    if (out.some(o => Math.abs(o.x - x) + Math.abs(o.y - y) < 12)) continue;
+    const rooms = ROOMS_BY_LEGEND[legends[out.length]];
+    out.push({ x, y, to: rooms[Math.floor(Math.random() * rooms.length)] });
   }
   return out;
 }
