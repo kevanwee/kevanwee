@@ -6,6 +6,8 @@ import { playSfx } from "@/lib/pmd-sfx";
 import "./rrt-window.css";
 
 type Status = { kind: "idle" | "sending" | "sent" | "error"; text?: string };
+/** Fired when a letter has actually been sent, so Pelipper can come and collect it (TeamBase.tsx). */
+export const LETTER_SENT_EVENT = "team-base:letter-sent";
 const FIELDS = [
   { id: "name", label: "Your name", type: "text", max: 80, auto: "name" },
   { id: "email", label: "Your email", type: "email", max: 200, auto: "email" },
@@ -51,6 +53,7 @@ export default function MailForm({ onClose }: { onClose: () => void }) {
       }
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(`${result.error || "The letter couldn't be sent."}${result.code ? ` (${result.code})` : ""}`);
+      window.dispatchEvent(new Event(LETTER_SENT_EVENT));
       setStatus({ kind: "sent", text: `Your letter is on its way! ${personal.name.split(" ")[0]} will write back to ${values.email}.` });
     } catch (error) {
       playSfx("cancel");
