@@ -2,7 +2,7 @@ import ui from "@/data/gen3-ui.json";
 
 /* Gen 3 text and windows on a 240x160 canvas, from pokeemerald's own art (scripts/worlds/export-gen3-ui.py):
    the Latin fonts with their glyph widths, the field dialogue box and the standard window frame. */
-export type Font = "normal" | "small";
+export type Font = "normal" | "small" | "narrow";
 export type Rgb = readonly [number, number, number];
 /** Text colour pairs (glyph, shadow) from the palettes the game prints with. */
 export const INK = {
@@ -11,13 +11,13 @@ export const INK = {
   bagFg: [0, 0, 0], bagShadow: [213, 213, 205], bagTan: [189, 156, 90], // menu_female.pal bank 1: list, description, pocket name
   red: [230, 8, 8], redShadow: [255, 189, 115], male: [65, 205, 255], female: [255, 156, 148],
 } as const;
-const SHEET: Record<Font, string> = { normal: "/rustboro/ui/latin_normal.png", small: "/rustboro/ui/latin_small.png" };
+const SHEET: Record<Font, string> = { normal: "/rustboro/ui/latin_normal.png", small: "/rustboro/ui/latin_small.png", narrow: "/rustboro/ui/latin_narrow.png" };
 const UNKNOWN = ui.charmap["?"];
 /** The charmap, plus stand-ins for characters the game has no glyph for ('$' is the string terminator). */
 const CHARMAP: Record<string, number> = { ...ui.charmap, "$": UNKNOWN, "▼": 0x7a, '"': 0xb1, "–": 0xae, "—": 0xae, "|": 0xba, "·": 0xaf, "←": 0x7b, "→": 0x7c };
 
 const load = (src: string) => Object.assign(new Image(), { src });
-const glyphs = { normal: load(SHEET.normal), small: load(SHEET.small) };
+const glyphs = { normal: load(SHEET.normal), small: load(SHEET.small), narrow: load(SHEET.narrow) };
 export const art = {
   dialog: load("/rustboro/ui/dialog.png"), frame: load("/rustboro/ui/frame.png"),
   party: load("/rustboro/ui/party.png"), mainSel: load("/rustboro/ui/party-main-sel.png"), wideSel: load("/rustboro/ui/party-wide-sel.png"),
@@ -29,6 +29,7 @@ export const art = {
   types: Object.fromEntries(ui.types.map(t => [t, load(`/rustboro/ui/type-${t}.png`)])) as Record<string, HTMLImageElement>,
   summaryInfo: load("/rustboro/ui/summary-info.png"), summarySkills: load("/rustboro/ui/summary-skills.png"),
   ribbons: load("/rustboro/ui/ribbons.png"),
+  popups: Object.fromEntries(Object.entries(ui.popups).map(([k, v]) => [k, load(v.src)])) as Record<string, HTMLImageElement>,
 };
 export const ITEM_INDEX = Object.fromEntries(ui.items.map((n, i) => [n, i])) as Record<string, number>;
 
@@ -84,6 +85,14 @@ export function pages(text: string | string[], width = 208) {
     for (let i = 0; i < lines.length; i += 2) out.push(lines.slice(i, i + 2));
   }
   return out;
+}
+/** Emerald's map name pop-up (map_name_popup.c): slides in from 40px up at 2px a frame, holds 120 frames, slides
+ *  out. The name is centred in the 80px window in the narrow font. `t` counts frames since it appeared. */
+export function drawPopup(ctx: CanvasRenderingContext2D, theme: string, name: string, t: number) {
+  const img = art.popups[theme] ?? art.popups.stone, colours = (ui.popups as Record<string, { fg: number[]; shadow: number[] }>)[theme] ?? ui.popups.stone;
+  const off = t < 20 ? 40 - 2 * t : t < 140 ? 0 : Math.min(40, 2 * (t - 140));
+  if (img.complete) ctx.drawImage(img, 0, -off);
+  drawText(ctx, name, 8 + Math.floor((80 - measure(name, "narrow")) / 2), 8 + 3 - off, colours.fg as unknown as Rgb, colours.shadow as unknown as Rgb, "narrow");
 }
 /** A field message box with up to two lines; `more` shows the blinking down arrow. */
 export function drawDialog(ctx: CanvasRenderingContext2D, lines: string[], more: boolean, tick: number) {

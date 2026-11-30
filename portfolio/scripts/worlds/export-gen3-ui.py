@@ -104,6 +104,26 @@ def main():
         if m: charmap.setdefault(m.group(1).replace("\\'", "'"), int(m.group(2), 16))
     normal = font('latin_normal', 'gFontNormalLatinGlyphWidths')
     small = font('latin_small', 'gFontSmallLatinGlyphWidths')
+    narrow = font('latin_narrow', 'gFontNarrowLatinGlyphWidths')
+
+    # Map name pop-ups (map_name_popup.c): the theme's 80x24 background in the 10x3-tile window at tile (1,1), framed
+    # by its outline tiles as DrawMapNamePopUpFrame lays them out: 12 along the top, three down each side, 12 along
+    # the bottom. Coloured with the theme's palette (wood's own, the others' outline palette). The name prints in
+    # the narrow font, centred in 80px at y 3, in the window palette's dark grey with light grey shadow (2 and 3).
+    popups = {}
+    for theme in ('wood', 'marble', 'stone', 'brick', 'underwater', 'stone2'):
+        bgimg = Image.open(get(f'graphics/map_popup/{theme}.png')); outline = Image.open(get(f'graphics/map_popup/{theme}_outline.png'))
+        palsrc = bgimg if theme == 'wood' else outline
+        pal = [tuple(palsrc.getpalette()[i:i + 3]) for i in range(0, 48, 3)]
+        ot = tiles_of(outline); img = Image.new('RGBA', (96, 40), (0, 0, 0, 0))
+        for i in range(12): put(img, ot[i], i * 8, 0, pal)
+        for r, (lt, rt) in enumerate(((12, 13), (14, 15), (16, 17))):
+            put(img, ot[lt], 0, 8 + r * 8, pal); put(img, ot[rt], 88, 8 + r * 8, pal)
+        for i in range(12): put(img, ot[18 + i], i * 8, 32, pal)
+        bt_ = tiles_of(bgimg)
+        for i, t in enumerate(bt_[:30]): put(img, t, 8 + (i % 10) * 8, 8 + (i // 10) * 8, pal, opaque0=True)
+        img.save(OUT / f'popup-{theme}.png', optimize=True)
+        popups[theme] = dict(src=f'/rustboro/ui/popup-{theme}.png', fg=pal[2], shadow=pal[3])
 
     # Dialogue box: standard text box window (2,15) 27x4 inside menu.c's dialogue frame; window fill colour 1.
     mb = Image.open(get('graphics/text_window/message_box.png')); mt = tiles_of(mb); mp = [tuple(mb.getpalette()[i:i + 3]) for i in range(0, 48, 3)]
@@ -257,7 +277,7 @@ def main():
     strip.save(OUT / 'ribbons.png', optimize=True)
 
     DATA.write_text(json.dumps(dict(
-        charmap=charmap, widths=dict(normal=normal, small=small), items=ITEMS, party=PARTY, types=TYPES, followers=followers, ribbons=RIBBONS,
+        charmap=charmap, widths=dict(normal=normal, small=small, narrow=narrow), popups=popups, items=ITEMS, party=PARTY, types=TYPES, followers=followers, ribbons=RIBBONS,
         stdText=[std[2], std[3]], sources=sources), indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     print('ui ok', len(charmap), 'chars', len(ITEMS), 'items')
 
