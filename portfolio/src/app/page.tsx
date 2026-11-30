@@ -63,6 +63,13 @@ export default function Home() {
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? "instant" : "smooth" });
   }, []);
 
+  // The 3DS's "Read more" (components/console) asks for a section by id.
+  useEffect(() => {
+    const go = (e: Event) => scrollToSection((e as CustomEvent<string>).detail);
+    window.addEventListener("portfolio:navigate", go);
+    return () => window.removeEventListener("portfolio:navigate", go);
+  }, [scrollToSection]);
+
   return (
     <PokemonCursorProvider>
     <PokemonPcHost />
