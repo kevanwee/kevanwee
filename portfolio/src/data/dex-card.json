@@ -1,0 +1,6898 @@
+{
+ "card": {
+  "bg": "/rustboro/card/front.png",
+  "portrait": "/rustboro/card/portrait.png",
+  "portraitNative": "/rustboro/card/portrait-80.png",
+  "badges": "/rustboro/card/badges.png",
+  "badgeOrder": "strip of 8 16x16 cells: Stone, Knuckle, Dynamo, Heat, Balance, Feather, Mind, Rain",
+  "star": "/rustboro/card/star.png",
+  "layout": {
+   "note": "Screen pixels (240x160). Text is FONT_NORMAL, dark grey with light grey shadow (sTrainerCardTextColors); x is the left edge unless \"right\" (right-aligned to that x) or \"center\" ([left, width]) is given; y is the text top.",
+   "name": {
+    "label": "NAME: ",
+    "pos": [
+     24,
+     41
+    ],
+    "text": "label then the player name in one string"
+   },
+   "id": {
+    "label": "IDNo.",
+    "y": 17,
+    "center": [
+     128,
+     96
+    ],
+    "text": "\"IDNo.\" + 5-digit ID, centred"
+   },
+   "money": {
+    "label": "MONEY",
+    "pos": [
+     24,
+     65
+    ],
+    "right": 136,
+    "y": 65,
+    "text": "\"¥\" + amount, right-aligned"
+   },
+   "pokedex": {
+    "label": "POKéDEX",
+    "pos": [
+     24,
+     81
+    ],
+    "right": 136,
+    "y": 81,
+    "text": "caught count, right-aligned"
+   },
+   "time": {
+    "label": "TIME",
+    "pos": [
+     24,
+     97
+    ],
+    "y": 97,
+    "hours": 103,
+    "colon": 121,
+    "minutes": 124,
+    "text": "hours right-aligned in 3 digits at \"hours\", \":\" at \"colon\" (blinks), 2-digit minutes at \"minutes\""
+   },
+   "portrait": {
+    "pos": [
+     153,
+     40
+    ],
+    "size": [
+     64,
+     64
+    ],
+    "text": "WIN_TRAINER_PIC (tile 19,5) + sTrainerPicOffset Hoenn {1,0}"
+   },
+   "badges": [
+    [
+     32,
+     120
+    ],
+    [
+     56,
+     120
+    ],
+    [
+     80,
+     120
+    ],
+    [
+     104,
+     120
+    ],
+    [
+     128,
+     120
+    ],
+    [
+     152,
+     120
+    ],
+    [
+     176,
+     120
+    ],
+    [
+     200,
+     120
+    ]
+   ],
+   "badgeSize": [
+    16,
+    16
+   ],
+   "stars": {
+    "pos": [
+     120,
+     56
+    ],
+    "step": 8,
+    "text": "one star.png per star, left to right (0-4)"
+   }
+  }
+ },
+ "dex": {
+  "list": "/rustboro/dex/list-hoenn.png",
+  "info": "/rustboro/dex/info-hoenn.png",
+  "listNational": "/rustboro/dex/list-national.png",
+  "infoNational": "/rustboro/dex/info-national.png",
+  "digits": "/rustboro/dex/digits.png",
+  "layout": {
+   "note": "Screen pixels (240x160); y is the text top. Sprite positions are the 64x64 pic's top-left unless \"center\" is given.",
+   "list": {
+    "text": "FONT_NARROW, colour TEXT_DYNAMIC_COLOR_6 with light grey shadow",
+    "rows": [
+     -7,
+     9,
+     25,
+     41,
+     57,
+     73,
+     89,
+     105,
+     121,
+     137,
+     153
+    ],
+    "selectedRow": 5,
+    "rowHeight": 16,
+    "ball": 136,
+    "number": 144,
+    "name": 176,
+    "numberFormat": "No001",
+    "caughtBall": "graphics/pokedex/caught_ball.png 8x16 at (ball, row - 1) when owned",
+    "sprite": {
+     "center": [
+      96,
+      80
+     ],
+     "topLeft": [
+      64,
+      48
+     ],
+     "neighbours": "previous/next species at y 80-53 / 80+53, squashed vertically to 0.71 (affine, SpriteCB_PokedexListMonSprite)"
+    },
+    "seen": {
+     "label": [
+      0,
+      24
+     ],
+     "digits": [
+      [
+       20,
+       40
+      ],
+      [
+       28,
+       40
+      ],
+      [
+       36,
+       40
+      ]
+     ],
+     "text": "Hoenn layout; digits.png cells 8x16"
+    },
+    "own": {
+     "label": [
+      0,
+      56
+     ],
+     "digits": [
+      [
+       20,
+       72
+      ],
+      [
+       28,
+       72
+      ],
+      [
+       36,
+       72
+      ]
+     ]
+    },
+    "scrollArrows": [
+     [
+      176,
+      0
+     ],
+     [
+      176,
+      152
+     ]
+    ],
+    "scrollBar": [
+     226,
+     16
+    ],
+    "rotatingBalls": "two 32x32 Poké Ball halves orbiting (0,80) at radius 40 (left out)"
+   },
+   "info": {
+    "text": "FONT_NORMAL, colour TEXT_DYNAMIC_COLOR_6 with light grey shadow",
+    "number": [
+     96,
+     25
+    ],
+    "numberFormat": "No. 001",
+    "name": [
+     132,
+     25
+    ],
+    "category": [
+     100,
+     41
+    ],
+    "heightLabel": [
+     96,
+     57
+    ],
+    "height": [
+     129,
+     57
+    ],
+    "weightLabel": [
+     96,
+     73
+    ],
+    "weight": [
+     129,
+     73
+    ],
+    "description": {
+     "y": 95,
+     "align": "center",
+     "width": 240
+    },
+    "sprite": {
+     "center": [
+      48,
+      56
+     ],
+     "topLeft": [
+      16,
+      24
+     ]
+    },
+    "footprint": [
+     200,
+     64
+    ]
+   }
+  },
+  "sprites": {
+   "gen3": "/rustboro/dex/gen3/",
+   "gen1": {
+    "articuno": {
+     "src": "/rustboro/dex/gen1/articuno.png",
+     "size": [
+      56,
+      56
+     ],
+     "palette": "PAL_BLUEMON"
+    },
+    "zapdos": {
+     "src": "/rustboro/dex/gen1/zapdos.png",
+     "size": [
+      56,
+      56
+     ],
+     "palette": "PAL_YELLOWMON"
+    },
+    "moltres": {
+     "src": "/rustboro/dex/gen1/moltres.png",
+     "size": [
+      56,
+      56
+     ],
+     "palette": "PAL_REDMON"
+    },
+    "mewtwo": {
+     "src": "/rustboro/dex/gen1/mewtwo.png",
+     "size": [
+      56,
+      56
+     ],
+     "palette": "PAL_MEWMON"
+    }
+   },
+   "frlg": {
+    "moltres": "/rustboro/dex/frlg/moltres.png",
+    "articuno": "/rustboro/dex/frlg/articuno.png",
+    "zapdos": "/rustboro/dex/frlg/zapdos.png",
+    "mewtwo": "/rustboro/dex/frlg/mewtwo.png"
+   },
+   "dp": {
+    "dialga": "/rustboro/dex/dp/dialga.png",
+    "palkia": "/rustboro/dex/dp/palkia.png",
+    "giratina": "/rustboro/dex/dp/giratina.png",
+    "arceus": "/rustboro/dex/dp/arceus.png",
+    "heatran": "/rustboro/dex/dp/heatran.png",
+    "regigigas": "/rustboro/dex/dp/regigigas.png",
+    "cresselia": "/rustboro/dex/dp/cresselia.png",
+    "darkrai": "/rustboro/dex/dp/darkrai.png",
+    "mesprit": "/rustboro/dex/dp/mesprit.png",
+    "azelf": "/rustboro/dex/dp/azelf.png",
+    "uxie": "/rustboro/dex/dp/uxie.png",
+    "shaymin": "/rustboro/dex/dp/shaymin.png"
+   },
+   "bw2": {
+    "volcarona": "/rustboro/dex/bw2/volcarona.png",
+    "cobalion": "/rustboro/dex/bw2/cobalion.png",
+    "kyurem": "/rustboro/dex/bw2/kyurem.png",
+    "reshiram": "/rustboro/dex/bw2/reshiram.png",
+    "zekrom": "/rustboro/dex/bw2/zekrom.png",
+    "landorus": "/rustboro/dex/bw2/landorus.png",
+    "regigigas": "/rustboro/dex/bw2/regigigas.png",
+    "regice": "/rustboro/dex/bw2/regice.png",
+    "regirock": "/rustboro/dex/bw2/regirock.png",
+    "registeel": "/rustboro/dex/bw2/registeel.png",
+    "heatran": "/rustboro/dex/bw2/heatran.png",
+    "uxie": "/rustboro/dex/bw2/uxie.png",
+    "mesprit": "/rustboro/dex/bw2/mesprit.png",
+    "azelf": "/rustboro/dex/bw2/azelf.png",
+    "cresselia": "/rustboro/dex/bw2/cresselia.png",
+    "virizion": "/rustboro/dex/bw2/virizion.png",
+    "terrakion": "/rustboro/dex/bw2/terrakion.png"
+   }
+  },
+  "species": {
+   "abomasnow": {
+    "num": 460,
+    "category": "FROST TREE",
+    "height": "2.2 m",
+    "weight": "135.5 kg"
+   },
+   "abra": {
+    "num": 63,
+    "category": "PSI",
+    "height": "0.9 m",
+    "weight": "19.5 kg"
+   },
+   "absol": {
+    "num": 359,
+    "category": "DISASTER",
+    "height": "1.2 m",
+    "weight": "47.0 kg"
+   },
+   "accelgor": {
+    "num": 617,
+    "category": "SHELL OUT",
+    "height": "0.8 m",
+    "weight": "25.3 kg"
+   },
+   "aegislash": {
+    "num": 681,
+    "category": "ROYAL SWORD",
+    "height": "1.7 m",
+    "weight": "53.0 kg"
+   },
+   "aerodactyl": {
+    "num": 142,
+    "category": "FOSSIL",
+    "height": "1.8 m",
+    "weight": "59.0 kg"
+   },
+   "aggron": {
+    "num": 306,
+    "category": "IRON ARMOR",
+    "height": "2.1 m",
+    "weight": "360.0 kg"
+   },
+   "aipom": {
+    "num": 190,
+    "category": "LONG TAIL",
+    "height": "0.8 m",
+    "weight": "11.5 kg"
+   },
+   "alakazam": {
+    "num": 65,
+    "category": "PSI",
+    "height": "1.5 m",
+    "weight": "48.0 kg"
+   },
+   "alomomola": {
+    "num": 594,
+    "category": "CARING",
+    "height": "1.2 m",
+    "weight": "31.6 kg"
+   },
+   "altaria": {
+    "num": 334,
+    "category": "HUMMING",
+    "height": "1.1 m",
+    "weight": "20.6 kg"
+   },
+   "amaura": {
+    "num": 698,
+    "category": "TUNDRA",
+    "height": "1.3 m",
+    "weight": "25.2 kg"
+   },
+   "ambipom": {
+    "num": 424,
+    "category": "LONG TAIL",
+    "height": "1.2 m",
+    "weight": "20.3 kg"
+   },
+   "amoonguss": {
+    "num": 591,
+    "category": "MUSHROOM",
+    "height": "0.6 m",
+    "weight": "10.5 kg"
+   },
+   "ampharos": {
+    "num": 181,
+    "category": "LIGHT",
+    "height": "1.4 m",
+    "weight": "61.5 kg"
+   },
+   "annihilape": {
+    "num": 979,
+    "category": "RAGE MONKEY",
+    "height": "1.2 m",
+    "weight": "56.0 kg"
+   },
+   "anorith": {
+    "num": 347,
+    "category": "OLD SHRIMP",
+    "height": "0.7 m",
+    "weight": "12.5 kg"
+   },
+   "appletun": {
+    "num": 842,
+    "category": "APPLE NECTAR",
+    "height": "0.4 m",
+    "weight": "13.0 kg"
+   },
+   "applin": {
+    "num": 840,
+    "category": "APPLE CORE",
+    "height": "0.2 m",
+    "weight": "0.5 kg"
+   },
+   "araquanid": {
+    "num": 752,
+    "category": "WATER BUBBLE",
+    "height": "1.8 m",
+    "weight": "82.0 kg"
+   },
+   "arbok": {
+    "num": 24,
+    "category": "COBRA",
+    "height": "3.5 m",
+    "weight": "65.0 kg"
+   },
+   "arboliva": {
+    "num": 930,
+    "category": "OLIVE",
+    "height": "1.4 m",
+    "weight": "48.2 kg"
+   },
+   "arcanine": {
+    "num": 59,
+    "category": "LEGENDARY",
+    "height": "1.9 m",
+    "weight": "155.0 kg"
+   },
+   "arceus": {
+    "num": 493,
+    "category": "ALPHA",
+    "height": "3.2 m",
+    "weight": "320.0 kg"
+   },
+   "archaludon": {
+    "num": 1018,
+    "category": "ALLOY",
+    "height": "2.0 m",
+    "weight": "60.0 kg"
+   },
+   "archen": {
+    "num": 566,
+    "category": "FIRST BIRD",
+    "height": "0.5 m",
+    "weight": "9.5 kg"
+   },
+   "archeops": {
+    "num": 567,
+    "category": "FIRST BIRD",
+    "height": "1.4 m",
+    "weight": "32.0 kg"
+   },
+   "arctibax": {
+    "num": 997,
+    "category": "ICE FIN",
+    "height": "0.8 m",
+    "weight": "30.0 kg"
+   },
+   "arctovish": {
+    "num": 883,
+    "category": "FOSSIL",
+    "height": "2.0 m",
+    "weight": "175.0 kg"
+   },
+   "arctozolt": {
+    "num": 881,
+    "category": "FOSSIL",
+    "height": "2.3 m",
+    "weight": "150.0 kg"
+   },
+   "ariados": {
+    "num": 168,
+    "category": "LONG LEG",
+    "height": "1.1 m",
+    "weight": "33.5 kg"
+   },
+   "armaldo": {
+    "num": 348,
+    "category": "PLATE",
+    "height": "1.5 m",
+    "weight": "68.2 kg"
+   },
+   "armarouge": {
+    "num": 936,
+    "category": "FIRE WARRIOR",
+    "height": "1.5 m",
+    "weight": "85.0 kg"
+   },
+   "aromatisse": {
+    "num": 683,
+    "category": "FRAGRANCE",
+    "height": "0.8 m",
+    "weight": "15.5 kg"
+   },
+   "aron": {
+    "num": 304,
+    "category": "IRON ARMOR",
+    "height": "0.4 m",
+    "weight": "60.0 kg"
+   },
+   "arrokuda": {
+    "num": 846,
+    "category": "RUSH",
+    "height": "0.5 m",
+    "weight": "1.0 kg"
+   },
+   "articuno": {
+    "num": 144,
+    "category": "FREEZE",
+    "height": "1.7 m",
+    "weight": "55.4 kg"
+   },
+   "audino": {
+    "num": 531,
+    "category": "HEARING",
+    "height": "1.1 m",
+    "weight": "31.0 kg"
+   },
+   "aurorus": {
+    "num": 699,
+    "category": "TUNDRA",
+    "height": "2.7 m",
+    "weight": "225.0 kg"
+   },
+   "avalugg": {
+    "num": 713,
+    "category": "ICEBERG",
+    "height": "2.0 m",
+    "weight": "505.0 kg"
+   },
+   "axew": {
+    "num": 610,
+    "category": "TUSK",
+    "height": "0.6 m",
+    "weight": "18.0 kg"
+   },
+   "azelf": {
+    "num": 482,
+    "category": "WILLPOWER",
+    "height": "0.3 m",
+    "weight": "0.3 kg"
+   },
+   "azumarill": {
+    "num": 184,
+    "category": "AQUA RABBIT",
+    "height": "0.8 m",
+    "weight": "28.5 kg"
+   },
+   "azurill": {
+    "num": 298,
+    "category": "POLKA DOT",
+    "height": "0.2 m",
+    "weight": "2.0 kg"
+   },
+   "bagon": {
+    "num": 371,
+    "category": "ROCK HEAD",
+    "height": "0.6 m",
+    "weight": "42.1 kg"
+   },
+   "baltoy": {
+    "num": 343,
+    "category": "CLAY DOLL",
+    "height": "0.5 m",
+    "weight": "21.5 kg"
+   },
+   "banette": {
+    "num": 354,
+    "category": "MARIONETTE",
+    "height": "1.1 m",
+    "weight": "12.5 kg"
+   },
+   "barbaracle": {
+    "num": 689,
+    "category": "COLLECTIVE",
+    "height": "1.3 m",
+    "weight": "96.0 kg"
+   },
+   "barboach": {
+    "num": 339,
+    "category": "WHISKERS",
+    "height": "0.4 m",
+    "weight": "1.9 kg"
+   },
+   "barraskewda": {
+    "num": 847,
+    "category": "SKEWER",
+    "height": "1.3 m",
+    "weight": "30.0 kg"
+   },
+   "basculegion": {
+    "num": 902,
+    "category": "BIG FISH",
+    "height": "3.0 m",
+    "weight": "110.0 kg"
+   },
+   "basculin": {
+    "num": 550,
+    "category": "HOSTILE",
+    "height": "1.0 m",
+    "weight": "18.0 kg"
+   },
+   "bastiodon": {
+    "num": 411,
+    "category": "SHIELD",
+    "height": "1.3 m",
+    "weight": "149.5 kg"
+   },
+   "baxcalibur": {
+    "num": 998,
+    "category": "ICE DRAGON",
+    "height": "2.1 m",
+    "weight": "210.0 kg"
+   },
+   "bayleef": {
+    "num": 153,
+    "category": "LEAF",
+    "height": "1.2 m",
+    "weight": "15.8 kg"
+   },
+   "beartic": {
+    "num": 614,
+    "category": "FREEZING",
+    "height": "2.6 m",
+    "weight": "260.0 kg"
+   },
+   "beautifly": {
+    "num": 267,
+    "category": "BUTTERFLY",
+    "height": "1.0 m",
+    "weight": "28.4 kg"
+   },
+   "beedrill": {
+    "num": 15,
+    "category": "POISON BEE",
+    "height": "1.0 m",
+    "weight": "29.5 kg"
+   },
+   "beheeyem": {
+    "num": 606,
+    "category": "CEREBRAL",
+    "height": "1.0 m",
+    "weight": "34.5 kg"
+   },
+   "beldum": {
+    "num": 374,
+    "category": "IRON BALL",
+    "height": "0.6 m",
+    "weight": "95.2 kg"
+   },
+   "bellibolt": {
+    "num": 939,
+    "category": "ELEFROG",
+    "height": "1.2 m",
+    "weight": "113.0 kg"
+   },
+   "bellossom": {
+    "num": 182,
+    "category": "FLOWER",
+    "height": "0.4 m",
+    "weight": "5.8 kg"
+   },
+   "bellsprout": {
+    "num": 69,
+    "category": "FLOWER",
+    "height": "0.7 m",
+    "weight": "4.0 kg"
+   },
+   "bergmite": {
+    "num": 712,
+    "category": "ICE CHUNK",
+    "height": "1.0 m",
+    "weight": "99.5 kg"
+   },
+   "bewear": {
+    "num": 760,
+    "category": "STRONG ARM",
+    "height": "2.1 m",
+    "weight": "135.0 kg"
+   },
+   "bibarel": {
+    "num": 400,
+    "category": "BEAVER",
+    "height": "1.0 m",
+    "weight": "31.5 kg"
+   },
+   "bidoof": {
+    "num": 399,
+    "category": "PLUMP MOUSE",
+    "height": "0.5 m",
+    "weight": "20.0 kg"
+   },
+   "binacle": {
+    "num": 688,
+    "category": "TWO-HANDED",
+    "height": "0.5 m",
+    "weight": "31.0 kg"
+   },
+   "bisharp": {
+    "num": 625,
+    "category": "SWORD BLADE",
+    "height": "1.6 m",
+    "weight": "70.0 kg"
+   },
+   "blacephalon": {
+    "num": 806,
+    "category": "FIREWORKS",
+    "height": "1.8 m",
+    "weight": "13.0 kg"
+   },
+   "blastoise": {
+    "num": 9,
+    "category": "SHELLFISH",
+    "height": "1.6 m",
+    "weight": "85.5 kg"
+   },
+   "blaziken": {
+    "num": 257,
+    "category": "BLAZE",
+    "height": "1.9 m",
+    "weight": "52.0 kg"
+   },
+   "blipbug": {
+    "num": 824,
+    "category": "LARVA",
+    "height": "0.4 m",
+    "weight": "8.0 kg"
+   },
+   "blissey": {
+    "num": 242,
+    "category": "HAPPINESS",
+    "height": "1.5 m",
+    "weight": "46.8 kg"
+   },
+   "blitzle": {
+    "num": 522,
+    "category": "ELECTRIFIED",
+    "height": "0.8 m",
+    "weight": "29.8 kg"
+   },
+   "boldore": {
+    "num": 525,
+    "category": "ORE",
+    "height": "0.9 m",
+    "weight": "102.0 kg"
+   },
+   "boltund": {
+    "num": 836,
+    "category": "DOG",
+    "height": "1.0 m",
+    "weight": "34.0 kg"
+   },
+   "bombirdier": {
+    "num": 962,
+    "category": "ITEM DROP",
+    "height": "1.5 m",
+    "weight": "42.9 kg"
+   },
+   "bonsly": {
+    "num": 438,
+    "category": "BONSAI",
+    "height": "0.5 m",
+    "weight": "15.0 kg"
+   },
+   "bouffalant": {
+    "num": 626,
+    "category": "BASH BUFFALO",
+    "height": "1.6 m",
+    "weight": "94.6 kg"
+   },
+   "bounsweet": {
+    "num": 761,
+    "category": "FRUIT",
+    "height": "0.3 m",
+    "weight": "3.2 kg"
+   },
+   "braixen": {
+    "num": 654,
+    "category": "FOX",
+    "height": "1.0 m",
+    "weight": "14.5 kg"
+   },
+   "brambleghast": {
+    "num": 947,
+    "category": "TUMBLEWEED",
+    "height": "1.2 m",
+    "weight": "6.0 kg"
+   },
+   "bramblin": {
+    "num": 946,
+    "category": "TUMBLEWEED",
+    "height": "0.6 m",
+    "weight": "0.6 kg"
+   },
+   "braviary": {
+    "num": 628,
+    "category": "VALIANT",
+    "height": "1.5 m",
+    "weight": "41.0 kg"
+   },
+   "breloom": {
+    "num": 286,
+    "category": "MUSHROOM",
+    "height": "1.2 m",
+    "weight": "39.2 kg"
+   },
+   "brionne": {
+    "num": 729,
+    "category": "POP STAR",
+    "height": "0.6 m",
+    "weight": "17.5 kg"
+   },
+   "bronzong": {
+    "num": 437,
+    "category": "BRONZE BELL",
+    "height": "1.3 m",
+    "weight": "187.0 kg"
+   },
+   "bronzor": {
+    "num": 436,
+    "category": "BRONZE",
+    "height": "0.5 m",
+    "weight": "60.5 kg"
+   },
+   "brute_bonnet": {
+    "num": 986,
+    "category": "PARADOX",
+    "height": "1.2 m",
+    "weight": "21.0 kg"
+   },
+   "bruxish": {
+    "num": 779,
+    "category": "GNASH TEETH",
+    "height": "0.9 m",
+    "weight": "19.0 kg"
+   },
+   "budew": {
+    "num": 406,
+    "category": "BUD",
+    "height": "0.2 m",
+    "weight": "1.2 kg"
+   },
+   "buizel": {
+    "num": 418,
+    "category": "SEA WEASEL",
+    "height": "0.7 m",
+    "weight": "29.5 kg"
+   },
+   "bulbasaur": {
+    "num": 1,
+    "category": "SEED",
+    "height": "0.7 m",
+    "weight": "6.9 kg"
+   },
+   "buneary": {
+    "num": 427,
+    "category": "RABBIT",
+    "height": "0.4 m",
+    "weight": "5.5 kg"
+   },
+   "bunnelby": {
+    "num": 659,
+    "category": "DIGGING",
+    "height": "0.4 m",
+    "weight": "5.0 kg"
+   },
+   "burmy": {
+    "num": 412,
+    "category": "BAGWORM",
+    "height": "0.2 m",
+    "weight": "3.4 kg"
+   },
+   "butterfree": {
+    "num": 12,
+    "category": "BUTTERFLY",
+    "height": "1.1 m",
+    "weight": "32.0 kg"
+   },
+   "buzzwole": {
+    "num": 794,
+    "category": "SWOLLEN",
+    "height": "2.4 m",
+    "weight": "333.6 kg"
+   },
+   "cacnea": {
+    "num": 331,
+    "category": "CACTUS",
+    "height": "0.4 m",
+    "weight": "51.3 kg"
+   },
+   "cacturne": {
+    "num": 332,
+    "category": "SCARECROW",
+    "height": "1.3 m",
+    "weight": "77.4 kg"
+   },
+   "calyrex": {
+    "num": 898,
+    "category": "KING",
+    "height": "1.1 m",
+    "weight": "7.7 kg"
+   },
+   "camerupt": {
+    "num": 323,
+    "category": "ERUPTION",
+    "height": "1.9 m",
+    "weight": "220.0 kg"
+   },
+   "capsakid": {
+    "num": 951,
+    "category": "SPICY PEPPER",
+    "height": "0.3 m",
+    "weight": "3.0 kg"
+   },
+   "carbink": {
+    "num": 703,
+    "category": "JEWEL",
+    "height": "0.3 m",
+    "weight": "5.7 kg"
+   },
+   "carkol": {
+    "num": 838,
+    "category": "COAL",
+    "height": "1.1 m",
+    "weight": "78.0 kg"
+   },
+   "carnivine": {
+    "num": 455,
+    "category": "BUG CATCHER",
+    "height": "1.4 m",
+    "weight": "27.0 kg"
+   },
+   "carracosta": {
+    "num": 565,
+    "category": "PROTOTURTLE",
+    "height": "1.2 m",
+    "weight": "81.0 kg"
+   },
+   "carvanha": {
+    "num": 318,
+    "category": "SAVAGE",
+    "height": "0.8 m",
+    "weight": "20.8 kg"
+   },
+   "cascoon": {
+    "num": 268,
+    "category": "COCOON",
+    "height": "0.7 m",
+    "weight": "11.5 kg"
+   },
+   "castform": {
+    "num": 351,
+    "category": "WEATHER",
+    "height": "0.3 m",
+    "weight": "0.8 kg"
+   },
+   "caterpie": {
+    "num": 10,
+    "category": "WORM",
+    "height": "0.3 m",
+    "weight": "2.9 kg"
+   },
+   "celebi": {
+    "num": 251,
+    "category": "TIME TRAVEL",
+    "height": "0.6 m",
+    "weight": "5.0 kg"
+   },
+   "celesteela": {
+    "num": 797,
+    "category": "LAUNCH",
+    "height": "9.2 m",
+    "weight": "999.9 kg"
+   },
+   "centiskorch": {
+    "num": 851,
+    "category": "RADIATOR",
+    "height": "3.0 m",
+    "weight": "120.0 kg"
+   },
+   "ceruledge": {
+    "num": 937,
+    "category": "FIRE BLADES",
+    "height": "1.6 m",
+    "weight": "62.0 kg"
+   },
+   "cetitan": {
+    "num": 975,
+    "category": "TERRA WHALE",
+    "height": "4.5 m",
+    "weight": "700.0 kg"
+   },
+   "cetoddle": {
+    "num": 974,
+    "category": "TERRA WHALE",
+    "height": "1.2 m",
+    "weight": "45.0 kg"
+   },
+   "chandelure": {
+    "num": 609,
+    "category": "LURING",
+    "height": "1.0 m",
+    "weight": "34.3 kg"
+   },
+   "chansey": {
+    "num": 113,
+    "category": "EGG",
+    "height": "1.1 m",
+    "weight": "34.6 kg"
+   },
+   "charcadet": {
+    "num": 935,
+    "category": "FIRE CHILD",
+    "height": "0.6 m",
+    "weight": "10.5 kg"
+   },
+   "charizard": {
+    "num": 6,
+    "category": "FLAME",
+    "height": "1.7 m",
+    "weight": "90.5 kg"
+   },
+   "charjabug": {
+    "num": 737,
+    "category": "BATTERY",
+    "height": "0.5 m",
+    "weight": "10.5 kg"
+   },
+   "charmander": {
+    "num": 4,
+    "category": "LIZARD",
+    "height": "0.6 m",
+    "weight": "8.5 kg"
+   },
+   "charmeleon": {
+    "num": 5,
+    "category": "FLAME",
+    "height": "1.1 m",
+    "weight": "19.0 kg"
+   },
+   "chatot": {
+    "num": 441,
+    "category": "MUSIC NOTE",
+    "height": "0.5 m",
+    "weight": "1.9 kg"
+   },
+   "cherrim": {
+    "num": 421,
+    "category": "BLOSSOM",
+    "height": "0.5 m",
+    "weight": "9.3 kg"
+   },
+   "cherubi": {
+    "num": 420,
+    "category": "CHERRY",
+    "height": "0.4 m",
+    "weight": "3.3 kg"
+   },
+   "chesnaught": {
+    "num": 652,
+    "category": "SPINY ARMOR",
+    "height": "1.6 m",
+    "weight": "90.0 kg"
+   },
+   "chespin": {
+    "num": 650,
+    "category": "SPINY NUT",
+    "height": "0.4 m",
+    "weight": "9.0 kg"
+   },
+   "chewtle": {
+    "num": 833,
+    "category": "SNAPPING",
+    "height": "0.3 m",
+    "weight": "8.5 kg"
+   },
+   "chi_yu": {
+    "num": 1004,
+    "category": "RUINOUS",
+    "height": "0.4 m",
+    "weight": "4.9 kg"
+   },
+   "chien_pao": {
+    "num": 1002,
+    "category": "RUINOUS",
+    "height": "1.9 m",
+    "weight": "152.2 kg"
+   },
+   "chikorita": {
+    "num": 152,
+    "category": "LEAF",
+    "height": "0.9 m",
+    "weight": "6.4 kg"
+   },
+   "chimchar": {
+    "num": 390,
+    "category": "CHIMP",
+    "height": "0.5 m",
+    "weight": "6.2 kg"
+   },
+   "chimecho": {
+    "num": 358,
+    "category": "WIND CHIME",
+    "height": "0.6 m",
+    "weight": "1.0 kg"
+   },
+   "chinchou": {
+    "num": 170,
+    "category": "ANGLER",
+    "height": "0.5 m",
+    "weight": "12.0 kg"
+   },
+   "chingling": {
+    "num": 433,
+    "category": "BELL",
+    "height": "0.2 m",
+    "weight": "0.6 kg"
+   },
+   "cinccino": {
+    "num": 573,
+    "category": "SCARF",
+    "height": "0.5 m",
+    "weight": "7.5 kg"
+   },
+   "cinderace": {
+    "num": 815,
+    "category": "STRIKER",
+    "height": "1.4 m",
+    "weight": "33.0 kg"
+   },
+   "clamperl": {
+    "num": 366,
+    "category": "BIVALVE",
+    "height": "0.4 m",
+    "weight": "52.5 kg"
+   },
+   "clauncher": {
+    "num": 692,
+    "category": "WATER GUN",
+    "height": "0.5 m",
+    "weight": "8.3 kg"
+   },
+   "clawitzer": {
+    "num": 693,
+    "category": "HOWITZER",
+    "height": "1.3 m",
+    "weight": "35.3 kg"
+   },
+   "claydol": {
+    "num": 344,
+    "category": "CLAY DOLL",
+    "height": "1.5 m",
+    "weight": "108.0 kg"
+   },
+   "clefable": {
+    "num": 36,
+    "category": "FAIRY",
+    "height": "1.3 m",
+    "weight": "40.0 kg"
+   },
+   "clefairy": {
+    "num": 35,
+    "category": "FAIRY",
+    "height": "0.6 m",
+    "weight": "7.5 kg"
+   },
+   "cleffa": {
+    "num": 173,
+    "category": "STAR SHAPE",
+    "height": "0.3 m",
+    "weight": "3.0 kg"
+   },
+   "clobbopus": {
+    "num": 852,
+    "category": "TANTRUM",
+    "height": "0.6 m",
+    "weight": "4.0 kg"
+   },
+   "clodsire": {
+    "num": 980,
+    "category": "SPINY FISH",
+    "height": "1.8 m",
+    "weight": "223.0 kg"
+   },
+   "cloyster": {
+    "num": 91,
+    "category": "BIVALVE",
+    "height": "1.5 m",
+    "weight": "132.5 kg"
+   },
+   "coalossal": {
+    "num": 839,
+    "category": "COAL",
+    "height": "2.8 m",
+    "weight": "310.5 kg"
+   },
+   "cobalion": {
+    "num": 638,
+    "category": "IRON WILL",
+    "height": "2.1 m",
+    "weight": "250.0 kg"
+   },
+   "cofagrigus": {
+    "num": 563,
+    "category": "COFFIN",
+    "height": "1.7 m",
+    "weight": "76.5 kg"
+   },
+   "combee": {
+    "num": 415,
+    "category": "TINY BEE",
+    "height": "0.3 m",
+    "weight": "5.5 kg"
+   },
+   "combusken": {
+    "num": 256,
+    "category": "YOUNG FOWL",
+    "height": "0.9 m",
+    "weight": "19.5 kg"
+   },
+   "comfey": {
+    "num": 764,
+    "category": "POSY PICKER",
+    "height": "0.1 m",
+    "weight": "0.3 kg"
+   },
+   "conkeldurr": {
+    "num": 534,
+    "category": "MUSCULAR",
+    "height": "1.4 m",
+    "weight": "87.0 kg"
+   },
+   "copperajah": {
+    "num": 879,
+    "category": "COPPERDERM",
+    "height": "3.0 m",
+    "weight": "650.0 kg"
+   },
+   "corphish": {
+    "num": 341,
+    "category": "RUFFIAN",
+    "height": "0.6 m",
+    "weight": "11.5 kg"
+   },
+   "corsola": {
+    "num": 222,
+    "category": "CORAL",
+    "height": "0.6 m",
+    "weight": "5.0 kg"
+   },
+   "corviknight": {
+    "num": 823,
+    "category": "RAVEN",
+    "height": "2.2 m",
+    "weight": "75.0 kg"
+   },
+   "corvisquire": {
+    "num": 822,
+    "category": "RAVEN",
+    "height": "0.8 m",
+    "weight": "16.0 kg"
+   },
+   "cosmoem": {
+    "num": 790,
+    "category": "PROTOSTAR",
+    "height": "0.1 m",
+    "weight": "999.9 kg"
+   },
+   "cosmog": {
+    "num": 789,
+    "category": "NEBULA",
+    "height": "0.2 m",
+    "weight": "0.1 kg"
+   },
+   "cottonee": {
+    "num": 546,
+    "category": "COTTON PUFF",
+    "height": "0.3 m",
+    "weight": "0.6 kg"
+   },
+   "crabominable": {
+    "num": 740,
+    "category": "WOOLLY CRAB",
+    "height": "1.7 m",
+    "weight": "180.0 kg"
+   },
+   "crabrawler": {
+    "num": 739,
+    "category": "BOXING",
+    "height": "0.6 m",
+    "weight": "7.0 kg"
+   },
+   "cradily": {
+    "num": 346,
+    "category": "BARNACLE",
+    "height": "1.5 m",
+    "weight": "60.4 kg"
+   },
+   "cramorant": {
+    "num": 845,
+    "category": "GULP",
+    "height": "0.8 m",
+    "weight": "18.0 kg"
+   },
+   "cranidos": {
+    "num": 408,
+    "category": "HEAD BUTT",
+    "height": "0.9 m",
+    "weight": "31.5 kg"
+   },
+   "crawdaunt": {
+    "num": 342,
+    "category": "ROGUE",
+    "height": "1.1 m",
+    "weight": "32.8 kg"
+   },
+   "cresselia": {
+    "num": 488,
+    "category": "LUNAR",
+    "height": "1.5 m",
+    "weight": "85.6 kg"
+   },
+   "croagunk": {
+    "num": 453,
+    "category": "TOXIC MOUTH",
+    "height": "0.7 m",
+    "weight": "23.0 kg"
+   },
+   "crobat": {
+    "num": 169,
+    "category": "BAT",
+    "height": "1.8 m",
+    "weight": "75.0 kg"
+   },
+   "crocalor": {
+    "num": 910,
+    "category": "FIRE CROC",
+    "height": "1.0 m",
+    "weight": "30.7 kg"
+   },
+   "croconaw": {
+    "num": 159,
+    "category": "BIG JAW",
+    "height": "1.1 m",
+    "weight": "25.0 kg"
+   },
+   "crustle": {
+    "num": 558,
+    "category": "STONE HOME",
+    "height": "1.4 m",
+    "weight": "200.0 kg"
+   },
+   "cryogonal": {
+    "num": 615,
+    "category": "CRYSTALLIZE",
+    "height": "1.1 m",
+    "weight": "148.0 kg"
+   },
+   "cubchoo": {
+    "num": 613,
+    "category": "CHILL",
+    "height": "0.5 m",
+    "weight": "8.5 kg"
+   },
+   "cubone": {
+    "num": 104,
+    "category": "LONELY",
+    "height": "0.4 m",
+    "weight": "6.5 kg"
+   },
+   "cufant": {
+    "num": 878,
+    "category": "COPPERDERM",
+    "height": "1.2 m",
+    "weight": "100.0 kg"
+   },
+   "cursola": {
+    "num": 864,
+    "category": "CORAL",
+    "height": "1.0 m",
+    "weight": "0.4 kg"
+   },
+   "cutiefly": {
+    "num": 742,
+    "category": "BEE FLY",
+    "height": "0.1 m",
+    "weight": "0.2 kg"
+   },
+   "cyclizar": {
+    "num": 967,
+    "category": "MOUNT",
+    "height": "1.6 m",
+    "weight": "63.0 kg"
+   },
+   "cyndaquil": {
+    "num": 155,
+    "category": "FIRE MOUSE",
+    "height": "0.5 m",
+    "weight": "7.9 kg"
+   },
+   "dachsbun": {
+    "num": 927,
+    "category": "DOG",
+    "height": "0.5 m",
+    "weight": "14.9 kg"
+   },
+   "darkrai": {
+    "num": 491,
+    "category": "PITCH-BLACK",
+    "height": "1.5 m",
+    "weight": "50.5 kg"
+   },
+   "darmanitan": {
+    "num": 555,
+    "category": "BLAZING",
+    "height": "1.3 m",
+    "weight": "92.9 kg"
+   },
+   "dartrix": {
+    "num": 723,
+    "category": "BLADE QUILL",
+    "height": "0.7 m",
+    "weight": "16.0 kg"
+   },
+   "darumaka": {
+    "num": 554,
+    "category": "ZEN CHARM",
+    "height": "0.6 m",
+    "weight": "37.5 kg"
+   },
+   "decidueye": {
+    "num": 724,
+    "category": "ARROW QUILL",
+    "height": "1.6 m",
+    "weight": "36.6 kg"
+   },
+   "dedenne": {
+    "num": 702,
+    "category": "ANTENNA",
+    "height": "0.2 m",
+    "weight": "2.2 kg"
+   },
+   "deerling": {
+    "num": 585,
+    "category": "SEASON",
+    "height": "0.6 m",
+    "weight": "19.5 kg"
+   },
+   "deino": {
+    "num": 633,
+    "category": "IRATE",
+    "height": "0.8 m",
+    "weight": "17.3 kg"
+   },
+   "delcatty": {
+    "num": 301,
+    "category": "PRIM",
+    "height": "1.1 m",
+    "weight": "32.6 kg"
+   },
+   "delibird": {
+    "num": 225,
+    "category": "DELIVERY",
+    "height": "0.9 m",
+    "weight": "16.0 kg"
+   },
+   "delphox": {
+    "num": 655,
+    "category": "FOX",
+    "height": "1.5 m",
+    "weight": "39.0 kg"
+   },
+   "deoxys": {
+    "num": 386,
+    "category": "DNA",
+    "height": "1.7 m",
+    "weight": "60.8 kg"
+   },
+   "dewgong": {
+    "num": 87,
+    "category": "SEA LION",
+    "height": "1.7 m",
+    "weight": "120.0 kg"
+   },
+   "dewott": {
+    "num": 502,
+    "category": "DISCIPLINE",
+    "height": "0.8 m",
+    "weight": "24.5 kg"
+   },
+   "dewpider": {
+    "num": 751,
+    "category": "WATER BUBBLE",
+    "height": "0.3 m",
+    "weight": "4.0 kg"
+   },
+   "dhelmise": {
+    "num": 781,
+    "category": "SEA CREEPER",
+    "height": "3.9 m",
+    "weight": "210.0 kg"
+   },
+   "dialga": {
+    "num": 483,
+    "category": "TEMPORAL",
+    "height": "5.4 m",
+    "weight": "683.0 kg"
+   },
+   "diancie": {
+    "num": 719,
+    "category": "JEWEL",
+    "height": "0.7 m",
+    "weight": "8.8 kg"
+   },
+   "diggersby": {
+    "num": 660,
+    "category": "DIGGING",
+    "height": "1.0 m",
+    "weight": "42.4 kg"
+   },
+   "diglett": {
+    "num": 50,
+    "category": "MOLE",
+    "height": "0.2 m",
+    "weight": "0.8 kg"
+   },
+   "dipplin": {
+    "num": 1011,
+    "category": "CANDY APPLE",
+    "height": "0.4 m",
+    "weight": "4.4 kg"
+   },
+   "ditto": {
+    "num": 132,
+    "category": "TRANSFORM",
+    "height": "0.3 m",
+    "weight": "4.0 kg"
+   },
+   "dodrio": {
+    "num": 85,
+    "category": "TRIPLE BIRD",
+    "height": "1.8 m",
+    "weight": "85.2 kg"
+   },
+   "doduo": {
+    "num": 84,
+    "category": "TWIN BIRD",
+    "height": "1.4 m",
+    "weight": "39.2 kg"
+   },
+   "dolliv": {
+    "num": 929,
+    "category": "OLIVE",
+    "height": "0.6 m",
+    "weight": "11.9 kg"
+   },
+   "dondozo": {
+    "num": 977,
+    "category": "BIG CATFISH",
+    "height": "12.0 m",
+    "weight": "220.0 kg"
+   },
+   "donphan": {
+    "num": 232,
+    "category": "ARMOR",
+    "height": "1.1 m",
+    "weight": "120.0 kg"
+   },
+   "dottler": {
+    "num": 825,
+    "category": "RADOME",
+    "height": "0.4 m",
+    "weight": "19.5 kg"
+   },
+   "doublade": {
+    "num": 680,
+    "category": "SWORD",
+    "height": "0.8 m",
+    "weight": "4.5 kg"
+   },
+   "dracovish": {
+    "num": 882,
+    "category": "FOSSIL",
+    "height": "2.3 m",
+    "weight": "215.0 kg"
+   },
+   "dracozolt": {
+    "num": 880,
+    "category": "FOSSIL",
+    "height": "1.8 m",
+    "weight": "190.0 kg"
+   },
+   "dragalge": {
+    "num": 691,
+    "category": "MOCK KELP",
+    "height": "1.8 m",
+    "weight": "81.5 kg"
+   },
+   "dragapult": {
+    "num": 887,
+    "category": "STEALTH",
+    "height": "3.0 m",
+    "weight": "50.0 kg"
+   },
+   "dragonair": {
+    "num": 148,
+    "category": "DRAGON",
+    "height": "4.0 m",
+    "weight": "16.5 kg"
+   },
+   "dragonite": {
+    "num": 149,
+    "category": "DRAGON",
+    "height": "2.2 m",
+    "weight": "210.0 kg"
+   },
+   "drakloak": {
+    "num": 886,
+    "category": "CARETAKER",
+    "height": "1.4 m",
+    "weight": "11.0 kg"
+   },
+   "drampa": {
+    "num": 780,
+    "category": "PLACID",
+    "height": "3.0 m",
+    "weight": "185.0 kg"
+   },
+   "drapion": {
+    "num": 452,
+    "category": "OGRE SCORP",
+    "height": "1.3 m",
+    "weight": "61.5 kg"
+   },
+   "dratini": {
+    "num": 147,
+    "category": "DRAGON",
+    "height": "1.8 m",
+    "weight": "3.3 kg"
+   },
+   "drednaw": {
+    "num": 834,
+    "category": "BITE",
+    "height": "1.0 m",
+    "weight": "115.5 kg"
+   },
+   "dreepy": {
+    "num": 885,
+    "category": "LINGERING",
+    "height": "0.5 m",
+    "weight": "2.0 kg"
+   },
+   "drifblim": {
+    "num": 426,
+    "category": "BLIMP",
+    "height": "1.2 m",
+    "weight": "15.0 kg"
+   },
+   "drifloon": {
+    "num": 425,
+    "category": "BALLOON",
+    "height": "0.4 m",
+    "weight": "1.2 kg"
+   },
+   "drilbur": {
+    "num": 529,
+    "category": "MOLE",
+    "height": "0.3 m",
+    "weight": "8.5 kg"
+   },
+   "drizzile": {
+    "num": 817,
+    "category": "WATER LIZARD",
+    "height": "0.7 m",
+    "weight": "11.5 kg"
+   },
+   "drowzee": {
+    "num": 96,
+    "category": "HYPNOSIS",
+    "height": "1.0 m",
+    "weight": "32.4 kg"
+   },
+   "druddigon": {
+    "num": 621,
+    "category": "CAVE",
+    "height": "1.6 m",
+    "weight": "139.0 kg"
+   },
+   "dubwool": {
+    "num": 832,
+    "category": "SHEEP",
+    "height": "1.3 m",
+    "weight": "43.0 kg"
+   },
+   "ducklett": {
+    "num": 580,
+    "category": "WATER BIRD",
+    "height": "0.5 m",
+    "weight": "5.5 kg"
+   },
+   "dudunsparce": {
+    "num": 982,
+    "category": "LAND SNAKE",
+    "height": "3.6 m",
+    "weight": "39.2 kg"
+   },
+   "dugtrio": {
+    "num": 51,
+    "category": "MOLE",
+    "height": "0.7 m",
+    "weight": "33.3 kg"
+   },
+   "dunsparce": {
+    "num": 206,
+    "category": "LAND SNAKE",
+    "height": "1.5 m",
+    "weight": "14.0 kg"
+   },
+   "duosion": {
+    "num": 578,
+    "category": "MITOSIS",
+    "height": "0.6 m",
+    "weight": "8.0 kg"
+   },
+   "duraludon": {
+    "num": 884,
+    "category": "ALLOY",
+    "height": "1.8 m",
+    "weight": "40.0 kg"
+   },
+   "durant": {
+    "num": 632,
+    "category": "IRON ANT",
+    "height": "0.3 m",
+    "weight": "33.0 kg"
+   },
+   "dusclops": {
+    "num": 356,
+    "category": "BECKON",
+    "height": "1.6 m",
+    "weight": "30.6 kg"
+   },
+   "dusknoir": {
+    "num": 477,
+    "category": "GRIPPER",
+    "height": "2.2 m",
+    "weight": "106.6 kg"
+   },
+   "duskull": {
+    "num": 355,
+    "category": "REQUIEM",
+    "height": "0.8 m",
+    "weight": "15.0 kg"
+   },
+   "dustox": {
+    "num": 269,
+    "category": "POISON MOTH",
+    "height": "1.2 m",
+    "weight": "31.6 kg"
+   },
+   "dwebble": {
+    "num": 557,
+    "category": "ROCK INN",
+    "height": "0.3 m",
+    "weight": "14.5 kg"
+   },
+   "eelektrik": {
+    "num": 603,
+    "category": "ELEFISH",
+    "height": "1.2 m",
+    "weight": "22.0 kg"
+   },
+   "eelektross": {
+    "num": 604,
+    "category": "ELEFISH",
+    "height": "2.1 m",
+    "weight": "80.5 kg"
+   },
+   "eevee": {
+    "num": 133,
+    "category": "EVOLUTION",
+    "height": "0.3 m",
+    "weight": "6.5 kg"
+   },
+   "eiscue": {
+    "num": 875,
+    "category": "PENGUIN",
+    "height": "1.4 m",
+    "weight": "89.0 kg"
+   },
+   "ekans": {
+    "num": 23,
+    "category": "SNAKE",
+    "height": "2.0 m",
+    "weight": "6.9 kg"
+   },
+   "eldegoss": {
+    "num": 830,
+    "category": "COTTON BLOOM",
+    "height": "0.5 m",
+    "weight": "2.5 kg"
+   },
+   "electabuzz": {
+    "num": 125,
+    "category": "ELECTRIC",
+    "height": "1.1 m",
+    "weight": "30.0 kg"
+   },
+   "electivire": {
+    "num": 466,
+    "category": "THUNDERBOLT",
+    "height": "1.8 m",
+    "weight": "138.6 kg"
+   },
+   "electrike": {
+    "num": 309,
+    "category": "LIGHTNING",
+    "height": "0.6 m",
+    "weight": "15.2 kg"
+   },
+   "electrode": {
+    "num": 101,
+    "category": "BALL",
+    "height": "1.2 m",
+    "weight": "66.6 kg"
+   },
+   "elekid": {
+    "num": 239,
+    "category": "ELECTRIC",
+    "height": "0.6 m",
+    "weight": "23.5 kg"
+   },
+   "elgyem": {
+    "num": 605,
+    "category": "CEREBRAL",
+    "height": "0.5 m",
+    "weight": "9.0 kg"
+   },
+   "emboar": {
+    "num": 500,
+    "category": "FIRE PIG",
+    "height": "1.6 m",
+    "weight": "150.0 kg"
+   },
+   "emolga": {
+    "num": 587,
+    "category": "SKY SQUIRREL",
+    "height": "0.4 m",
+    "weight": "5.0 kg"
+   },
+   "empoleon": {
+    "num": 395,
+    "category": "EMPEROR",
+    "height": "1.7 m",
+    "weight": "84.5 kg"
+   },
+   "enamorus": {
+    "num": 905,
+    "category": "LOVE-HATE",
+    "height": "1.6 m",
+    "weight": "48.0 kg"
+   },
+   "entei": {
+    "num": 244,
+    "category": "VOLCANO",
+    "height": "2.1 m",
+    "weight": "198.0 kg"
+   },
+   "escavalier": {
+    "num": 589,
+    "category": "CAVALRY",
+    "height": "1.0 m",
+    "weight": "33.0 kg"
+   },
+   "espathra": {
+    "num": 956,
+    "category": "OSTRICH",
+    "height": "1.9 m",
+    "weight": "90.0 kg"
+   },
+   "espeon": {
+    "num": 196,
+    "category": "SUN",
+    "height": "0.9 m",
+    "weight": "26.5 kg"
+   },
+   "espurr": {
+    "num": 677,
+    "category": "RESTRAINT",
+    "height": "0.3 m",
+    "weight": "3.5 kg"
+   },
+   "eternatus": {
+    "num": 890,
+    "category": "GIGANTIC",
+    "height": "20.0 m",
+    "weight": "950.0 kg"
+   },
+   "excadrill": {
+    "num": 530,
+    "category": "SUBTERRENE",
+    "height": "0.7 m",
+    "weight": "40.4 kg"
+   },
+   "exeggcute": {
+    "num": 102,
+    "category": "EGG",
+    "height": "0.4 m",
+    "weight": "2.5 kg"
+   },
+   "exeggutor": {
+    "num": 103,
+    "category": "COCONUT",
+    "height": "2.0 m",
+    "weight": "120.0 kg"
+   },
+   "exploud": {
+    "num": 295,
+    "category": "LOUD NOISE",
+    "height": "1.5 m",
+    "weight": "84.0 kg"
+   },
+   "falinks": {
+    "num": 870,
+    "category": "FORMATION",
+    "height": "3.0 m",
+    "weight": "62.0 kg"
+   },
+   "farfetchd": {
+    "num": 83,
+    "category": "WILD DUCK",
+    "height": "0.8 m",
+    "weight": "15.0 kg"
+   },
+   "farigiraf": {
+    "num": 981,
+    "category": "LONG NECK",
+    "height": "3.2 m",
+    "weight": "160.0 kg"
+   },
+   "fearow": {
+    "num": 22,
+    "category": "BEAK",
+    "height": "1.2 m",
+    "weight": "38.0 kg"
+   },
+   "feebas": {
+    "num": 349,
+    "category": "FISH",
+    "height": "0.6 m",
+    "weight": "7.4 kg"
+   },
+   "fennekin": {
+    "num": 653,
+    "category": "FOX",
+    "height": "0.4 m",
+    "weight": "9.4 kg"
+   },
+   "feraligatr": {
+    "num": 160,
+    "category": "BIG JAW",
+    "height": "2.3 m",
+    "weight": "88.8 kg"
+   },
+   "ferroseed": {
+    "num": 597,
+    "category": "THORN SEED",
+    "height": "0.6 m",
+    "weight": "18.8 kg"
+   },
+   "ferrothorn": {
+    "num": 598,
+    "category": "THORN POD",
+    "height": "1.0 m",
+    "weight": "110.0 kg"
+   },
+   "fezandipiti": {
+    "num": 1016,
+    "category": "RETAINER",
+    "height": "1.4 m",
+    "weight": "30.1 kg"
+   },
+   "fidough": {
+    "num": 926,
+    "category": "PUPPY",
+    "height": "0.3 m",
+    "weight": "10.9 kg"
+   },
+   "finizen": {
+    "num": 963,
+    "category": "DOLPHIN",
+    "height": "1.3 m",
+    "weight": "60.2 kg"
+   },
+   "finneon": {
+    "num": 456,
+    "category": "WING FISH",
+    "height": "0.4 m",
+    "weight": "7.0 kg"
+   },
+   "flaaffy": {
+    "num": 180,
+    "category": "WOOL",
+    "height": "0.8 m",
+    "weight": "13.3 kg"
+   },
+   "flabebe": {
+    "num": 669,
+    "category": "SINGLE BLOOM",
+    "height": "0.1 m",
+    "weight": "0.1 kg"
+   },
+   "flamigo": {
+    "num": 973,
+    "category": "SYNCHRONIZE",
+    "height": "1.6 m",
+    "weight": "37.0 kg"
+   },
+   "flapple": {
+    "num": 841,
+    "category": "APPLE WING",
+    "height": "0.3 m",
+    "weight": "1.0 kg"
+   },
+   "flareon": {
+    "num": 136,
+    "category": "FLAME",
+    "height": "0.9 m",
+    "weight": "25.0 kg"
+   },
+   "fletchinder": {
+    "num": 662,
+    "category": "EMBER",
+    "height": "0.7 m",
+    "weight": "16.0 kg"
+   },
+   "fletchling": {
+    "num": 661,
+    "category": "TINY ROBIN",
+    "height": "0.3 m",
+    "weight": "1.7 kg"
+   },
+   "flittle": {
+    "num": 955,
+    "category": "FRILL",
+    "height": "0.2 m",
+    "weight": "1.5 kg"
+   },
+   "floatzel": {
+    "num": 419,
+    "category": "SEA WEASEL",
+    "height": "1.1 m",
+    "weight": "33.5 kg"
+   },
+   "floette": {
+    "num": 670,
+    "category": "SINGLE BLOOM",
+    "height": "0.2 m",
+    "weight": "0.9 kg"
+   },
+   "floragato": {
+    "num": 907,
+    "category": "GRASS CAT",
+    "height": "0.9 m",
+    "weight": "12.2 kg"
+   },
+   "florges": {
+    "num": 671,
+    "category": "GARDEN",
+    "height": "1.1 m",
+    "weight": "10.0 kg"
+   },
+   "flutter_mane": {
+    "num": 987,
+    "category": "PARADOX",
+    "height": "1.4 m",
+    "weight": "4.0 kg"
+   },
+   "flygon": {
+    "num": 330,
+    "category": "MYSTIC",
+    "height": "2.0 m",
+    "weight": "82.0 kg"
+   },
+   "fomantis": {
+    "num": 753,
+    "category": "SICKLE GRASS",
+    "height": "0.3 m",
+    "weight": "1.5 kg"
+   },
+   "foongus": {
+    "num": 590,
+    "category": "MUSHROOM",
+    "height": "0.2 m",
+    "weight": "1.0 kg"
+   },
+   "forretress": {
+    "num": 205,
+    "category": "BAGWORM",
+    "height": "1.2 m",
+    "weight": "125.8 kg"
+   },
+   "fraxure": {
+    "num": 611,
+    "category": "AXE JAW",
+    "height": "1.0 m",
+    "weight": "36.0 kg"
+   },
+   "frigibax": {
+    "num": 996,
+    "category": "ICE FIN",
+    "height": "0.5 m",
+    "weight": "17.0 kg"
+   },
+   "frillish": {
+    "num": 592,
+    "category": "FLOATING",
+    "height": "1.2 m",
+    "weight": "33.0 kg"
+   },
+   "froakie": {
+    "num": 656,
+    "category": "BUBBLE FROG",
+    "height": "0.3 m",
+    "weight": "7.0 kg"
+   },
+   "frogadier": {
+    "num": 657,
+    "category": "BUBBLE FROG",
+    "height": "0.6 m",
+    "weight": "10.9 kg"
+   },
+   "froslass": {
+    "num": 478,
+    "category": "SNOW LAND",
+    "height": "1.3 m",
+    "weight": "26.6 kg"
+   },
+   "frosmoth": {
+    "num": 873,
+    "category": "FROST MOTH",
+    "height": "1.3 m",
+    "weight": "42.0 kg"
+   },
+   "fuecoco": {
+    "num": 909,
+    "category": "FIRE CROC",
+    "height": "0.4 m",
+    "weight": "9.8 kg"
+   },
+   "furfrou": {
+    "num": 676,
+    "category": "POODLE",
+    "height": "1.2 m",
+    "weight": "28.0 kg"
+   },
+   "furret": {
+    "num": 162,
+    "category": "LONG BODY",
+    "height": "1.8 m",
+    "weight": "32.5 kg"
+   },
+   "gabite": {
+    "num": 444,
+    "category": "CAVE",
+    "height": "1.4 m",
+    "weight": "56.0 kg"
+   },
+   "gallade": {
+    "num": 475,
+    "category": "BLADE",
+    "height": "1.6 m",
+    "weight": "52.0 kg"
+   },
+   "galvantula": {
+    "num": 596,
+    "category": "ELESPIDER",
+    "height": "0.8 m",
+    "weight": "14.3 kg"
+   },
+   "garbodor": {
+    "num": 569,
+    "category": "TRASH HEAP",
+    "height": "1.9 m",
+    "weight": "107.3 kg"
+   },
+   "garchomp": {
+    "num": 445,
+    "category": "MACH",
+    "height": "1.9 m",
+    "weight": "95.0 kg"
+   },
+   "gardevoir": {
+    "num": 282,
+    "category": "EMBRACE",
+    "height": "1.6 m",
+    "weight": "48.4 kg"
+   },
+   "garganacl": {
+    "num": 934,
+    "category": "ROCK SALT",
+    "height": "2.3 m",
+    "weight": "240.0 kg"
+   },
+   "gastly": {
+    "num": 92,
+    "category": "GAS",
+    "height": "1.3 m",
+    "weight": "0.1 kg"
+   },
+   "gastrodon": {
+    "num": 423,
+    "category": "SEA SLUG",
+    "height": "0.9 m",
+    "weight": "29.9 kg"
+   },
+   "genesect": {
+    "num": 649,
+    "category": "PALEOZOIC",
+    "height": "1.5 m",
+    "weight": "82.5 kg"
+   },
+   "gengar": {
+    "num": 94,
+    "category": "SHADOW",
+    "height": "1.5 m",
+    "weight": "40.5 kg"
+   },
+   "geodude": {
+    "num": 74,
+    "category": "ROCK",
+    "height": "0.4 m",
+    "weight": "20.0 kg"
+   },
+   "gholdengo": {
+    "num": 1000,
+    "category": "COIN ENTITY",
+    "height": "1.2 m",
+    "weight": "30.0 kg"
+   },
+   "gible": {
+    "num": 443,
+    "category": "LAND SHARK",
+    "height": "0.7 m",
+    "weight": "20.5 kg"
+   },
+   "gigalith": {
+    "num": 526,
+    "category": "COMPRESSED",
+    "height": "1.7 m",
+    "weight": "260.0 kg"
+   },
+   "gimmighoul": {
+    "num": 999,
+    "category": "COIN CHEST",
+    "height": "0.3 m",
+    "weight": "5.0 kg"
+   },
+   "girafarig": {
+    "num": 203,
+    "category": "LONG NECK",
+    "height": "1.5 m",
+    "weight": "41.5 kg"
+   },
+   "giratina": {
+    "num": 487,
+    "category": "RENEGADE",
+    "height": "4.5 m",
+    "weight": "750.0 kg"
+   },
+   "glaceon": {
+    "num": 471,
+    "category": "FRESH SNOW",
+    "height": "0.8 m",
+    "weight": "25.9 kg"
+   },
+   "glalie": {
+    "num": 362,
+    "category": "FACE",
+    "height": "1.5 m",
+    "weight": "256.5 kg"
+   },
+   "glameow": {
+    "num": 431,
+    "category": "CATTY",
+    "height": "0.5 m",
+    "weight": "3.9 kg"
+   },
+   "glastrier": {
+    "num": 896,
+    "category": "WILD HORSE",
+    "height": "2.2 m",
+    "weight": "800.0 kg"
+   },
+   "gligar": {
+    "num": 207,
+    "category": "FLY SCORPION",
+    "height": "1.1 m",
+    "weight": "64.8 kg"
+   },
+   "glimmet": {
+    "num": 969,
+    "category": "ORE",
+    "height": "0.7 m",
+    "weight": "8.0 kg"
+   },
+   "glimmora": {
+    "num": 970,
+    "category": "ORE",
+    "height": "1.5 m",
+    "weight": "45.0 kg"
+   },
+   "gliscor": {
+    "num": 472,
+    "category": "FANG SCORP",
+    "height": "2.0 m",
+    "weight": "42.5 kg"
+   },
+   "gloom": {
+    "num": 44,
+    "category": "WEED",
+    "height": "0.8 m",
+    "weight": "8.6 kg"
+   },
+   "gogoat": {
+    "num": 673,
+    "category": "MOUNT",
+    "height": "1.7 m",
+    "weight": "91.0 kg"
+   },
+   "golbat": {
+    "num": 42,
+    "category": "BAT",
+    "height": "1.6 m",
+    "weight": "55.0 kg"
+   },
+   "goldeen": {
+    "num": 118,
+    "category": "GOLDFISH",
+    "height": "0.6 m",
+    "weight": "15.0 kg"
+   },
+   "golduck": {
+    "num": 55,
+    "category": "DUCK",
+    "height": "1.7 m",
+    "weight": "76.6 kg"
+   },
+   "golem": {
+    "num": 76,
+    "category": "MEGATON",
+    "height": "1.4 m",
+    "weight": "300.0 kg"
+   },
+   "golett": {
+    "num": 622,
+    "category": "AUTOMATON",
+    "height": "1.0 m",
+    "weight": "92.0 kg"
+   },
+   "golisopod": {
+    "num": 768,
+    "category": "HARD SCALE",
+    "height": "2.0 m",
+    "weight": "108.0 kg"
+   },
+   "golurk": {
+    "num": 623,
+    "category": "AUTOMATON",
+    "height": "2.8 m",
+    "weight": "330.0 kg"
+   },
+   "goodra": {
+    "num": 706,
+    "category": "DRAGON",
+    "height": "2.0 m",
+    "weight": "150.5 kg"
+   },
+   "goomy": {
+    "num": 704,
+    "category": "SOFT TISSUE",
+    "height": "0.3 m",
+    "weight": "2.8 kg"
+   },
+   "gorebyss": {
+    "num": 368,
+    "category": "SOUTH SEA",
+    "height": "1.8 m",
+    "weight": "22.6 kg"
+   },
+   "gossifleur": {
+    "num": 829,
+    "category": "FLOWERING",
+    "height": "0.4 m",
+    "weight": "2.2 kg"
+   },
+   "gothita": {
+    "num": 574,
+    "category": "FIXATION",
+    "height": "0.4 m",
+    "weight": "5.8 kg"
+   },
+   "gothitelle": {
+    "num": 576,
+    "category": "ASTRAL BODY",
+    "height": "1.5 m",
+    "weight": "44.0 kg"
+   },
+   "gothorita": {
+    "num": 575,
+    "category": "MANIPULATE",
+    "height": "0.7 m",
+    "weight": "18.0 kg"
+   },
+   "gouging_fire": {
+    "num": 1020,
+    "category": "PARADOX",
+    "height": "3.5 m",
+    "weight": "590.0 kg"
+   },
+   "gourgeist": {
+    "num": 711,
+    "category": "PUMPKIN",
+    "height": "0.9 m",
+    "weight": "12.5 kg"
+   },
+   "grafaiai": {
+    "num": 945,
+    "category": "TOXIC MONKEY",
+    "height": "0.7 m",
+    "weight": "27.2 kg"
+   },
+   "granbull": {
+    "num": 210,
+    "category": "FAIRY",
+    "height": "1.4 m",
+    "weight": "48.7 kg"
+   },
+   "grapploct": {
+    "num": 853,
+    "category": "JUJITSU",
+    "height": "1.6 m",
+    "weight": "39.0 kg"
+   },
+   "graveler": {
+    "num": 75,
+    "category": "ROCK",
+    "height": "1.0 m",
+    "weight": "105.0 kg"
+   },
+   "great_tusk": {
+    "num": 984,
+    "category": "PARADOX",
+    "height": "2.2 m",
+    "weight": "320.0 kg"
+   },
+   "greavard": {
+    "num": 971,
+    "category": "GHOST DOG",
+    "height": "0.6 m",
+    "weight": "35.0 kg"
+   },
+   "greedent": {
+    "num": 820,
+    "category": "GREEDY",
+    "height": "0.6 m",
+    "weight": "6.0 kg"
+   },
+   "greninja": {
+    "num": 658,
+    "category": "NINJA",
+    "height": "1.5 m",
+    "weight": "40.0 kg"
+   },
+   "grimer": {
+    "num": 88,
+    "category": "SLUDGE",
+    "height": "0.9 m",
+    "weight": "30.0 kg"
+   },
+   "grimmsnarl": {
+    "num": 861,
+    "category": "BULK UP",
+    "height": "1.5 m",
+    "weight": "61.0 kg"
+   },
+   "grookey": {
+    "num": 810,
+    "category": "CHIMP",
+    "height": "0.3 m",
+    "weight": "5.0 kg"
+   },
+   "grotle": {
+    "num": 388,
+    "category": "GROVE",
+    "height": "1.1 m",
+    "weight": "97.0 kg"
+   },
+   "groudon": {
+    "num": 383,
+    "category": "CONTINENT",
+    "height": "3.5 m",
+    "weight": "950.0 kg"
+   },
+   "grovyle": {
+    "num": 253,
+    "category": "WOOD GECKO",
+    "height": "0.9 m",
+    "weight": "21.6 kg"
+   },
+   "growlithe": {
+    "num": 58,
+    "category": "PUPPY",
+    "height": "0.7 m",
+    "weight": "19.0 kg"
+   },
+   "grubbin": {
+    "num": 736,
+    "category": "LARVA",
+    "height": "0.4 m",
+    "weight": "4.4 kg"
+   },
+   "grumpig": {
+    "num": 326,
+    "category": "MANIPULATE",
+    "height": "0.9 m",
+    "weight": "71.5 kg"
+   },
+   "gulpin": {
+    "num": 316,
+    "category": "STOMACH",
+    "height": "0.4 m",
+    "weight": "10.3 kg"
+   },
+   "gumshoos": {
+    "num": 735,
+    "category": "STAKEOUT",
+    "height": "0.7 m",
+    "weight": "14.2 kg"
+   },
+   "gurdurr": {
+    "num": 533,
+    "category": "MUSCULAR",
+    "height": "1.2 m",
+    "weight": "40.0 kg"
+   },
+   "guzzlord": {
+    "num": 799,
+    "category": "JUNKIVORE",
+    "height": "5.5 m",
+    "weight": "888.0 kg"
+   },
+   "gyarados": {
+    "num": 130,
+    "category": "ATROCIOUS",
+    "height": "6.5 m",
+    "weight": "235.0 kg"
+   },
+   "hakamo_o": {
+    "num": 783,
+    "category": "SCALY",
+    "height": "1.2 m",
+    "weight": "47.0 kg"
+   },
+   "happiny": {
+    "num": 440,
+    "category": "PLAYHOUSE",
+    "height": "0.6 m",
+    "weight": "24.4 kg"
+   },
+   "hariyama": {
+    "num": 297,
+    "category": "ARM THRUST",
+    "height": "2.3 m",
+    "weight": "253.8 kg"
+   },
+   "hatenna": {
+    "num": 856,
+    "category": "CALM",
+    "height": "0.4 m",
+    "weight": "3.4 kg"
+   },
+   "hatterene": {
+    "num": 858,
+    "category": "SILENT",
+    "height": "2.1 m",
+    "weight": "5.1 kg"
+   },
+   "hattrem": {
+    "num": 857,
+    "category": "SERENE",
+    "height": "0.6 m",
+    "weight": "4.8 kg"
+   },
+   "haunter": {
+    "num": 93,
+    "category": "GAS",
+    "height": "1.6 m",
+    "weight": "0.1 kg"
+   },
+   "hawlucha": {
+    "num": 701,
+    "category": "WRESTLING",
+    "height": "0.8 m",
+    "weight": "21.5 kg"
+   },
+   "haxorus": {
+    "num": 612,
+    "category": "AXE JAW",
+    "height": "1.8 m",
+    "weight": "105.5 kg"
+   },
+   "heatmor": {
+    "num": 631,
+    "category": "ANTEATER",
+    "height": "1.4 m",
+    "weight": "58.0 kg"
+   },
+   "heatran": {
+    "num": 485,
+    "category": "LAVA DOME",
+    "height": "1.7 m",
+    "weight": "430.0 kg"
+   },
+   "heliolisk": {
+    "num": 695,
+    "category": "GENERATOR",
+    "height": "1.0 m",
+    "weight": "21.0 kg"
+   },
+   "helioptile": {
+    "num": 694,
+    "category": "GENERATOR",
+    "height": "0.5 m",
+    "weight": "6.0 kg"
+   },
+   "heracross": {
+    "num": 214,
+    "category": "SINGLE HORN",
+    "height": "1.5 m",
+    "weight": "54.0 kg"
+   },
+   "herdier": {
+    "num": 507,
+    "category": "LOYAL DOG",
+    "height": "0.9 m",
+    "weight": "14.7 kg"
+   },
+   "hippopotas": {
+    "num": 449,
+    "category": "HIPPO",
+    "height": "0.8 m",
+    "weight": "49.5 kg"
+   },
+   "hippowdon": {
+    "num": 450,
+    "category": "HEAVYWEIGHT",
+    "height": "2.0 m",
+    "weight": "300.0 kg"
+   },
+   "hitmonchan": {
+    "num": 107,
+    "category": "PUNCHING",
+    "height": "1.4 m",
+    "weight": "50.2 kg"
+   },
+   "hitmonlee": {
+    "num": 106,
+    "category": "KICKING",
+    "height": "1.5 m",
+    "weight": "49.8 kg"
+   },
+   "hitmontop": {
+    "num": 237,
+    "category": "HANDSTAND",
+    "height": "1.4 m",
+    "weight": "48.0 kg"
+   },
+   "ho_oh": {
+    "num": 250,
+    "category": "RAINBOW",
+    "height": "3.8 m",
+    "weight": "199.0 kg"
+   },
+   "honchkrow": {
+    "num": 430,
+    "category": "BIG BOSS",
+    "height": "0.9 m",
+    "weight": "27.3 kg"
+   },
+   "honedge": {
+    "num": 679,
+    "category": "SWORD",
+    "height": "0.8 m",
+    "weight": "2.0 kg"
+   },
+   "hoopa": {
+    "num": 720,
+    "category": "MISCHIEF",
+    "height": "0.5 m",
+    "weight": "9.0 kg"
+   },
+   "hoothoot": {
+    "num": 163,
+    "category": "OWL",
+    "height": "0.7 m",
+    "weight": "21.2 kg"
+   },
+   "hoppip": {
+    "num": 187,
+    "category": "COTTONWEED",
+    "height": "0.4 m",
+    "weight": "0.5 kg"
+   },
+   "horsea": {
+    "num": 116,
+    "category": "DRAGON",
+    "height": "0.4 m",
+    "weight": "8.0 kg"
+   },
+   "houndoom": {
+    "num": 229,
+    "category": "DARK",
+    "height": "1.4 m",
+    "weight": "35.0 kg"
+   },
+   "houndour": {
+    "num": 228,
+    "category": "DARK",
+    "height": "0.6 m",
+    "weight": "10.8 kg"
+   },
+   "houndstone": {
+    "num": 972,
+    "category": "GHOST DOG",
+    "height": "2.0 m",
+    "weight": "15.0 kg"
+   },
+   "huntail": {
+    "num": 367,
+    "category": "DEEP SEA",
+    "height": "1.7 m",
+    "weight": "27.0 kg"
+   },
+   "hydrapple": {
+    "num": 1019,
+    "category": "APPLE HYDRA",
+    "height": "1.8 m",
+    "weight": "93.0 kg"
+   },
+   "hydreigon": {
+    "num": 635,
+    "category": "BRUTAL",
+    "height": "1.8 m",
+    "weight": "160.0 kg"
+   },
+   "hypno": {
+    "num": 97,
+    "category": "HYPNOSIS",
+    "height": "1.6 m",
+    "weight": "75.6 kg"
+   },
+   "igglybuff": {
+    "num": 174,
+    "category": "BALLOON",
+    "height": "0.3 m",
+    "weight": "1.0 kg"
+   },
+   "illumise": {
+    "num": 314,
+    "category": "FIREFLY",
+    "height": "0.6 m",
+    "weight": "17.7 kg"
+   },
+   "impidimp": {
+    "num": 859,
+    "category": "WILY",
+    "height": "0.4 m",
+    "weight": "5.5 kg"
+   },
+   "incineroar": {
+    "num": 727,
+    "category": "HEEL",
+    "height": "1.8 m",
+    "weight": "83.0 kg"
+   },
+   "indeedee": {
+    "num": 876,
+    "category": "EMOTION",
+    "height": "0.9 m",
+    "weight": "28.0 kg"
+   },
+   "infernape": {
+    "num": 392,
+    "category": "FLAME",
+    "height": "1.2 m",
+    "weight": "55.0 kg"
+   },
+   "inkay": {
+    "num": 686,
+    "category": "REVOLVING",
+    "height": "0.4 m",
+    "weight": "3.5 kg"
+   },
+   "inteleon": {
+    "num": 818,
+    "category": "SECRET AGENT",
+    "height": "1.9 m",
+    "weight": "45.2 kg"
+   },
+   "iron_boulder": {
+    "num": 1022,
+    "category": "PARADOX",
+    "height": "1.5 m",
+    "weight": "162.5 kg"
+   },
+   "iron_bundle": {
+    "num": 991,
+    "category": "PARADOX",
+    "height": "0.6 m",
+    "weight": "11.0 kg"
+   },
+   "iron_crown": {
+    "num": 1023,
+    "category": "PARADOX",
+    "height": "1.6 m",
+    "weight": "156.0 kg"
+   },
+   "iron_hands": {
+    "num": 992,
+    "category": "PARADOX",
+    "height": "1.8 m",
+    "weight": "380.7 kg"
+   },
+   "iron_jugulis": {
+    "num": 993,
+    "category": "PARADOX",
+    "height": "1.3 m",
+    "weight": "111.0 kg"
+   },
+   "iron_leaves": {
+    "num": 1010,
+    "category": "PARADOX",
+    "height": "1.5 m",
+    "weight": "125.0 kg"
+   },
+   "iron_moth": {
+    "num": 994,
+    "category": "PARADOX",
+    "height": "1.2 m",
+    "weight": "36.0 kg"
+   },
+   "iron_thorns": {
+    "num": 995,
+    "category": "PARADOX",
+    "height": "1.6 m",
+    "weight": "303.0 kg"
+   },
+   "iron_treads": {
+    "num": 990,
+    "category": "PARADOX",
+    "height": "0.9 m",
+    "weight": "240.0 kg"
+   },
+   "iron_valiant": {
+    "num": 1006,
+    "category": "PARADOX",
+    "height": "1.4 m",
+    "weight": "35.0 kg"
+   },
+   "ivysaur": {
+    "num": 2,
+    "category": "SEED",
+    "height": "1.0 m",
+    "weight": "13.0 kg"
+   },
+   "jangmo_o": {
+    "num": 782,
+    "category": "SCALY",
+    "height": "0.6 m",
+    "weight": "29.7 kg"
+   },
+   "jellicent": {
+    "num": 593,
+    "category": "FLOATING",
+    "height": "2.2 m",
+    "weight": "135.0 kg"
+   },
+   "jigglypuff": {
+    "num": 39,
+    "category": "BALLOON",
+    "height": "0.5 m",
+    "weight": "5.5 kg"
+   },
+   "jirachi": {
+    "num": 385,
+    "category": "WISH",
+    "height": "0.3 m",
+    "weight": "1.1 kg"
+   },
+   "jolteon": {
+    "num": 135,
+    "category": "LIGHTNING",
+    "height": "0.8 m",
+    "weight": "24.5 kg"
+   },
+   "joltik": {
+    "num": 595,
+    "category": "ATTACHING",
+    "height": "0.1 m",
+    "weight": "0.6 kg"
+   },
+   "jumpluff": {
+    "num": 189,
+    "category": "COTTONWEED",
+    "height": "0.8 m",
+    "weight": "3.0 kg"
+   },
+   "jynx": {
+    "num": 124,
+    "category": "HUMAN SHAPE",
+    "height": "1.4 m",
+    "weight": "40.6 kg"
+   },
+   "kabuto": {
+    "num": 140,
+    "category": "SHELLFISH",
+    "height": "0.5 m",
+    "weight": "11.5 kg"
+   },
+   "kabutops": {
+    "num": 141,
+    "category": "SHELLFISH",
+    "height": "1.3 m",
+    "weight": "40.5 kg"
+   },
+   "kadabra": {
+    "num": 64,
+    "category": "PSI",
+    "height": "1.3 m",
+    "weight": "56.5 kg"
+   },
+   "kakuna": {
+    "num": 14,
+    "category": "COCOON",
+    "height": "0.6 m",
+    "weight": "10.0 kg"
+   },
+   "kangaskhan": {
+    "num": 115,
+    "category": "PARENT",
+    "height": "2.2 m",
+    "weight": "80.0 kg"
+   },
+   "karrablast": {
+    "num": 588,
+    "category": "CLAMPING",
+    "height": "0.5 m",
+    "weight": "5.9 kg"
+   },
+   "kartana": {
+    "num": 798,
+    "category": "DRAWN SWORD",
+    "height": "0.3 m",
+    "weight": "0.1 kg"
+   },
+   "kecleon": {
+    "num": 352,
+    "category": "COLOR SWAP",
+    "height": "1.0 m",
+    "weight": "22.0 kg"
+   },
+   "keldeo": {
+    "num": 647,
+    "category": "COLT",
+    "height": "1.4 m",
+    "weight": "48.5 kg"
+   },
+   "kilowattrel": {
+    "num": 941,
+    "category": "FRIGATEBIRD",
+    "height": "1.4 m",
+    "weight": "38.6 kg"
+   },
+   "kingambit": {
+    "num": 983,
+    "category": "BIG BLADE",
+    "height": "2.0 m",
+    "weight": "120.0 kg"
+   },
+   "kingdra": {
+    "num": 230,
+    "category": "DRAGON",
+    "height": "1.8 m",
+    "weight": "152.0 kg"
+   },
+   "kingler": {
+    "num": 99,
+    "category": "PINCER",
+    "height": "1.3 m",
+    "weight": "60.0 kg"
+   },
+   "kirlia": {
+    "num": 281,
+    "category": "EMOTION",
+    "height": "0.8 m",
+    "weight": "20.2 kg"
+   },
+   "klang": {
+    "num": 600,
+    "category": "GEAR",
+    "height": "0.6 m",
+    "weight": "51.0 kg"
+   },
+   "klawf": {
+    "num": 950,
+    "category": "AMBUSH",
+    "height": "1.3 m",
+    "weight": "79.0 kg"
+   },
+   "kleavor": {
+    "num": 900,
+    "category": "AXE",
+    "height": "1.8 m",
+    "weight": "89.0 kg"
+   },
+   "klefki": {
+    "num": 707,
+    "category": "KEY RING",
+    "height": "0.2 m",
+    "weight": "3.0 kg"
+   },
+   "klink": {
+    "num": 599,
+    "category": "GEAR",
+    "height": "0.3 m",
+    "weight": "21.0 kg"
+   },
+   "klinklang": {
+    "num": 601,
+    "category": "GEAR",
+    "height": "0.6 m",
+    "weight": "81.0 kg"
+   },
+   "koffing": {
+    "num": 109,
+    "category": "POISON GAS",
+    "height": "0.6 m",
+    "weight": "1.0 kg"
+   },
+   "komala": {
+    "num": 775,
+    "category": "DROWSING",
+    "height": "0.4 m",
+    "weight": "19.9 kg"
+   },
+   "kommo_o": {
+    "num": 784,
+    "category": "SCALY",
+    "height": "1.6 m",
+    "weight": "78.2 kg"
+   },
+   "koraidon": {
+    "num": 1007,
+    "category": "PARADOX",
+    "height": "2.5 m",
+    "weight": "303.0 kg"
+   },
+   "krabby": {
+    "num": 98,
+    "category": "RIVER CRAB",
+    "height": "0.4 m",
+    "weight": "6.5 kg"
+   },
+   "kricketot": {
+    "num": 401,
+    "category": "CRICKET",
+    "height": "0.3 m",
+    "weight": "2.2 kg"
+   },
+   "kricketune": {
+    "num": 402,
+    "category": "CRICKET",
+    "height": "1.0 m",
+    "weight": "25.5 kg"
+   },
+   "krokorok": {
+    "num": 552,
+    "category": "DESERT CROC",
+    "height": "1.0 m",
+    "weight": "33.4 kg"
+   },
+   "krookodile": {
+    "num": 553,
+    "category": "INTIMIDATE",
+    "height": "1.5 m",
+    "weight": "96.3 kg"
+   },
+   "kubfu": {
+    "num": 891,
+    "category": "WUSHU",
+    "height": "0.6 m",
+    "weight": "12.0 kg"
+   },
+   "kyogre": {
+    "num": 382,
+    "category": "SEA BASIN",
+    "height": "4.5 m",
+    "weight": "352.0 kg"
+   },
+   "kyurem": {
+    "num": 646,
+    "category": "BOUNDARY",
+    "height": "3.0 m",
+    "weight": "325.0 kg"
+   },
+   "lairon": {
+    "num": 305,
+    "category": "IRON ARMOR",
+    "height": "0.9 m",
+    "weight": "120.0 kg"
+   },
+   "lampent": {
+    "num": 608,
+    "category": "LAMP",
+    "height": "0.6 m",
+    "weight": "13.0 kg"
+   },
+   "landorus": {
+    "num": 645,
+    "category": "ABUNDANCE",
+    "height": "1.5 m",
+    "weight": "68.0 kg"
+   },
+   "lanturn": {
+    "num": 171,
+    "category": "LIGHT",
+    "height": "1.2 m",
+    "weight": "22.5 kg"
+   },
+   "lapras": {
+    "num": 131,
+    "category": "TRANSPORT",
+    "height": "2.5 m",
+    "weight": "220.0 kg"
+   },
+   "larvesta": {
+    "num": 636,
+    "category": "TORCH",
+    "height": "1.1 m",
+    "weight": "28.8 kg"
+   },
+   "larvitar": {
+    "num": 246,
+    "category": "ROCK SKIN",
+    "height": "0.6 m",
+    "weight": "72.0 kg"
+   },
+   "latias": {
+    "num": 380,
+    "category": "EON",
+    "height": "1.4 m",
+    "weight": "40.0 kg"
+   },
+   "latios": {
+    "num": 381,
+    "category": "EON",
+    "height": "2.0 m",
+    "weight": "60.0 kg"
+   },
+   "leafeon": {
+    "num": 470,
+    "category": "VERDANT",
+    "height": "1.0 m",
+    "weight": "25.5 kg"
+   },
+   "leavanny": {
+    "num": 542,
+    "category": "NURTURING",
+    "height": "1.2 m",
+    "weight": "20.5 kg"
+   },
+   "lechonk": {
+    "num": 915,
+    "category": "HOG",
+    "height": "0.5 m",
+    "weight": "10.2 kg"
+   },
+   "ledian": {
+    "num": 166,
+    "category": "FIVE STAR",
+    "height": "1.4 m",
+    "weight": "35.6 kg"
+   },
+   "ledyba": {
+    "num": 165,
+    "category": "FIVE STAR",
+    "height": "1.0 m",
+    "weight": "10.8 kg"
+   },
+   "lickilicky": {
+    "num": 463,
+    "category": "LICKING",
+    "height": "1.7 m",
+    "weight": "140.0 kg"
+   },
+   "lickitung": {
+    "num": 108,
+    "category": "LICKING",
+    "height": "1.2 m",
+    "weight": "65.5 kg"
+   },
+   "liepard": {
+    "num": 510,
+    "category": "CRUEL",
+    "height": "1.1 m",
+    "weight": "37.5 kg"
+   },
+   "lileep": {
+    "num": 345,
+    "category": "SEA LILY",
+    "height": "1.0 m",
+    "weight": "23.8 kg"
+   },
+   "lilligant": {
+    "num": 549,
+    "category": "FLOWERING",
+    "height": "1.1 m",
+    "weight": "16.3 kg"
+   },
+   "lillipup": {
+    "num": 506,
+    "category": "PUPPY",
+    "height": "0.4 m",
+    "weight": "4.1 kg"
+   },
+   "linoone": {
+    "num": 264,
+    "category": "RUSHING",
+    "height": "0.5 m",
+    "weight": "32.5 kg"
+   },
+   "litleo": {
+    "num": 667,
+    "category": "LION CUB",
+    "height": "0.6 m",
+    "weight": "13.5 kg"
+   },
+   "litten": {
+    "num": 725,
+    "category": "FIRE CAT",
+    "height": "0.4 m",
+    "weight": "4.3 kg"
+   },
+   "litwick": {
+    "num": 607,
+    "category": "CANDLE",
+    "height": "0.3 m",
+    "weight": "3.1 kg"
+   },
+   "lokix": {
+    "num": 920,
+    "category": "GRASSHOPPER",
+    "height": "1.0 m",
+    "weight": "17.5 kg"
+   },
+   "lombre": {
+    "num": 271,
+    "category": "JOLLY",
+    "height": "1.2 m",
+    "weight": "32.5 kg"
+   },
+   "lopunny": {
+    "num": 428,
+    "category": "RABBIT",
+    "height": "1.2 m",
+    "weight": "33.3 kg"
+   },
+   "lotad": {
+    "num": 270,
+    "category": "WATER WEED",
+    "height": "0.5 m",
+    "weight": "2.6 kg"
+   },
+   "loudred": {
+    "num": 294,
+    "category": "BIG VOICE",
+    "height": "1.0 m",
+    "weight": "40.5 kg"
+   },
+   "lucario": {
+    "num": 448,
+    "category": "AURA",
+    "height": "1.2 m",
+    "weight": "54.0 kg"
+   },
+   "ludicolo": {
+    "num": 272,
+    "category": "CAREFREE",
+    "height": "1.5 m",
+    "weight": "55.0 kg"
+   },
+   "lugia": {
+    "num": 249,
+    "category": "DIVING",
+    "height": "5.2 m",
+    "weight": "216.0 kg"
+   },
+   "lumineon": {
+    "num": 457,
+    "category": "NEON",
+    "height": "1.2 m",
+    "weight": "24.0 kg"
+   },
+   "lunala": {
+    "num": 792,
+    "category": "MOONE",
+    "height": "4.0 m",
+    "weight": "120.0 kg"
+   },
+   "lunatone": {
+    "num": 337,
+    "category": "METEORITE",
+    "height": "1.0 m",
+    "weight": "168.0 kg"
+   },
+   "lurantis": {
+    "num": 754,
+    "category": "BLOOM SICKLE",
+    "height": "0.9 m",
+    "weight": "18.5 kg"
+   },
+   "luvdisc": {
+    "num": 370,
+    "category": "RENDEZVOUS",
+    "height": "0.6 m",
+    "weight": "8.7 kg"
+   },
+   "luxio": {
+    "num": 404,
+    "category": "SPARK",
+    "height": "0.9 m",
+    "weight": "30.5 kg"
+   },
+   "luxray": {
+    "num": 405,
+    "category": "GLEAM EYES",
+    "height": "1.4 m",
+    "weight": "42.0 kg"
+   },
+   "lycanroc": {
+    "num": 745,
+    "category": "WOLF",
+    "height": "0.8 m",
+    "weight": "25.0 kg"
+   },
+   "mabosstiff": {
+    "num": 943,
+    "category": "BOSS",
+    "height": "1.1 m",
+    "weight": "61.0 kg"
+   },
+   "machamp": {
+    "num": 68,
+    "category": "SUPERPOWER",
+    "height": "1.6 m",
+    "weight": "130.0 kg"
+   },
+   "machoke": {
+    "num": 67,
+    "category": "SUPERPOWER",
+    "height": "1.5 m",
+    "weight": "70.5 kg"
+   },
+   "machop": {
+    "num": 66,
+    "category": "SUPERPOWER",
+    "height": "0.8 m",
+    "weight": "19.5 kg"
+   },
+   "magby": {
+    "num": 240,
+    "category": "LIVE COAL",
+    "height": "0.7 m",
+    "weight": "21.4 kg"
+   },
+   "magcargo": {
+    "num": 219,
+    "category": "LAVA",
+    "height": "0.8 m",
+    "weight": "55.0 kg"
+   },
+   "magearna": {
+    "num": 801,
+    "category": "ARTIFICIAL",
+    "height": "1.0 m",
+    "weight": "80.5 kg"
+   },
+   "magikarp": {
+    "num": 129,
+    "category": "FISH",
+    "height": "0.9 m",
+    "weight": "10.0 kg"
+   },
+   "magmar": {
+    "num": 126,
+    "category": "SPITFIRE",
+    "height": "1.3 m",
+    "weight": "44.5 kg"
+   },
+   "magmortar": {
+    "num": 467,
+    "category": "BLAST",
+    "height": "1.6 m",
+    "weight": "68.0 kg"
+   },
+   "magnemite": {
+    "num": 81,
+    "category": "MAGNET",
+    "height": "0.3 m",
+    "weight": "6.0 kg"
+   },
+   "magneton": {
+    "num": 82,
+    "category": "MAGNET",
+    "height": "1.0 m",
+    "weight": "60.0 kg"
+   },
+   "magnezone": {
+    "num": 462,
+    "category": "MAGNET AREA",
+    "height": "1.2 m",
+    "weight": "180.0 kg"
+   },
+   "makuhita": {
+    "num": 296,
+    "category": "GUTS",
+    "height": "1.0 m",
+    "weight": "86.4 kg"
+   },
+   "malamar": {
+    "num": 687,
+    "category": "OVERTURNING",
+    "height": "1.5 m",
+    "weight": "47.0 kg"
+   },
+   "mamoswine": {
+    "num": 473,
+    "category": "TWIN TUSK",
+    "height": "2.5 m",
+    "weight": "291.0 kg"
+   },
+   "manaphy": {
+    "num": 490,
+    "category": "SEAFARING",
+    "height": "0.3 m",
+    "weight": "1.4 kg"
+   },
+   "mandibuzz": {
+    "num": 630,
+    "category": "BONE VULTURE",
+    "height": "1.2 m",
+    "weight": "39.5 kg"
+   },
+   "manectric": {
+    "num": 310,
+    "category": "DISCHARGE",
+    "height": "1.5 m",
+    "weight": "40.2 kg"
+   },
+   "mankey": {
+    "num": 56,
+    "category": "PIG MONKEY",
+    "height": "0.5 m",
+    "weight": "28.0 kg"
+   },
+   "mantine": {
+    "num": 226,
+    "category": "KITE",
+    "height": "2.1 m",
+    "weight": "220.0 kg"
+   },
+   "mantyke": {
+    "num": 458,
+    "category": "KITE",
+    "height": "1.0 m",
+    "weight": "65.0 kg"
+   },
+   "maractus": {
+    "num": 556,
+    "category": "CACTUS",
+    "height": "1.0 m",
+    "weight": "28.0 kg"
+   },
+   "mareanie": {
+    "num": 747,
+    "category": "BRUTAL STAR",
+    "height": "0.4 m",
+    "weight": "8.0 kg"
+   },
+   "mareep": {
+    "num": 179,
+    "category": "WOOL",
+    "height": "0.6 m",
+    "weight": "7.8 kg"
+   },
+   "marill": {
+    "num": 183,
+    "category": "AQUA MOUSE",
+    "height": "0.4 m",
+    "weight": "8.5 kg"
+   },
+   "marowak": {
+    "num": 105,
+    "category": "BONE KEEPER",
+    "height": "1.0 m",
+    "weight": "45.0 kg"
+   },
+   "marshadow": {
+    "num": 802,
+    "category": "GLOOMDWELLR",
+    "height": "0.7 m",
+    "weight": "22.2 kg"
+   },
+   "marshtomp": {
+    "num": 259,
+    "category": "MUD FISH",
+    "height": "0.7 m",
+    "weight": "28.0 kg"
+   },
+   "maschiff": {
+    "num": 942,
+    "category": "RASCAL",
+    "height": "0.5 m",
+    "weight": "16.0 kg"
+   },
+   "masquerain": {
+    "num": 284,
+    "category": "EYEBALL",
+    "height": "0.8 m",
+    "weight": "3.6 kg"
+   },
+   "maushold": {
+    "num": 925,
+    "category": "FAMILY",
+    "height": "0.3 m",
+    "weight": "2.3 kg"
+   },
+   "mawile": {
+    "num": 303,
+    "category": "DECEIVER",
+    "height": "0.6 m",
+    "weight": "11.5 kg"
+   },
+   "medicham": {
+    "num": 308,
+    "category": "MEDITATE",
+    "height": "1.3 m",
+    "weight": "31.5 kg"
+   },
+   "meditite": {
+    "num": 307,
+    "category": "MEDITATE",
+    "height": "0.6 m",
+    "weight": "11.2 kg"
+   },
+   "meganium": {
+    "num": 154,
+    "category": "HERB",
+    "height": "1.8 m",
+    "weight": "100.5 kg"
+   },
+   "melmetal": {
+    "num": 809,
+    "category": "HEX NUT",
+    "height": "2.5 m",
+    "weight": "800.0 kg"
+   },
+   "meloetta": {
+    "num": 648,
+    "category": "MELODY",
+    "height": "0.6 m",
+    "weight": "6.5 kg"
+   },
+   "meltan": {
+    "num": 808,
+    "category": "HEX NUT",
+    "height": "0.2 m",
+    "weight": "8.0 kg"
+   },
+   "meowscarada": {
+    "num": 908,
+    "category": "MAGICIAN",
+    "height": "1.5 m",
+    "weight": "31.2 kg"
+   },
+   "meowstic": {
+    "num": 678,
+    "category": "CONSTRAINT",
+    "height": "0.6 m",
+    "weight": "8.5 kg"
+   },
+   "meowth": {
+    "num": 52,
+    "category": "SCRATCH CAT",
+    "height": "0.4 m",
+    "weight": "4.2 kg"
+   },
+   "mesprit": {
+    "num": 481,
+    "category": "EMOTION",
+    "height": "0.3 m",
+    "weight": "0.3 kg"
+   },
+   "metagross": {
+    "num": 376,
+    "category": "IRON LEG",
+    "height": "1.6 m",
+    "weight": "550.0 kg"
+   },
+   "metang": {
+    "num": 375,
+    "category": "IRON CLAW",
+    "height": "1.2 m",
+    "weight": "202.5 kg"
+   },
+   "metapod": {
+    "num": 11,
+    "category": "COCOON",
+    "height": "0.7 m",
+    "weight": "9.9 kg"
+   },
+   "mew": {
+    "num": 151,
+    "category": "NEW SPECIES",
+    "height": "0.4 m",
+    "weight": "4.0 kg"
+   },
+   "mewtwo": {
+    "num": 150,
+    "category": "GENETIC",
+    "height": "2.0 m",
+    "weight": "122.0 kg"
+   },
+   "mienfoo": {
+    "num": 619,
+    "category": "MARTIAL ARTS",
+    "height": "0.9 m",
+    "weight": "20.0 kg"
+   },
+   "mienshao": {
+    "num": 620,
+    "category": "MARTIAL ARTS",
+    "height": "1.4 m",
+    "weight": "35.5 kg"
+   },
+   "mightyena": {
+    "num": 262,
+    "category": "BITE",
+    "height": "1.0 m",
+    "weight": "37.0 kg"
+   },
+   "milcery": {
+    "num": 868,
+    "category": "CREAM",
+    "height": "0.2 m",
+    "weight": "0.3 kg"
+   },
+   "milotic": {
+    "num": 350,
+    "category": "TENDER",
+    "height": "6.2 m",
+    "weight": "162.0 kg"
+   },
+   "miltank": {
+    "num": 241,
+    "category": "MILK COW",
+    "height": "1.2 m",
+    "weight": "75.5 kg"
+   },
+   "mime_jr": {
+    "num": 439,
+    "category": "MIME",
+    "height": "0.6 m",
+    "weight": "13.0 kg"
+   },
+   "mimikyu": {
+    "num": 778,
+    "category": "DISGUISE",
+    "height": "0.2 m",
+    "weight": "0.7 kg"
+   },
+   "minccino": {
+    "num": 572,
+    "category": "CHINCHILLA",
+    "height": "0.4 m",
+    "weight": "5.8 kg"
+   },
+   "minior": {
+    "num": 774,
+    "category": "METEOR",
+    "height": "0.3 m",
+    "weight": "40.0 kg"
+   },
+   "minun": {
+    "num": 312,
+    "category": "CHEERING",
+    "height": "0.4 m",
+    "weight": "4.2 kg"
+   },
+   "miraidon": {
+    "num": 1008,
+    "category": "PARADOX",
+    "height": "3.5 m",
+    "weight": "240.0 kg"
+   },
+   "misdreavus": {
+    "num": 200,
+    "category": "SCREECH",
+    "height": "0.7 m",
+    "weight": "1.0 kg"
+   },
+   "mismagius": {
+    "num": 429,
+    "category": "MAGICAL",
+    "height": "0.9 m",
+    "weight": "4.4 kg"
+   },
+   "moltres": {
+    "num": 146,
+    "category": "FLAME",
+    "height": "2.0 m",
+    "weight": "60.0 kg"
+   },
+   "monferno": {
+    "num": 391,
+    "category": "PLAYFUL",
+    "height": "0.9 m",
+    "weight": "22.0 kg"
+   },
+   "morelull": {
+    "num": 755,
+    "category": "ILLUMINATE",
+    "height": "0.2 m",
+    "weight": "1.5 kg"
+   },
+   "morgrem": {
+    "num": 860,
+    "category": "DEVIOUS",
+    "height": "0.8 m",
+    "weight": "12.5 kg"
+   },
+   "morpeko": {
+    "num": 877,
+    "category": "TWO-SIDED",
+    "height": "0.3 m",
+    "weight": "3.0 kg"
+   },
+   "mothim": {
+    "num": 414,
+    "category": "MOTH",
+    "height": "0.9 m",
+    "weight": "23.3 kg"
+   },
+   "mr_mime": {
+    "num": 122,
+    "category": "BARRIER",
+    "height": "1.3 m",
+    "weight": "54.5 kg"
+   },
+   "mr_rime": {
+    "num": 866,
+    "category": "COMEDIAN",
+    "height": "1.5 m",
+    "weight": "58.2 kg"
+   },
+   "mudbray": {
+    "num": 749,
+    "category": "DONKEY",
+    "height": "1.0 m",
+    "weight": "110.0 kg"
+   },
+   "mudkip": {
+    "num": 258,
+    "category": "MUD FISH",
+    "height": "0.4 m",
+    "weight": "7.6 kg"
+   },
+   "mudsdale": {
+    "num": 750,
+    "category": "DRAFT HORSE",
+    "height": "2.5 m",
+    "weight": "920.0 kg"
+   },
+   "muk": {
+    "num": 89,
+    "category": "SLUDGE",
+    "height": "1.2 m",
+    "weight": "30.0 kg"
+   },
+   "munchlax": {
+    "num": 446,
+    "category": "BIG EATER",
+    "height": "0.6 m",
+    "weight": "105.0 kg"
+   },
+   "munkidori": {
+    "num": 1015,
+    "category": "RETAINER",
+    "height": "1.0 m",
+    "weight": "12.2 kg"
+   },
+   "munna": {
+    "num": 517,
+    "category": "DREAM EATER",
+    "height": "0.6 m",
+    "weight": "23.3 kg"
+   },
+   "murkrow": {
+    "num": 198,
+    "category": "DARKNESS",
+    "height": "0.5 m",
+    "weight": "2.1 kg"
+   },
+   "musharna": {
+    "num": 518,
+    "category": "DROWSING",
+    "height": "1.1 m",
+    "weight": "60.5 kg"
+   },
+   "nacli": {
+    "num": 932,
+    "category": "ROCK SALT",
+    "height": "0.4 m",
+    "weight": "16.0 kg"
+   },
+   "naclstack": {
+    "num": 933,
+    "category": "ROCK SALT",
+    "height": "0.6 m",
+    "weight": "105.0 kg"
+   },
+   "naganadel": {
+    "num": 804,
+    "category": "POISON PIN",
+    "height": "3.6 m",
+    "weight": "150.0 kg"
+   },
+   "natu": {
+    "num": 177,
+    "category": "TINY BIRD",
+    "height": "0.2 m",
+    "weight": "2.0 kg"
+   },
+   "necrozma": {
+    "num": 800,
+    "category": "PRISM",
+    "height": "2.4 m",
+    "weight": "230.0 kg"
+   },
+   "nickit": {
+    "num": 827,
+    "category": "FOX",
+    "height": "0.6 m",
+    "weight": "8.9 kg"
+   },
+   "nidoking": {
+    "num": 34,
+    "category": "DRILL",
+    "height": "1.4 m",
+    "weight": "62.0 kg"
+   },
+   "nidoqueen": {
+    "num": 31,
+    "category": "DRILL",
+    "height": "1.3 m",
+    "weight": "60.0 kg"
+   },
+   "nidoran_f": {
+    "num": 29,
+    "category": "POISON PIN",
+    "height": "0.4 m",
+    "weight": "7.0 kg"
+   },
+   "nidoran_m": {
+    "num": 32,
+    "category": "POISON PIN",
+    "height": "0.5 m",
+    "weight": "9.0 kg"
+   },
+   "nidorina": {
+    "num": 30,
+    "category": "POISON PIN",
+    "height": "0.8 m",
+    "weight": "20.0 kg"
+   },
+   "nidorino": {
+    "num": 33,
+    "category": "POISON PIN",
+    "height": "0.9 m",
+    "weight": "19.5 kg"
+   },
+   "nihilego": {
+    "num": 793,
+    "category": "PARASITE",
+    "height": "1.2 m",
+    "weight": "55.5 kg"
+   },
+   "nincada": {
+    "num": 290,
+    "category": "TRAINEE",
+    "height": "0.5 m",
+    "weight": "5.5 kg"
+   },
+   "ninetales": {
+    "num": 38,
+    "category": "FOX",
+    "height": "1.1 m",
+    "weight": "19.9 kg"
+   },
+   "ninjask": {
+    "num": 291,
+    "category": "NINJA",
+    "height": "0.8 m",
+    "weight": "12.0 kg"
+   },
+   "noctowl": {
+    "num": 164,
+    "category": "OWL",
+    "height": "1.6 m",
+    "weight": "40.8 kg"
+   },
+   "noibat": {
+    "num": 714,
+    "category": "SOUND WAVE",
+    "height": "0.5 m",
+    "weight": "8.0 kg"
+   },
+   "noivern": {
+    "num": 715,
+    "category": "SOUND WAVE",
+    "height": "1.5 m",
+    "weight": "85.0 kg"
+   },
+   "nosepass": {
+    "num": 299,
+    "category": "COMPASS",
+    "height": "1.0 m",
+    "weight": "97.0 kg"
+   },
+   "numel": {
+    "num": 322,
+    "category": "NUMB",
+    "height": "0.7 m",
+    "weight": "24.0 kg"
+   },
+   "nuzleaf": {
+    "num": 274,
+    "category": "WILY",
+    "height": "1.0 m",
+    "weight": "28.0 kg"
+   },
+   "nymble": {
+    "num": 919,
+    "category": "GRASSHOPPER",
+    "height": "0.2 m",
+    "weight": "1.0 kg"
+   },
+   "obstagoon": {
+    "num": 862,
+    "category": "BLOCKING",
+    "height": "1.6 m",
+    "weight": "46.0 kg"
+   },
+   "octillery": {
+    "num": 224,
+    "category": "JET",
+    "height": "0.9 m",
+    "weight": "28.5 kg"
+   },
+   "oddish": {
+    "num": 43,
+    "category": "WEED",
+    "height": "0.5 m",
+    "weight": "5.4 kg"
+   },
+   "ogerpon": {
+    "num": 1017,
+    "category": "MASK",
+    "height": "1.2 m",
+    "weight": "39.8 kg"
+   },
+   "oinkologne": {
+    "num": 916,
+    "category": "HOG",
+    "height": "1.0 m",
+    "weight": "120.0 kg"
+   },
+   "okidogi": {
+    "num": 1014,
+    "category": "RETAINER",
+    "height": "1.8 m",
+    "weight": "92.0 kg"
+   },
+   "omanyte": {
+    "num": 138,
+    "category": "SPIRAL",
+    "height": "0.4 m",
+    "weight": "7.5 kg"
+   },
+   "omastar": {
+    "num": 139,
+    "category": "SPIRAL",
+    "height": "1.0 m",
+    "weight": "35.0 kg"
+   },
+   "onix": {
+    "num": 95,
+    "category": "ROCK SNAKE",
+    "height": "8.8 m",
+    "weight": "210.0 kg"
+   },
+   "oranguru": {
+    "num": 765,
+    "category": "SAGE",
+    "height": "1.5 m",
+    "weight": "76.0 kg"
+   },
+   "orbeetle": {
+    "num": 826,
+    "category": "SEVEN SPOT",
+    "height": "0.4 m",
+    "weight": "40.8 kg"
+   },
+   "oricorio": {
+    "num": 741,
+    "category": "DANCING",
+    "height": "0.6 m",
+    "weight": "3.4 kg"
+   },
+   "orthworm": {
+    "num": 968,
+    "category": "EARTHWORM",
+    "height": "2.5 m",
+    "weight": "310.0 kg"
+   },
+   "oshawott": {
+    "num": 501,
+    "category": "SEA OTTER",
+    "height": "0.5 m",
+    "weight": "5.9 kg"
+   },
+   "overqwil": {
+    "num": 904,
+    "category": "PIN CLUSTER",
+    "height": "2.5 m",
+    "weight": "60.5 kg"
+   },
+   "pachirisu": {
+    "num": 417,
+    "category": "ELESQUIRREL",
+    "height": "0.4 m",
+    "weight": "3.9 kg"
+   },
+   "palafin": {
+    "num": 964,
+    "category": "DOLPHIN",
+    "height": "1.3 m",
+    "weight": "60.2 kg"
+   },
+   "palkia": {
+    "num": 484,
+    "category": "SPATIAL",
+    "height": "4.2 m",
+    "weight": "336.0 kg"
+   },
+   "palossand": {
+    "num": 770,
+    "category": "SAND CASTLE",
+    "height": "1.3 m",
+    "weight": "250.0 kg"
+   },
+   "palpitoad": {
+    "num": 536,
+    "category": "VIBRATION",
+    "height": "0.8 m",
+    "weight": "17.0 kg"
+   },
+   "pancham": {
+    "num": 674,
+    "category": "PLAYFUL",
+    "height": "0.6 m",
+    "weight": "8.0 kg"
+   },
+   "pangoro": {
+    "num": 675,
+    "category": "DAUNTING",
+    "height": "2.1 m",
+    "weight": "136.0 kg"
+   },
+   "panpour": {
+    "num": 515,
+    "category": "SPRAY",
+    "height": "0.6 m",
+    "weight": "13.5 kg"
+   },
+   "pansage": {
+    "num": 511,
+    "category": "GRASS MONKEY",
+    "height": "0.6 m",
+    "weight": "10.5 kg"
+   },
+   "pansear": {
+    "num": 513,
+    "category": "HIGH TEMP",
+    "height": "0.6 m",
+    "weight": "11.0 kg"
+   },
+   "paras": {
+    "num": 46,
+    "category": "MUSHROOM",
+    "height": "0.3 m",
+    "weight": "5.4 kg"
+   },
+   "parasect": {
+    "num": 47,
+    "category": "MUSHROOM",
+    "height": "1.0 m",
+    "weight": "29.5 kg"
+   },
+   "passimian": {
+    "num": 766,
+    "category": "TEAMWORK",
+    "height": "2.0 m",
+    "weight": "82.8 kg"
+   },
+   "patrat": {
+    "num": 504,
+    "category": "SCOUT",
+    "height": "0.5 m",
+    "weight": "11.6 kg"
+   },
+   "pawmi": {
+    "num": 921,
+    "category": "MOUSE",
+    "height": "0.3 m",
+    "weight": "2.5 kg"
+   },
+   "pawmo": {
+    "num": 922,
+    "category": "MOUSE",
+    "height": "0.4 m",
+    "weight": "6.5 kg"
+   },
+   "pawmot": {
+    "num": 923,
+    "category": "HANDS-ON",
+    "height": "0.9 m",
+    "weight": "41.0 kg"
+   },
+   "pawniard": {
+    "num": 624,
+    "category": "SHARP BLADE",
+    "height": "0.5 m",
+    "weight": "10.2 kg"
+   },
+   "pecharunt": {
+    "num": 1025,
+    "category": "SUBJUGATION",
+    "height": "0.3 m",
+    "weight": "0.3 kg"
+   },
+   "pelipper": {
+    "num": 279,
+    "category": "WATER BIRD",
+    "height": "1.2 m",
+    "weight": "28.0 kg"
+   },
+   "perrserker": {
+    "num": 863,
+    "category": "VIKING",
+    "height": "0.8 m",
+    "weight": "28.0 kg"
+   },
+   "persian": {
+    "num": 53,
+    "category": "CLASSY CAT",
+    "height": "1.0 m",
+    "weight": "32.0 kg"
+   },
+   "petilil": {
+    "num": 548,
+    "category": "BULB",
+    "height": "0.5 m",
+    "weight": "6.6 kg"
+   },
+   "phanpy": {
+    "num": 231,
+    "category": "LONG NOSE",
+    "height": "0.5 m",
+    "weight": "33.5 kg"
+   },
+   "phantump": {
+    "num": 708,
+    "category": "STUMP",
+    "height": "0.4 m",
+    "weight": "7.0 kg"
+   },
+   "pheromosa": {
+    "num": 795,
+    "category": "LISSOME",
+    "height": "1.8 m",
+    "weight": "25.0 kg"
+   },
+   "phione": {
+    "num": 489,
+    "category": "SEA DRIFTER",
+    "height": "0.4 m",
+    "weight": "3.1 kg"
+   },
+   "pichu": {
+    "num": 172,
+    "category": "TINY MOUSE",
+    "height": "0.3 m",
+    "weight": "2.0 kg"
+   },
+   "pidgeot": {
+    "num": 18,
+    "category": "BIRD",
+    "height": "1.5 m",
+    "weight": "39.5 kg"
+   },
+   "pidgeotto": {
+    "num": 17,
+    "category": "BIRD",
+    "height": "1.1 m",
+    "weight": "30.0 kg"
+   },
+   "pidgey": {
+    "num": 16,
+    "category": "TINY BIRD",
+    "height": "0.3 m",
+    "weight": "1.8 kg"
+   },
+   "pidove": {
+    "num": 519,
+    "category": "TINY PIGEON",
+    "height": "0.3 m",
+    "weight": "2.1 kg"
+   },
+   "pignite": {
+    "num": 499,
+    "category": "FIRE PIG",
+    "height": "1.0 m",
+    "weight": "55.5 kg"
+   },
+   "pikachu": {
+    "num": 25,
+    "category": "MOUSE",
+    "height": "0.4 m",
+    "weight": "6.0 kg"
+   },
+   "pikipek": {
+    "num": 731,
+    "category": "WOODPECKER",
+    "height": "0.3 m",
+    "weight": "1.2 kg"
+   },
+   "piloswine": {
+    "num": 221,
+    "category": "SWINE",
+    "height": "1.1 m",
+    "weight": "55.8 kg"
+   },
+   "pincurchin": {
+    "num": 871,
+    "category": "SEA URCHIN",
+    "height": "0.3 m",
+    "weight": "1.0 kg"
+   },
+   "pineco": {
+    "num": 204,
+    "category": "BAGWORM",
+    "height": "0.6 m",
+    "weight": "7.2 kg"
+   },
+   "pinsir": {
+    "num": 127,
+    "category": "STAG BEETLE",
+    "height": "1.5 m",
+    "weight": "55.0 kg"
+   },
+   "piplup": {
+    "num": 393,
+    "category": "PENGUIN",
+    "height": "0.4 m",
+    "weight": "5.2 kg"
+   },
+   "plusle": {
+    "num": 311,
+    "category": "CHEERING",
+    "height": "0.4 m",
+    "weight": "4.2 kg"
+   },
+   "poipole": {
+    "num": 803,
+    "category": "POISON PIN",
+    "height": "0.6 m",
+    "weight": "1.8 kg"
+   },
+   "politoed": {
+    "num": 186,
+    "category": "FROG",
+    "height": "1.1 m",
+    "weight": "33.9 kg"
+   },
+   "poliwag": {
+    "num": 60,
+    "category": "TADPOLE",
+    "height": "0.6 m",
+    "weight": "12.4 kg"
+   },
+   "poliwhirl": {
+    "num": 61,
+    "category": "TADPOLE",
+    "height": "1.0 m",
+    "weight": "20.0 kg"
+   },
+   "poliwrath": {
+    "num": 62,
+    "category": "TADPOLE",
+    "height": "1.3 m",
+    "weight": "54.0 kg"
+   },
+   "poltchageist": {
+    "num": 1012,
+    "category": "MATCHA",
+    "height": "0.1 m",
+    "weight": "1.1 kg"
+   },
+   "polteageist": {
+    "num": 855,
+    "category": "BLACK TEA",
+    "height": "0.2 m",
+    "weight": "0.4 kg"
+   },
+   "ponyta": {
+    "num": 77,
+    "category": "FIRE HORSE",
+    "height": "1.0 m",
+    "weight": "30.0 kg"
+   },
+   "poochyena": {
+    "num": 261,
+    "category": "BITE",
+    "height": "0.5 m",
+    "weight": "13.6 kg"
+   },
+   "popplio": {
+    "num": 728,
+    "category": "SEA LION",
+    "height": "0.4 m",
+    "weight": "7.5 kg"
+   },
+   "porygon": {
+    "num": 137,
+    "category": "VIRTUAL",
+    "height": "0.8 m",
+    "weight": "36.5 kg"
+   },
+   "porygon2": {
+    "num": 233,
+    "category": "VIRTUAL",
+    "height": "0.6 m",
+    "weight": "32.5 kg"
+   },
+   "porygon_z": {
+    "num": 474,
+    "category": "VIRTUAL",
+    "height": "0.9 m",
+    "weight": "34.0 kg"
+   },
+   "primarina": {
+    "num": 730,
+    "category": "SOLOIST",
+    "height": "1.8 m",
+    "weight": "44.0 kg"
+   },
+   "primeape": {
+    "num": 57,
+    "category": "PIG MONKEY",
+    "height": "1.0 m",
+    "weight": "32.0 kg"
+   },
+   "prinplup": {
+    "num": 394,
+    "category": "PENGUIN",
+    "height": "0.8 m",
+    "weight": "23.0 kg"
+   },
+   "probopass": {
+    "num": 476,
+    "category": "COMPASS",
+    "height": "1.4 m",
+    "weight": "340.0 kg"
+   },
+   "psyduck": {
+    "num": 54,
+    "category": "DUCK",
+    "height": "0.8 m",
+    "weight": "19.6 kg"
+   },
+   "pumpkaboo": {
+    "num": 710,
+    "category": "PUMPKIN",
+    "height": "0.4 m",
+    "weight": "5.0 kg"
+   },
+   "pupitar": {
+    "num": 247,
+    "category": "HARD SHELL",
+    "height": "1.2 m",
+    "weight": "152.0 kg"
+   },
+   "purrloin": {
+    "num": 509,
+    "category": "DEVIOUS",
+    "height": "0.4 m",
+    "weight": "10.1 kg"
+   },
+   "purugly": {
+    "num": 432,
+    "category": "TIGER CAT",
+    "height": "1.0 m",
+    "weight": "43.8 kg"
+   },
+   "pyroar": {
+    "num": 668,
+    "category": "ROYAL",
+    "height": "1.5 m",
+    "weight": "81.5 kg"
+   },
+   "pyukumuku": {
+    "num": 771,
+    "category": "SEA CUCUMBER",
+    "height": "0.3 m",
+    "weight": "1.2 kg"
+   },
+   "quagsire": {
+    "num": 195,
+    "category": "WATER FISH",
+    "height": "1.4 m",
+    "weight": "75.0 kg"
+   },
+   "quaquaval": {
+    "num": 914,
+    "category": "DANCER",
+    "height": "1.8 m",
+    "weight": "61.9 kg"
+   },
+   "quaxly": {
+    "num": 912,
+    "category": "DUCKLING",
+    "height": "0.5 m",
+    "weight": "6.1 kg"
+   },
+   "quaxwell": {
+    "num": 913,
+    "category": "PRACTICING",
+    "height": "1.2 m",
+    "weight": "21.5 kg"
+   },
+   "quilava": {
+    "num": 156,
+    "category": "VOLCANO",
+    "height": "0.9 m",
+    "weight": "19.0 kg"
+   },
+   "quilladin": {
+    "num": 651,
+    "category": "SPINY ARMOR",
+    "height": "0.7 m",
+    "weight": "29.0 kg"
+   },
+   "qwilfish": {
+    "num": 211,
+    "category": "BALLOON",
+    "height": "0.5 m",
+    "weight": "3.9 kg"
+   },
+   "raboot": {
+    "num": 814,
+    "category": "RABBIT",
+    "height": "0.6 m",
+    "weight": "9.0 kg"
+   },
+   "rabsca": {
+    "num": 954,
+    "category": "ROLLING",
+    "height": "0.3 m",
+    "weight": "3.5 kg"
+   },
+   "raging_bolt": {
+    "num": 1021,
+    "category": "PARADOX",
+    "height": "5.2 m",
+    "weight": "480.0 kg"
+   },
+   "raichu": {
+    "num": 26,
+    "category": "MOUSE",
+    "height": "0.8 m",
+    "weight": "30.0 kg"
+   },
+   "raikou": {
+    "num": 243,
+    "category": "THUNDER",
+    "height": "1.9 m",
+    "weight": "178.0 kg"
+   },
+   "ralts": {
+    "num": 280,
+    "category": "FEELING",
+    "height": "0.4 m",
+    "weight": "6.6 kg"
+   },
+   "rampardos": {
+    "num": 409,
+    "category": "HEAD BUTT",
+    "height": "1.6 m",
+    "weight": "102.5 kg"
+   },
+   "rapidash": {
+    "num": 78,
+    "category": "FIRE HORSE",
+    "height": "1.7 m",
+    "weight": "95.0 kg"
+   },
+   "raticate": {
+    "num": 20,
+    "category": "MOUSE",
+    "height": "0.7 m",
+    "weight": "18.5 kg"
+   },
+   "rattata": {
+    "num": 19,
+    "category": "MOUSE",
+    "height": "0.3 m",
+    "weight": "3.5 kg"
+   },
+   "rayquaza": {
+    "num": 384,
+    "category": "SKY HIGH",
+    "height": "7.0 m",
+    "weight": "206.5 kg"
+   },
+   "regice": {
+    "num": 378,
+    "category": "ICEBERG",
+    "height": "1.8 m",
+    "weight": "175.0 kg"
+   },
+   "regidrago": {
+    "num": 895,
+    "category": "DRAGON ORB",
+    "height": "2.1 m",
+    "weight": "200.0 kg"
+   },
+   "regieleki": {
+    "num": 894,
+    "category": "ELECTRON",
+    "height": "1.2 m",
+    "weight": "145.0 kg"
+   },
+   "regigigas": {
+    "num": 486,
+    "category": "COLOSSAL",
+    "height": "3.7 m",
+    "weight": "420.0 kg"
+   },
+   "regirock": {
+    "num": 377,
+    "category": "ROCK PEAK",
+    "height": "1.7 m",
+    "weight": "230.0 kg"
+   },
+   "registeel": {
+    "num": 379,
+    "category": "IRON",
+    "height": "1.9 m",
+    "weight": "205.0 kg"
+   },
+   "relicanth": {
+    "num": 369,
+    "category": "LONGEVITY",
+    "height": "1.0 m",
+    "weight": "23.4 kg"
+   },
+   "rellor": {
+    "num": 953,
+    "category": "ROLLING",
+    "height": "0.2 m",
+    "weight": "1.0 kg"
+   },
+   "remoraid": {
+    "num": 223,
+    "category": "JET",
+    "height": "0.6 m",
+    "weight": "12.0 kg"
+   },
+   "reshiram": {
+    "num": 643,
+    "category": "VAST WHITE",
+    "height": "3.2 m",
+    "weight": "330.0 kg"
+   },
+   "reuniclus": {
+    "num": 579,
+    "category": "MULTIPLYING",
+    "height": "1.0 m",
+    "weight": "20.1 kg"
+   },
+   "revavroom": {
+    "num": 966,
+    "category": "MULTI-CYL",
+    "height": "1.8 m",
+    "weight": "120.0 kg"
+   },
+   "rhydon": {
+    "num": 112,
+    "category": "DRILL",
+    "height": "1.9 m",
+    "weight": "120.0 kg"
+   },
+   "rhyhorn": {
+    "num": 111,
+    "category": "SPIKES",
+    "height": "1.0 m",
+    "weight": "115.0 kg"
+   },
+   "rhyperior": {
+    "num": 464,
+    "category": "DRILL",
+    "height": "2.4 m",
+    "weight": "282.8 kg"
+   },
+   "ribombee": {
+    "num": 743,
+    "category": "BEE FLY",
+    "height": "0.2 m",
+    "weight": "0.5 kg"
+   },
+   "rillaboom": {
+    "num": 812,
+    "category": "DRUMMER",
+    "height": "2.1 m",
+    "weight": "90.0 kg"
+   },
+   "riolu": {
+    "num": 447,
+    "category": "EMANATION",
+    "height": "0.7 m",
+    "weight": "20.2 kg"
+   },
+   "roaring_moon": {
+    "num": 1005,
+    "category": "PARADOX",
+    "height": "2.0 m",
+    "weight": "380.0 kg"
+   },
+   "rockruff": {
+    "num": 744,
+    "category": "PUPPY",
+    "height": "0.5 m",
+    "weight": "9.2 kg"
+   },
+   "roggenrola": {
+    "num": 524,
+    "category": "MANTLE",
+    "height": "0.4 m",
+    "weight": "18.0 kg"
+   },
+   "rolycoly": {
+    "num": 837,
+    "category": "COAL",
+    "height": "0.3 m",
+    "weight": "12.0 kg"
+   },
+   "rookidee": {
+    "num": 821,
+    "category": "TINY BIRD",
+    "height": "0.2 m",
+    "weight": "1.8 kg"
+   },
+   "roselia": {
+    "num": 315,
+    "category": "THORN",
+    "height": "0.3 m",
+    "weight": "2.0 kg"
+   },
+   "roserade": {
+    "num": 407,
+    "category": "BOUQUET",
+    "height": "0.9 m",
+    "weight": "14.5 kg"
+   },
+   "rotom": {
+    "num": 479,
+    "category": "PLASMA",
+    "height": "0.3 m",
+    "weight": "0.3 kg"
+   },
+   "rowlet": {
+    "num": 722,
+    "category": "GRASS QUILL",
+    "height": "0.3 m",
+    "weight": "1.5 kg"
+   },
+   "rufflet": {
+    "num": 627,
+    "category": "EAGLET",
+    "height": "0.5 m",
+    "weight": "10.5 kg"
+   },
+   "runerigus": {
+    "num": 867,
+    "category": "GRUDGE",
+    "height": "1.6 m",
+    "weight": "66.6 kg"
+   },
+   "sableye": {
+    "num": 302,
+    "category": "DARKNESS",
+    "height": "0.5 m",
+    "weight": "11.0 kg"
+   },
+   "salamence": {
+    "num": 373,
+    "category": "DRAGON",
+    "height": "1.5 m",
+    "weight": "102.6 kg"
+   },
+   "salandit": {
+    "num": 757,
+    "category": "TOXIC LIZARD",
+    "height": "0.6 m",
+    "weight": "4.8 kg"
+   },
+   "salazzle": {
+    "num": 758,
+    "category": "TOXIC LIZARD",
+    "height": "1.2 m",
+    "weight": "22.2 kg"
+   },
+   "samurott": {
+    "num": 503,
+    "category": "FORMIDABLE",
+    "height": "1.5 m",
+    "weight": "94.6 kg"
+   },
+   "sandaconda": {
+    "num": 844,
+    "category": "SAND SNAKE",
+    "height": "3.8 m",
+    "weight": "65.5 kg"
+   },
+   "sandile": {
+    "num": 551,
+    "category": "DESERT CROC",
+    "height": "0.7 m",
+    "weight": "15.2 kg"
+   },
+   "sandshrew": {
+    "num": 27,
+    "category": "MOUSE",
+    "height": "0.6 m",
+    "weight": "12.0 kg"
+   },
+   "sandslash": {
+    "num": 28,
+    "category": "MOUSE",
+    "height": "1.0 m",
+    "weight": "29.5 kg"
+   },
+   "sandy_shocks": {
+    "num": 989,
+    "category": "PARADOX",
+    "height": "2.3 m",
+    "weight": "60.0 kg"
+   },
+   "sandygast": {
+    "num": 769,
+    "category": "SAND HEAP",
+    "height": "0.5 m",
+    "weight": "70.0 kg"
+   },
+   "sawk": {
+    "num": 539,
+    "category": "KARATE",
+    "height": "1.4 m",
+    "weight": "51.0 kg"
+   },
+   "sawsbuck": {
+    "num": 586,
+    "category": "SEASON",
+    "height": "1.9 m",
+    "weight": "92.5 kg"
+   },
+   "scatterbug": {
+    "num": 664,
+    "category": "SCATTERDUST",
+    "height": "0.3 m",
+    "weight": "2.5 kg"
+   },
+   "sceptile": {
+    "num": 254,
+    "category": "FOREST",
+    "height": "1.7 m",
+    "weight": "52.2 kg"
+   },
+   "scizor": {
+    "num": 212,
+    "category": "PINCER",
+    "height": "1.8 m",
+    "weight": "118.0 kg"
+   },
+   "scolipede": {
+    "num": 545,
+    "category": "MEGAPEDE",
+    "height": "2.5 m",
+    "weight": "200.5 kg"
+   },
+   "scorbunny": {
+    "num": 813,
+    "category": "RABBIT",
+    "height": "0.3 m",
+    "weight": "4.5 kg"
+   },
+   "scovillain": {
+    "num": 952,
+    "category": "SPICY PEPPER",
+    "height": "0.9 m",
+    "weight": "15.0 kg"
+   },
+   "scrafty": {
+    "num": 560,
+    "category": "HOODLUM",
+    "height": "1.1 m",
+    "weight": "30.0 kg"
+   },
+   "scraggy": {
+    "num": 559,
+    "category": "SHEDDING",
+    "height": "0.6 m",
+    "weight": "11.8 kg"
+   },
+   "scream_tail": {
+    "num": 985,
+    "category": "PARADOX",
+    "height": "1.2 m",
+    "weight": "8.0 kg"
+   },
+   "scyther": {
+    "num": 123,
+    "category": "MANTIS",
+    "height": "1.5 m",
+    "weight": "56.0 kg"
+   },
+   "seadra": {
+    "num": 117,
+    "category": "DRAGON",
+    "height": "1.2 m",
+    "weight": "25.0 kg"
+   },
+   "seaking": {
+    "num": 119,
+    "category": "GOLDFISH",
+    "height": "1.3 m",
+    "weight": "39.0 kg"
+   },
+   "sealeo": {
+    "num": 364,
+    "category": "BALL ROLL",
+    "height": "1.1 m",
+    "weight": "87.6 kg"
+   },
+   "seedot": {
+    "num": 273,
+    "category": "ACORN",
+    "height": "0.5 m",
+    "weight": "4.0 kg"
+   },
+   "seel": {
+    "num": 86,
+    "category": "SEA LION",
+    "height": "1.1 m",
+    "weight": "90.0 kg"
+   },
+   "seismitoad": {
+    "num": 537,
+    "category": "VIBRATION",
+    "height": "1.5 m",
+    "weight": "62.0 kg"
+   },
+   "sentret": {
+    "num": 161,
+    "category": "SCOUT",
+    "height": "0.8 m",
+    "weight": "6.0 kg"
+   },
+   "serperior": {
+    "num": 497,
+    "category": "REGAL",
+    "height": "3.3 m",
+    "weight": "63.0 kg"
+   },
+   "servine": {
+    "num": 496,
+    "category": "GRASS SNAKE",
+    "height": "0.8 m",
+    "weight": "16.0 kg"
+   },
+   "seviper": {
+    "num": 336,
+    "category": "FANG SNAKE",
+    "height": "2.7 m",
+    "weight": "52.5 kg"
+   },
+   "sewaddle": {
+    "num": 540,
+    "category": "SEWING",
+    "height": "0.3 m",
+    "weight": "2.5 kg"
+   },
+   "sharpedo": {
+    "num": 319,
+    "category": "BRUTAL",
+    "height": "1.8 m",
+    "weight": "88.8 kg"
+   },
+   "shaymin": {
+    "num": 492,
+    "category": "GRATITUDE",
+    "height": "0.2 m",
+    "weight": "2.1 kg"
+   },
+   "shedinja": {
+    "num": 292,
+    "category": "SHED",
+    "height": "0.8 m",
+    "weight": "1.2 kg"
+   },
+   "shelgon": {
+    "num": 372,
+    "category": "ENDURANCE",
+    "height": "1.1 m",
+    "weight": "110.5 kg"
+   },
+   "shellder": {
+    "num": 90,
+    "category": "BIVALVE",
+    "height": "0.3 m",
+    "weight": "4.0 kg"
+   },
+   "shellos": {
+    "num": 422,
+    "category": "SEA SLUG",
+    "height": "0.3 m",
+    "weight": "6.3 kg"
+   },
+   "shelmet": {
+    "num": 616,
+    "category": "SNAIL",
+    "height": "0.4 m",
+    "weight": "7.7 kg"
+   },
+   "shieldon": {
+    "num": 410,
+    "category": "SHIELD",
+    "height": "0.5 m",
+    "weight": "57.0 kg"
+   },
+   "shiftry": {
+    "num": 275,
+    "category": "WICKED",
+    "height": "1.3 m",
+    "weight": "59.6 kg"
+   },
+   "shiinotic": {
+    "num": 756,
+    "category": "ILLUMINATE",
+    "height": "1.0 m",
+    "weight": "11.5 kg"
+   },
+   "shinx": {
+    "num": 403,
+    "category": "FLASH",
+    "height": "0.5 m",
+    "weight": "9.5 kg"
+   },
+   "shroodle": {
+    "num": 944,
+    "category": "TOXIC MOUSE",
+    "height": "0.2 m",
+    "weight": "0.7 kg"
+   },
+   "shroomish": {
+    "num": 285,
+    "category": "MUSHROOM",
+    "height": "0.4 m",
+    "weight": "4.5 kg"
+   },
+   "shuckle": {
+    "num": 213,
+    "category": "MOLD",
+    "height": "0.6 m",
+    "weight": "20.5 kg"
+   },
+   "shuppet": {
+    "num": 353,
+    "category": "PUPPET",
+    "height": "0.6 m",
+    "weight": "2.3 kg"
+   },
+   "sigilyph": {
+    "num": 561,
+    "category": "AVIANOID",
+    "height": "1.4 m",
+    "weight": "14.0 kg"
+   },
+   "silcoon": {
+    "num": 266,
+    "category": "COCOON",
+    "height": "0.6 m",
+    "weight": "10.0 kg"
+   },
+   "silicobra": {
+    "num": 843,
+    "category": "SAND SNAKE",
+    "height": "2.2 m",
+    "weight": "7.6 kg"
+   },
+   "silvally": {
+    "num": 773,
+    "category": "SYNTHETIC",
+    "height": "2.3 m",
+    "weight": "100.5 kg"
+   },
+   "simipour": {
+    "num": 516,
+    "category": "GEYSER",
+    "height": "1.0 m",
+    "weight": "29.0 kg"
+   },
+   "simisage": {
+    "num": 512,
+    "category": "THORN MONKEY",
+    "height": "1.1 m",
+    "weight": "30.5 kg"
+   },
+   "simisear": {
+    "num": 514,
+    "category": "EMBER",
+    "height": "1.0 m",
+    "weight": "28.0 kg"
+   },
+   "sinistcha": {
+    "num": 1013,
+    "category": "MATCHA",
+    "height": "0.2 m",
+    "weight": "2.2 kg"
+   },
+   "sinistea": {
+    "num": 854,
+    "category": "BLACK TEA",
+    "height": "0.1 m",
+    "weight": "0.2 kg"
+   },
+   "sirfetchd": {
+    "num": 865,
+    "category": "WILD DUCK",
+    "height": "0.8 m",
+    "weight": "117.0 kg"
+   },
+   "sizzlipede": {
+    "num": 850,
+    "category": "RADIATOR",
+    "height": "0.7 m",
+    "weight": "1.0 kg"
+   },
+   "skarmory": {
+    "num": 227,
+    "category": "ARMOR BIRD",
+    "height": "1.7 m",
+    "weight": "50.5 kg"
+   },
+   "skeledirge": {
+    "num": 911,
+    "category": "SINGER",
+    "height": "1.6 m",
+    "weight": "326.5 kg"
+   },
+   "skiddo": {
+    "num": 672,
+    "category": "MOUNT",
+    "height": "0.9 m",
+    "weight": "31.0 kg"
+   },
+   "skiploom": {
+    "num": 188,
+    "category": "COTTONWEED",
+    "height": "0.6 m",
+    "weight": "1.0 kg"
+   },
+   "skitty": {
+    "num": 300,
+    "category": "KITTEN",
+    "height": "0.6 m",
+    "weight": "11.0 kg"
+   },
+   "skorupi": {
+    "num": 451,
+    "category": "SCORPION",
+    "height": "0.8 m",
+    "weight": "12.0 kg"
+   },
+   "skrelp": {
+    "num": 690,
+    "category": "MOCK KELP",
+    "height": "0.5 m",
+    "weight": "7.3 kg"
+   },
+   "skuntank": {
+    "num": 435,
+    "category": "SKUNK",
+    "height": "1.0 m",
+    "weight": "38.0 kg"
+   },
+   "skwovet": {
+    "num": 819,
+    "category": "CHEEKY",
+    "height": "0.3 m",
+    "weight": "2.5 kg"
+   },
+   "slaking": {
+    "num": 289,
+    "category": "LAZY",
+    "height": "2.0 m",
+    "weight": "130.5 kg"
+   },
+   "slakoth": {
+    "num": 287,
+    "category": "SLACKER",
+    "height": "0.8 m",
+    "weight": "24.0 kg"
+   },
+   "sliggoo": {
+    "num": 705,
+    "category": "SOFT TISSUE",
+    "height": "0.8 m",
+    "weight": "17.5 kg"
+   },
+   "slither_wing": {
+    "num": 988,
+    "category": "PARADOX",
+    "height": "3.2 m",
+    "weight": "92.0 kg"
+   },
+   "slowbro": {
+    "num": 80,
+    "category": "HERMIT CRAB",
+    "height": "1.6 m",
+    "weight": "78.5 kg"
+   },
+   "slowking": {
+    "num": 199,
+    "category": "ROYAL",
+    "height": "2.0 m",
+    "weight": "79.5 kg"
+   },
+   "slowpoke": {
+    "num": 79,
+    "category": "DOPEY",
+    "height": "1.2 m",
+    "weight": "36.0 kg"
+   },
+   "slugma": {
+    "num": 218,
+    "category": "LAVA",
+    "height": "0.7 m",
+    "weight": "35.0 kg"
+   },
+   "slurpuff": {
+    "num": 685,
+    "category": "MERINGUE",
+    "height": "0.8 m",
+    "weight": "5.0 kg"
+   },
+   "smeargle": {
+    "num": 235,
+    "category": "PAINTER",
+    "height": "1.2 m",
+    "weight": "58.0 kg"
+   },
+   "smoliv": {
+    "num": 928,
+    "category": "OLIVE",
+    "height": "0.3 m",
+    "weight": "6.5 kg"
+   },
+   "smoochum": {
+    "num": 238,
+    "category": "KISS",
+    "height": "0.4 m",
+    "weight": "6.0 kg"
+   },
+   "sneasel": {
+    "num": 215,
+    "category": "SHARP CLAW",
+    "height": "0.9 m",
+    "weight": "28.0 kg"
+   },
+   "sneasler": {
+    "num": 903,
+    "category": "FREE CLIMB",
+    "height": "1.3 m",
+    "weight": "43.0 kg"
+   },
+   "snivy": {
+    "num": 495,
+    "category": "GRASS SNAKE",
+    "height": "0.6 m",
+    "weight": "8.1 kg"
+   },
+   "snom": {
+    "num": 872,
+    "category": "WORM",
+    "height": "0.3 m",
+    "weight": "3.8 kg"
+   },
+   "snorlax": {
+    "num": 143,
+    "category": "SLEEPING",
+    "height": "2.1 m",
+    "weight": "460.0 kg"
+   },
+   "snorunt": {
+    "num": 361,
+    "category": "SNOW HAT",
+    "height": "0.7 m",
+    "weight": "16.8 kg"
+   },
+   "snover": {
+    "num": 459,
+    "category": "FROST TREE",
+    "height": "1.0 m",
+    "weight": "50.5 kg"
+   },
+   "snubbull": {
+    "num": 209,
+    "category": "FAIRY",
+    "height": "0.6 m",
+    "weight": "7.8 kg"
+   },
+   "sobble": {
+    "num": 816,
+    "category": "WATER LIZARD",
+    "height": "0.3 m",
+    "weight": "4.0 kg"
+   },
+   "solgaleo": {
+    "num": 791,
+    "category": "SUNNE",
+    "height": "3.4 m",
+    "weight": "230.0 kg"
+   },
+   "solosis": {
+    "num": 577,
+    "category": "CELL",
+    "height": "0.3 m",
+    "weight": "1.0 kg"
+   },
+   "solrock": {
+    "num": 338,
+    "category": "METEORITE",
+    "height": "1.2 m",
+    "weight": "154.0 kg"
+   },
+   "spearow": {
+    "num": 21,
+    "category": "TINY BIRD",
+    "height": "0.3 m",
+    "weight": "2.0 kg"
+   },
+   "spectrier": {
+    "num": 897,
+    "category": "SWIFT HORSE",
+    "height": "2.0 m",
+    "weight": "44.5 kg"
+   },
+   "spewpa": {
+    "num": 665,
+    "category": "SCATTERDUST",
+    "height": "0.3 m",
+    "weight": "8.4 kg"
+   },
+   "spheal": {
+    "num": 363,
+    "category": "CLAP",
+    "height": "0.8 m",
+    "weight": "39.5 kg"
+   },
+   "spidops": {
+    "num": 918,
+    "category": "TRAP",
+    "height": "1.0 m",
+    "weight": "16.5 kg"
+   },
+   "spinarak": {
+    "num": 167,
+    "category": "STRING SPIT",
+    "height": "0.5 m",
+    "weight": "8.5 kg"
+   },
+   "spinda": {
+    "num": 327,
+    "category": "SPOT PANDA",
+    "height": "1.1 m",
+    "weight": "5.0 kg"
+   },
+   "spiritomb": {
+    "num": 442,
+    "category": "FORBIDDEN",
+    "height": "1.0 m",
+    "weight": "108.0 kg"
+   },
+   "spoink": {
+    "num": 325,
+    "category": "BOUNCE",
+    "height": "0.7 m",
+    "weight": "30.6 kg"
+   },
+   "sprigatito": {
+    "num": 906,
+    "category": "GRASS CAT",
+    "height": "0.4 m",
+    "weight": "4.1 kg"
+   },
+   "spritzee": {
+    "num": 682,
+    "category": "PERFUME",
+    "height": "0.2 m",
+    "weight": "0.5 kg"
+   },
+   "squawkabilly": {
+    "num": 931,
+    "category": "PARROT",
+    "height": "0.6 m",
+    "weight": "2.4 kg"
+   },
+   "squirtle": {
+    "num": 7,
+    "category": "TINY TURTLE",
+    "height": "0.5 m",
+    "weight": "9.0 kg"
+   },
+   "stakataka": {
+    "num": 805,
+    "category": "RAMPART",
+    "height": "5.5 m",
+    "weight": "820.0 kg"
+   },
+   "stantler": {
+    "num": 234,
+    "category": "BIG HORN",
+    "height": "1.4 m",
+    "weight": "71.2 kg"
+   },
+   "staraptor": {
+    "num": 398,
+    "category": "PREDATOR",
+    "height": "1.2 m",
+    "weight": "24.9 kg"
+   },
+   "staravia": {
+    "num": 397,
+    "category": "STARLING",
+    "height": "0.6 m",
+    "weight": "15.5 kg"
+   },
+   "starly": {
+    "num": 396,
+    "category": "STARLING",
+    "height": "0.3 m",
+    "weight": "2.0 kg"
+   },
+   "starmie": {
+    "num": 121,
+    "category": "MYSTERIOUS",
+    "height": "1.1 m",
+    "weight": "80.0 kg"
+   },
+   "staryu": {
+    "num": 120,
+    "category": "STAR SHAPE",
+    "height": "0.8 m",
+    "weight": "34.5 kg"
+   },
+   "steelix": {
+    "num": 208,
+    "category": "IRON SNAKE",
+    "height": "9.2 m",
+    "weight": "400.0 kg"
+   },
+   "steenee": {
+    "num": 762,
+    "category": "FRUIT",
+    "height": "0.7 m",
+    "weight": "8.2 kg"
+   },
+   "stonjourner": {
+    "num": 874,
+    "category": "BIG ROCK",
+    "height": "2.5 m",
+    "weight": "520.0 kg"
+   },
+   "stoutland": {
+    "num": 508,
+    "category": "BIG-HEARTED",
+    "height": "1.2 m",
+    "weight": "61.0 kg"
+   },
+   "stufful": {
+    "num": 759,
+    "category": "FLAILING",
+    "height": "0.5 m",
+    "weight": "6.8 kg"
+   },
+   "stunfisk": {
+    "num": 618,
+    "category": "TRAP",
+    "height": "0.7 m",
+    "weight": "11.0 kg"
+   },
+   "stunky": {
+    "num": 434,
+    "category": "SKUNK",
+    "height": "0.4 m",
+    "weight": "19.2 kg"
+   },
+   "sudowoodo": {
+    "num": 185,
+    "category": "IMITATION",
+    "height": "1.2 m",
+    "weight": "38.0 kg"
+   },
+   "suicune": {
+    "num": 245,
+    "category": "AURORA",
+    "height": "2.0 m",
+    "weight": "187.0 kg"
+   },
+   "sunflora": {
+    "num": 192,
+    "category": "SUN",
+    "height": "0.8 m",
+    "weight": "8.5 kg"
+   },
+   "sunkern": {
+    "num": 191,
+    "category": "SEED",
+    "height": "0.3 m",
+    "weight": "1.8 kg"
+   },
+   "surskit": {
+    "num": 283,
+    "category": "POND SKATER",
+    "height": "0.5 m",
+    "weight": "1.7 kg"
+   },
+   "swablu": {
+    "num": 333,
+    "category": "COTTON BIRD",
+    "height": "0.4 m",
+    "weight": "1.2 kg"
+   },
+   "swadloon": {
+    "num": 541,
+    "category": "LEAF-WRAPPED",
+    "height": "0.5 m",
+    "weight": "7.3 kg"
+   },
+   "swalot": {
+    "num": 317,
+    "category": "POISON BAG",
+    "height": "1.7 m",
+    "weight": "80.0 kg"
+   },
+   "swampert": {
+    "num": 260,
+    "category": "MUD FISH",
+    "height": "1.5 m",
+    "weight": "81.9 kg"
+   },
+   "swanna": {
+    "num": 581,
+    "category": "WHITE BIRD",
+    "height": "1.3 m",
+    "weight": "24.2 kg"
+   },
+   "swellow": {
+    "num": 277,
+    "category": "SWALLOW",
+    "height": "0.7 m",
+    "weight": "19.8 kg"
+   },
+   "swinub": {
+    "num": 220,
+    "category": "PIG",
+    "height": "0.4 m",
+    "weight": "6.5 kg"
+   },
+   "swirlix": {
+    "num": 684,
+    "category": "COTTON CANDY",
+    "height": "0.4 m",
+    "weight": "3.5 kg"
+   },
+   "swoobat": {
+    "num": 528,
+    "category": "COURTING",
+    "height": "0.9 m",
+    "weight": "10.5 kg"
+   },
+   "sylveon": {
+    "num": 700,
+    "category": "INTERTWINE",
+    "height": "1.0 m",
+    "weight": "23.5 kg"
+   },
+   "tadbulb": {
+    "num": 938,
+    "category": "ELETADPOLE",
+    "height": "0.3 m",
+    "weight": "0.4 kg"
+   },
+   "taillow": {
+    "num": 276,
+    "category": "TINY SWALLOW",
+    "height": "0.3 m",
+    "weight": "2.3 kg"
+   },
+   "talonflame": {
+    "num": 663,
+    "category": "SCORCHING",
+    "height": "1.2 m",
+    "weight": "24.5 kg"
+   },
+   "tandemaus": {
+    "num": 924,
+    "category": "COUPLE",
+    "height": "0.3 m",
+    "weight": "1.8 kg"
+   },
+   "tangela": {
+    "num": 114,
+    "category": "VINE",
+    "height": "1.0 m",
+    "weight": "35.0 kg"
+   },
+   "tangrowth": {
+    "num": 465,
+    "category": "VINE",
+    "height": "2.0 m",
+    "weight": "128.6 kg"
+   },
+   "tapu_bulu": {
+    "num": 787,
+    "category": "LAND SPIRIT",
+    "height": "1.9 m",
+    "weight": "45.5 kg"
+   },
+   "tapu_fini": {
+    "num": 788,
+    "category": "LAND SPIRIT",
+    "height": "1.3 m",
+    "weight": "21.2 kg"
+   },
+   "tapu_koko": {
+    "num": 785,
+    "category": "LAND SPIRIT",
+    "height": "1.8 m",
+    "weight": "20.5 kg"
+   },
+   "tapu_lele": {
+    "num": 786,
+    "category": "LAND SPIRIT",
+    "height": "1.2 m",
+    "weight": "18.6 kg"
+   },
+   "tarountula": {
+    "num": 917,
+    "category": "STRING BALL",
+    "height": "0.3 m",
+    "weight": "4.0 kg"
+   },
+   "tatsugiri": {
+    "num": 978,
+    "category": "MIMICRY",
+    "height": "0.3 m",
+    "weight": "8.0 kg"
+   },
+   "tauros": {
+    "num": 128,
+    "category": "WILD BULL",
+    "height": "1.4 m",
+    "weight": "88.4 kg"
+   },
+   "teddiursa": {
+    "num": 216,
+    "category": "LITTLE BEAR",
+    "height": "0.6 m",
+    "weight": "8.8 kg"
+   },
+   "tentacool": {
+    "num": 72,
+    "category": "JELLYFISH",
+    "height": "0.9 m",
+    "weight": "45.5 kg"
+   },
+   "tentacruel": {
+    "num": 73,
+    "category": "JELLYFISH",
+    "height": "1.6 m",
+    "weight": "55.0 kg"
+   },
+   "tepig": {
+    "num": 498,
+    "category": "FIRE PIG",
+    "height": "0.5 m",
+    "weight": "9.9 kg"
+   },
+   "terapagos": {
+    "num": 1024,
+    "category": "TERA",
+    "height": "0.2 m",
+    "weight": "6.5 kg"
+   },
+   "terrakion": {
+    "num": 639,
+    "category": "CAVERN",
+    "height": "1.9 m",
+    "weight": "260.0 kg"
+   },
+   "thievul": {
+    "num": 828,
+    "category": "FOX",
+    "height": "1.2 m",
+    "weight": "19.9 kg"
+   },
+   "throh": {
+    "num": 538,
+    "category": "JUDO",
+    "height": "1.3 m",
+    "weight": "55.5 kg"
+   },
+   "thundurus": {
+    "num": 642,
+    "category": "BOLT STRIKE",
+    "height": "1.5 m",
+    "weight": "61.0 kg"
+   },
+   "thwackey": {
+    "num": 811,
+    "category": "BEAT",
+    "height": "0.7 m",
+    "weight": "14.0 kg"
+   },
+   "timburr": {
+    "num": 532,
+    "category": "MUSCULAR",
+    "height": "0.6 m",
+    "weight": "12.5 kg"
+   },
+   "ting_lu": {
+    "num": 1003,
+    "category": "RUINOUS",
+    "height": "2.7 m",
+    "weight": "699.7 kg"
+   },
+   "tinkatink": {
+    "num": 957,
+    "category": "METALSMITH",
+    "height": "0.4 m",
+    "weight": "8.9 kg"
+   },
+   "tinkaton": {
+    "num": 959,
+    "category": "HAMMER",
+    "height": "0.7 m",
+    "weight": "112.8 kg"
+   },
+   "tinkatuff": {
+    "num": 958,
+    "category": "HAMMER",
+    "height": "0.7 m",
+    "weight": "59.1 kg"
+   },
+   "tirtouga": {
+    "num": 564,
+    "category": "PROTOTURTLE",
+    "height": "0.7 m",
+    "weight": "16.5 kg"
+   },
+   "toedscool": {
+    "num": 948,
+    "category": "WOODEAR",
+    "height": "0.9 m",
+    "weight": "33.0 kg"
+   },
+   "toedscruel": {
+    "num": 949,
+    "category": "WOODEAR",
+    "height": "1.9 m",
+    "weight": "58.0 kg"
+   },
+   "togedemaru": {
+    "num": 777,
+    "category": "ROLY-POLY",
+    "height": "0.3 m",
+    "weight": "3.3 kg"
+   },
+   "togekiss": {
+    "num": 468,
+    "category": "JUBILEE",
+    "height": "1.5 m",
+    "weight": "38.0 kg"
+   },
+   "togepi": {
+    "num": 175,
+    "category": "SPIKE BALL",
+    "height": "0.3 m",
+    "weight": "1.5 kg"
+   },
+   "togetic": {
+    "num": 176,
+    "category": "HAPPINESS",
+    "height": "0.6 m",
+    "weight": "3.2 kg"
+   },
+   "torchic": {
+    "num": 255,
+    "category": "CHICK",
+    "height": "0.4 m",
+    "weight": "2.5 kg"
+   },
+   "torkoal": {
+    "num": 324,
+    "category": "COAL",
+    "height": "0.5 m",
+    "weight": "80.4 kg"
+   },
+   "tornadus": {
+    "num": 641,
+    "category": "CYCLONE",
+    "height": "1.5 m",
+    "weight": "63.0 kg"
+   },
+   "torracat": {
+    "num": 726,
+    "category": "FIRE CAT",
+    "height": "0.7 m",
+    "weight": "25.0 kg"
+   },
+   "torterra": {
+    "num": 389,
+    "category": "CONTINENT",
+    "height": "2.2 m",
+    "weight": "310.0 kg"
+   },
+   "totodile": {
+    "num": 158,
+    "category": "BIG JAW",
+    "height": "0.6 m",
+    "weight": "9.5 kg"
+   },
+   "toucannon": {
+    "num": 733,
+    "category": "CANNON",
+    "height": "1.1 m",
+    "weight": "26.0 kg"
+   },
+   "toxapex": {
+    "num": 748,
+    "category": "BRUTAL STAR",
+    "height": "0.7 m",
+    "weight": "14.5 kg"
+   },
+   "toxel": {
+    "num": 848,
+    "category": "BABY",
+    "height": "0.4 m",
+    "weight": "11.0 kg"
+   },
+   "toxicroak": {
+    "num": 454,
+    "category": "TOXIC MOUTH",
+    "height": "1.3 m",
+    "weight": "44.4 kg"
+   },
+   "toxtricity": {
+    "num": 849,
+    "category": "PUNK",
+    "height": "1.6 m",
+    "weight": "40.0 kg"
+   },
+   "tranquill": {
+    "num": 520,
+    "category": "WILD PIGEON",
+    "height": "0.6 m",
+    "weight": "15.0 kg"
+   },
+   "trapinch": {
+    "num": 328,
+    "category": "ANT PIT",
+    "height": "0.7 m",
+    "weight": "15.0 kg"
+   },
+   "treecko": {
+    "num": 252,
+    "category": "WOOD GECKO",
+    "height": "0.5 m",
+    "weight": "5.0 kg"
+   },
+   "trevenant": {
+    "num": 709,
+    "category": "ELDER TREE",
+    "height": "1.5 m",
+    "weight": "71.0 kg"
+   },
+   "tropius": {
+    "num": 357,
+    "category": "FRUIT",
+    "height": "2.0 m",
+    "weight": "100.0 kg"
+   },
+   "trubbish": {
+    "num": 568,
+    "category": "TRASH BAG",
+    "height": "0.6 m",
+    "weight": "31.0 kg"
+   },
+   "trumbeak": {
+    "num": 732,
+    "category": "BUGLE BEAK",
+    "height": "0.6 m",
+    "weight": "14.8 kg"
+   },
+   "tsareena": {
+    "num": 763,
+    "category": "FRUIT",
+    "height": "1.2 m",
+    "weight": "21.4 kg"
+   },
+   "turtonator": {
+    "num": 776,
+    "category": "BLAST TURTLE",
+    "height": "2.0 m",
+    "weight": "212.0 kg"
+   },
+   "turtwig": {
+    "num": 387,
+    "category": "TINY LEAF",
+    "height": "0.4 m",
+    "weight": "10.2 kg"
+   },
+   "tympole": {
+    "num": 535,
+    "category": "TADPOLE",
+    "height": "0.5 m",
+    "weight": "4.5 kg"
+   },
+   "tynamo": {
+    "num": 602,
+    "category": "ELEFISH",
+    "height": "0.2 m",
+    "weight": "0.3 kg"
+   },
+   "type_null": {
+    "num": 772,
+    "category": "SYNTHETIC",
+    "height": "1.9 m",
+    "weight": "120.5 kg"
+   },
+   "typhlosion": {
+    "num": 157,
+    "category": "VOLCANO",
+    "height": "1.7 m",
+    "weight": "79.5 kg"
+   },
+   "tyranitar": {
+    "num": 248,
+    "category": "ARMOR",
+    "height": "2.0 m",
+    "weight": "202.0 kg"
+   },
+   "tyrantrum": {
+    "num": 697,
+    "category": "DESPOT",
+    "height": "2.5 m",
+    "weight": "270.0 kg"
+   },
+   "tyrogue": {
+    "num": 236,
+    "category": "SCUFFLE",
+    "height": "0.7 m",
+    "weight": "21.0 kg"
+   },
+   "tyrunt": {
+    "num": 696,
+    "category": "ROYAL HEIR",
+    "height": "0.8 m",
+    "weight": "26.0 kg"
+   },
+   "umbreon": {
+    "num": 197,
+    "category": "MOONLIGHT",
+    "height": "1.0 m",
+    "weight": "27.0 kg"
+   },
+   "unfezant": {
+    "num": 521,
+    "category": "PROUD",
+    "height": "1.2 m",
+    "weight": "29.0 kg"
+   },
+   "unown": {
+    "num": 201,
+    "category": "SYMBOL",
+    "height": "0.5 m",
+    "weight": "5.0 kg"
+   },
+   "ursaluna": {
+    "num": 901,
+    "category": "PEAT",
+    "height": "2.4 m",
+    "weight": "290.0 kg"
+   },
+   "ursaring": {
+    "num": 217,
+    "category": "HIBERNATOR",
+    "height": "1.8 m",
+    "weight": "125.8 kg"
+   },
+   "urshifu": {
+    "num": 892,
+    "category": "WUSHU",
+    "height": "1.9 m",
+    "weight": "105.0 kg"
+   },
+   "uxie": {
+    "num": 480,
+    "category": "KNOWLEDGE",
+    "height": "0.3 m",
+    "weight": "0.3 kg"
+   },
+   "vanillish": {
+    "num": 583,
+    "category": "ICY SNOW",
+    "height": "1.1 m",
+    "weight": "41.0 kg"
+   },
+   "vanillite": {
+    "num": 582,
+    "category": "FRESH SNOW",
+    "height": "0.4 m",
+    "weight": "5.7 kg"
+   },
+   "vanilluxe": {
+    "num": 584,
+    "category": "SNOWSTORM",
+    "height": "1.3 m",
+    "weight": "57.5 kg"
+   },
+   "vaporeon": {
+    "num": 134,
+    "category": "BUBBLE JET",
+    "height": "1.0 m",
+    "weight": "29.0 kg"
+   },
+   "varoom": {
+    "num": 965,
+    "category": "SINGLE-CYL",
+    "height": "1.0 m",
+    "weight": "35.0 kg"
+   },
+   "veluza": {
+    "num": 976,
+    "category": "JETTISON",
+    "height": "2.5 m",
+    "weight": "90.0 kg"
+   },
+   "venipede": {
+    "num": 543,
+    "category": "CENTIPEDE",
+    "height": "0.4 m",
+    "weight": "5.3 kg"
+   },
+   "venomoth": {
+    "num": 49,
+    "category": "POISON MOTH",
+    "height": "1.5 m",
+    "weight": "12.5 kg"
+   },
+   "venonat": {
+    "num": 48,
+    "category": "INSECT",
+    "height": "1.0 m",
+    "weight": "30.0 kg"
+   },
+   "venusaur": {
+    "num": 3,
+    "category": "SEED",
+    "height": "2.0 m",
+    "weight": "100.0 kg"
+   },
+   "vespiquen": {
+    "num": 416,
+    "category": "BEEHIVE",
+    "height": "1.2 m",
+    "weight": "38.5 kg"
+   },
+   "vibrava": {
+    "num": 329,
+    "category": "VIBRATION",
+    "height": "1.1 m",
+    "weight": "15.3 kg"
+   },
+   "victini": {
+    "num": 494,
+    "category": "VICTORY",
+    "height": "0.4 m",
+    "weight": "4.0 kg"
+   },
+   "victreebel": {
+    "num": 71,
+    "category": "FLYCATCHER",
+    "height": "1.7 m",
+    "weight": "15.5 kg"
+   },
+   "vigoroth": {
+    "num": 288,
+    "category": "WILD MONKEY",
+    "height": "1.4 m",
+    "weight": "46.5 kg"
+   },
+   "vikavolt": {
+    "num": 738,
+    "category": "STAG BEETLE",
+    "height": "1.5 m",
+    "weight": "45.0 kg"
+   },
+   "vileplume": {
+    "num": 45,
+    "category": "FLOWER",
+    "height": "1.2 m",
+    "weight": "18.6 kg"
+   },
+   "virizion": {
+    "num": 640,
+    "category": "GRASSLAND",
+    "height": "2.0 m",
+    "weight": "200.0 kg"
+   },
+   "vivillon": {
+    "num": 666,
+    "category": "SCALE",
+    "height": "1.2 m",
+    "weight": "17.0 kg"
+   },
+   "volbeat": {
+    "num": 313,
+    "category": "FIREFLY",
+    "height": "0.7 m",
+    "weight": "17.7 kg"
+   },
+   "volcanion": {
+    "num": 721,
+    "category": "STEAM",
+    "height": "1.7 m",
+    "weight": "195.0 kg"
+   },
+   "volcarona": {
+    "num": 637,
+    "category": "SUN",
+    "height": "1.6 m",
+    "weight": "46.0 kg"
+   },
+   "voltorb": {
+    "num": 100,
+    "category": "BALL",
+    "height": "0.5 m",
+    "weight": "10.4 kg"
+   },
+   "vullaby": {
+    "num": 629,
+    "category": "DIAPERED",
+    "height": "0.5 m",
+    "weight": "9.0 kg"
+   },
+   "vulpix": {
+    "num": 37,
+    "category": "FOX",
+    "height": "0.6 m",
+    "weight": "9.9 kg"
+   },
+   "wailmer": {
+    "num": 320,
+    "category": "BALL WHALE",
+    "height": "2.0 m",
+    "weight": "130.0 kg"
+   },
+   "wailord": {
+    "num": 321,
+    "category": "FLOAT WHALE",
+    "height": "14.5 m",
+    "weight": "398.0 kg"
+   },
+   "walking_wake": {
+    "num": 1009,
+    "category": "PARADOX",
+    "height": "3.5 m",
+    "weight": "280.0 kg"
+   },
+   "walrein": {
+    "num": 365,
+    "category": "ICE BREAK",
+    "height": "1.4 m",
+    "weight": "150.6 kg"
+   },
+   "wartortle": {
+    "num": 8,
+    "category": "TURTLE",
+    "height": "1.0 m",
+    "weight": "22.5 kg"
+   },
+   "watchog": {
+    "num": 505,
+    "category": "LOOKOUT",
+    "height": "1.1 m",
+    "weight": "27.0 kg"
+   },
+   "wattrel": {
+    "num": 940,
+    "category": "STORM PETREL",
+    "height": "0.4 m",
+    "weight": "3.6 kg"
+   },
+   "weavile": {
+    "num": 461,
+    "category": "SHARP CLAW",
+    "height": "1.1 m",
+    "weight": "34.0 kg"
+   },
+   "weedle": {
+    "num": 13,
+    "category": "HAIRY BUG",
+    "height": "0.3 m",
+    "weight": "3.2 kg"
+   },
+   "weepinbell": {
+    "num": 70,
+    "category": "FLYCATCHER",
+    "height": "1.0 m",
+    "weight": "6.4 kg"
+   },
+   "weezing": {
+    "num": 110,
+    "category": "POISON GAS",
+    "height": "1.2 m",
+    "weight": "9.5 kg"
+   },
+   "whimsicott": {
+    "num": 547,
+    "category": "WINDVEILED",
+    "height": "0.7 m",
+    "weight": "6.6 kg"
+   },
+   "whirlipede": {
+    "num": 544,
+    "category": "CURLIPEDE",
+    "height": "1.2 m",
+    "weight": "58.5 kg"
+   },
+   "whiscash": {
+    "num": 340,
+    "category": "WHISKERS",
+    "height": "0.9 m",
+    "weight": "23.6 kg"
+   },
+   "whismur": {
+    "num": 293,
+    "category": "WHISPER",
+    "height": "0.6 m",
+    "weight": "16.3 kg"
+   },
+   "wigglytuff": {
+    "num": 40,
+    "category": "BALLOON",
+    "height": "1.0 m",
+    "weight": "12.0 kg"
+   },
+   "wiglett": {
+    "num": 960,
+    "category": "GARDEN EEL",
+    "height": "1.2 m",
+    "weight": "1.8 kg"
+   },
+   "wimpod": {
+    "num": 767,
+    "category": "TURN TAIL",
+    "height": "0.5 m",
+    "weight": "12.0 kg"
+   },
+   "wingull": {
+    "num": 278,
+    "category": "SEAGULL",
+    "height": "0.6 m",
+    "weight": "9.5 kg"
+   },
+   "wishiwashi": {
+    "num": 746,
+    "category": "SMALL FRY",
+    "height": "0.2 m",
+    "weight": "0.3 kg"
+   },
+   "wo_chien": {
+    "num": 1001,
+    "category": "RUINOUS",
+    "height": "1.5 m",
+    "weight": "74.2 kg"
+   },
+   "wobbuffet": {
+    "num": 202,
+    "category": "PATIENT",
+    "height": "1.3 m",
+    "weight": "28.5 kg"
+   },
+   "woobat": {
+    "num": 527,
+    "category": "BAT",
+    "height": "0.4 m",
+    "weight": "2.1 kg"
+   },
+   "wooloo": {
+    "num": 831,
+    "category": "SHEEP",
+    "height": "0.6 m",
+    "weight": "6.0 kg"
+   },
+   "wooper": {
+    "num": 194,
+    "category": "WATER FISH",
+    "height": "0.4 m",
+    "weight": "8.5 kg"
+   },
+   "wormadam": {
+    "num": 413,
+    "category": "BAGWORM",
+    "height": "0.5 m",
+    "weight": "6.5 kg"
+   },
+   "wugtrio": {
+    "num": 961,
+    "category": "GARDEN EEL",
+    "height": "1.2 m",
+    "weight": "5.4 kg"
+   },
+   "wurmple": {
+    "num": 265,
+    "category": "WORM",
+    "height": "0.3 m",
+    "weight": "3.6 kg"
+   },
+   "wynaut": {
+    "num": 360,
+    "category": "BRIGHT",
+    "height": "0.6 m",
+    "weight": "14.0 kg"
+   },
+   "wyrdeer": {
+    "num": 899,
+    "category": "BIG HORN",
+    "height": "1.8 m",
+    "weight": "95.1 kg"
+   },
+   "xatu": {
+    "num": 178,
+    "category": "MYSTIC",
+    "height": "1.5 m",
+    "weight": "15.0 kg"
+   },
+   "xerneas": {
+    "num": 716,
+    "category": "LIFE",
+    "height": "3.0 m",
+    "weight": "215.0 kg"
+   },
+   "xurkitree": {
+    "num": 796,
+    "category": "GLOWING",
+    "height": "3.8 m",
+    "weight": "100.0 kg"
+   },
+   "yamask": {
+    "num": 562,
+    "category": "SPIRIT",
+    "height": "0.5 m",
+    "weight": "1.5 kg"
+   },
+   "yamper": {
+    "num": 835,
+    "category": "PUPPY",
+    "height": "0.3 m",
+    "weight": "13.5 kg"
+   },
+   "yanma": {
+    "num": 193,
+    "category": "CLEAR WING",
+    "height": "1.2 m",
+    "weight": "38.0 kg"
+   },
+   "yanmega": {
+    "num": 469,
+    "category": "OGRE DARNER",
+    "height": "1.9 m",
+    "weight": "51.5 kg"
+   },
+   "yungoos": {
+    "num": 734,
+    "category": "LOITERING",
+    "height": "0.4 m",
+    "weight": "6.0 kg"
+   },
+   "yveltal": {
+    "num": 717,
+    "category": "DESTRUCTION",
+    "height": "5.8 m",
+    "weight": "203.0 kg"
+   },
+   "zacian": {
+    "num": 888,
+    "category": "WARRIOR",
+    "height": "2.8 m",
+    "weight": "110.0 kg"
+   },
+   "zamazenta": {
+    "num": 889,
+    "category": "WARRIOR",
+    "height": "2.9 m",
+    "weight": "210.0 kg"
+   },
+   "zangoose": {
+    "num": 335,
+    "category": "CAT FERRET",
+    "height": "1.3 m",
+    "weight": "40.3 kg"
+   },
+   "zapdos": {
+    "num": 145,
+    "category": "ELECTRIC",
+    "height": "1.6 m",
+    "weight": "52.6 kg"
+   },
+   "zarude": {
+    "num": 893,
+    "category": "ROGUE MONKEY",
+    "height": "1.8 m",
+    "weight": "70.0 kg"
+   },
+   "zebstrika": {
+    "num": 523,
+    "category": "THUNDERBOLT",
+    "height": "1.6 m",
+    "weight": "79.5 kg"
+   },
+   "zekrom": {
+    "num": 644,
+    "category": "DEEP BLACK",
+    "height": "2.9 m",
+    "weight": "345.0 kg"
+   },
+   "zeraora": {
+    "num": 807,
+    "category": "THUNDERCLAP",
+    "height": "1.5 m",
+    "weight": "44.5 kg"
+   },
+   "zigzagoon": {
+    "num": 263,
+    "category": "TINY RACCOON",
+    "height": "0.4 m",
+    "weight": "17.5 kg"
+   },
+   "zoroark": {
+    "num": 571,
+    "category": "ILLUSION FOX",
+    "height": "1.6 m",
+    "weight": "81.1 kg"
+   },
+   "zorua": {
+    "num": 570,
+    "category": "TRICKY FOX",
+    "height": "0.7 m",
+    "weight": "12.5 kg"
+   },
+   "zubat": {
+    "num": 41,
+    "category": "BAT",
+    "height": "0.8 m",
+    "weight": "7.5 kg"
+   },
+   "zweilous": {
+    "num": 634,
+    "category": "HOSTILE",
+    "height": "1.4 m",
+    "weight": "50.0 kg"
+   },
+   "zygarde": {
+    "num": 718,
+    "category": "ORDER",
+    "height": "5.0 m",
+    "weight": "305.0 kg"
+   }
+  }
+ },
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/azelf/front_single.png",
+   "sha256": "5199b0564eb74fd9f292c0ae7f050d42a1dd4e9951c560fee91dd3109c23d17d"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/azelf/normal.pal",
+   "sha256": "a56f87e16708ce5057309a05178a0b39612f6bee2da10505c96be602a805c8a6"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/cobalion/front_single.png",
+   "sha256": "8eccae9d9306557eb0246fcbee2c821a61c25552c5b6458c0b716383c230f42c"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/cobalion/normal.pal",
+   "sha256": "f8cf42b12c84edebc448e462c2f5491a2ddf613586528660360914ff6accd135"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/cresselia/front_single.png",
+   "sha256": "1a0b0718400f7b1ca6e8c7c79599431c9b6f9963bb4e2f5c1d642bd4d398c8dc"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/cresselia/normal.pal",
+   "sha256": "f812249f73c5368f040b295188810f8cf5c838617879cf4129569499bc3cb381"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/heatran/front_single.png",
+   "sha256": "ff40aed78ab919350e5f559cafb48ed29001d843200dce9307bfc85787ea0ecd"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/heatran/normal.pal",
+   "sha256": "7a2907c63a36112d17fde531fe89a340cd7bc7b3fc28a43d5746d1b0b517044f"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/kyurem/front_single.png",
+   "sha256": "369bd5dfc69aed9b8e876daa55e7c885e5f42ee412c479653103b707ba7c1560"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/kyurem/normal.pal",
+   "sha256": "a69549ea4a93591dded3a541d3c13596d66e00ad0508d84b35063a452c258cc4"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/landorus/front_single.png",
+   "sha256": "405524d6ead55bd97b3b62220eacb9e332e0ee72667f1a04286e3ad35d4c3615"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/landorus/normal.pal",
+   "sha256": "04b9eec0959b95d75f23cdf40bff47ab6698c6ddf9935cbfdad7e2ad0cd30ca1"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/mesprit/front_single.png",
+   "sha256": "f404f54b2c30213892f6544a610abb320a2c36c0f5592a52f9db1aea09e3260c"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/mesprit/normal.pal",
+   "sha256": "6e085d033f429c7fdc5c7530c3996717a1a7c58cf721ea77255fa6b3fc5a9781"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/regice/front_single.png",
+   "sha256": "147e653f9a5967c1acc94fbd3e271f578387b464ff52438b8ff656b017ed6879"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/regice/normal.pal",
+   "sha256": "ff7f3680141bc6afc1af23c6887fda7b1aa93d8cfdfdf1b202fc6db8dbd5f091"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/regigigas/front_single.png",
+   "sha256": "72d8f22135305287f84506d697dec6b985a9042045bacf42d1c1f576d5715808"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/regigigas/normal.pal",
+   "sha256": "18b98976a4c7f6b26f1ff41e0785b136fb6b29f2ea7db908a2b5d0eb2046a1e0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/regirock/front_single.png",
+   "sha256": "c8e4f1c25bf3315c4adbac2c75f1ce1702c3c7c48037f309154129558c1f8616"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/regirock/normal.pal",
+   "sha256": "7481d4bb3e0e4be0c15a431bd5044e3f36947638493e24fde4cb6bac8e17a0b7"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/registeel/front_single.png",
+   "sha256": "21f74645e9424430e5b7923ebac5b0bb99582961d83871b920569c801906d0f0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/registeel/normal.pal",
+   "sha256": "1fbe5fbf9b361e807e0c44746911763e54110d495be123217b89a4f8e2acd834"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/reshiram/front_single.png",
+   "sha256": "48ce3d66bc121e28190c3b9fcfca8dd7eaea969dca0e9575c26082af20ba7d47"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/reshiram/normal.pal",
+   "sha256": "145e14857856c687d5a5a1dd01eb5179e625f65592d8884ac3aeaf90821d582d"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/terrakion/front_single.png",
+   "sha256": "c0e20d4bacbd21e30cbf5b1cb8f0d95120b3256b4b7f3fcfa38937942065ef83"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/terrakion/normal.pal",
+   "sha256": "910e839660bb85940d1a527f638a0f6d1e17378ac9c9ddaac29fa56635df3689"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/uxie/front_single.png",
+   "sha256": "541b6502d8ac960d5041113d2b50004c2968ddad0292a79537c3e78ffa503df7"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/uxie/normal.pal",
+   "sha256": "04c76d48cd95434d92c689abee6e45340f1e82c5ceaf68e24561688dbc925a59"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/virizion/front_single.png",
+   "sha256": "1fde67523307d12f3e002f0c056ea9f053e74f6a8c9a9a6369d00feb2336650b"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/virizion/normal.pal",
+   "sha256": "51d3968fa1b39a9b4a79975111b19261446047678520c835e59490d3d88adff9"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/volcarona/front_single.png",
+   "sha256": "b2d7941bbc4b9ec1ec9d615208b1cc6ac9590a52daee411329ceeebf37cfd931"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/volcarona/normal.pal",
+   "sha256": "f065442af7339321b5d0beab0ea08cff7277a819a4cb73d0a717f1a1d56cec9a"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/zekrom/front_single.png",
+   "sha256": "1b14061f69d29b124aabaf225214b513bbe942e946d05a5eb41f7b5adc34fd0f"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/pokemon/zekrom/normal.pal",
+   "sha256": "8fa1e0fe24a06b968a93d8795d59cc70c02076af4800fdc373f2e10a8108b7e2"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/trainers/sprites/front/pkmn_trainer_rosa/normal.pal",
+   "sha256": "39e498f4d64e8ad3cba353f60b3a82ed465a95163cc275a5b4378d690f651e41"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/fuddlesworth/pokebw2/d2cde5a8c886ee729c29145064dfff6f1fe558e6/res/trainers/sprites/front/pkmn_trainer_rosa/sheet.png",
+   "sha256": "4c79c3d6d08feea5a70fcfc7fbdc504b69215e213a3dacedf4bb9868a850988f"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2883.png",
+   "sha256": "4b2895e36b45ce7f61323b9d3d0ef1db7c685f5a7e32524647161e6870a01672"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2884.pal",
+   "sha256": "04c76d48cd95434d92c689abee6e45340f1e82c5ceaf68e24561688dbc925a59"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2889.png",
+   "sha256": "85cfc21f3dcb22a91c0c599714c2e4325acb0e3eb7fc80ce293e2969159c8f92"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2890.pal",
+   "sha256": "6e085d033f429c7fdc5c7530c3996717a1a7c58cf721ea77255fa6b3fc5a9781"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2895.png",
+   "sha256": "fbd26054b052fe2bd7259d004aa53b90475d8a60bcd439686217071e3a9e55f8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2896.pal",
+   "sha256": "a56f87e16708ce5057309a05178a0b39612f6bee2da10505c96be602a805c8a6"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2901.png",
+   "sha256": "fc6ad04e128e0069e4159035b5d61775e107bb107d99bfce812f61e2c48db539"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2902.pal",
+   "sha256": "629e257b0aadbfc6ae9d58950adc2c34aecb9d46079d277ad5472a7b16c6d80b"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2907.png",
+   "sha256": "ea29fb7f1a29e2c2eba14ed6f1fafb5087654ab5ef6dc73d6e3cd4006decc340"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2908.pal",
+   "sha256": "5725e998f7b218701cd384e73bdb3403945b685cb890fc7f296290a1eb529777"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2913.png",
+   "sha256": "8434be75ea6e91032da241a8b26b81cab3a050654fadca2b4e57b3260cff470f"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2914.pal",
+   "sha256": "7bc260d58c22682136c6c28f60c67a4a7aab2a6adcbfb21350b8324efe7dfd90"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2919.png",
+   "sha256": "1676e7f89121db588cfdd7f3d6194840e13355036e7eb44942c1b7a041ec1f29"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2920.pal",
+   "sha256": "8467b223995d09adbdaa0445071742f990ef094d052a3fd48676002e499983cd"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2925.png",
+   "sha256": "5c575f68c4d73b688b373833676a7d3b56471a02bcf0f72d59b45701d702ada8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2926.pal",
+   "sha256": "83eef24c844e00fae2aee3204bc5930ec607c62d12ab9f5ee0914137d73d44c2"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2930.png",
+   "sha256": "c330f1f70116e8c86863981bc6c1e9dddbc68da1e6c85a7b00f4be234cd75e53"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2932.pal",
+   "sha256": "f812249f73c5368f040b295188810f8cf5c838617879cf4129569499bc3cb381"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2949.png",
+   "sha256": "6bf37845ddec072efcb3441e526468143a8202cad3d23e6fcc9cbf76b2864d9d"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2950.pal",
+   "sha256": "35801ce8af4ffa2047f9ebeb5cf012e9491ff36300bbe01a9669808d4d56a435"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2955.png",
+   "sha256": "40a744d5ae52d6a0ebd7debfe2f143ec80048073649b23935cb1514a9ab841be"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2956.pal",
+   "sha256": "e3d10d72dbbb8ce72827da7ab238a10a33f6bd0165639fd95e2a9bb534c91807"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2961.png",
+   "sha256": "27680953226668dd401f5c1ac4c1316990546ffbf04e4a947bd17e1dce394f19"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/poketool/pokegra/pokegra/narc_2962.pal",
+   "sha256": "d9784a651725730a04caa660ec1babdfb9b4a49cfa3e8c2187b970bad26e5397"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/pokedex/bg_hoenn.pal",
+   "sha256": "153163c27e9e800374e6f9f2c686aad35baed9fafc4dd950559d7b6c6523e024"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/pokedex/bg_national.pal",
+   "sha256": "48091fcdf7e3fd14ab22aef8f7b7931472197039bd7da0ff2acad494578e72d2"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/pokedex/info_screen.bin",
+   "sha256": "f5a85e5f2f642bd30c008c16371780dba70acb5a12b074ff591b20080c9a9c98"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/pokedex/interface.png",
+   "sha256": "6bfd082eb21980a1a84ed375dbce6b9b08156f5ed8016a21203b83942f5aefcf"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/pokedex/list.bin",
+   "sha256": "581d9df0f5a692c74623e2ed1d553fe5f5e106e029213a37baf20a7f89fa90cd"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/pokedex/list_underlay.bin",
+   "sha256": "becad98a9aa69ae9ff3d54ddd47e43f2e57bf2db2965eea98e08a703e3341cdc"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/pokedex/menu.png",
+   "sha256": "97ee8b2e9768fdcf99d226d888f304e4f77316fdc1d3f7822980bf8ae0ccc157"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/pokedex/screen_select_bar_main.bin",
+   "sha256": "fbe572d2af4fc3d6f9ba1f0772320624020f16f51b1dbe557baa91bb3e39c99f"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/trainer_card/badges.png",
+   "sha256": "ed73005fdd0a259d548537da077bc3fa0a4967e5ccc19e8cee9e06a3d39a24e0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/trainer_card/bg.bin",
+   "sha256": "df8829a729e5326f3f87b96c6eafe997b0a13f504b148325362ebf1e6c30f7ee"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/trainer_card/female_bg.pal",
+   "sha256": "22b00bc8f04c79933d664c2d3966ab4b45c9285fcf9146f48322bc2677893c6c"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/trainer_card/front.bin",
+   "sha256": "190c553beabe7aeba5e1c342d21bb3f17d7dee1c7160d979b42ed1753e7cf989"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/trainer_card/green.pal",
+   "sha256": "819a82df2eb31e5c7f4a06c8ec0277c33bf29b36ec1084bd181982e08aa9efcf"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/trainer_card/star.pal",
+   "sha256": "b9aebace3578f8e595bd288b24b5a5b2e884f3ecc28569cc45fa68e390979090"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/trainer_card/tiles.png",
+   "sha256": "83df1630bcb4eb66021fd042729fbeb7f4ad2fe278fe0df40ba103ead826391d"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokefirered/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/graphics/pokemon/articuno/front.png",
+   "sha256": "514896da354b744692f43894df3e369cf315f2f1d45c90972ac1a4e302cc9ef8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokefirered/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/graphics/pokemon/articuno/normal.pal",
+   "sha256": "231d233e07c1affd892ca38b67feaeb1df211d2f70e22edf6e3be022eba8686e"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokefirered/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/graphics/pokemon/mewtwo/front.png",
+   "sha256": "2aca8417e5a999beb9b0ad53b6528f9bfd78ff268fc7aa44034a8d6561ae15b7"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokefirered/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/graphics/pokemon/mewtwo/normal.pal",
+   "sha256": "539c056689fe9973aaa83104c6a4d1b53205e092460d4cf3056a954cefebe657"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokefirered/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/graphics/pokemon/moltres/front.png",
+   "sha256": "baf8fdfcfe8ab9e9ae67de83f847edd1c4f519cea329ef859c55816729c75db0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokefirered/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/graphics/pokemon/moltres/normal.pal",
+   "sha256": "30d4b0670caaf92dee9af11e445f2fab400e7c91ddd63d4c909a5cfcedb0c022"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokefirered/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/graphics/pokemon/zapdos/front.png",
+   "sha256": "1eafdea0501cb6cad51f65af39f329f8052c07957f7eb227b48fc60cdd13ba3d"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokefirered/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/graphics/pokemon/zapdos/normal.pal",
+   "sha256": "e1754f4f060392fd0ac61828e6d101339338934d9b73fc8339626d026bbaede5"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokered/1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7/data/pokemon/palettes.asm",
+   "sha256": "79e218a768304db14bd0eff495b59d769677e2ab8d56d0270478d5c18614a684"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokered/1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7/data/sgb/sgb_palettes.asm",
+   "sha256": "11b81ac79cac5f6dbb8fcb9befd1d36561507442bfe31f5feca19d95be101f34"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokered/1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7/gfx/pokemon/front/articuno.png",
+   "sha256": "fb4cde879aaa98b2864749bcce1d5e18a702ddcfbfe485f1a397f27dd74c7053"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokered/1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7/gfx/pokemon/front/mewtwo.png",
+   "sha256": "141bb0a0f0698130ccac17d31182b32df40f9998288927fa6108e8e8e51213cc"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokered/1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7/gfx/pokemon/front/moltres.png",
+   "sha256": "20a0bdc25c39e090810527c5b7179a0f956a6c6f41d803b32fd4d6004afd4c61"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pret/pokered/1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7/gfx/pokemon/front/zapdos.png",
+   "sha256": "6a37f83e1d63dcbd6a8f3022cc32f29705609f29ca06d0b4e2cf9a7a9795b59f"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/<species>/{front.png | anim_front.png, normal.pal}",
+   "sha256": "per file: /rustboro/dex/gen3/sources.json"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/include/constants/pokedex.h",
+   "sha256": "6655728b97ede6b0a40eac3b5d41a6cacf93db536dd51608bcc9c2fe5236affd"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/src/data/graphics/pokemon.h",
+   "sha256": "eaaca55fa5c7fb3947f1d5966a8ddf8fc75fcfa7c5abe9b75392110ede52da36"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/src/data/pokemon/species_info/gen_1_families.h",
+   "sha256": "17a6eaa188036905ecb88b2aeb69d27a46dd035bb33ed4de8b81a02bcc411f1e"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/src/data/pokemon/species_info/gen_2_families.h",
+   "sha256": "96a6ca09868a7e63f581fc85582af44b4cdf4e1dbbfc96f911f2f0ba8aa0fc9c"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/src/data/pokemon/species_info/gen_3_families.h",
+   "sha256": "d170eba0c1aa2ed8d4c613868b4734b05fb85bd0288c7539c98968f7637bcd7e"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/src/data/pokemon/species_info/gen_4_families.h",
+   "sha256": "3b6b6c30d7b1aa12e0576fc530e37b3885131fd601fcd9e4353ca19c1b0e3cae"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/src/data/pokemon/species_info/gen_5_families.h",
+   "sha256": "d4d8412de615d6cc957256c6d3074bef590eee636d99ccee3259d131a89232ad"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/src/data/pokemon/species_info/gen_6_families.h",
+   "sha256": "c3fa6a32b8b56f4aee9c597d5e580fc2fa7c5d01136be39743dd6b85db380d3c"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/src/data/pokemon/species_info/gen_7_families.h",
+   "sha256": "7787ed38063fef3b363b3a24a937e32132db2ad21c529fbcf469b9e5708ff96f"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/src/data/pokemon/species_info/gen_8_families.h",
+   "sha256": "eba507ea0e8d3f5101266335384bff7818dd3223bef0c909d36b25220910b798"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/src/data/pokemon/species_info/gen_9_families.h",
+   "sha256": "652cb3d1bbf2968d2e91a8ff7cad7274b15ac8fce3708efc3158c261b23217c1"
+  }
+ ]
+}

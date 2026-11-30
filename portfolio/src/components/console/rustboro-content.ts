@@ -1,5 +1,5 @@
 import {
-  aboutParagraphs, education, experiences, featuredProjects, mediaAppearances, otherProjects, personal, research,
+  aboutParagraphs, achievements, education, experiences, featuredProjects, mediaAppearances, otherProjects, personal, research,
 } from "@/data/index";
 
 /* What Rustboro's people say and Seofon's party; the town's lines are read from the site's own data (data/index.ts) so the game
@@ -74,6 +74,15 @@ const FOLK_LINES: Record<string, string[]> = {
   media: ["I collect clippings about KEVAN.", "That CNA piece was a good read.", "Is the news here free? Great."],
   about: [],
 };
+/** The Trainer Card's eight badges (Stone to Rain, left to right) stand for the owner's milestones. */
+export const BADGES: string[] = [
+  ...achievements.slice(0, 4),
+  research.publications[0] ? `First-author paper: ${research.publications[0].title}` : achievements[4],
+  "Member of LegalQuants",
+  achievements[4] ?? "Teaching Assistant",
+  `${education.degree}, ${education.institution}`,
+];
+
 /** Townsfolk with lines of their own, by sprite id. */
 export const FOLK_SPECIAL: Record<string, string[]> = {
   // Elesa, the Nimbasa Gym Leader, out of place on purpose: a wink at a portfolio that mixes law, code and
