@@ -231,6 +231,26 @@ def export(species, files):
                 sources=sources)
 
 
+OG = ROOT / 'src/assets/og'
+
+
+def og_stills(bases, sprites):
+    """Stills for the link preview (app/opengraph-image.tsx): each yard with its flag and owner, and each
+    starter's idle frame for the partner, all doubled with nearest-neighbour so pixels stay crisp."""
+    (OG / 'bases').mkdir(parents=True, exist_ok=True); (OG / 'partners').mkdir(parents=True, exist_ok=True)
+    x0, y0, w, h = CROP
+    flag = Image.open(OUT / 'flag.png').convert('RGBA').crop((0, 0, 32, 24))
+    def frame(anim):
+        return Image.open(ROOT / 'public' / anim['src'].lstrip('/')).convert('RGBA').crop((0, 0, anim['w'], anim['h']))
+    for species, base in bases.items():
+        yard = Image.open(OUT / f'{species}.png').convert('RGBA').crop((x0, y0, x0 + w, y0 + h))
+        yard.alpha_composite(flag, (FLAG_AT[0] - x0, FLAG_AT[1] - y0))
+        idle = sprites[species]['Idle']; ox, oy = base['walk']['owner']
+        yard.alpha_composite(frame(idle), (ox - x0 - idle['w'] // 2, oy - y0 - idle['bounds'][0][3]))
+        yard.resize((w * 2, h * 2), Image.NEAREST).save(OG / 'bases' / f'{species}.png', optimize=True)
+        frame(idle).resize((idle['w'] * 2, idle['h'] * 2), Image.NEAREST).save(OG / 'partners' / f'{species}.png', optimize=True)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True); CACHE.mkdir(parents=True, exist_ok=True)
     bases = {}
@@ -246,6 +266,7 @@ def main():
         if not (folder / 'AnimData.xml').exists():  # Eevee: the Transform Forest pack (public/overworld)
             folder = ROOT / 'public/overworld' / species
         sprites[species] = {name: card_residents.animation(folder, name) for name in ('Idle', 'Walk', 'Sleep')}
+    og_stills(bases, sprites)
     MANIFEST.write_text(json.dumps(dict(sourceRevision=REV, animation='BPA tile frames and BPL palette cycles at native durations (60 ticks/s).',
                                         views=VIEWS, flag=build_flag(flag_sources), flagSources=flag_sources, bases=bases, sprites=sprites,
                                         flyers=flyers), indent=1) + '\n')
