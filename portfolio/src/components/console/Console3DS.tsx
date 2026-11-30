@@ -38,10 +38,10 @@ const insert = (id: string | null) => { try { if (id) localStorage.setItem(CART_
 export const NAVIGATE_EVENT = "portfolio:navigate";
 const BUILDINGS = town.doors.filter((d, i, all) => d.section && all.findIndex(o => o.section === d.section) === i);
 const DIRS: Key[] = ["up", "down", "left", "right"];
-/** Keyboard, after mGBA's defaults (X is A, Z is B, Enter is START, Backspace is SELECT), plus J / K for A / B. */
+/** Keyboard, after mGBA's defaults (X is A, Z is B, Enter is START, Backspace is SELECT), plus J / K laid out like the on-screen B / A (B on the left). */
 const KEYS: Record<string, Key> = {
   ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right",
-  x: "a", j: "a", " ": "a", z: "b", k: "b", Enter: "start", Backspace: "select", Escape: "home" };
+  x: "a", k: "a", " ": "a", z: "b", j: "b", Enter: "start", Backspace: "select", Escape: "home" };
 
 /** Which way a point lies from a centre, if it's past the dead zone. */
 function direction(dx: number, dy: number, dead: number): Dir | null {
@@ -110,13 +110,15 @@ export default function Console3DS({ onClose }: { onClose: () => void }) {
     if (key === "b") gameRef.current?.run(false);
   }, [phase]);
 
+  // Keys light up the matching control on the console, so you can see what you pressed.
+  const light = (key: Key, on: boolean) => setDown(d => { const n = new Set(d); if (on) n.add(key); else n.delete(key); return n; });
   const onKeyDown = (e: React.KeyboardEvent) => {
     const key = KEYS[e.key] ?? KEYS[e.key.toLowerCase()];
     if (!key) return;
     e.preventDefault();
-    if (!e.repeat) press(key);
+    if (!e.repeat) { light(key, true); press(key); }
   };
-  const onKeyUp = (e: React.KeyboardEvent) => { const key = KEYS[e.key] ?? KEYS[e.key.toLowerCase()]; if (key) release(key); };
+  const onKeyUp = (e: React.KeyboardEvent) => { const key = KEYS[e.key] ?? KEYS[e.key.toLowerCase()]; if (key) { light(key, false); release(key); } };
 
   /** Circle pad and D-pad: drag (or slide) from the centre; the direction follows the finger. */
   const padHandlers = (centre: { x: number; y: number; r: number }, isStick: boolean) => {
@@ -193,7 +195,8 @@ export default function Console3DS({ onClose }: { onClose: () => void }) {
               {...padHandlers(STICK, true)}>
               <span style={{ transform: `translate(calc(${stick[0]} * var(--ds)), calc(${stick[1]} * var(--ds)))` }} />
             </div>
-            <div className="ds-dpad" style={round(DPAD, DPAD.r)} aria-label="D-pad" {...padHandlers(DPAD, false)} />
+            <div className="ds-dpad" style={round(DPAD, DPAD.r)} aria-label="D-pad" data-dir={(DIRS as string[]).find(d => down.has(d as Key)) ?? undefined}
+              {...padHandlers(DPAD, false)} />
             <div className="ds-face" style={at(140, 124, 35, 36)} />
             {(["b", "a"] as const).map(key => (
               <button key={key} type="button" className="ds-emu" data-down={down.has(key) || undefined} style={round(FACE[key], 7)}
@@ -224,8 +227,8 @@ export default function Console3DS({ onClose }: { onClose: () => void }) {
         </div>
       </div>
       <p className="ds-help">{phase === "play"
-        ? "Arrows/WASD move · J, X or Space = A · K or Z = B (hold to run) · Enter = START · Backspace = SELECT (cards) · Esc = HOME"
-        : "Arrows/WASD to choose · J, X or Enter to play · Esc or HOME to close"}</p>
+        ? "Arrows/WASD move · K, X or Space = A · J or Z = B (hold to run) · Enter = START · Backspace = SELECT (cards) · Esc = HOME"
+        : "Arrows/WASD to choose · K, X or Enter to play · Esc or HOME to close"}</p>
     </div>,
     document.body,
   );

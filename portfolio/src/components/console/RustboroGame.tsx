@@ -19,7 +19,9 @@ export type GameHandle = { hold: (dir: Dir | null) => void; press: (key: Button)
 type Room = { width: number; height: number; ground: string; above: string; blocked: string[]; folk: ((typeof town.folk)[number] & { bw2?: boolean; mon?: boolean; roam?: number[]; gen1?: boolean; single?: boolean; dp?: boolean; fw?: number; frames?: number })[];
   exits?: { x: number; y: number; to: number }[]; closed?: number[][]; host?: number; name?: string | null;
   /** Legendary rooms: the return ring's tile, where Seofon arrives, and the legendary waiting there. */
-  ring?: number[]; arrive?: number[]; legend?: string };
+  ring?: number[]; arrive?: number[]; legend?: string;
+  /** Tileset animation: each animated 16px cell's frames, one atlas row per cell; a step every `ticks` frames. */
+  anim?: { src: string; frames: number; ticks: number; cells: number[][] } | null };
 type Folk = { id: string; src: string; h: number; x: number; y: number; dir: Dir; moving: Dir | null; t: number; step: number;
   home: [number, number]; wait: number; moves: boolean; looks: boolean; bw2: boolean;
   /** A POKéMON (follower sprite), where it may wander ([x0, y0, x1, y1]), and whether it's a wild one roaming free. */
@@ -63,13 +65,15 @@ const spawnFolk = (r: Room): Folk[] => r.folk.map(f => ({
   home: [f.x, f.y], wait: 60 + Math.random() * 180, moves: f.moves, looks: f.looks, bw2: Boolean(f.bw2),
   mon: Boolean(f.mon), roam: f.roam ?? null, wild: false,
   sheet: f.gen1 ? "gen1" : f.single ? "single" : f.dp ? "dp" : null, fw: f.fw ?? 16, frames: f.frames ?? 1 }));
+/** Follower-style POKéMON never stand still: their two frames loop like sAnim_Go*2F (0,1,1,0), faster on the move. */
+const monStep = (tick: number, moving: boolean) => [0, 1, 1, 0][Math.floor(tick / (moving ? 6 : 10)) % 4];
 /** Every species' follower sprite: [frame size, asymmetric]. */
 const MONS = (town as unknown as { mons: Record<string, [number, boolean]> }).mons;
 const SPECIES = Object.keys(MONS);
 const monName = (species: string) => species.replace(/_/g, " ").toUpperCase();
 /** Wild POKéMON roaming town and the routes: up to WILD_MAX around Seofon, turning up between WILD_MIN and
  *  WILD_NEAR tiles away and wandering off home once WILD_FAR behind. */
-const WILD_MAX = 8, WILD_MIN = 6, WILD_NEAR = 14, WILD_FAR = 20;
+const WILD_MAX = 5, WILD_MIN = 6, WILD_NEAR = 14, WILD_FAR = 20, WILD_RATE = 0.03;
 
 /** Shortest 4-way walk on `room` from `from` to any tile where `goal` holds. Returns the steps. */
 function path(room: Room, from: [number, number], goal: (x: number, y: number) => boolean, through?: (x: number, y: number) => boolean): Dir[] {
@@ -230,6 +234,8 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     if (r.ring) return r.ring[0] === x && r.ring[1] === y ? { x, y, to: "town" } : null;
     return s.map === "town" ? s.portals.find(p => p.x === x && p.y === y) ?? null : null;
   };
+  /** On or right beside a ring: kept clear so nobody stands in front of it. */
+  const nearRing = (x: number, y: number) => [[0, 0], [0, 1], [0, -1], [1, 0], [-1, 0]].some(([dx, dy]) => portalAt(x + dx, y + dy));
   const travel = (portal: Portal) => {
     playSfx("confirm");
     fadeTo(() => {
@@ -457,7 +463,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     const images = new Map<string, HTMLImageElement>();
     const img = (src: string) => { let i = images.get(src); if (!i) { i = Object.assign(new Image(), { src }); images.set(src, i); } return i; };
     Object.values(ROOMS).forEach(r => { img(r.ground); img(r.above); r.folk.forEach(f => img(f.src)); });
-    const rosa = img(town.rosa.src), anim = img(town.anim.src);
+    const rosa = img(town.rosa.src);
     PARTY.forEach(m => img(`/rustboro/ui/follow-${m.species}.png`));
     const ready = (i: HTMLImageElement) => i.complete && i.naturalWidth > 0;
     let raf = 0, last = performance.now(), area = "";
@@ -466,10 +472,10 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     const updateWild = () => {
       if (s.map !== "town") return;
       s.folk = s.folk.filter(f => !f.wild || f.moving || Math.abs(f.x - s.x) + Math.abs(f.y - s.y) <= WILD_FAR);
-      if (s.folk.filter(f => f.wild).length >= WILD_MAX || Math.random() > 0.05) return;
+      if (s.folk.filter(f => f.wild).length >= WILD_MAX || Math.random() > WILD_RATE) return;
       const x = s.x + Math.round((Math.random() * 2 - 1) * WILD_NEAR), y = s.y + Math.round((Math.random() * 2 - 1) * WILD_NEAR);
       const d = Math.abs(x - s.x) + Math.abs(y - s.y);
-      if (d < WILD_MIN || d > WILD_NEAR || !tileOpen(room(), x, y) || folkAt(x, y) || petAt(x, y)) return;
+      if (d < WILD_MIN || d > WILD_NEAR || !tileOpen(room(), x, y) || folkAt(x, y) || petAt(x, y) || nearRing(x, y)) return;
       const species = SPECIES[Math.floor(Math.random() * SPECIES.length)];
       s.folk.push({ id: species, src: `/rustboro/mons/${species}.png`, h: MONS[species][0], x, y, dir: DIRS[Math.floor(Math.random() * 4)],
         moving: null, t: 0, step: 0, home: [x, y], wait: 30 + Math.random() * 120, moves: true, looks: false, bw2: false, mon: true, roam: null, wild: true,
@@ -497,7 +503,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
             : f.roam ? nx >= f.roam[0] && ny >= f.roam[1] && nx <= f.roam[2] && ny <= f.roam[3]
             : Math.abs(nx - f.home[0]) <= 2 && Math.abs(ny - f.home[1]) <= 2;
           const rosaHere = (s.x === nx && s.y === ny) || (s.moving && s.x + DELTA[s.moving][0] === nx && s.y + DELTA[s.moving][1] === ny);
-          if (near && tileOpen(r, nx, ny) && !exitAt(r, nx, ny) && !rosaHere && !folkAt(nx, ny) && !petAt(nx, ny) && !portalAt(nx, ny)) { f.moving = dir; f.t = 0; }
+          if (near && tileOpen(r, nx, ny) && !exitAt(r, nx, ny) && !rosaHere && !folkAt(nx, ny) && !petAt(nx, ny) && !nearRing(nx, ny)) { f.moving = dir; f.t = 0; }
         } else if (f.looks) f.dir = dir;
       }
     };
@@ -507,9 +513,10 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       ctx.fillStyle = "#000"; ctx.fillRect(0, 0, VIEW_W, VIEW_H);
       const ground = img(r.ground), above = img(r.above);
       if (ready(ground)) ctx.drawImage(ground, -cam.x, -cam.y);
-      if (s.map === "town" && ready(anim)) {
-        const frame = Math.floor(s.tick / town.anim.ticks) % town.anim.frames;
-        town.anim.cells.forEach(([cx, cy], i) => {
+      const tiles = r.anim, anim = tiles && img(tiles.src);  // every map's own tileset animation
+      if (tiles && anim && ready(anim)) {
+        const frame = Math.floor(s.tick / tiles.ticks) % tiles.frames;
+        tiles.cells.forEach(([cx, cy], i) => {
           const x = cx * T - cam.x, y = cy * T - cam.y;
           if (x > -T && y > -T && x < VIEW_W && y < VIEW_H) ctx.drawImage(anim, frame * T, i * T, T, T, x, y, T, T);
         });
@@ -541,7 +548,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         if (f.mon) {  // a POKéMON: follower sheet, frames 0-1 down, 2-3 up, 4-5 left, right mirrored or 6-7
           const [size, asym] = MONS[f.id] ?? [32, false];
           const base = { down: 0, up: 2, left: 4, right: asym ? 6 : 4 }[f.dir];
-          const fr = base + (f.moving ? [0, 1, 1, 0][Math.floor(s.tick / 6) % 4] : 0);
+          const fr = base + monStep(s.tick, Boolean(f.moving));
           const mx = x + 8 - size / 2, my = y + 16 - size, flip = f.dir === "right" && !asym;
           sprites.push({ y, draw: () => {
             ctx.save();
@@ -581,7 +588,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         const fy = Math.round(p.y * T + (p.moving ? DELTA[p.moving][1] * poff : 0) - cam.y) + 16 - size;
         const flip = p.dir === "right" && !meta.asym;
         const base = { down: 0, up: 2, left: 4, right: meta.asym ? 6 : 4 }[p.dir];
-        const frame = base + (p.moving ? [0, 1, 1, 0][Math.floor(s.tick / 6) % 4] : 0);
+        const frame = base + monStep(s.tick, Boolean(p.moving));
         sprites.push({ y: fy + size - 16, draw: () => {
           ctx.save();
           if (flip) { ctx.translate(fx + size, 0); ctx.scale(-1, 1); ctx.drawImage(sheet, frame * size, 0, size, size, 0, fy, size, size); }
