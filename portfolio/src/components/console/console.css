@@ -88,6 +88,15 @@
   box-shadow: 0 calc(1 * var(--ds)) 0 #0008;
 }
 .ds-stick:active { cursor: grabbing; }
+/* The D-pad arm being pressed (keyboard or finger) glows. */
+.ds-dpad[data-dir]::after {
+  content: ""; position: absolute; width: 32%; height: 32%; left: 34%; top: 34%; border-radius: calc(1 * var(--ds));
+  background: #ffffff55; box-shadow: 0 0 calc(2 * var(--ds)) #fff8;
+}
+.ds-dpad[data-dir="up"]::after { top: 6%; }
+.ds-dpad[data-dir="down"]::after { top: 62%; }
+.ds-dpad[data-dir="left"]::after { left: 6%; }
+.ds-dpad[data-dir="right"]::after { left: 62%; }
 .ds-face { position: absolute; border-radius: calc(6 * var(--ds)); background: #1d1d22; pointer-events: none; }
 .ds-emu, .ds-bar {
   position: absolute; padding: 0; border: 0; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none;
@@ -98,7 +107,7 @@
   background: radial-gradient(circle at 40% 35%, #4a4c56, #2b2c33 70%); box-shadow: 0 calc(1 * var(--ds)) 0 #000, inset 0 0 0 calc(.5 * var(--ds)) #5d6070;
 }
 .ds-bar { border-radius: calc(1.5 * var(--ds)); background: transparent; font-size: calc(3.6 * var(--ds)); letter-spacing: .06em; color: #9aa0b4; }
-.ds-emu[data-down], .ds-bar[data-down] { transform: translateY(calc(.5 * var(--ds))); filter: brightness(1.5); }
+.ds-emu[data-down], .ds-bar[data-down] { transform: translateY(calc(.5 * var(--ds))); filter: brightness(1.6); box-shadow: 0 0 calc(3 * var(--ds)) #fff9; }
 .ds-bar:hover, .ds-emu:hover { filter: brightness(1.25); }
 .ds-emu:focus-visible, .ds-bar:focus-visible { outline: 2px solid #f8e058; outline-offset: 1px; }
 
