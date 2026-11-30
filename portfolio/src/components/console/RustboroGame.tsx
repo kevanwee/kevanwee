@@ -21,7 +21,9 @@ type Room = { width: number; height: number; ground: string; above: string; bloc
   /** Legendary rooms: the return ring's tile, where Seofon arrives, and the legendary waiting there. */
   ring?: number[]; arrive?: number[]; legend?: string;
   /** Tileset animation: each animated 16px cell's frames, one atlas row per cell; a step every `ticks` frames. */
-  anim?: { src: string; frames: number; ticks: number; cells: number[][] } | null };
+  anim?: { src: string; frames: number; ticks: number; cells: number[][] } | null;
+  /** Water: "w" where you'd SURF, "f" up a waterfall, "." elsewhere (water is blocked to walkers). */
+  water?: string[] };
 type Folk = { id: string; src: string; h: number; x: number; y: number; dir: Dir; moving: Dir | null; t: number; step: number;
   home: [number, number]; wait: number; moves: boolean; looks: boolean; bw2: boolean;
   /** A POKéMON (follower sprite), where it may wander ([x0, y0, x1, y1]), and whether it's a wild one roaming free. */
@@ -52,6 +54,8 @@ const CHOICES = ["READ MORE", "KEEP EXPLORING"];
 const YES_NO = ["YES", "NO"];
 const LEGEND_ROOMS = Object.keys(ROOMS).filter(k => k.startsWith("legend-"));
 const PORTALS_MIN = 2, PORTALS_MAX = 3;
+/** Party members that can carry Seofon over water (SURF) and up waterfalls (WATERFALL). */
+const SWIMMERS = ["greninja", "dragonite"];
 const BAG_ROWS = 8;
 const PARTY_ACTIONS = ["SUMMARY", "SWITCH", "CANCEL"];
 const STAT_NAMES = [["HP", "ATTACK", "DEFENSE"], ["SP. ATK", "SP. DEF", "SPEED"]];
@@ -98,7 +102,7 @@ function path(room: Room, from: [number, number], goal: (x: number, y: number) =
 /** The lead POKéMON walking behind Seofon (pokeemerald-expansion's followers): it steps into the tile Seofon
  *  just left, and comes out of its ball on the first step after a door. */
 type Pet = { x: number; y: number; dir: Dir; moving: Dir | null; t: number; shown: boolean };
-type Save = { map: string; x: number; y: number; dir: Dir; order: number[] };
+type Save = { map: string; x: number; y: number; dir: Dir; order: number[]; surf?: boolean };
 const SAVE_KEY = "kevan-3ds-sapphire-v2"; // v2: routes stitched on (town coordinates moved)
 const FOLLOW = gen3.followers as Record<string, { size: number; asym: boolean }>;
 function fresh() {
@@ -109,6 +113,7 @@ function fresh() {
     ui: { kind: "none" } as Ui, order: PARTY.map((_, i) => i), target: null as Folk | null,
     pet: { x: town.start[0], y: town.start[1], dir: "down", moving: null, t: 0, shown: false } as Pet,
     portals: [] as Portal[], back: null as { x: number; y: number; dir: Dir } | null,
+    surfing: false, landing: false, climbing: false, ripples: [] as { x: number; y: number; t: number }[],
   };
 }
 /** A Hoopa ring somewhere on the big map, leading to one legendary room. */
@@ -141,18 +146,20 @@ function load(): State {
     const saved = JSON.parse(localStorage.getItem(SAVE_KEY) ?? "null") as Save | null;
     const r = saved && !saved.map.startsWith("legend-") && ROOMS[saved.map];  // a legendary room's ring moves each visit
     if (saved && r && inside(r, saved.x, saved.y) && saved.order?.length === PARTY.length && [...saved.order].sort().join() === PARTY.map((_, i) => i).join()) {
-      Object.assign(game, { map: saved.map, x: saved.x, y: saved.y, dir: saved.dir, order: saved.order, folk: spawnFolk(r) });
+      Object.assign(game, { map: saved.map, x: saved.x, y: saved.y, dir: saved.dir, order: saved.order, folk: spawnFolk(r),
+        surfing: Boolean(saved.surf && r.water?.[saved.y]?.[saved.x] !== "." && r.water) });
       game.pet = { x: saved.x, y: saved.y, dir: saved.dir, moving: null, t: 0, shown: false };
     }
   } catch { /* storage unavailable: start fresh */ }
   return game;
 }
 function save(g: State) {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ map: g.map, x: g.x, y: g.y, dir: g.dir, order: g.order } satisfies Save)); } catch { /* ignore */ }
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ map: g.map, x: g.x, y: g.y, dir: g.dir, order: g.order, surf: g.surfing } satisfies Save)); } catch { /* ignore */ }
 }
 /** Settle anything mid-step or mid-fade so the game resumes cleanly, then save. */
 function settle(g: State) {
-  if (g.moving) { g.x += DELTA[g.moving][0]; g.y += DELTA[g.moving][1]; g.moving = null; g.t = 0; }
+  if (g.moving) { g.x += DELTA[g.moving][0]; g.y += DELTA[g.moving][1]; g.moving = null; g.t = 0; if (g.landing) { g.surfing = false; g.landing = false; } }
+  g.climbing = false;
   if (g.pet.moving) { g.pet.x += DELTA[g.pet.moving][0]; g.pet.y += DELTA[g.pet.moving][1]; g.pet.moving = null; }
   if (g.fade) { if (!g.fade.done) g.fade.then(); g.fade = null; if (g.moving) settle(g); }
   g.held = null; g.queue = []; g.running = false; g.goal = null;
@@ -182,7 +189,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     fadeTo(() => {
       const r = ROOMS[section], mat = r.exits![door.to] ?? r.exits![0];
       Object.assign(s, { map: section, x: mat.x, y: mat.y, dir: "up", moving: null, folk: spawnFolk(r) });
-      s.pet = { x: mat.x, y: mat.y, dir: "up", moving: null, t: 0, shown: false }; save(s);
+      s.pet = { x: mat.x, y: mat.y, dir: "up", moving: null, t: 0, shown: false }; s.surfing = s.climbing = s.landing = false; save(s);
       s.queue = ["up"];
       if (s.goal === section) s.queue.push(...toHost());
     });
@@ -192,7 +199,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     fadeTo(() => {
       const door = town.doors[mat.to];
       Object.assign(s, { map: "town", x: door.x, y: door.y, dir: "down", moving: null, folk: spawnFolk(town as Room) });
-      s.pet = { x: door.x, y: door.y, dir: "down", moving: null, t: 0, shown: false }; save(s);
+      s.pet = { x: door.x, y: door.y, dir: "down", moving: null, t: 0, shown: false }; s.surfing = s.climbing = s.landing = false; save(s);
       s.queue = ["down"];
       const next = s.goal && town.doors.find(d => d.section === s.goal);
       if (next) s.queue.push(...path(town as Room, [door.x, door.y + 1], (x, y) => x === next.x && y === next.y, (x, y) => x === next.x && y === next.y));
@@ -219,6 +226,16 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     if (s.map === "town") { const door = town.doors.find(d => d.x === nx && d.y === ny); if (door) { enter(door); return; } }
     if (closedAt(r, nx, ny)) { say("The upper floors are closed to visitors today."); return; }
     if (portalAt(nx, ny)) { s.queue = []; return; }
+    if (s.surfing) {
+      const wt = waterAt(nx, ny);
+      if (wt === "w" || (wt === "f" && s.climbing)) {
+        if (!folkAt(nx, ny)) { s.moving = dir; s.t = 0; s.ripples.push({ x: s.x, y: s.y, t: 0 }); }
+        return;
+      }
+      if (s.climbing) { s.climbing = false; }
+      if (tileOpen(r, nx, ny) && !folkAt(nx, ny)) { s.moving = dir; s.t = 0; s.landing = true; } else s.queue = [];
+      return;
+    }
     if (folkAt(nx, ny)) { if (queued) { s.queue.unshift(dir); s.pause = 10; } return; }
     if (tileOpen(r, nx, ny)) { s.moving = dir; s.t = 0; follow(); } else s.queue = [];
   };
@@ -247,9 +264,11 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         s.back = { x: s.x, y: s.y, dir: BACK[s.dir] };
         Object.assign(s, { map: portal.to, x: ax, y: ay, dir: dirTo(ax - rx, ay - ry), moving: null, folk: spawnFolk(r) });
       }
-      s.pet = { x: s.x, y: s.y, dir: s.dir, moving: null, t: 0, shown: false }; save(s);
+      s.pet = { x: s.x, y: s.y, dir: s.dir, moving: null, t: 0, shown: false }; s.surfing = s.climbing = s.landing = false; save(s);
     });
   };
+  const waterAt = (x: number, y: number) => room().water?.[y]?.[x] ?? ".";
+  const swimmer = () => team().find(m => SWIMMERS.includes(m.species)) ?? team()[0];
   const petAt = (x: number, y: number) => s.pet.shown && ((s.pet.x === x && s.pet.y === y) ||
     (s.pet.moving !== null && s.pet.x + DELTA[s.pet.moving][0] === x && s.pet.y + DELTA[s.pet.moving][1] === y));
 
@@ -267,6 +286,25 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       else say(FOLK_SPECIAL[who.id] ?? folkLine(s.map, index));
       return;
     }
+    const wt = waterAt(fx, fy);
+    if (!s.surfing && wt === "w" && !folkAt(fx, fy)) {
+      playSfx("confirm");
+      say(["The water is dyed a deep blue…", `Would you like to use SURF? ${swimmer().name} can carry you.`], undefined, c => {
+        if (c) return;
+        playSfx("confirm"); s.surfing = true; s.pet.shown = false; s.moving = s.dir; s.t = 0;
+      });
+      return;
+    }
+    if (wt === "f") {
+      playSfx("confirm");
+      if (!s.surfing || s.dir !== "up") { say("It's a large waterfall."); return; }
+      say(["It's a large waterfall.", `Would you like to use WATERFALL? ${swimmer().name} can climb it.`], undefined, c => {
+        if (c) return;
+        let steps = 1; while (waterAt(s.x, s.y - steps) === "f") steps++;
+        s.climbing = true; s.queue = Array(steps).fill("up");
+      });
+      return;
+    }
     const ring = portalAt(fx, fy);
     if (ring) {
       playSfx("confirm");
@@ -274,7 +312,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       else say(["A golden ring is floating in midair… It swirls with a strange, faraway power.", "Something seems to be waiting on the other side. Step through the ring?"], undefined, c => { if (c === 0) travel(ring); });
       return;
     }
-    if (petAt(fx, fy)) {
+    if (petAt(fx, fy) && !s.surfing) {
       const lead = team()[0], line = FOLLOWER_LINES[Math.floor(Math.random() * FOLLOWER_LINES.length)];
       s.pet.dir = BACK[s.dir]; playSfx("confirm"); say(line.replace("{NAME}", lead.name)); return;
     }
@@ -418,7 +456,9 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         return;
       }
       s.goal = null;
-      s.queue = path(r, [s.x, s.y], (x, y) => x === tx && y === ty, door ? (x, y) => x === tx && y === ty : undefined);
+      const swim = s.surfing ? (x: number, y: number) => waterAt(x, y) === "w" : null;
+      s.queue = path(r, [s.x, s.y], (x, y) => x === tx && y === ty,
+        (x, y) => Boolean((door && x === tx && y === ty) || swim?.(x, y)));
       return;
     }
     if (ui.kind === "talk") {
@@ -514,12 +554,25 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       const ground = img(r.ground), above = img(r.above);
       if (ready(ground)) ctx.drawImage(ground, -cam.x, -cam.y);
       const tiles = r.anim, anim = tiles && img(tiles.src);  // every map's own tileset animation
+      const ripple = img("/rustboro/ripple.png");
       if (tiles && anim && ready(anim)) {
         const frame = Math.floor(s.tick / tiles.ticks) % tiles.frames;
         tiles.cells.forEach(([cx, cy], i) => {
           const x = cx * T - cam.x, y = cy * T - cam.y;
           if (x > -T && y > -T && x < VIEW_W && y < VIEW_H) ctx.drawImage(anim, frame * T, i * T, T, T, x, y, T, T);
         });
+      }
+      // Ripples on the water where the blob has been (sAnim_Ripple: frames 0,1,2,3,0,1,2,4 for 12,9,9,9,9,9,11,11).
+      if (ready(ripple)) {
+        const seq = [[0, 12], [1, 9], [2, 9], [3, 9], [0, 9], [1, 9], [2, 11], [4, 11]];
+        const vertical = ripple.naturalHeight > ripple.naturalWidth;
+        s.ripples = s.ripples.filter(rp => rp.t < 79);
+        for (const rp of s.ripples) {
+          let acc = 0, fr = 4;
+          for (const [f, d] of seq) { if (rp.t < acc + d) { fr = f; break; } acc += d; }
+          const sx = vertical ? 0 : fr * 16, sy = vertical ? fr * 16 : 0;
+          ctx.drawImage(ripple, sx, sy, 16, 16, rp.x * T - cam.x, rp.y * T - cam.y + 2, 16, 16);
+        }
       }
       // Sprites, back to front by their feet.
       const sprites: { y: number; draw: () => void }[] = [];
@@ -571,18 +624,29 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
           ctx.restore();
         } });
       }
-      const speed = s.running ? RUN : WALK;
+      const speed = s.running || s.surfing ? RUN : WALK;
       const off = s.moving ? (s.t / speed) * T : 0;
       const px = Math.round(s.x * T + (s.moving ? DELTA[s.moving][0] * off : 0) - cam.x);
       const py = Math.round(s.y * T + (s.moving ? DELTA[s.moving][1] * off : 0) - cam.y);
       // Seofon, drawn with the BW2 heroine sheet: three frames per direction (stand, step, step), running frames after walking.
       const stepFrame = s.moving && s.t < speed / 2 ? 1 + (s.walked % 2) : 0;
       const sheetFrame = (s.running && s.moving ? town.rosa.run : 0) + ROW[s.dir] * town.rosa.steps + stepFrame;
-      if (ready(rosa)) sprites.push({ y: py, draw: () => ctx.drawImage(rosa, sheetFrame * FRAME, 0, FRAME, FRAME, px - 8, py - 16, FRAME, FRAME) });
+      const blob = img("/rustboro/surf-blob.png");
+      if (s.surfing && !s.landing && ready(blob)) {
+        // Emerald's surf blob (south, north, west; east mirrored), bobbing a pixel; Seofon rides on top.
+        const bob = Math.floor(s.tick / 16) % 2, bf = { down: 0, up: 1, left: 2, right: 2 }[s.dir];
+        sprites.push({ y: py, draw: () => {
+          ctx.save();
+          if (s.dir === "right") { ctx.translate(px - 8 + 32, 0); ctx.scale(-1, 1); ctx.drawImage(blob, bf * 32, 0, 32, 32, 0, py - 12 + bob, 32, 32); }
+          else ctx.drawImage(blob, bf * 32, 0, 32, 32, px - 8, py - 12 + bob, 32, 32);
+          ctx.restore();
+          if (ready(rosa)) ctx.drawImage(rosa, ROW[s.dir] * town.rosa.steps * FRAME, 0, FRAME, FRAME, px - 8, py - 22 + bob, FRAME, FRAME);
+        } });
+      } else if (ready(rosa)) sprites.push({ y: py, draw: () => ctx.drawImage(rosa, sheetFrame * FRAME, 0, FRAME, FRAME, px - 8, py - 16, FRAME, FRAME) });
       // The follower: frames 0-1 down, 2-3 up, 4-5 left, right mirrored (or 6-7 on an asymmetric sheet);
       // walking cycles 0,1,1,0 every 6 frames like sAnim_Go*2F. Feet on the tile's bottom edge.
       const p = s.pet, lead = team()[0], meta = FOLLOW[lead.species], sheet = img(`/rustboro/ui/follow-${lead.species}.png`);
-      if (p.shown && meta && ready(sheet)) {
+      if (p.shown && !s.surfing && meta && ready(sheet)) {
         const poff = p.moving ? (p.t / speed) * T : 0, size = meta.size;
         const fx = Math.round(p.x * T + (p.moving ? DELTA[p.moving][0] * poff : 0) - cam.x) + 8 - size / 2;
         const fy = Math.round(p.y * T + (p.moving ? DELTA[p.moving][1] * poff : 0) - cam.y) + 16 - size;
@@ -735,11 +799,16 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         if (s.fade.t >= 24) s.fade = null;
       }
       if (ui.kind === "none" || ui.kind === "talk") {
-        const speed = s.running ? RUN : WALK;
+        const speed = s.running || s.surfing ? RUN : WALK;
         if (s.moving) {
           s.t += dt;
-          if (s.t >= speed) { s.x += DELTA[s.moving][0]; s.y += DELTA[s.moving][1]; s.moving = null; s.t = 0; s.walked++; }
+          if (s.t >= speed) {
+            s.x += DELTA[s.moving][0]; s.y += DELTA[s.moving][1]; s.moving = null; s.t = 0; s.walked++;
+            if (s.landing) { s.surfing = false; s.landing = false; Object.assign(s.pet, { x: s.x, y: s.y, shown: false, moving: null }); save(s); }
+            if (s.climbing && waterAt(s.x, s.y) !== "f" && !s.queue.length) s.climbing = false;
+          }
         }
+        for (const rp of s.ripples) rp.t += dt;
         const pet = s.pet;
         if (pet.moving) {
           pet.t += dt;

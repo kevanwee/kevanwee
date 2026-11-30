@@ -170,6 +170,49 @@ def draw_metatile(px, ox, oy, refs, kind, top, tp, ts, pals, overrides, split):
                     if c: px[ox + (slot % 2) * 8 + tx, oy + (slot // 2) * 8 + ty] = (*pal[c], 255)
 
 
+def behaviour_value(base, kind, name):
+    consts = get(base, 'include/constants/metatile_behaviors.h').read_text()
+    if kind == 'emerald':
+        body = consts[consts.index('enum {') + 6:]; body = body[:body.index('}')]; n = 0
+        for item in [x.strip() for x in body.split(',') if x.strip()]:
+            nm = item.split('=')[0].strip()
+            if '=' in item: n = int(item.split('=')[1].strip(), 0)
+            if nm == name: return n
+            n += 1
+    m = re.search(rf'#define {name} (0x[0-9A-Fa-f]+|\d+)', consts)
+    return int(m.group(1), 0) if m else None
+
+
+def water_rows(w, h, behaviour, surf, waterfall):
+    """'w' where you'd Surf, 'f' up a waterfall, '.' elsewhere."""
+    return [''.join('f' if behaviour(x, y) == waterfall else 'w' if behaviour(x, y) in surf else '.' for x in range(w)) for y in range(h)]
+
+
+def reachable(room):
+    """Tiles Seofon can reach from the arrival tile, walking or surfing (waterfalls climbable)."""
+    w, h, water = room['width'], room['height'], room.get('water')
+    def ok(x, y): return 0 <= x < w and 0 <= y < h and (room['blocked'][y][x] == '0' or (water and water[y][x] in 'wf'))
+    start = tuple(room['arrive']); seen = {start}; queue = [start]
+    while queue:
+        x, y = queue.pop(0)
+        for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+            n = (x + dx, y + dy)
+            if n not in seen and ok(*n) and list(n) != room['ring']: seen.add(n); queue.append(n)
+    return seen
+
+
+def perch_reachably(room):
+    """Make sure the legendary can be talked to: if no reachable tile is beside it (Ho-Oh atop Navel Rock),
+    it moves to the reachable tile nearest where it was (a perch on the edge of where you can go)."""
+    legend = room['folk'][0]; lx, ly = legend['x'], legend['y']
+    reach = reachable(room)
+    if any((lx + dx, ly + dy) in reach for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0))): return
+    far = [t for t in reach if abs(t[0] - room['arrive'][0]) + abs(t[1] - room['arrive'][1]) >= 3] or list(reach)
+    x, y = min(far, key=lambda t: (t[0] - lx) ** 2 + (t[1] - ly) ** 2)
+    legend.update(x=x, y=y)
+    print('  moved', legend['id'], 'from', (lx, ly), 'to', (x, y), 'so it can be reached')
+
+
 def surfable_behaviours(base, kind):
     """Behaviour values the game lets you Surf on (so you can't walk there): Emerald's sTileBitAttributes entries
     with TILE_FLAG_SURFABLE, FireRed's sBehaviorSurfable plus its too-fast water."""
@@ -255,23 +298,53 @@ def far_spot(room, start, reach=9):
     return list(best)
 
 
-def ring_and_arrival(room, warps):
-    """The return ring goes on the open tile nearest one of the map's warps (the warp itself if it's dry ground),
-    and Seofon arrives on open ground beside it."""
+def climax_spot(room, start, ring):
+    """Where a legendary should wait in a map that has no spot of its own: the far end of the walk from the ring
+    (a summit, an altar, the deepest chamber), on open ground with room all around it so it never blocks a path."""
     w, h = room['width'], room['height']
     def open_(x, y): return 0 <= x < w and 0 <= y < h and room['blocked'][y][x] == '0'
-    def beside(x, y): return next(((x + dx, y + dy) for dx, dy in ((0, 1), (0, -1), (-1, 0), (1, 0)) if open_(x + dx, y + dy)), None)
-    for rx, ry in warps:
-        if beside(rx, ry): return [rx, ry], list(beside(rx, ry))
-    for rx, ry in warps:  # every warp is in water or walls: walk out to the nearest dry ground
-        seen, queue = {(rx, ry)}, [(rx, ry)]
-        while queue:
+    dist, queue = {tuple(start): 0}, [tuple(start)]
+    while queue:
+        x, y = queue.pop(0)
+        for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+            n = (x + dx, y + dy)
+            if n not in dist and open_(*n) and list(n) != ring: dist[n] = dist[(x, y)] + 1; queue.append(n)
+    def roomy(t): return sum(open_(t[0] + dx, t[1] + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy)
+    near = {t: d for t, d in dist.items() if d <= 35} or dist  # a walk, not a trek (Route 119 is 140 tiles long)
+    best = max(near, key=lambda t: (roomy(t) >= 8, roomy(t) >= 6, near[t]))
+    return list(best)
+
+
+def ring_and_arrival(room, warps):
+    """Where the return ring stands and Seofon arrives: by one of the map's warps (or the nearest dry ground to one),
+    choosing the spot whose arrival side opens onto the most room, so the ring never seals a corridor."""
+    w, h = room['width'], room['height']
+    def open_(x, y): return 0 <= x < w and 0 <= y < h and room['blocked'][y][x] == '0'
+    def room_from(start, ring):
+        seen, queue = {start}, [start]
+        while queue and len(seen) < 400:
             x, y = queue.pop(0)
-            if open_(x, y) and beside(x, y): return [x, y], list(beside(x, y))
-            for dx, dy in ((0, 1), (0, -1), (-1, 0), (1, 0)):
+            for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+                n = (x + dx, y + dy)
+                if n not in seen and n != ring and open_(*n): seen.add(n); queue.append(n)
+        return len(seen)
+    spots = []
+    for wx, wy in warps:  # the warp, or failing that the nearest open tiles to it
+        seen, queue, found = {(wx, wy)}, [(wx, wy)], []
+        while queue and len(found) < 6:
+            x, y = queue.pop(0)
+            if open_(x, y) or (x, y) == (wx, wy): found.append((x, y))
+            for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)):
                 n = (x + dx, y + dy)
                 if 0 <= n[0] < w and 0 <= n[1] < h and n not in seen: seen.add(n); queue.append(n)
-    raise ValueError('no open ground in this map')
+        for rx, ry in found:
+            for dx, dy in ((0, 1), (0, -1), (-1, 0), (1, 0)):
+                a_ = (rx + dx, ry + dy)
+                if open_(*a_): spots.append((room_from(a_, (rx, ry)), -abs(rx - wx) - abs(ry - wy), [rx, ry], list(a_)))
+        if spots and max(s_[0] for s_ in spots) >= 40: break
+    if not spots: raise ValueError('no open ground in this map')
+    _, _, ring, arrive = max(spots, key=lambda s_: (s_[0], s_[1]))
+    return ring, arrive
 
 
 def empty_above(name, w, h):
@@ -296,6 +369,7 @@ def gen1_room(key, map_name, const, tileset, species, sprite, palette, place):
     ground = Image.new('RGBA', (bw * 32, bh * 32)); px = ground.load()
     w, h = bw * 2, bh * 2
     blocked = [['1'] * w for _ in range(h)]
+    gwater = [['.'] * w for _ in range(h)]
     for by in range(bh):
         for bx in range(bw):
             ids = bst[blk[by * bw + bx] * 16:][:16]
@@ -307,6 +381,7 @@ def gen1_room(key, map_name, const, tileset, species, sprite, palette, place):
             for q in range(4):  # the four 16x16 steps of this block
                 qx, qy = q % 2, q // 2
                 if ids[(qy * 2 + 1) * 4 + qx * 2] in passable: blocked[by * 2 + qy][bx * 2 + qx] = '0'
+                elif ids[(qy * 2 + 1) * 4 + qx * 2] == 0x14: gwater[by * 2 + qy][bx * 2 + qx] = 'w'  # Surf (pokered's water tile)
     ground.save(OUT / f'legend-{key}-ground.png', optimize=True); empty_above(f'legend-{key}-above.png', w, h)
     # Water: UpdateMovingBgTiles rotates tile $14's rows right three times, then left, one pixel per update.
     sway = [1, 2, 3, 2, 1, 0, -1, 0]
@@ -342,6 +417,7 @@ def gen1_room(key, map_name, const, tileset, species, sprite, palette, place):
     (OUT / 'gen1').mkdir(exist_ok=True); strip.save(OUT / 'gen1' / f'{species}.png', optimize=True)
     room = dict(width=w, height=h, ground=f'/rustboro/legend-{key}-ground.png', above=f'/rustboro/legend-{key}-above.png',
                 blocked=[''.join(r) for r in blocked])
+    if any(c == 'w' for row in gwater for c in row): room['water'] = [''.join(r) for r in gwater]
     ring, arrive = ring_and_arrival(room, warps)
     anim = save_anim(f'legend-{key}-', water_cells, water_frames, 21)
     if anim: room['anim'] = anim
@@ -396,7 +472,9 @@ def frlg_room(key, map_name, species, place, layouts):
             cf.append(img)
         frames.append(cf)
     blocked = [''.join('1' if (blocks[y * w + x] >> 10) & 3 or (meta(x, y)[1] & 0x1FF) in FR_SURF else '0' for x in range(w)) for y in range(h)]
+    water = water_rows(w, h, lambda x, y: (meta(x, y)[1] & 0x1FF) if meta(x, y)[0] else -1, FR_SURF, FR_WATERFALL)
     room = dict(width=w, height=h, ground=f'/rustboro/legend-{key}-ground.png', above=f'/rustboro/legend-{key}-above.png', blocked=blocked)
+    if any(c != '.' for row in water for c in row): room['water'] = water
     ring, arrive = ring_and_arrival(room, [(w['x'], w['y']) for w in events['warp_events']])
     spot = next(o for o in events['object_events'] if o['graphics_id'] == f'OBJ_EVENT_GFX_{species.upper()}')
     pic = Image.open(get(FIRERED, f'graphics/object_events/pics/pokemon/{species}.png')); rgba = pic.convert('RGBA'); pp = rgba.load(); pi = pic.load()
@@ -455,6 +533,7 @@ def folk_of(events):
 
 EM_ANIMS = FR_ANIMS = {}
 EM_SURF = FR_SURF = set()
+EM_WATERFALL = FR_WATERFALL = None
 _tile_cache = {}
 
 
@@ -472,10 +551,26 @@ def fr_tiles(png):
 
 
 def main():
-    global EM_ANIMS, FR_ANIMS, EM_SURF, FR_SURF
+    global EM_ANIMS, FR_ANIMS, EM_SURF, FR_SURF, EM_WATERFALL, FR_WATERFALL
     OUT.mkdir(parents=True, exist_ok=True); (OUT / 'people').mkdir(exist_ok=True)
     EM_ANIMS, FR_ANIMS = tileset_anims.parse(get, EMERALD, 512), tileset_anims.parse(get, FIRERED, 640)
     EM_SURF, FR_SURF = surfable_behaviours(EMERALD, 'emerald'), surfable_behaviours(FIRERED, 'firered')
+    EM_WATERFALL, FR_WATERFALL = behaviour_value(EMERALD, 'emerald', 'MB_WATERFALL'), behaviour_value(FIRERED, 'firered', 'MB_WATERFALL')
+    # The surf blob Seofon rides (field effect: 32x32 frames facing south, north, west; east is west mirrored).
+    # Its sprite template has no palette (TAG_NONE): it borrows the player's, so it's coloured with May's.
+    blob = Image.open(get(EMERALD, 'graphics/field_effects/pics/surf_blob.png')); rgba = Image.new('RGBA', blob.size, (0, 0, 0, 0))
+    may = legacy.parse_jasc_pal(get(EMERALD, 'graphics/object_events/palettes/may.pal')); bp = rgba.load(); bi = blob.load()
+    for y in range(blob.height):
+        for x in range(blob.width):
+            if bi[x, y]: bp[x, y] = (*may[bi[x, y]], 255)
+    rgba.save(OUT / 'surf-blob.png', optimize=True)
+    # Ripples left on the water behind the blob: the ripple field effect (five 16x16 frames, general palette 1).
+    rip = Image.open(get(EMERALD, 'graphics/field_effects/pics/ripple.png')); pal = legacy.parse_jasc_pal(get(EMERALD, 'graphics/field_effects/palettes/general_1.pal'))
+    out = Image.new('RGBA', rip.size, (0, 0, 0, 0)); op = out.load(); ri = rip.load()
+    for y in range(rip.height):
+        for x in range(rip.width):
+            if ri[x, y]: op[x, y] = (*pal[ri[x, y]], 255)
+    out.save(OUT / 'ripple.png', optimize=True)
     layouts = json.loads(get(EMERALD, 'data/layouts/layouts.json').read_text())['layouts']
 
     def load(map_name, prefix, animate=False, save=True):
@@ -530,6 +625,8 @@ def main():
                 if refs and (attr & 0xFF) in EM_SURF: blocked[y][x] = True
         out = dict(width=w, height=h, ground=f'/rustboro/{prefix}ground.png', above=f'/rustboro/{prefix}above.png',
                    blocked=[''.join('1' if b else '0' for b in row) for row in blocked], folk=folk_of(events))
+        water = water_rows(w, h, lambda x, y: (meta(x, y)[1] & 0xFF) if meta(x, y)[0] else -1, EM_SURF, EM_WATERFALL)
+        if any(c != '.' for row in water for c in row): out['water'] = water
         anim = dict(cells=cells, frames=frames)
         if save:
             saved = save_anim(prefix, cells, frames, ANIM_STEP)
@@ -549,6 +646,7 @@ def main():
     big_ground = Image.new('RGBA', (w * 16, h * 16), (0, 0, 0, 0))
     big_above = Image.new('RGBA', (w * 16, h * 16), (0, 0, 0, 0))
     blocked = [['1'] * w for _ in range(h)]
+    water = [['.'] * w for _ in range(h)]
     cells, frames = [], []
     steps = 1
     for *_, ranim, _a, _c, _at in parts: steps = math.lcm(steps, len(ranim['frames'][0]) if ranim['frames'] else 1)
@@ -557,13 +655,16 @@ def main():
         big_ground.paste(rground.crop(box), (ax * 16, ay * 16))
         big_above.paste(rabove.crop(box), (ax * 16, ay * 16))
         for y in range(y0, y1):
-            for x in range(x0, x1): blocked[ay + y - y0][ax + x - x0] = r['blocked'][y][x]
+            for x in range(x0, x1):
+                blocked[ay + y - y0][ax + x - x0] = r['blocked'][y][x]
+                if r.get('water'): water[ay + y - y0][ax + x - x0] = r['water'][y][x]
         for (cx, cy), cf in zip(ranim['cells'], ranim['frames']):
             if x0 <= cx < x1 and y0 <= cy < y1:
                 cells.append((ax + cx - x0, ay + cy - y0)); frames.append([cf[k % len(cf)] for k in range(steps)])
     big_ground.save(OUT / 'ground.png', optimize=True)
     big_above.save(OUT / 'above.png', optimize=True)
-    town.update(width=w, height=h, blocked=[''.join(row) for row in blocked], anim=save_anim('', cells, frames, ANIM_STEP))
+    town.update(width=w, height=h, blocked=[''.join(row) for row in blocked], water=[''.join(row) for row in water],
+                anim=save_anim('', cells, frames, ANIM_STEP))
     for f in town['folk']: f['y'] += oy
 
     doors, interiors = [], {}
@@ -604,7 +705,7 @@ def main():
     for key, (map_name, species, sprite, place) in MODERN.items():
         room, revents, _, _ = load(map_name, f'legend-{key}-')
         ring, arrive = ring_and_arrival(room, [(w['x'], w['y']) for w in revents['warp_events']])
-        x, y = far_spot(room, arrive)
+        x, y = climax_spot(room, arrive, ring)
         if sprite == 'bw2':  # BW2's own field sprite, shrunk like Seofon's to Gen 3 size
             src = get(BW2, f'res/field/actors/{species}/sprite.png'); sheet = Image.open(src)
             if sheet.width == sheet.height:  # one big frame (Regigigas)
@@ -621,6 +722,7 @@ def main():
             folk = dict(id=species, x=x, y=y, src=f'/rustboro/mons/{species}.png', h=32, facing='down', moves=False, looks=False, mon=True)
         room.update(name=place, exits=[], closed=[], ring=ring, arrive=arrive, legend=species, folk=[folk])
         legends[f'legend-{key}'] = room
+    for key, room in legends.items(): perch_reachably(room)
     signs = [dict(x=s['x'], y=s['y'] + oy, script=s['script']) for s in events.get('bg_events', []) if s.get('type', 'sign') == 'sign']
 
     # BW2 field sprites are drawn bigger than Gen 3 people; shrunk to 80% (nearest neighbour keeps the pixels crisp
