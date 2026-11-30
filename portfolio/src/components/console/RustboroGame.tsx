@@ -121,14 +121,26 @@ type Portal = { x: number; y: number; to: string };
 /** 2-3 rings at random open tiles anywhere on the map (not by doors or where someone stands), each to a random
  *  legendary room. Placed afresh on every visit. */
 function placePortals(): Portal[] {
-  const out: Portal[] = [], r = ROOMS.town;
+  const out: Portal[] = [], r = ROOMS.town, w = r.width;
+  // Only where Seofon can walk to from the start (no fenced pockets, ledge tops or islands), with open ground on
+  // all sides so a ring never plugs a path, and the tile in front of it reachable too.
+  const reach = new Set<number>([town.start[1] * w + town.start[0]]), queue = [town.start as [number, number]];
+  while (queue.length) {
+    const [x, y] = queue.shift()!;
+    for (const [dx, dy] of Object.values(DELTA)) {
+      const nx = x + dx, ny = y + dy, k = ny * w + nx;
+      if (!reach.has(k) && tileOpen(r, nx, ny)) { reach.add(k); queue.push([nx, ny]); }
+    }
+  }
+  const reachable = (x: number, y: number) => reach.has(y * w + x);
+  const roomy = (x: number, y: number) => [-1, 0, 1].every(dx => [-1, 0, 1].every(dy => reachable(x + dx, y + dy)));
+  const spots = [...reach].map(k => [k % w, Math.floor(k / w)]).filter(([x, y]) => roomy(x, y) && reachable(x, y + 2)
+    && !town.doors.some(d => Math.abs(d.x - x) + Math.abs(d.y - y) < 3) && !r.folk.some(f => Math.abs(f.x - x) + Math.abs(f.y - y) < 2)
+    && Math.abs(x - town.start[0]) + Math.abs(y - town.start[1]) > 3);
   const count = PORTALS_MIN + Math.floor(Math.random() * (PORTALS_MAX - PORTALS_MIN + 1));
-  for (let tries = 0; out.length < count && tries < 2000; tries++) {
-    const x = Math.floor(Math.random() * r.width), y = Math.floor(Math.random() * r.height);
-    const clear = tileOpen(r, x, y) && tileOpen(r, x, y + 1) && !town.doors.some(d => Math.abs(d.x - x) + Math.abs(d.y - y) < 3)
-      && !r.folk.some(f => f.x === x && f.y === y) && !(x === town.start[0] && y === town.start[1])
-      && !out.some(o => Math.abs(o.x - x) + Math.abs(o.y - y) < 12);
-    if (clear) out.push({ x, y, to: LEGEND_ROOMS[Math.floor(Math.random() * LEGEND_ROOMS.length)] });
+  for (let tries = 0; out.length < count && tries < 500 && spots.length; tries++) {
+    const [x, y] = spots[Math.floor(Math.random() * spots.length)];
+    if (!out.some(o => Math.abs(o.x - x) + Math.abs(o.y - y) < 12)) out.push({ x, y, to: LEGEND_ROOMS[Math.floor(Math.random() * LEGEND_ROOMS.length)] });
   }
   return out;
 }
