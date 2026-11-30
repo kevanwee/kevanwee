@@ -28,6 +28,9 @@ export const CARTRIDGES: Cartridge[] = [
 ];
 
 type Phase = "closed" | "opening" | "boot" | "menu" | "game" | "play";
+/** Cartridges that boot into their game. Both are still in progress, so each shows "not available yet";
+ *  flip ruby to true once Rustboro (RustboroGame.tsx) is finished. */
+const PLAYABLE: Record<string, boolean> = { ruby: false, rescue: false };
 /** Asks the page to scroll to a section (page.tsx listens). */
 export const NAVIGATE_EVENT = "portfolio:navigate";
 const BUILDINGS = town.doors.filter((d, i, all) => d.section && all.findIndex(o => o.section === d.section) === i);
@@ -53,7 +56,7 @@ export default function Console3DS({ onClose }: { onClose: () => void }) {
   }, [still]);
 
   const close = useCallback(() => { playSfx("cancel"); onClose(); }, [onClose]);
-  const start = (cart: Cartridge) => { setGame(cart); setPhase(cart.id === "ruby" ? "play" : "game"); };
+  const start = (cart: Cartridge) => { setGame(cart); setPhase(PLAYABLE[cart.id] ? "play" : "game"); };
   /** Read more: close the console and let the page scroll to the building's section. */
   const toSection = useCallback((section: string) => {
     onClose();
@@ -150,7 +153,7 @@ export default function Console3DS({ onClose }: { onClose: () => void }) {
                 {phase === "boot" && <div className="ds-boot">Kevan&apos;s 3DS</div>}
                 {phase === "menu" && <div className="ds-insert"><span>Insert a Game Card</span><small>▼ choose below</small></div>}
                 {phase === "play" && <RustboroGame ref={gameRef} onSection={toSection} onExit={() => { playSfx("cancel"); setPhase("menu"); }} />}
-                {phase === "game" && game && <div className="ds-insert"><span>{game.title}</span><small>{game.id === "ruby" ? "Rustboro City comes next" : "Pokémon Square comes later"}</small></div>}
+                {phase === "game" && game && <div className="ds-insert"><span>{game.title}</span><small>Not available yet · coming soon</small></div>}
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="ds-shell" src="/ds/inside.png" alt="" />

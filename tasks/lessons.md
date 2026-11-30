@@ -1,5 +1,9 @@
 # Lessons Learned
 
+## Never pair git stash and pop blindly (2026-11-30)
+
+- `git stash` with nothing to stash saves nothing, and the `git stash pop` that follows then applies an older, unrelated stash (here the owner's October refactor snapshot, which conflicted). To compare against the committed state, use a separate worktree or `git show HEAD:path`, never stash/pop. If a stash is applied by mistake, stop and ask before restoring files.
+
 ## Character identity (2026-11-30)
 
 - Confirm a character's identity against the owner's own reference before building on a sprite. In the BW2 decompile (fuddlesworth/pokebw2, res/field/actors), IDs 1-6 are Black/White's Hilbert and Hilda; Rosa is 241-248 (247 walk cycle, 241 bicycle, 245/246/248 poses) and Nate 233-239. A pink-visor girl in IDs 1-6 is Hilda, not Rosa.
