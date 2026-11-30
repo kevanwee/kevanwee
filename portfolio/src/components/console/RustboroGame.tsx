@@ -25,6 +25,8 @@ type Room = { width: number; height: number; ground: string; above: string; bloc
   anim?: { src: string; frames: number; ticks: number; cells: number[][] } | null;
   /** Water: "w" where you'd SURF, "f" up a waterfall, "." elsewhere (water is blocked to walkers). */
   water?: string[];
+  /** Ledges: the direction you can hop down them ("n" "s" "e" "w"), "." elsewhere. */
+  ledges?: string[];
   /** Grass that rustles underfoot: "t" tall grass, "l" long grass, "." elsewhere. */
   grass?: string[];
   /** Map name pop-up theme shown on arrival (town and the legendary rooms; buildings show none, as in the game). */
@@ -85,6 +87,9 @@ const LEGEND_ROOMS = Object.keys(ROOMS).filter(k => k.startsWith("legend-"));
  *  likely. */
 const ROOMS_BY_LEGEND = LEGEND_ROOMS.reduce<Record<string, string[]>>((acc, k) => { (acc[ROOMS[k].legend!] ??= []).push(k); return acc; }, {});
 const PORTALS_MIN = 2, PORTALS_MAX = 3;
+/** Hopping a ledge (event_object_movement.c): JUMP_DISTANCE_FAR over 32 frames, height sJumpY_High[timer >> 1]. */
+const JUMP_Y = [-4, -6, -8, -10, -11, -12, -12, -12, -11, -10, -9, -8, -6, -4, 0, 0];
+const HOP: Record<Dir, string> = { up: "n", down: "s", left: "w", right: "e" };
 /** Party members that can carry Seofon over water (SURF) and up waterfalls (WATERFALL). */
 const SWIMMERS = ["greninja", "dragonite"];
 const BAG_ROWS = 8;
@@ -168,7 +173,7 @@ function fresh() {
     playFrames: 0,
     pet: { x: town.start[0], y: town.start[1], dir: "down", moving: null, t: 0, shown: false } as Pet,
     portals: [] as Portal[], back: null as { x: number; y: number; dir: Dir } | null,
-    bumped: -99, surfing: false, landing: false, climbing: false, popup: null as { name: string; theme: string; t: number } | null, ripples: [] as { x: number; y: number; t: number }[],
+    bumped: -99, jumpSteps: 0, surfing: false, landing: false, climbing: false, popup: null as { name: string; theme: string; t: number } | null, ripples: [] as { x: number; y: number; t: number }[],
     grassFx: [] as { x: number; y: number; kind: string; t: number }[],
   };
 }
@@ -315,6 +320,14 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     if (s.map === "town") { const door = town.doors.find(d => d.x === nx && d.y === ny); if (door) { enter(door); return; } }
     if (closedAt(r, nx, ny)) { say("The upper floors are closed to visitors today."); return; }
     if (portalAt(nx, ny)) { s.queue = []; return; }
+    // A ledge you face the way it drops: hop over it to the tile beyond (PlayerJumpLedge), with SE_LEDGE.
+    if (!s.surfing && r.ledges?.[ny]?.[nx] === HOP[dir]) {
+      const lx = nx + DELTA[dir][0], ly = ny + DELTA[dir][1];
+      if (tileOpen(r, lx, ly) && !folkAt(lx, ly) && !portalAt(lx, ly)) {
+        s.moving = dir; s.t = 0; s.jumpSteps = 2; s.pet.shown = false; s.queue = []; se("ledge");
+      }
+      return;
+    }
     if (s.surfing) {
       const wt = waterAt(nx, ny);
       if (wt === "w" || (wt === "f" && s.climbing)) {
@@ -784,7 +797,13 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
           ctx.restore();
           if (ready(rosa)) ctx.drawImage(rosa, ROW[s.dir] * town.rosa.steps * FRAME, 0, FRAME, FRAME, px - 8, py - 22 + bob, FRAME, FRAME);
         } });
-      } else if (ready(rosa)) sprites.push({ y: py, draw: () => ctx.drawImage(rosa, sheetFrame * FRAME, 0, FRAME, FRAME, px - 8, py - 16, FRAME, FRAME) });
+      } else if (ready(rosa)) {
+        const jumpT = s.jumpSteps ? (2 - s.jumpSteps) * WALK + s.t : 0;   // frames into the 32-frame hop
+        const lift = s.jumpSteps ? JUMP_Y[Math.min(15, Math.floor(jumpT / 2))] : 0;
+        const shadow = img("/rustboro/shadow.png");
+        if (s.jumpSteps && ready(shadow)) sprites.push({ y: py - 0.5, draw: () => ctx.drawImage(shadow, px, py + 10) });
+        sprites.push({ y: py, draw: () => ctx.drawImage(rosa, (s.jumpSteps ? ROW[s.dir] * town.rosa.steps : sheetFrame) * FRAME, 0, FRAME, FRAME, px - 8, py - 16 + lift, FRAME, FRAME) });
+      }
       // The follower: frames 0-1 down, 2-3 up, 4-5 left, right mirrored (or 6-7 on an asymmetric sheet);
       // walking cycles 0,1,1,0 every 6 frames like sAnim_Go*2F. Feet on the tile's bottom edge.
       const p = s.pet, lead = team()[0], meta = FOLLOW[lead.species], sheet = img(`/rustboro/ui/follow-${lead.species}.png`);
@@ -1043,6 +1062,8 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
             s.x += DELTA[s.moving][0]; s.y += DELTA[s.moving][1]; s.moving = null; s.t = 0; s.walked++;
             if (s.landing) { s.surfing = false; s.landing = false; Object.assign(s.pet, { x: s.x, y: s.y, shown: false, moving: null }); save(s); }
             if (s.climbing && waterAt(s.x, s.y) !== "f" && !s.queue.length) s.climbing = false;
+            if (s.jumpSteps > 1) { s.jumpSteps--; s.moving = s.dir; s.t = carry; carry = 0; }
+            else if (s.jumpSteps === 1) { s.jumpSteps = 0; Object.assign(s.pet, { x: s.x, y: s.y, shown: false, moving: null }); rustle(s.x, s.y); }
           }
         }
         for (const rp of s.ripples) rp.t += dt;
