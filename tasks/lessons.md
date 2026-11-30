@@ -1,5 +1,9 @@
 # Lessons Learned
 
+## Character identity (2026-11-30)
+
+- Confirm a character's identity against the owner's own reference before building on a sprite. In the BW2 decompile (fuddlesworth/pokebw2, res/field/actors), IDs 1-6 are Black/White's Hilbert and Hilda; Rosa is 241-248 (247 walk cycle, 241 bicycle, 245/246/248 poses) and Nate 233-239. A pink-visor girl in IDs 1-6 is Hilda, not Rosa.
+
 ## Overlays and the Pokemon cursor (2026-11-29)
 
 - On fine pointers the native cursor is hidden everywhere (`html.pokemon-cursor * { cursor: none }`) and the Pokemon cursor draws at z-index 80. Any full-screen overlay above 80 makes the page look cursorless and unclickable. Keep overlays below 80 (the Adventure Record uses 75); only effects meant to cover the cursor (Mega/fusion, 85) go above.
