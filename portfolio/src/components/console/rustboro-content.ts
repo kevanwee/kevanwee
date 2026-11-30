@@ -43,7 +43,8 @@ export const HOST_LINES: Record<string, string[]> = {
     `${mediaAppearances.length} features on the shelves.`,
   ],
   about: [
-    `This is ${personal.name.split(" ")[0].toUpperCase()}'s place! ${firstSentence(aboutParagraphs[0]).split(",")[0].replace(/^I am/, "He's")}.`,
+    "Welcome home, SEOFON! FROAKIE and TEDDIURSA kept the place tidy.",
+    `Want to know about ${personal.name.split(" ")[0].toUpperCase()}? ${firstSentence(aboutParagraphs[0]).split(",")[0].replace(/^I am\b/, "He's")}.`,
     `${education.degree}, ${education.secondMajor}, at ${education.institution}.`,
     `He's into ${personal.tagline.replace(/ · /g, ", ")}.`,
   ],
@@ -62,7 +63,7 @@ const FOLK_LINES: Record<string, string[]> = {
     "The POKé MART stocks every article written about him.",
     "Hold B to run. SEOFON is quick!",
     "LegalTech, LegalOps, Legal AI… what does it all mean?",
-    "CUTTER's house is the place to learn about KEVAN himself.",
+    "SEOFON's house is the place to learn about KEVAN himself.",
     "Nice day for a walk around town, isn't it?",
   ],
   projects: ["Our engineers ship legal tools every week.", "The upper floors are for staff only, sorry!"],
@@ -70,7 +71,7 @@ const FOLK_LINES: Record<string, string[]> = {
   experience: ["The GYM LEADER knows every job KEVAN has held.", "Rock-solid experience, right here.", "I'm training to be a consultant too!", "Talk to the LEADER at the back."],
   contact: ["The nurse sends letters on, quick as PELIPPER.", "I left KEVAN a note this morning.", "A good rest heals everything."],
   media: ["I collect clippings about KEVAN.", "That CNA piece was a good read.", "Is the news here free? Great."],
-  about: ["My dad knows everything about this town."],
+  about: [],
 };
 /** Townsfolk with lines of their own, by sprite id. */
 export const FOLK_SPECIAL: Record<string, string[]> = {
@@ -82,6 +83,8 @@ export const FOLK_SPECIAL: Record<string, string[]> = {
     "It's like we all fell into a DISTORTION WORLD!",
     "It bears some parallels with the owner of this dimension.",
   ],
+  froakie: ["Froa! Froakie!", "FROAKIE is keeping watch over the house."],
+  teddiursa: ["Teddi! Ursa!", "TEDDIURSA is licking honey off its paw."],
   appletun: ["App…?", "I'm craving some apple pie…"],
   fidough: ["Fido…", "…is he from 86?"],
 };
@@ -108,7 +111,7 @@ export function signLine(script: string) {
   if (script.includes("Pokemart")) return "POKé MART · KEVAN in the media";
   if (script.includes("PokemonCenter")) return "POKéMON CENTER · Get in touch with KEVAN";
   if (script.includes("Devon")) return "DEVON CORPORATION · KEVAN's projects";
-  if (script.includes("Cutter")) return "CUTTER'S HOUSE · About KEVAN";
+  if (script.includes("Cutter")) return "SEOFON'S HOUSE · About KEVAN";
   if (script.includes("Tunnel")) return "RUSTURF TUNNEL is closed for now. Come back later!";
   return "RUSTBORO CITY · KEVAN's portfolio. Walk into a building to look inside.";
 }

@@ -34,9 +34,11 @@ SECTIONS = {
     'MAP_RUSTBORO_CITY_GYM': ('Rustboro Gym', 'experience', 'RustboroCity_Gym', 'ROXANNE'),
     'MAP_RUSTBORO_CITY_POKEMON_CENTER_1F': ('Pokémon Center', 'contact', 'RustboroCity_PokemonCenter_1F', 'NURSE'),
     'MAP_RUSTBORO_CITY_MART': ('Poké Mart', 'media', 'RustboroCity_Mart', 'MART_EMPLOYEE'),
-    'MAP_RUSTBORO_CITY_CUTTERS_HOUSE': ("Cutter's House", 'about', 'RustboroCity_CuttersHouse', 'POKEFAN_M'),
+    'MAP_RUSTBORO_CITY_CUTTERS_HOUSE': ("Seofon's House", 'about', 'RustboroCity_CuttersHouse', 'POKEFAN_M'),
 }
-# Cutter's House is about Kevan, so Brendan (pokeemerald's player character) hosts it instead of Mr. Cutter.
+# Cutter's House is Seofon's House here, about Kevan: Brendan (pokeemerald's player character) hosts it instead of
+# Mr. Cutter, and the house keeps only him plus two Pokémon (HOUSE_MONS) instead of its other resident.
+HOUSE_MONS = {'about': ['froakie', 'teddiursa']}  # shiny, like the owner's (Adventure Record)
 HOST_SPRITE = {'about': ('BRENDAN', 'graphics/object_events/pics/people/brendan/walking.png')}
 # Rustboro's own neighbours (its map.json connections), stitched on for room to roam: the south end of Route 115
 # above, the north end of Route 104 below and the west end of Route 116 to the right. How much of each is kept:
@@ -513,6 +515,12 @@ def export_mons():
         return name, [sheet.height, sheet.width // sheet.height >= 8]
     with ThreadPoolExecutor(16) as pool:
         mons = {k: v for k, v in pool.map(one, names) if v}
+    for name in {n for ns in HOUSE_MONS.values() for n in ns}:  # shiny sheets for the house Pokémon
+        sheet = Image.open(get(EXPANSION, f'graphics/pokemon/{name}/overworld.png'))
+        lines = get(EXPANSION, f'graphics/pokemon/{name}/overworld_shiny.pal').read_text().split()
+        pal = [int(v) for v in lines[3:3 + int(lines[2]) * 3]]
+        out = sheet.copy(); out.putpalette(pal + [0] * (768 - len(pal)))
+        out.save(OUT / 'mons' / f'{name}-shiny.png', optimize=True, transparency=0, bits=4)
     return mons
 
 
@@ -684,6 +692,16 @@ def main():
         if section in HOST_SPRITE:  # a different face for the host (same spot, facing and behaviour)
             pic, src, fh = person(HOST_SPRITE[section][0], HOST_SPRITE[section][1])
             room['folk'][index].update(id=pic, src=src, h=fh)
+        if section in HOUSE_MONS:  # just the host, plus the house Pokémon roaming the room
+            host_folk = room['folk'][index]; room['folk'] = [host_folk]; index = 0
+            taken = {(host_folk['x'], host_folk['y'])} | {(e['x'], e['y']) for e in exits}
+            spots = [(x, y) for y in range(1, room['height'] - 2) for x in range(1, room['width'] - 1)
+                     if room['blocked'][y][x] == '0' and all(abs(x - a) + abs(y - b) > 1 for a, b in taken)]
+            for k, species in enumerate(HOUSE_MONS[section]):
+                x, y = spots[(k * len(spots)) // len(HOUSE_MONS[section]) + len(spots) // 4]
+                taken.add((x, y))
+                room['folk'].append(dict(id=species, x=x, y=y, src=f'/rustboro/mons/{species}-shiny.png', h=32, facing='down',
+                                         moves=True, looks=False, mon=True, roam=[0, 0, room['width'] - 1, room['height'] - 1]))
         room.update(name=name, exits=exits, closed=closed, host=index)
         interiors[section] = room
     # Legendary rooms: the return ring stands on the map's entrance warp and Seofon arrives on the open tile beside it.
