@@ -1,0 +1,180 @@
+{
+  "uxie": {
+    "src": "/rustboro/dp/uxie.png",
+    "frame": [
+      32,
+      32
+    ],
+    "frames": 2,
+    "order": "down idle 1, down idle 2 (two-frame idle loop, front-facing only)",
+    "mmodel": 130
+  },
+  "mesprit": {
+    "src": "/rustboro/dp/mesprit.png",
+    "frame": [
+      32,
+      32
+    ],
+    "frames": 2,
+    "order": "down idle 1, down idle 2 (two-frame idle loop, front-facing only)",
+    "mmodel": 131
+  },
+  "azelf": {
+    "src": "/rustboro/dp/azelf.png",
+    "frame": [
+      32,
+      32
+    ],
+    "frames": 2,
+    "order": "down idle 1, down idle 2 (two-frame idle loop, front-facing only)",
+    "mmodel": 132
+  },
+  "dialga": {
+    "src": "/rustboro/dp/dialga.png",
+    "frame": [
+      64,
+      64
+    ],
+    "frames": 2,
+    "order": "down idle 1, down idle 2 (two-frame idle loop, front-facing only)",
+    "mmodel": 133
+  },
+  "palkia": {
+    "src": "/rustboro/dp/palkia.png",
+    "frame": [
+      64,
+      64
+    ],
+    "frames": 2,
+    "order": "down idle 1, down idle 2 (two-frame idle loop, front-facing only)",
+    "mmodel": 134
+  },
+  "arceus": {
+    "src": "/rustboro/dp/arceus.png",
+    "frame": [
+      64,
+      64
+    ],
+    "frames": 2,
+    "order": "down idle 1, down idle 2 (two-frame idle loop, front-facing only)",
+    "mmodel": 135
+  },
+  "darkrai": {
+    "src": "/rustboro/dp/darkrai.png",
+    "frame": [
+      32,
+      32
+    ],
+    "frames": 2,
+    "order": "down idle 1, down idle 2 (two-frame idle loop, front-facing only)",
+    "mmodel": 136
+  },
+  "shaymin": {
+    "src": "/rustboro/dp/shaymin.png",
+    "frame": [
+      32,
+      32
+    ],
+    "frames": 16,
+    "order": "up stand, up walk 1, up stand, up walk 2, down stand, down walk 1, down stand, down walk 2, left stand, left walk 1, left stand, left walk 2, right stand, right walk 1, right stand, right walk 2",
+    "mmodel": 137
+  },
+  "cresselia": {
+    "src": "/rustboro/dp/cresselia.png",
+    "frame": [
+      32,
+      32
+    ],
+    "frames": 2,
+    "order": "down idle 1, down idle 2 (two-frame idle loop, front-facing only)",
+    "mmodel": 138
+  },
+  "giratina": {
+    "src": "/rustboro/dp/giratina.png",
+    "frame": [
+      64,
+      64
+    ],
+    "frames": 2,
+    "order": "down idle 1, down idle 2 (two-frame idle loop, front-facing only)",
+    "mmodel": 139
+  },
+  "heatran": {
+    "src": "/rustboro/dp/heatran.png",
+    "frame": [
+      32,
+      32
+    ],
+    "frames": 2,
+    "order": "down idle 1, down idle 2 (two-frame idle loop, front-facing only)",
+    "mmodel": 140
+  },
+  "regigigas": {
+    "src": "/rustboro/dp/regigigas.png",
+    "frame": [
+      64,
+      64
+    ],
+    "frames": 1,
+    "order": "down (single static frame)",
+    "mmodel": 162
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/include/constants/sprites.h",
+      "sha256": "1b106d96249a58660485653a544561243b8fdec09bb50d4b41a91f5013ddde32"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/arm9/overlays/05/asm/ov05_021F0514.s",
+      "sha256": "8cb3331d44e4c8a55f5a4b0a7260a66bcb36eb3028b60427e5bf46cd17f0f583"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/data/mmodel/mmodel/narc_0130.bin",
+      "sha256": "2bb3ceddfa64f9a62893db49160b9e4f0e8e150f3467a873a144e80d9f46c098"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/data/mmodel/mmodel/narc_0131.bin",
+      "sha256": "3fb466b0a52fe18795af8a087407c9509564ddf486e12eb3a924cd8447ec4450"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/data/mmodel/mmodel/narc_0132.bin",
+      "sha256": "018f4f92d8b7a2c20d36b9899bd840f5e0ca61c0e58f389ed1d468d009a9b3df"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/data/mmodel/mmodel/narc_0133.bin",
+      "sha256": "bacdee82a636d0f5aef3924cff864022139d8ce6da0c948743fd205667440f20"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/data/mmodel/mmodel/narc_0134.bin",
+      "sha256": "f5fbaec748c96809085803013b5fc913f1fbc45f6a30b89ac630031e2bb9e844"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/data/mmodel/mmodel/narc_0135.bin",
+      "sha256": "3edd6f61994c562ec960cbd799a490d27c74e29d62a31805100f5f6cd4872c56"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/data/mmodel/mmodel/narc_0136.bin",
+      "sha256": "8a893629adb62833639e8b92bb7e21e82d7f240ed2ddfe418dacf60354d86f52"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/data/mmodel/mmodel/narc_0137.bin",
+      "sha256": "85c145627f6a86d51b4b1f564f449d74962ec6befd39b477ef82bca03175f4da"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/data/mmodel/mmodel/narc_0138.bin",
+      "sha256": "9a35816cfd12630d332af39c255a9e1de0ee3f6dff403efde5405454af463a01"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/data/mmodel/mmodel/narc_0139.bin",
+      "sha256": "00eb69c0e1ae0d73df8e9e017620b39ab9f7e7128e12008fef2a27a7f2358b5f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/data/mmodel/mmodel/narc_0140.bin",
+      "sha256": "a92076761b85f827775cc1b718aa8ca7f9c7f3e0a7bd071570e5bd34dfef90b3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokediamond/b623abef1b4dfe204ca50aab42447ac00c134290/files/data/mmodel/mmodel/narc_0162.bin",
+      "sha256": "e87e56f6ac4e710ada2a5ab5c17582a03d185c41374686e3d789d3406c8339a7"
+    }
+  ]
+}
