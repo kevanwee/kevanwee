@@ -615,6 +615,15 @@ def main():
         water = water_rows(w, h, lambda x, y: (meta(x, y)[1] & 0xFF) if meta(x, y)[0] else -1, EM_SURF, EM_WATERFALL)
         if any(c != '.' for row in water for c in row): out['water'] = water
         anim = dict(cells=cells, frames=frames)
+        # The layout's border block: 2x2 metatiles the engine repeats beyond the map's edges (fieldmap.c).
+        border_ids = struct.unpack('<4H', get(EMERALD, layout['border_filepath']).read_bytes()[:8])
+        border = [Image.new('RGBA', (32, 32), (0, 0, 0, 0)), Image.new('RGBA', (32, 32), (0, 0, 0, 0))]
+        for i, e in enumerate(border_ids):
+            refs, attr = legacy.lookup_metatile(e & 0x3FF, mp, ms, ap, sa)
+            if refs:
+                for top, img in ((False, border[0]), (True, border[1])):
+                    draw_metatile(img.load(), (i % 2) * 16, (i // 2) * 16, refs, (attr >> 12) & 0xF, top, tp, ts, pals, base, 512)
+        anim['border'] = border
         if save:
             saved = save_anim(prefix, cells, frames, ANIM_STEP)
             if saved: out['anim'] = saved
@@ -648,6 +657,19 @@ def main():
         for (cx, cy), cf in zip(ranim['cells'], ranim['frames']):
             if x0 <= cx < x1 and y0 <= cy < y1:
                 cells.append((ax + cx - x0, ay + cy - y0)); frames.append([cf[k % len(cf)] for k in range(steps)])
+    # Nowhere is left empty: outside every stitched map, Rustboro's border block repeats (trees), solid,
+    # the way the game draws past a map's edge.
+    covered = [[False] * w for _ in range(h)]
+    for r, rground, ranim, rabove, (x0, y0, x1, y1), (ax, ay) in parts:
+        for y in range(y1 - y0):
+            for x in range(x1 - x0): covered[ay + y][ax + x] = True
+    bground, babove = anim['border']
+    for y in range(h):
+        for x in range(w):
+            if covered[y][x]: continue
+            box = ((x % 2) * 16, (y % 2) * 16, (x % 2) * 16 + 16, (y % 2) * 16 + 16)
+            big_ground.paste(bground.crop(box), (x * 16, y * 16)); big_above.alpha_composite(babove.crop(box), (x * 16, y * 16))
+            blocked[y][x] = '1'
     big_ground.save(OUT / 'ground.png', optimize=True)
     big_above.save(OUT / 'above.png', optimize=True)
     town.update(width=w, height=h, blocked=[''.join(row) for row in blocked], water=[''.join(row) for row in water],
@@ -711,9 +733,12 @@ def main():
         legends[f'legend-{key}'] = room
     ds = json.loads((PORTFOLIO / 'src/data/ds-maps.json').read_text())
     dp_sprites = json.loads((PORTFOLIO / 'src/data/dp-legends.json').read_text())
-    bw2_actors = {'volcarona', 'cobalion', 'terrakion', 'virizion', 'heatran', 'regigigas', 'cresselia'}
+    # Legendaries with a BW2 field sprite of their own (res/field/actors); the rest use the expansion's.
+    bw2_actors = {'volcarona', 'cobalion', 'terrakion', 'virizion', 'heatran', 'regigigas', 'cresselia', 'regice', 'regirock', 'registeel'}
+    # The Moor of Icirrus was a stand-in for Virizion (an NPC who tells its legend); Route 11 is its real spot.
+    skip = {'bw2-moor-of-icirrus-virizion'}
     for key, m in ds.items():
-        if key == 'sources': continue
+        if key == 'sources' or key in skip: continue
         room = dict(width=m['width'], height=m['height'], ground=m['ground'], above=m['above'], blocked=m['blocked'])
         if m.get('water'): room['water'] = m['water']
         ring, arrive = ring_and_arrival(room, [tuple(m['arrive'])])
