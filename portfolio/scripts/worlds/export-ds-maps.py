@@ -38,6 +38,7 @@ CACHE = Path(__file__).resolve().parent / '.cache'
 REPOS = {
     'pokediamond': ('pret/pokediamond', 'b623abef1b4dfe204ca50aab42447ac00c134290'),
     'pokebw2': ('fuddlesworth/pokebw2', 'd2cde5a8c886ee729c29145064dfff6f1fe558e6'),
+    'pokeemerald': ('pret/pokeemerald', '5eff78649e7170a877b961ef0b3da13b81a16038'),
 }
 TILE = 16
 HEAD = 20  # world units above a tile's floor that still count as ground (the player is ~1.5 tiles tall)
@@ -137,9 +138,65 @@ def nearest(cands, target):
 
 
 MARGIN = 5  # tiles of scenery kept around the reachable area
+# Stand-ins for BW2 props whose model pokebw2 doesn't ship (it extracts only the exterior bundles): pokeemerald's
+# Strength boulder and breakable rock object sprites (16x16, first frame), coloured with their object event palette
+# (both use OBJ_EVENT_PAL_TAG_NPC_1, graphics/object_events/palettes/npc_1.pal).
+STAND_INS = {'boulder': 'graphics/object_events/pics/misc/pushable_boulder.png',
+             'rock': 'graphics/object_events/pics/misc/breakable_rock.png'}
+_SPRITES = {}
 
 
-def finish(key, game, name, species, ground, above, blocked, water, arrive_hint, spot_hint, extra):
+def stand_in(kind):
+    if kind not in _SPRITES:
+        pal = fetch('pokeemerald', 'graphics/object_events/palettes/npc_1.pal').decode().split()
+        cols = [tuple(int(v) for v in pal[3 + i * 3:6 + i * 3]) for i in range(int(pal[2]))]
+        pic = Image.open(io.BytesIO(fetch('pokeemerald', STAND_INS[kind])))
+        idx = np.array(pic)[:16, :16]
+        rgba = np.zeros((16, 16, 4), np.uint8)
+        for i, c in enumerate(cols):
+            rgba[idx == i] = c + (255,)
+        rgba[idx == 0, 3] = 0
+        _SPRITES[kind] = rgba
+    return _SPRITES[kind]
+
+
+def paste_tile(img, x, y, sprite):
+    t = img[y * TILE:(y + 1) * TILE, x * TILE:(x + 1) * TILE]
+    a = sprite[..., 3:4] / 255.0
+    t[..., :3] = (t[..., :3] * (1 - a) + sprite[..., :3] * a).astype(np.uint8)
+    t[..., 3] = np.maximum(t[..., 3], sprite[..., 3])
+
+
+def invisible_walls(blocked, water, depth, skip):
+    """Blocked, dry tiles whose top surface is flat and level with a walkable neighbour's floor: they render as
+    plain floor, so nothing shows why they block (skip: prop footprints, which get stand-ins)."""
+    h, w = len(blocked), len(blocked[0])
+
+    def level(x, y):
+        d = depth[y * TILE:(y + 1) * TILE, x * TILE:(x + 1) * TILE]
+        d = d[np.isfinite(d)]
+        return (float(np.median(d)), float(d.max() - d.min())) if d.size > 200 else (None, None)
+
+    out = []
+    for y in range(h):
+        for x in range(w):
+            if blocked[y][x] != '1' or water[y][x] != '.' or (x, y) in skip:
+                continue
+            lv, spread = level(x, y)
+            if lv is None or spread > 2:
+                continue
+            nb = [level(x + dx, y + dy)[0] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                  if 0 <= x + dx < w and 0 <= y + dy < h and blocked[y + dy][x + dx] == '0']
+            nb = [v for v in nb if v is not None]
+            if nb and min(abs(v - lv) for v in nb) <= 2:
+                out.append((x, y))
+    return out
+
+
+
+
+def finish(key, game, name, species, ground, above, blocked, water, arrive_hint, spot_hint, extra, depth=None,
+           props=(), stand_ins=()):
     """Blocks tiles without geometry, picks arrival/spot tiles on walkable, mutually reachable ground (walking or
     surfing), crops to the reachable area plus a margin of scenery, and writes the images; returns the entry."""
     h, w = len(blocked), len(blocked[0])
@@ -169,11 +226,17 @@ def finish(key, game, name, species, ground, above, blocked, water, arrive_hint,
     y1 = min(max(c[1] for c in region) + MARGIN + 1, ys.max() + 1)
     x0, x1, y0, y1 = int(x0), int(x1), int(y0), int(y1)
     crop = lambda img: img[y0 * TILE:y1 * TILE, x0 * TILE:x1 * TILE]
+    full_blocked, full_water = blocked, water
     blocked = [''.join(r[x0:x1]) for r in blocked[y0:y1]]
     water = [''.join(r[x0:x1]) for r in water[y0:y1]]
     arrive = (arrive[0] - x0, arrive[1] - y0)
     spot = (spot[0] - x0, spot[1] - y0)
     assert spot in bfs(blocked, water, arrive)
+    walls = []
+    if depth is not None:
+        foot = {(x, y) for p in props for (x, y) in p['footprint']}
+        walls = [(x - x0, y - y0) for x, y in invisible_walls([list(r) for r in full_blocked], full_water, depth, foot)
+                 if x0 <= x < x1 and y0 <= y < y1]
     to_rgba(crop(ground)).save(OUT / f'{key}-ground.png', optimize=True)
     to_rgba(crop(above)).save(OUT / f'{key}-above.png', optimize=True)
     entry = dict(game=game, name=name, width=x1 - x0, height=y1 - y0, ground=f'/rustboro/ds/{key}-ground.png',
@@ -181,8 +244,21 @@ def finish(key, game, name, species, ground, above, blocked, water, arrive_hint,
     if any(c != '.' for row in water for c in row):
         entry['water'] = water
     entry.update(arrive=list(arrive), legend=species, spot=list(spot))
+    inside = lambda x, y: x0 <= x < x1 and y0 <= y < y1
+    entry['props'] = [[x - x0, y - y0, kind] for x, y, kind in stand_ins if inside(x, y)]
     extra = dict(extra)
-    extra.setdefault('source', {})['crop'] = [x0, y0]
+    src = extra.setdefault('source', {})
+    src['crop'] = [x0, y0]
+    if props:
+        # every prop the zone places: tile of its origin, model (res_id and name), whether its model was rendered,
+        # and the blocked tiles it stands on
+        src['placedProps'] = [dict(tile=[p['tile'][0] - x0, p['tile'][1] - y0], resId=p['id'], model=p['name'],
+                                   rendered=p['rendered'],
+                                   footprint=[[x - x0, y - y0] for x, y in p['footprint'] if inside(x, y)])
+                              for p in props if inside(*p['tile'])]
+    if walls:
+        src['invisibleWalls'] = [list(t) for t in walls]
+    print(f'    {key}: {len(entry["props"])} stand-ins, {len(walls)} invisible-wall tiles {walls[:12]}')
     entry.update(extra)
     return entry
 
@@ -407,7 +483,7 @@ def dp_map(key, spec, headers, sprites):
           f'legend obj {leg[:1]} warps {[(w["x"], w["z"]) for w in warps]}')
     return finish(key, 'dp', name, species, ground.image(), top.image(), blocked, water, arrive_hint, spot_hint,
                   dict(source=dict(map=const, matrix=hd['matrix'], events=hd['events'],
-                                   legendObject=bool(leg))))
+                                   legendObject=bool(leg))), depth=ground.depth)
 
 
 _PROPS = {}
@@ -534,6 +610,7 @@ def bw2_map(key, spec):
     classes = {}
     props, bundle, placed, missing = None, None, [], []
     prop_spots = []
+    prop_list = []
     for (gc, gr) in sel:
         if True:
             m = matrix[gr][gc]
@@ -550,11 +627,14 @@ def bw2_map(key, spec):
                 if props is None:
                     props, bundle = bw2_prop_models(zone)
                 pf = props.get(int(m[1]))
+                xf = ds_glb.node_xform(node)
+                t = xf[:3, 3]
+                prop_list.append(dict(id=int(m[1]), name=pf.rsplit('/', 1)[1] if pf else None, rendered=pf is not None,
+                                      at=((c * 512 + 256 + t[0]) / TILE, (r * 512 + 256 + t[2]) / TILE)))
                 if pf is None:
                     missing.append(int(m[1]))
                     continue
                 pload = lambda uri, base=pf + '/': Image.open(io.BytesIO(fetch('pokebw2', norm(base + uri))))
-                xf = ds_glb.node_xform(node)
                 if isinstance(legend, tuple) and int(m[1]) == legend[1]:
                     t = xf[:3, 3]
                     prop_spots.append((int((c * 512 + 256 + t[0]) // TILE), int((r * 512 + 256 + t[2]) // TILE)))
@@ -613,6 +693,43 @@ def bw2_map(key, spec):
                     floor[gy * 16:gy * 16 + 16, gx * 16:gx * 16 + 16] = np.percentile(d, 25) + HEAD
     ground = render(floor)
     top = render(floor, True)
+    # Each prop's footprint: the blocked dry tiles under its origin (the tile it is centred in, or the 2x2 around a
+    # tile corner). A prop without a model gets a stand-in on each footprint tile: a breakable rock for a one-tile
+    # prop, a boulder per tile for anything bigger.
+    gimg = ground.image()
+    stand_ins = []
+    tiles = {}
+    for pr in prop_list:
+        fx, fz = pr['at']
+        xs = [int(fx - 0.5), int(fx - 0.5) + 1] if abs(fx % 1) < 0.25 or abs(fx % 1) > 0.75 else [int(fx)]
+        zs = [int(fz - 0.5), int(fz - 0.5) + 1] if abs(fz % 1) < 0.25 or abs(fz % 1) > 0.75 else [int(fz)]
+        pr['tile'] = (int(fx), int(fz))
+        pr['footprint'] = [(x, z) for z in zs for x in xs if 0 <= x < W and 0 <= z < H
+                           and blocked[z][x] == '1' and water[z][x] == '.']
+    # A prop bigger than its origin's 2x2 leaves more blocked tiles that render as floor around it: the invisible-wall
+    # tiles touching a model-less prop's footprint (8-neighbours, repeatedly) belong to it.
+    foot = {t for pr in prop_list for t in pr['footprint']}
+    loose = set(invisible_walls(blocked, water, full.depth, foot))
+    grown = True
+    while grown:
+        grown = False
+        for pr in prop_list:
+            if pr['rendered'] or not pr['footprint']:
+                continue
+            near = {(x + dx, z + dz) for x, z in pr['footprint'] for dx in (-1, 0, 1) for dz in (-1, 0, 1)} & loose
+            if near:
+                pr['footprint'] += sorted(near)
+                loose -= near
+                grown = True
+    for pr in prop_list:
+        if not pr['rendered']:
+            kind = 'rock' if len(pr['footprint']) == 1 else 'boulder'
+            for x, z in pr['footprint']:
+                if tiles.get((x, z)) != 'boulder':  # props overlapping on a tile: the boulder wins
+                    tiles[(x, z)] = kind
+    for (x, z), kind in sorted(tiles.items(), key=lambda t: (t[0][1], t[0][0])):
+        paste_tile(gimg, x, z, stand_in(kind))
+        stand_ins.append((x, z, kind))
     ox, oz = cx0 * 32, cz0 * 32
     if leg:
         spot_hint = (leg[0]['grid']['x'] - ox, leg[0]['grid']['z'] - oz)
@@ -633,8 +750,8 @@ def bw2_map(key, spec):
         src['legendProp'] = f'prop res_id {legend[1]}' if prop_spots else None
     else:
         src['legendObject'] = legend if leg else None
-    return finish(key, 'bw2', name, species, ground.image(), top.image(), blocked, water, arrive_hint, spot_hint,
-                  dict(source=src))
+    return finish(key, 'bw2', name, species, gimg, top.image(), blocked, water, arrive_hint, spot_hint,
+                  dict(source=src), depth=full.depth, props=prop_list, stand_ins=stand_ins)
 
 
 def norm(path):
