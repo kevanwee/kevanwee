@@ -37,7 +37,13 @@ BASES = {
 DEX = {'pikachu': 25, 'meowth': 52, 'eevee': 133, 'skitty': 300, 'squirtle': 7, 'totodile': 158, 'mudkip': 258, 'psyduck': 54,
        'charmander': 4, 'torchic': 255, 'cyndaquil': 155, 'cubone': 104, 'machop': 66, 'bulbasaur': 1, 'chikorita': 152, 'treecko': 252}
 # The yard shown on the page, in map pixels (x, y, width, height), and the mailbox every layout shares.
-CROP = (140, 56, 280, 276)
+CROP = (140, 56, 280, 276)  # the yard: residents' walk grid covers this
+# What the page shows (x, y, w, h): the wide view takes in the road junction below the yard (passers-by and
+# mail flyers); the narrow one keeps phones at whole-pixel scale. Every base shares the surroundings.
+VIEWS = {'wide': (24, 56, 480, 376), 'narrow': (124, 56, 304, 376)}
+# Flyers that come to check the mail: Pelipper does the rounds; the others drop by.
+FLYERS = {'pelipper': 279, 'wingull': 278, 'swablu': 333, 'taillow': 276, 'hoothoot': 163, 'pidgey': 16,
+          'starly': 396, 'natu': 177, 'murkrow': 198, 'chatot': 441, 'pidove': 519}
 # Each base's mailbox (x, y, w, h in map pixels), authored against the art (mailbox overlay check).
 MAILBOXES = {
     'pikachu': (243, 243, 21, 46), 'meowth': (242, 240, 20, 50), 'eevee': (243, 237, 18, 53), 'skitty': (241, 243, 21, 46),
@@ -97,7 +103,7 @@ def walk_grid(species, image, mailbox):
     centre = lambda cx, cy: (x0 + cx * WALK_CELL + WALK_CELL // 2, y0 + cy * WALK_CELL + WALK_CELL // 2)
     owner = min((centre(cx, cy) for cy in range(rows) for cx in range(cols) if shrunk[cy][cx]),
                 key=lambda p: (p[0] - OWNER_NEAR[0]) ** 2 + (p[1] - OWNER_NEAR[1]) ** 2)
-    return dict(cell=WALK_CELL, cols=cols, rows=rows, owner=list(owner), grid=[''.join('1' if c else '0' for c in row) for row in shrunk])
+    return dict(cell=WALK_CELL, cols=cols, rows=rows, x0=x0, y0=y0, owner=list(owner), grid=[''.join('1' if c else '0' for c in row) for row in shrunk])
 
 
 # Every layout's flagpole tops out here; the team flag (an ornament sprite in the game) hangs from it.
@@ -192,7 +198,7 @@ def export(species, files):
     mask = Image.frombytes('L', marks.size, bytes(255 if v else 0 for v in marks.tobytes()))
     box = mask.getbbox()
     if box:  # only the visible yard is ever shown, so clip the strip to it
-        cx, cy, cw, ch = CROP
+        cx, cy, cw, ch = VIEWS['wide']  # clip to the widest view shown
         box = (max(box[0], cx), max(box[1], cy), min(box[2], cx + cw), min(box[3], cy + ch))
     if box and len(frames) > 1:
         x, y, right, bottom = box
@@ -232,6 +238,8 @@ def main():
         bases[species] = export(species, files)
         print(species, bases[species]['size'], [(l['frames'], l['w'], l['h']) for l in bases[species]['layers']], flush=True)
     flag_sources = []
+    flyers = {name: {anim: card_residents.animation(card_residents.SPRITES / str(dex), anim) for anim in ('Walk', 'Idle')}
+              for name, dex in FLYERS.items()}
     sprites = {}
     for species, dex in DEX.items():
         folder = card_residents.SPRITES / str(dex)
@@ -239,7 +247,8 @@ def main():
             folder = ROOT / 'public/overworld' / species
         sprites[species] = {name: card_residents.animation(folder, name) for name in ('Idle', 'Walk', 'Sleep')}
     MANIFEST.write_text(json.dumps(dict(sourceRevision=REV, animation='BPA tile frames and BPL palette cycles at native durations (60 ticks/s).',
-                                        crop=CROP, flag=build_flag(flag_sources), flagSources=flag_sources, bases=bases, sprites=sprites), indent=1) + '\n')
+                                        views=VIEWS, flag=build_flag(flag_sources), flagSources=flag_sources, bases=bases, sprites=sprites,
+                                        flyers=flyers), indent=1) + '\n')
 
 
 if __name__ == '__main__':
