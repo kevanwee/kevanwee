@@ -711,9 +711,12 @@ def main():
         legends[f'legend-{key}'] = room
     ds = json.loads((PORTFOLIO / 'src/data/ds-maps.json').read_text())
     dp_sprites = json.loads((PORTFOLIO / 'src/data/dp-legends.json').read_text())
-    bw2_actors = {'volcarona', 'cobalion', 'terrakion', 'virizion', 'heatran', 'regigigas', 'cresselia'}
+    # Legendaries with a BW2 field sprite of their own (res/field/actors); the rest use the expansion's.
+    bw2_actors = {'volcarona', 'cobalion', 'terrakion', 'virizion', 'heatran', 'regigigas', 'cresselia', 'regice', 'regirock', 'registeel'}
+    # The Moor of Icirrus was a stand-in for Virizion (an NPC who tells its legend); Route 11 is its real spot.
+    skip = {'bw2-moor-of-icirrus-virizion'}
     for key, m in ds.items():
-        if key == 'sources': continue
+        if key == 'sources' or key in skip: continue
         room = dict(width=m['width'], height=m['height'], ground=m['ground'], above=m['above'], blocked=m['blocked'])
         if m.get('water'): room['water'] = m['water']
         ring, arrive = ring_and_arrival(room, [tuple(m['arrive'])])
