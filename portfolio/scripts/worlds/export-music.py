@@ -14,18 +14,32 @@ frequency tables and hard L/R/centre panning, track volume/pan/bend/bend-range/t
 (MOD/LFOS/LFODL/MODT) and pseudo-echo (xIECV/xIECL). mid2agb's conversion is mirrored too: 24 ticks per beat,
 velocity LUT, VOL*mvl/127, event ordering, "[" / "]" loop markers.
 
+Each legendary room (rustboro.json interiors "legend-*") plays its legendary's battle theme from the game its room comes
+from, chosen the way that game's battle setup chooses it (LEGEND_SONGS): Emerald rooms through this m4a renderer
+(pokeemerald BattleSetup_StartLegendaryBattle / StartRegiBattle / BattleSetup_StartLatiBattle -> GetBattleBGM), FireRed
+rooms through it too (pokeemerald carries FRLG's songs as mus_rg_*, picked as pokefirered's StartLegendaryBattle does),
+Red/Blue rooms through gb_music.py (pokered's PlayBattleMusic: legendaries are wild battles), and Diamond/Pearl and
+Black 2/White 2 rooms through ds_music.py (pokediamond's wild-battle BGM table at UNK_020F457E indexed by
+sub_02047668's species switch; pokebw2's EventBattleCall_DecideEnvWild). Legendaries from later generations placed in
+Emerald maps get the closest-fitting Emerald legendary theme (GEN6_PICKS).
+
 Each song is rendered as intro + one loop + a short tail of the loop's second pass, and encoded to MP3. loopStart
 and loopEnd (seconds) are both pushed the same distance into the loop (searched between MIN_SHIFT and MAX_SHIFT for
 the spot where pass 1 and pass 2 match best, i.e. where intro/loop-end release and reverb tails have died away): the
 audio either side of the seam is then the same music, and because the match is scored over the SEAM_WINDOW before
-the seam, a decoder's fixed start delay (MP3 encoder priming, ~13-25 ms) cannot cause a click either. Outputs are committed (public/rustboro/music, src/data/rustboro-music.json).
-Run explicitly: python scripts/worlds/export-music.py [--wav DIR]   (--wav also writes the raw renders there)
+the seam, a decoder's fixed start delay (MP3 encoder priming, ~13-25 ms) cannot cause a click either.
+The Red/Blue and DS songs' first pass can differ from every later one (their loops don't reset all channel state the
+intro set: an octave, a program, a volume), so those are rendered through a third pass that their renderers keep on
+the second pass's exact timing; the loop is the second pass (see finish), so each repeat is what the game plays.
+Byte-identical renders share one file. Outputs are committed (public/rustboro/music, src/data/rustboro-music.json).
+Run explicitly: python scripts/worlds/export-music.py [--wav DIR] [--only SONG ...]   (--wav also writes the raw renders)
 """
 import argparse, hashlib, json, re, struct, urllib.request
 from pathlib import Path
 import numpy as np
 import mido
 import lameenc
+import gb_music, ds_music
 
 ROOT = Path(__file__).resolve().parents[3]
 PORTFOLIO = ROOT / 'portfolio'
@@ -34,6 +48,47 @@ DATA = PORTFOLIO / 'src/data/rustboro-music.json'
 CACHE = Path(__file__).resolve().parent / '.cache'
 EMERALD_REV = '5eff78649e7170a877b961ef0b3da13b81a16038'
 EMERALD = f'https://raw.githubusercontent.com/pret/pokeemerald/{EMERALD_REV}/'
+FIRERED = 'https://raw.githubusercontent.com/pret/pokefirered/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/'
+REPO_CACHE = {gb_music.BASE: 'pokered', ds_music.DIAMOND: 'pokediamond', ds_music.BW2: 'pokebw2', FIRERED: 'pokefirered'}
+RUSTBORO = PORTFOLIO / 'src/data/rustboro.json'
+# Legendary battle themes, keyed by (room era, species). Song keys: mus_* = pokeemerald, rb_* = pokered,
+# dp_* = Diamond's SEQ_*, bw2_* = pokebw2's SEQ_BGM_*. Each block cites the code that picks the song in that game.
+EMERALD_LEGENDS = {   # src/battle_setup.c: StartLegendaryBattle, StartRegiBattle; StartLatiBattle plays GetBattleBGM's wild theme
+    'rayquaza': 'mus_vs_rayquaza', 'kyogre': 'mus_vs_kyogre_groudon', 'groudon': 'mus_vs_kyogre_groudon',
+    'latios': 'mus_vs_wild', 'regirock': 'mus_vs_regi', 'regice': 'mus_vs_regi', 'registeel': 'mus_vs_regi',
+    'mew': 'mus_vs_mew', 'deoxys': 'mus_rg_vs_deoxys', 'ho_oh': 'mus_rg_vs_legend', 'lugia': 'mus_rg_vs_legend',
+}
+GEN6_PICKS = {        # not in Emerald: the Emerald legendary theme closest in character (a choice, not the game's)
+    'xerneas': 'mus_rg_vs_legend', 'yveltal': 'mus_vs_kyogre_groudon', 'zygarde': 'mus_vs_regi',
+    'eternatus': 'mus_rg_vs_mewtwo', 'miraidon': 'mus_rg_vs_deoxys', 'lunala': 'mus_vs_rayquaza',
+}
+FRLG_LEGENDS = {      # pokefirered src/battle_setup.c StartLegendaryBattle: Mewtwo MUS_VS_MEWTWO, the birds MUS_VS_LEGEND
+    'moltres': 'mus_rg_vs_legend', 'articuno': 'mus_rg_vs_legend', 'zapdos': 'mus_rg_vs_legend', 'mewtwo': 'mus_rg_vs_mewtwo',
+}
+GEN1_LEGENDS = {      # pokered audio/play_battle_music.asm: a wild opponent (legendaries included) plays Music_WildBattle
+    'moltres': 'rb_wildbattle', 'articuno': 'rb_wildbattle', 'zapdos': 'rb_wildbattle', 'mewtwo': 'rb_wildbattle',
+}
+DP_LEGENDS = {        # pokediamond arm9/asm/unk_02047500.s: sub_02047668 (species -> index), UNK_020F457E (index -> SEQ)
+    'dialga': 'dp_ba_dpoke2', 'palkia': 'dp_ba_dpoke2', 'uxie': 'dp_ba_dpoke1', 'mesprit': 'dp_ba_dpoke1',
+    'azelf': 'dp_ba_dpoke1', 'heatran': 'dp_ba_secret2', 'regigigas': 'dp_ba_secret2', 'giratina': 'dp_ba_secret2',
+    'darkrai': 'dp_ba_secret2', 'rotom': 'dp_ba_secret2', 'arceus': 'dp_ba_secret1', 'cresselia': 'dp_ba_poke',
+    'shaymin': 'dp_ba_poke', 'phione': 'dp_ba_poke', 'manaphy': 'dp_ba_poke',
+}
+BW2_LEGENDS = {       # pokebw2 src/field/effect/effect_encounter_effect.c EventBattleCall_DecideEnvWild
+    'zoroark': 'bw2_vs_tsuyopoke', 'reshiram': 'bw2_vs_shin', 'zekrom': 'bw2_vs_mu', 'kyurem': 'bw2_vs_rai',  # form 0
+    'volcarona': 'bw2_vs_tsuyopoke', 'victini': 'bw2_vs_setpoke', 'cobalion': 'bw2_vs_setpoke',
+    'terrakion': 'bw2_vs_setpoke', 'virizion': 'bw2_vs_setpoke', 'keldeo': 'bw2_vs_setpoke',
+    'tornadus': 'bw2_vs_movepoke', 'thundurus': 'bw2_vs_movepoke', 'landorus': 'bw2_vs_movepoke',
+    'latias': 'bw2_vs_tsuyopoke', 'latios': 'bw2_vs_tsuyopoke', 'cresselia': 'bw2_vs_tsuyopoke',
+    'haxorus': 'bw2_vs_tsuyopoke', 'regirock': 'bw2_vs_regi', 'regice': 'bw2_vs_regi', 'registeel': 'bw2_vs_regi',
+    'regigigas': 'bw2_vs_regi', 'uxie': 'bw2_vs_uma', 'mesprit': 'bw2_vs_uma', 'azelf': 'bw2_vs_uma',
+    'heatran': 'bw2_vs_dplegend',
+}
+LEGEND_SONGS = {None: EMERALD_LEGENDS | GEN6_PICKS, 'frlg': FRLG_LEGENDS, 'gen1': GEN1_LEGENDS, 'dp': DP_LEGENDS,
+                'bw2': BW2_LEGENDS}
+LEGEND_REFS = [(EMERALD, 'src/battle_setup.c'), (EMERALD, 'src/pokemon.c'), (FIRERED, 'src/battle_setup.c'),
+               (gb_music.BASE, 'audio/play_battle_music.asm'), (ds_music.DIAMOND, 'arm9/asm/unk_02047500.s'),
+               (ds_music.BW2, 'src/field/effect/effect_encounter_effect.c')]
 # Portfolio area -> the pokeemerald map whose music it plays (same buildings as export-rustboro.py's SECTIONS).
 MAPS = {
     'town': 'RustboroCity',
@@ -64,7 +119,7 @@ sources = []
 
 
 def get(base, path):
-    local = CACHE / path
+    local = CACHE / REPO_CACHE.get(base, '') / path
     if not local.exists():
         local.parent.mkdir(parents=True, exist_ok=True)
         local.write_bytes(urllib.request.urlopen(base + path, timeout=60).read())
@@ -891,38 +946,117 @@ def write_wav(mix, path):
         w.writeframes(pcm.tobytes())
 
 
+KBPS = (96, 80, 64, 56, 48)      # highest that keeps the MP3 under ~1 MB
+
+
+def seam_error(mix, ls, le, w=round(0.025 * RATE)):
+    """RMS of (what follows loopEnd - what follows loopStart) over 25 ms, relative to the music's RMS there: how far
+    the jump back from loopEnd to loopStart is from the music continuing."""
+    d = mix[:, le:le + w] - mix[:, ls:ls + w]
+    ref = np.sqrt((mix[:, ls:ls + w] ** 2).mean()) or 1.0
+    return float(np.sqrt((d ** 2).mean()) / ref)
+
+
+SPLICE = (round(0.04 * RATE), 512)  # pass 2 audio taken this long before loopStart, crossfaded in over this many samples
+
+
+def finish(song, mix, marks, desc, args, steady=None):
+    """Trims, normalises and encodes a render. marks are pass starts in samples: [loop start, loop end] (Emerald: the
+    first pass is the loop) or [pass 1, pass 2, pass 3] for renders whose first pass can differ from the rest:
+    steady='keep' keeps the first pass and loops the second (the file holds both); steady='splice' keeps the file at
+    intro + one loop by splicing the second pass in place of the first, from just before loopStart (the game's
+    first pass is then not heard, but every repeat is what the game plays from then on)."""
+    if steady is None:
+        a, b = marks
+        shift = best_shift(mix, a, b)
+        ls, le = a + shift, b + shift
+        mix = mix[:, :le + round(TAIL * RATE)]
+    elif steady == 'keep':
+        _, b, c = marks
+        shift = best_shift(mix, b, c)
+        ls, le = b + shift, c + shift
+        mix = mix[:, :le + round(TAIL * RATE)]
+    else:
+        a, b, c = marks
+        lead, fade = SPLICE
+        shift = max(best_shift(mix, a, b), lead + fade)
+        head = mix[:, :a + shift - lead].copy()
+        r = np.linspace(0.0, 1.0, fade)
+        head[:, -fade:] = head[:, -fade:] * (1 - r) + mix[:, b + shift - lead - fade:b + shift - lead] * r
+        mix = np.concatenate([head, mix[:, b + shift - lead:c + shift + round(TAIL * RATE)]], axis=1)
+        ls, le = a + shift, a + shift + (c - b)
+    seam = seam_error(mix, ls, le)
+    ls, le = ls / RATE, le / RATE
+    peak = float(np.abs(mix).max())
+    mix *= PEAK / peak
+    dur = mix.shape[1] / RATE
+    kbps = next((k for k in KBPS if dur * k * 1000 / 8 < 1_000_000), KBPS[-1])
+    size = encode_mp3(mix, OUT / f'{song}.mp3', kbps)
+    if args.wav:
+        args.wav.mkdir(parents=True, exist_ok=True)
+        write_wav(mix, args.wav / f'{song}.wav')
+    print(f'{song}: {desc}; {dur:.2f}s, loop {ls:.3f}-{le:.3f}s, seam error {seam:.4f}; raw peak {peak:.3f}; '
+          f'{kbps} kbps mp3 {size / 1024:.0f} KiB')
+    return dict(src=f'/rustboro/music/{song}.mp3', loopStart=round(ls, 4), loopEnd=round(le, 4))
+
+
+def render_emerald(song, cfg):
+    eng = Engine(song, cfg[song])
+    mix = eng.render()
+    a, b = round(eng.loop_start_frame * FRAME * RATE), round(eng.loop_end_frame * FRAME * RATE)
+    desc = (f'pokeemerald, {len(eng.tracks)} tracks, voicegroup {cfg[song]["G"]}, vol {eng.mvl}, reverb {eng.reverb}; '
+            f'loop ticks {eng.loop[0]}-{eng.loop[1]}; notes played (pass 1) {eng.stats["notes_pass1"]}, '
+            f'MIDI notes {eng.midi_notes}, dropped {eng.stats["dropped"]}, held notes cut by channel stealing {eng.stats["cut"]}')
+    return mix, a, b, desc
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--wav', type=Path, help='also write uncompressed renders to this directory')
+    ap.add_argument('--only', nargs='*', help='render only these songs (debugging; does not write the JSON)')
     args = ap.parse_args()
     maps = {}
     for area, m in MAPS.items():
         music = json.loads(text(f'data/maps/{m}/map.json'))['music']
         maps[area] = music.lower()
+    for key, room in json.loads(RUSTBORO.read_text(encoding='utf-8'))['interiors'].items():
+        if key.startswith('legend-'):
+            maps[key] = LEGEND_SONGS[room.get('era')][room['legend']]
+    for base, path in LEGEND_REFS:
+        get(base, path)
     cfg = midi_cfg()
     OUT.mkdir(parents=True, exist_ok=True)
-    songs = {}
+    extra = MAX_SHIFT + TAIL + 0.1
+    songs, rendered = {}, {}
     for song in dict.fromkeys(maps.values()):
-        eng = Engine(song, cfg[song])
-        mix = eng.render()
-        a, b = round(eng.loop_start_frame * FRAME * RATE), round(eng.loop_end_frame * FRAME * RATE)
-        shift = best_shift(mix, a, b)
-        ls, le = (a + shift) / RATE, (b + shift) / RATE
-        mix = mix[:, :b + shift + round(TAIL * RATE)]
-        peak = float(np.abs(mix).max())
-        mix *= PEAK / peak
-        dur = mix.shape[1] / RATE
-        kbps = 96 if dur * 96000 / 8 < 1_000_000 else 80 if dur * 80000 / 8 < 1_000_000 else 64
-        size = encode_mp3(mix, OUT / f'{song}.mp3', kbps)
-        if args.wav:
-            args.wav.mkdir(parents=True, exist_ok=True)
-            write_wav(mix, args.wav / f'{song}.wav')
-        songs[song] = dict(src=f'/rustboro/music/{song}.mp3', loopStart=round(ls, 4), loopEnd=round(le, 4))
-        print(f'{song}: {len(eng.tracks)} tracks, voicegroup {cfg[song]["G"]}, vol {eng.mvl}, reverb {eng.reverb}; '
-              f'loop ticks {eng.loop[0]}-{eng.loop[1]}; {dur:.2f}s, loop {ls:.3f}-{le:.3f}s; '
-              f'notes played (pass 1) {eng.stats["notes_pass1"]}, MIDI notes {eng.midi_notes}, dropped {eng.stats["dropped"]}, '
-              f'held notes cut by channel stealing {eng.stats["cut"]}; '
-              f'raw peak {peak:.3f}; {kbps} kbps mp3 {size / 1024:.0f} KiB')
+        if args.only and song not in args.only:
+            continue
+        if song.startswith('mus_'):
+            mix, a, b, desc = render_emerald(song, cfg)
+            marks, steady = [a, b], None
+        elif song.startswith('rb_'):
+            mix, marks, st = gb_music.render(get, song[3:], extra)
+            steady = 'keep'
+            desc = (f'pokered Music_{song[3:]}, {st["channels"]} channels, notes {st["notes"]}, loop frames '
+                    f'{st["loop_frames"]}, per-channel loop frames {st["channel_loops"]}')
+        else:
+            kind, seq = ('dp', 'SEQ_' + song[3:].upper()) if song.startswith('dp_') else ('bw2', 'SEQ_BGM_' + song[4:].upper())
+            mix, marks, st = ds_music.render(get, kind, seq, extra)
+            steady = 'splice'
+            desc = (f'{"Diamond" if kind == "dp" else "Black 2/White 2"} {seq}, {st["tracks"]} tracks, loop ticks '
+                    f'{st["loop_ticks"]} (every track loops in {sorted(set(st["track_loops"].values()))}), notes '
+                    f'{st["notes"]}, dropped {st["dropped"]}, channel mask {st["channel_mask"]}')
+        songs[song] = finish(song, mix, marks, desc, args, steady)
+        # The games ship some songs twice (Emerald's Rayquaza and Kyogre/Groudon MIDIs, BW2's roaming and static
+        # legendary sequences are byte-identical): identical renders share one file.
+        digest = hashlib.sha256((OUT / f'{song}.mp3').read_bytes()).hexdigest()
+        if digest in rendered and rendered[digest] != song:
+            (OUT / f'{song}.mp3').unlink()
+            songs[song]['src'] = songs[rendered[digest]]['src']
+            print(f'  {song} renders identically to {rendered[digest]}; sharing its file')
+        rendered.setdefault(digest, song)
+    if args.only:
+        return
     DATA.write_text(json.dumps(dict(songs=songs, maps=maps, sources=sources), indent=2) + '\n', encoding='utf-8')
 
 
