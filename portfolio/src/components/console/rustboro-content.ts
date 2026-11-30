@@ -43,10 +43,11 @@ export const HOST_LINES: Record<string, string[]> = {
     `${mediaAppearances.length} features on the shelves.`,
   ],
   about: [
-    "Welcome home, SEOFON! FROAKIE and TEDDIURSA kept the place tidy.",
-    `Want to know about ${personal.name.split(" ")[0].toUpperCase()}? ${firstSentence(aboutParagraphs[0]).split(",")[0].replace(/^I am\b/, "He's")}.`,
-    `${education.degree}, ${education.secondMajor}, at ${education.institution}.`,
-    `He's into ${personal.tagline.replace(/ · /g, ", ")}.`,
+    "Teddi! Ursa!",
+    "TEDDIURSA hands over a sticky note. It's all about KEVAN!",
+    `"${firstSentence(aboutParagraphs[0]).split(",")[0].replace(/^I am\b/, "He's")}."`,
+    `"${education.degree}, ${education.secondMajor}, at ${education.institution}."`,
+    `"He's into ${personal.tagline.replace(/ · /g, ", ")}." TEDDIURSA looks very proud.`,
   ],
 };
 
@@ -84,7 +85,6 @@ export const FOLK_SPECIAL: Record<string, string[]> = {
     "It bears some parallels with the owner of this dimension.",
   ],
   froakie: ["Froa! Froakie!", "FROAKIE is keeping watch over the house."],
-  teddiursa: ["Teddi! Ursa!", "TEDDIURSA is licking honey off its paw."],
   appletun: ["App…?", "I'm craving some apple pie…"],
   fidough: ["Fido…", "…is he from 86?"],
 };

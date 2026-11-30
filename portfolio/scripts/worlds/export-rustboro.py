@@ -36,10 +36,12 @@ SECTIONS = {
     'MAP_RUSTBORO_CITY_MART': ('Poké Mart', 'media', 'RustboroCity_Mart', 'MART_EMPLOYEE'),
     'MAP_RUSTBORO_CITY_CUTTERS_HOUSE': ("Seofon's House", 'about', 'RustboroCity_CuttersHouse', 'POKEFAN_M'),
 }
-# Cutter's House is Seofon's House here, about Kevan: Brendan (pokeemerald's player character) hosts it instead of
-# Mr. Cutter, and the house keeps only him plus two Pokémon (HOUSE_MONS) instead of its other resident.
-HOUSE_MONS = {'about': ['froakie', 'teddiursa']}  # shiny, like the owner's (Adventure Record)
-HOST_SPRITE = {'about': ('BRENDAN', 'graphics/object_events/pics/people/brendan/walking.png')}
+# Cutter's House is Seofon's House here, about Kevan. Its host is a Pokémon instead of Mr. Cutter (HOST_MON: Teddiursa,
+# in his spot, staying put so it can always be found), and the house's other resident gives way to Froakie, who
+# wanders the room (HOUSE_MONS). Both shiny, like the owner's (Adventure Record).
+HOST_MON = {'about': 'teddiursa'}
+HOUSE_MONS = {'about': ['froakie']}
+HOST_SPRITE = {}
 # Rustboro's own neighbours (its map.json connections), stitched on for room to roam: the south end of Route 115
 # above, the north end of Route 104 below and the west end of Route 116 to the right. How much of each is kept:
 NORTH_ROWS, SOUTH_ROWS, EAST_COLS = 24, 30, 40
@@ -502,7 +504,7 @@ def export_mons():
         return name, [sheet.height, sheet.width // sheet.height >= 8]
     with ThreadPoolExecutor(16) as pool:
         mons = {k: v for k, v in pool.map(one, names) if v}
-    for name in {n for ns in HOUSE_MONS.values() for n in ns}:  # shiny sheets for the house Pokémon
+    for name in {n for ns in HOUSE_MONS.values() for n in ns} | set(HOST_MON.values()):  # shiny sheets for the house Pokémon
         sheet = Image.open(get(EXPANSION, f'graphics/pokemon/{name}/overworld.png'))
         lines = get(EXPANSION, f'graphics/pokemon/{name}/overworld_shiny.pal').read_text().split()
         pal = [int(v) for v in lines[3:3 + int(lines[2]) * 3]]
@@ -701,6 +703,9 @@ def main():
         if section in HOST_SPRITE:  # a different face for the host (same spot, facing and behaviour)
             pic, src, fh = person(HOST_SPRITE[section][0], HOST_SPRITE[section][1])
             room['folk'][index].update(id=pic, src=src, h=fh)
+        if section in HOST_MON:  # a Pokémon hosts: same spot and facing, no wandering
+            species = HOST_MON[section]
+            room['folk'][index].update(id=species, src=f'/rustboro/mons/{species}-shiny.png', h=32, mon=True, moves=False, looks=False)
         if section in HOUSE_MONS:  # just the host, plus the house Pokémon roaming the room
             host_folk = room['folk'][index]; room['folk'] = [host_folk]; index = 0
             taken = {(host_folk['x'], host_folk['y'])} | {(e['x'], e['y']) for e in exits}
