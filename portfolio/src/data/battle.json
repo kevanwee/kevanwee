@@ -1,0 +1,871 @@
+{
+ "screen": {
+  "width": 240,
+  "height": 160,
+  "fps": 59.7275,
+  "rev": "5eff78649e7170a877b961ef0b3da13b81a16038",
+  "expansionRev": "f878591dfb6ae73b1da1eee27115a0461a5c8ffa",
+  "paths": "/rustboro/battle/paths.json",
+  "sources": "/rustboro/battle/sources.json"
+ },
+ "backgrounds": {
+  "envs": {
+   "grass": {
+    "bg": "/rustboro/battle/bg-grass.png",
+    "entry": "/rustboro/battle/entry-grass.png",
+    "introSlide": "BattleIntroSlide1"
+   },
+   "long_grass": {
+    "bg": "/rustboro/battle/bg-long_grass.png",
+    "entry": "/rustboro/battle/entry-long_grass.png",
+    "introSlide": "BattleIntroSlide1"
+   },
+   "sand": {
+    "bg": "/rustboro/battle/bg-sand.png",
+    "entry": "/rustboro/battle/entry-sand.png",
+    "introSlide": "BattleIntroSlide2"
+   },
+   "underwater": {
+    "bg": "/rustboro/battle/bg-underwater.png",
+    "entry": "/rustboro/battle/entry-underwater.png",
+    "introSlide": "BattleIntroSlide2"
+   },
+   "water": {
+    "bg": "/rustboro/battle/bg-water.png",
+    "entry": "/rustboro/battle/entry-water.png",
+    "introSlide": "BattleIntroSlide2"
+   },
+   "pond": {
+    "bg": "/rustboro/battle/bg-pond.png",
+    "entry": "/rustboro/battle/entry-pond.png",
+    "introSlide": "BattleIntroSlide1"
+   },
+   "mountain": {
+    "bg": "/rustboro/battle/bg-mountain.png",
+    "entry": "/rustboro/battle/entry-mountain.png",
+    "introSlide": "BattleIntroSlide1"
+   },
+   "cave": {
+    "bg": "/rustboro/battle/bg-cave.png",
+    "entry": "/rustboro/battle/entry-cave.png",
+    "introSlide": "BattleIntroSlide1"
+   },
+   "building": {
+    "bg": "/rustboro/battle/bg-building.png",
+    "entry": "/rustboro/battle/entry-building.png",
+    "introSlide": "BattleIntroSlide3"
+   },
+   "plain": {
+    "bg": "/rustboro/battle/bg-plain.png",
+    "entry": "/rustboro/battle/entry-plain.png",
+    "introSlide": "BattleIntroSlide3"
+   },
+   "groudon": {
+    "bg": "/rustboro/battle/bg-groudon.png",
+    "entry": "/rustboro/battle/entry-groudon.png",
+    "introSlide": "BattleIntroSlide2"
+   },
+   "kyogre": {
+    "bg": "/rustboro/battle/bg-kyogre.png",
+    "entry": "/rustboro/battle/entry-kyogre.png",
+    "introSlide": "BattleIntroSlide2"
+   },
+   "rayquaza": {
+    "bg": "/rustboro/battle/bg-rayquaza.png",
+    "entry": "/rustboro/battle/entry-rayquaza.png",
+    "introSlide": "BattleIntroSlide1"
+   }
+  },
+  "legendary": {
+   "GROUDON": "groudon",
+   "KYOGRE": "kyogre",
+   "RAYQUAZA": "rayquaza"
+  },
+  "notes": "bg-*.png is BG3 (240x160, opaque): tiles.png via map.bin, palette at BG palette 2 (battle_bg.c DrawMainBattleBackground, sBattleEnvironmentTable). The enemy/player ground bases are baked into it (no separate sprite). entry-*.png is BG1 (256x256, wrapping, transparent): anim_tiles via anim_map (DrawBattleEntryBackground), drawn over everything during the intro. Legendary types override the environment: Groudon = cave tiles + groudon.pal (entry: cave), Kyogre = water + kyogre.pal (entry: underwater), Rayquaza = sky (entry: sky). Plain uses the building tiles with plain/palette.pal. Rows y >= 112 are empty backdrop (always covered by the text box)."
+ },
+ "intro": {
+  "source": "battle_main.c CB2_InitBattleInternal, battle_intro.c BattleIntroSlide1/2/3, battle_main.c SpriteCB_WildMon/_MoveWildMonToRight/_WildMonShowHealthbox, pokeball.c StartHealthboxSlideIn",
+  "window": {
+   "startTopBottom": [
+    80,
+    81
+   ],
+   "openPerFrame": 1,
+   "untilTop": 48,
+   "thenPerFrame": 4,
+   "outside": "backdrop #000000"
+  },
+  "bgSlide": {
+   "startOffset": 240,
+   "perFrame": 2,
+   "topHalf": "rows y<80 start shifted left by 240 (enter from the left, moving right)",
+   "bottomHalf": "rows y>=80 start shifted right by 240 (enter from the right, moving left)"
+  },
+  "entryLayer": {
+   "scrollXPerFrame": {
+    "BattleIntroSlide1": 6,
+    "BattleIntroSlide2": {
+     "sand": 8,
+     "water": 8,
+     "underwater": 6
+    },
+    "BattleIntroSlide3": 8
+   },
+   "slide1": "after 32-frame delay, BG1 moves down 1 px/frame until 56 px (long grass: 2 px/frame until 80)",
+   "slide2": "after 32 frames BG1 alpha-blends over BG3/OBJ, EVA 16 -> 0 one step every 4 frames; water also bobs BG1_Y = Cos2(t)/512 - 8",
+   "slide3": "BG1 blended 8/8 over BG3 the whole time"
+  },
+  "enemy": {
+   "x": 176,
+   "y": "40 + frontPicYOffset - enemyMonElevation (sprite centre, 64x64)",
+   "startX2": -240,
+   "perFrame": 2,
+   "tint": "OBJ palette 1 blended 10/16 toward RGB(8,8,8) #424242 while sliding; fades 10 -> 0 when it arrives"
+  },
+  "healthboxSlide": {
+   "startX2": {
+    "opponent": -115,
+    "player": 115
+   },
+   "perFrame": 5,
+   "frames": 23,
+   "after": "enemy x2 == 0 and its anim ended"
+  },
+  "playerTrainer": {
+   "x": 80,
+   "startX2": 240,
+   "perFrame": -2,
+   "exit": "linear to x=-40 over 50 frames when \"Go!\" shows (PlayerHandleIntroTrainerBallThrow)"
+  },
+  "timeline": [
+   "frame 0: window line at y 80-81 (only BG/OBJ inside WIN0 shown)",
+   "frames 1-32: window opens 1 px up/down per frame to 48..113",
+   "frame 33: slide starts: BG3 halves and the wild mon move 2 px/frame for 120 frames; window opens 4 px per frame (12 frames) to full screen",
+   "slide end (~frame 153): healthbox slides in (23 frames), mon tint fades out, cry + front anim",
+   "message \"Wild {NAME} appeared!\" then wait for A ({PAUSE}\\p)",
+   "\"Go! {NAME}!\" prints; player trainer slides out (50 frames); after 31 frames the send-out ball (paths.sendOut)",
+   "ball opens at landing: open particles, mon grows from 0x28/0x100 to 1x over 12 frames (sAffineAnim_Battler_Emerge) rising from y+16, player healthbox slides in"
+  ],
+  "textSpeed": {
+   "framesPerChar": {
+    "slow": 8,
+    "mid": 4,
+    "fast": 1
+   },
+   "source": "menu.c sTextSpeedFrameDelays"
+  },
+  "notes": "Intro: everything is black except a horizontal strip that opens from the centre; once it is 66 px tall the two halves of the battle background slide in from opposite sides (top from the left, bottom from the right) 2 px per frame while the wild Pokemon (darkened) slides in with the top half and the entry layer scrolls over it. Then the healthbox slides in 5 px/frame."
+ },
+ "textbox": {
+  "screens": {
+   "msg": "/rustboro/battle/textbox-msg.png",
+   "action": "/rustboro/battle/textbox-action.png",
+   "move": "/rustboro/battle/textbox-move.png",
+   "cursor": "/rustboro/battle/cursor.png"
+  },
+  "source": "battle_bg.c sStandardBattleWindowTemplates + LoadBattleTextboxAndBackground, battle_message.c sTextOnWindowsInfo_Normal, battle_controller_player.c ActionSelectionCreateCursorAt",
+  "windows": {
+   "msg": [
+    16,
+    120,
+    208,
+    32
+   ],
+   "actionPrompt": [
+    8,
+    120,
+    112,
+    32
+   ],
+   "actionMenu": [
+    136,
+    120,
+    96,
+    32
+   ],
+   "moveNames": [
+    [
+     16,
+     120,
+     64,
+     16
+    ],
+    [
+     88,
+     120,
+     64,
+     16
+    ],
+    [
+     16,
+     136,
+     64,
+     16
+    ],
+    [
+     88,
+     136,
+     64,
+     16
+    ]
+   ],
+   "pp": [
+    168,
+    120,
+    32,
+    16
+   ],
+   "ppRemaining": [
+    200,
+    120,
+    32,
+    16
+   ],
+   "moveType": [
+    168,
+    136,
+    64,
+    16
+   ],
+   "yesNo": [
+    208,
+    72,
+    24,
+    32
+   ]
+  },
+  "text": {
+   "msg": {
+    "font": "normal",
+    "x": 16,
+    "y": 121,
+    "lineHeight": 16,
+    "fg": "#ffffff",
+    "shadow": "#6a5a73",
+    "bg": "#6aa4a4"
+   },
+   "actionPrompt": {
+    "font": "normal",
+    "x": 9,
+    "y": 121,
+    "lineHeight": 16,
+    "fg": "#ffffff",
+    "shadow": "#6a5a73",
+    "bg": "#6aa4a4",
+    "text": "What will\\n{NAME} do?"
+   },
+   "actionMenu": {
+    "font": "normal",
+    "x": 136,
+    "y": 121,
+    "lineHeight": 16,
+    "fg": "#4a4a4a",
+    "shadow": "#d5d5cd",
+    "bg": "#ffffff",
+    "items": [
+     [
+      "FIGHT",
+      136,
+      121
+     ],
+     [
+      "BAG",
+      192,
+      121
+     ],
+     [
+      "POKéMON",
+      136,
+      137
+     ],
+     [
+      "RUN",
+      192,
+      137
+     ]
+    ]
+   }
+  },
+  "cursor": {
+   "src": "/rustboro/battle/cursor.png",
+   "size": [
+    8,
+    16
+   ],
+   "positions": [
+    [
+     128,
+     120
+    ],
+    [
+     184,
+     120
+    ],
+    [
+     128,
+     136
+    ],
+    [
+     184,
+     136
+    ]
+   ],
+   "order": [
+    "FIGHT",
+    "BAG",
+    "POKEMON",
+    "RUN"
+   ]
+  },
+  "notes": "textbox-msg.png = BG0 screen 0 (message mode, interior already filled with colour 15). textbox-action.png = screen 1 (BG0_Y=160) with the prompt (pal 0 colour 15) and menu (pal 5 colour 14) windows filled as PlayerHandleChooseAction leaves them. Text is the normal font (16 px lines, shadow drawn by the font) at window x + template x, window y + 1. Fonts/charmap/widths: src/data/gen3-ui.json + public/rustboro/ui/latin_normal.png."
+ },
+ "healthbox": {
+  "source": "battle_interface.c InitBattlerHealthboxCoords/CreateBattlerHealthboxSprites/SpriteCB_HealthBar/UpdateNickInHealthbox/UpdateLvlInHealthbox/UpdateHpTextInHealthbox/MoveBattleBarGraphically/GetHPBarLevel",
+  "images": {
+   "hpGreen": "/rustboro/battle/hpbar-green.png",
+   "hpYellow": "/rustboro/battle/hpbar-yellow.png",
+   "hpRed": "/rustboro/battle/hpbar-red.png",
+   "exp": "/rustboro/battle/expbar.png",
+   "hpLabel": "/rustboro/battle/hp-label.png",
+   "caughtBall": "/rustboro/battle/caught-ball.png",
+   "opponent": "/rustboro/battle/healthbox-opponent.png",
+   "player": "/rustboro/battle/healthbox-player.png"
+  },
+  "opponent": {
+   "topLeft": [
+    12,
+    14
+   ],
+   "size": [
+    128,
+    32
+   ],
+   "name": [
+    20,
+    17
+   ],
+   "nameWidth": 56,
+   "level": [
+    76,
+    17
+   ],
+   "hpLabel": [
+    36,
+    30
+   ],
+   "hpBar": [
+    52,
+    30,
+    48,
+    8
+   ],
+   "caughtBall": [
+    20,
+    30
+   ]
+  },
+  "player": {
+   "topLeft": [
+    126,
+    72
+   ],
+   "size": [
+    128,
+    64
+   ],
+   "name": [
+    142,
+    75
+   ],
+   "nameWidth": 56,
+   "level": [
+    198,
+    75
+   ],
+   "hpLabel": [
+    158,
+    88
+   ],
+   "hpBar": [
+    174,
+    88,
+    48,
+    8
+   ],
+   "hpCurrent": [
+    186,
+    93
+   ],
+   "hpMax": [
+    206,
+    93
+   ],
+   "hpTextVisibleRows": [
+    96,
+    104
+   ],
+   "expBar": [
+    158,
+    104,
+    64,
+    8
+   ]
+  },
+  "text": {
+   "font": "small",
+   "fg": "#414141",
+   "shadow": "#ded5b4",
+   "bg": "#ffffde",
+   "male": "#41cdff",
+   "female": "#ff9c94",
+   "level": "glyph 0x105 (\"Lv\", CHAR_EXTRA_SYMBOL + CHAR_LV_2) then digits left-aligned; x shifts right 5 px per missing digit (xPos = 5*(3-digits))",
+   "hp": "current: 3 digits right-aligned + \"/\" ; max: 3 digits right-aligned; only rows y >= 96 show (sprite row 3)",
+   "nameClip": "text rows above sprite row 5 are not copied (TextIntoHealthboxObject), so glyphs are clipped at y < topLeft.y+5"
+  },
+  "hpBar": {
+   "pixels": 48,
+   "green": "> 24 px",
+   "yellow": "> 9 px",
+   "red": "<= 9 px (or 1 px minimum while hp > 0)",
+   "fill": {
+    "green": [
+     "#000000",
+     "#526a5a",
+     "#ffffff",
+     "#5ad583",
+     "#73ffac",
+     "#ffffff",
+     "#526a5a",
+     "#000000"
+    ],
+    "yellow": [
+     "#000000",
+     "#526a5a",
+     "#ffffff",
+     "#cdac08",
+     "#ffe639",
+     "#ffffff",
+     "#526a5a",
+     "#000000"
+    ],
+    "red": [
+     "#000000",
+     "#526a5a",
+     "#ffffff",
+     "#ac414a",
+     "#ff5a39",
+     "#ffffff",
+     "#526a5a",
+     "#000000"
+    ],
+    "exp": [
+     "#d5cdbd",
+     "#ffb47b",
+     "#526a5a",
+     "#5ad583",
+     "#5ad583",
+     "#526a5a",
+     "#000000",
+     "#000000"
+    ]
+   },
+   "tiles": "hpbar-<colour>.png: 9 tiles, tile k = k px filled (left to right); bar = 6 tiles; px = max(1, hp*48//maxHp) if hp>0"
+  },
+  "expBar": {
+   "pixels": 64,
+   "tiles": "expbar.png: 9 tiles (k px filled); bar = 8 tiles"
+  },
+  "bounce": "during action selection the player healthbox and player mon bob (battle_main.c DoBounceEffect)",
+  "notes": "Healthbox PNGs are the box art with the HP label and an empty bar already placed; draw the bar fill and text on top. Coordinates are screen pixels of the first text pixel / bar origin (text origin = where the font cell starts)."
+ },
+ "transitions": {
+  "source": "battle_setup.c BattleSetup_StartLegendaryBattle/StartRegiBattle/GetWildBattleTransition/sBattleTransitionTable_Wild, battle_transition.c",
+  "byLegendary": {
+   "GROUDON": "GROUDON",
+   "KYOGRE": "KYOGRE",
+   "RAYQUAZA": "RAYQUAZA",
+   "REGIROCK": "REGIROCK",
+   "REGICE": "REGICE",
+   "REGISTEEL": "REGISTEEL",
+   "DEOXYS": "BLUR",
+   "LUGIA": "BLUR",
+   "HO_OH": "BLUR",
+   "MEW": "GRID_SQUARES",
+   "LATIAS": "wild table",
+   "LATIOS": "wild table",
+   "other": "wild table"
+  },
+  "wildTable": {
+   "rule": "enemy level < lead level ? column 0 : column 1",
+   "normal": [
+    "SLICE",
+    "WHITE_BARS_FADE"
+   ],
+   "cave": [
+    "CLOCKWISE_WIPE",
+    "GRID_SQUARES"
+   ],
+   "flash": [
+    "BLUR",
+    "GRID_SQUARES"
+   ],
+   "water": [
+    "WAVE",
+    "RIPPLE"
+   ]
+  },
+  "music": {
+   "GROUDON": "MUS_VS_KYOGRE_GROUDON",
+   "KYOGRE": "MUS_VS_KYOGRE_GROUDON",
+   "RAYQUAZA": "MUS_VS_RAYQUAZA",
+   "REGI": "MUS_VS_REGI",
+   "DEOXYS": "MUS_RG_VS_DEOXYS",
+   "LUGIA": "MUS_RG_VS_LEGEND",
+   "HO_OH": "MUS_RG_VS_LEGEND",
+   "MEW": "MUS_VS_MEW"
+  },
+  "introFlash": {
+   "color": "#5a5a5a",
+   "flashes": 3,
+   "perFlash": 16,
+   "total": 48,
+   "blend": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    14,
+    12,
+    10,
+    8,
+    6,
+    4,
+    2,
+    0
+   ],
+   "source": "battle_transition.c Task_Intro -> CreateIntroTask(0,0,3,2,2), TransitionIntro_FadeToGray/FadeFromGray",
+   "notes": "Every transition first blends the whole field toward grey (RGB 11,11,11) by 2/16 per frame up to 16/16 and back, 3 times (48 frames)."
+  },
+  "art": {
+   "regirock": "/rustboro/battle/transition-regirock.png",
+   "regice": "/rustboro/battle/transition-regice.png",
+   "registeel": "/rustboro/battle/transition-registeel.png",
+   "kyogre_pt1": "/rustboro/battle/transition-kyogre-pt1.png",
+   "kyogre_pt2": "/rustboro/battle/transition-kyogre-pt2.png",
+   "groudon_pt1": "/rustboro/battle/transition-groudon-pt1.png",
+   "groudon_pt2": "/rustboro/battle/transition-groudon-pt2.png",
+   "rayquaza_flash": "/rustboro/battle/transition-rayquaza-flash.png",
+   "rayquaza_ring": "/rustboro/battle/transition-rayquaza-ring.png"
+  },
+  "KYOGRE": {
+   "steps": [
+    [
+     "bgFadeToBlack",
+     "field BG palettes 0->16/16 black, +2 every 2 frames",
+     15
+    ],
+    [
+     "flash",
+     "transition-kyogre-pt1.png frame (t%30)//3 every 3 frames, t=0..58",
+     59
+    ],
+    [
+     "brighten",
+     "transition-kyogre-pt2.png frame t//5 every 5 frames, t=0..68",
+     69
+    ],
+    [
+     "hold",
+     "last frame",
+     30
+    ],
+    [
+     "fadeOut",
+     "sprites + art to black, +2 every 2 frames",
+     15
+    ]
+   ],
+   "notes": "Field fades to black, Kyogre art (BG0, transparent elsewhere -> black) flashes through 10 palettes twice, then brightens through 14, holds 30 frames, fades to black."
+  },
+  "GROUDON": {
+   "steps": "same as KYOGRE with transition-groudon-pt1/pt2.png (battle_transition.c Groudon_PaletteFlash/_PaletteBrighten)"
+  },
+  "RAYQUAZA": {
+   "steps": [
+    [
+     "bgFadeToBlack",
+     "field BG palettes to black (+2 every 2 frames)",
+     15
+    ],
+    [
+     "flash",
+     "transition-rayquaza-flash.png frame t//4 every 4 frames, t=0..40",
+     41
+    ],
+    [
+     "wait",
+     "",
+     21
+    ],
+    [
+     "fadeArtToBlack",
+     "art palette to black, +2 every 3 frames",
+     22
+    ],
+    [
+     "setBlack",
+     "field at 8/16 black, art palette restored",
+     1
+    ],
+    [
+     "triRing",
+     "transition-rayquaza-ring.png frame t//3 every 3 frames, t=0..39",
+     40
+    ],
+    [
+     "blackHoleVibrate",
+     "BG0 off: field (8/16 black) shown outside a black disc at (120,80); radius per frame in paths.rayquazaHole.vibrate",
+     35
+    ],
+    [
+     "blackHoleGrow",
+     "disc grows (paths.rayquazaHole.grow) to radius 160 -> all black",
+     41
+    ]
+   ],
+   "notes": "VBlankCB_Rayquaza scrolls BG0 to the second tilemap screen for the ring; the disc is WIN0 with WININ=0 (black backdrop inside)."
+  },
+  "REGI": {
+   "art": {
+    "REGIROCK": "/rustboro/battle/transition-regirock.png",
+    "REGICE": "/rustboro/battle/transition-regice.png",
+    "REGISTEEL": "/rustboro/battle/transition-registeel.png"
+   },
+   "steps": "paths.patternWeave.frames: per frame the art (BG0) is alpha-blended over the field with EVA=bg0Eva/16 on the art and EVB=fieldEvb/16 on the field; each scanline y of the art is shifted horizontally by Sin((sinIndex + y*132) & 255, amplitude) (Sin(i,a) = a*sin(i*pi/128)); then a black circular mask (WIN0, outside = black) centred (120,80) shrinks with circleRadius to 0.",
+   "frames": 107
+  },
+  "BLUR": {
+   "steps": [
+    {
+     "frame": 1,
+     "mosaic": 2,
+     "fadeStart": false
+    },
+    {
+     "frame": 6,
+     "mosaic": 3,
+     "fadeStart": false
+    },
+    {
+     "frame": 11,
+     "mosaic": 4,
+     "fadeStart": false
+    },
+    {
+     "frame": 16,
+     "mosaic": 5,
+     "fadeStart": false
+    },
+    {
+     "frame": 21,
+     "mosaic": 6,
+     "fadeStart": false
+    },
+    {
+     "frame": 26,
+     "mosaic": 7,
+     "fadeStart": false
+    },
+    {
+     "frame": 31,
+     "mosaic": 8,
+     "fadeStart": false
+    },
+    {
+     "frame": 36,
+     "mosaic": 9,
+     "fadeStart": false
+    },
+    {
+     "frame": 41,
+     "mosaic": 10,
+     "fadeStart": false
+    },
+    {
+     "frame": 46,
+     "mosaic": 11,
+     "fadeStart": true
+    },
+    {
+     "frame": 51,
+     "mosaic": 12,
+     "fadeStart": false
+    },
+    {
+     "frame": 56,
+     "mosaic": 13,
+     "fadeStart": false
+    },
+    {
+     "frame": 61,
+     "mosaic": 14,
+     "fadeStart": false
+    },
+    {
+     "frame": 66,
+     "mosaic": 15,
+     "fadeStart": false
+    },
+    {
+     "frame": 71,
+     "mosaic": 16,
+     "fadeStart": false
+    }
+   ],
+   "notes": "Mosaic (size = value px blocks) on all field BGs, stepping every 5 frames; at step 10 a palette fade to black starts (+3/16 per frame); ends when the fade finishes."
+  },
+  "GRID_SQUARES": "not exported (Mew / wild table only)",
+  "fade": {
+   "rule": "gflib/palette.c BeginNormalPaletteFade(delay): blend coefficient moves 2/16 every (delay+1) frames; negative delay -> (2+|delay|)/16 per frame"
+  }
+ },
+ "balls": {
+  "images": {
+   "poke": "/rustboro/battle/ball-poke.png",
+   "great": "/rustboro/battle/ball-great.png",
+   "safari": "/rustboro/battle/ball-safari.png",
+   "ultra": "/rustboro/battle/ball-ultra.png",
+   "master": "/rustboro/battle/ball-master.png",
+   "net": "/rustboro/battle/ball-net.png",
+   "dive": "/rustboro/battle/ball-dive.png",
+   "nest": "/rustboro/battle/ball-nest.png",
+   "repeat": "/rustboro/battle/ball-repeat.png",
+   "timer": "/rustboro/battle/ball-timer.png",
+   "luxury": "/rustboro/battle/ball-luxury.png",
+   "premier": "/rustboro/battle/ball-premier.png",
+   "particles": "/rustboro/battle/ball-particles.png"
+  },
+  "frameSize": [
+   16,
+   16
+  ],
+  "frames": [
+   "closed",
+   "open",
+   "blank (tile 8 is empty: the ball is hidden while the mon is absorbed)"
+  ],
+  "openFadeColor": {
+   "poke": "#ffb4f6",
+   "great": "#83bdf6",
+   "safari": "#bdf6a4",
+   "ultra": "#ffff7b",
+   "master": "#bda4e6",
+   "net": "#acffcd",
+   "dive": "#62cdf6",
+   "nest": "#f6de52",
+   "repeat": "#ffc583",
+   "timer": "#eef6f6",
+   "luxury": "#ff8b52",
+   "premier": "#ff4a52"
+  },
+  "source": "pokeball.c gBallSpriteTemplates/sBallAnimSequences/sAffineAnim_BallRotate, battle_anim_throw.c",
+  "throw": {
+   "start": [
+    32,
+    80
+   ],
+   "target": "enemy (x, 40-16) = (176, 24)",
+   "frames": 34,
+   "arcAmplitude": -40,
+   "path": "paths.throw"
+  },
+  "open": {
+   "anim": "frame 1 x5 then frame 2 x5",
+   "particles": "Poke/Great/Safari: 16 particles (one per frame) radiating in 8 directions, radius +2/frame to 50 (ball-particles.png frames 0,1,2,0(h-flipped),2,1 looping 1 frame each); Master: 16 stars at once in two ellipses rotating 8/256 turn per frame for 51 frames (frame 3)",
+   "bgFlash": "BG palettes 1-3 fade to white 0->16->0 (+2/frame)",
+   "monTint": "enemy palette blends toward openFadeColor 0->16/16 over 17 frames",
+   "shrink": "enemy affine param 256 -> 1152 (+32/frame, 28 frames) => scale 1 -> 0.22 while rising to the ball, then invisible"
+  },
+  "close": "frame 1 x5, frame 0 x5",
+  "bounce": "drops 40 px; 4 bounces with amplitude 40,30,20,10 (Cos-shaped, speeds up each bounce)",
+  "shake": {
+   "waitBefore": 30,
+   "between": 31,
+   "perShake": "roll right 8 frames (3/256 turn per frame, x +1 px every ~1.5 frames), pivot 1 frame, roll left 13, roll right 5, then pause",
+   "angleUnit": "1/256 turn = 1.40625 deg"
+  },
+  "capture": {
+   "afterLastShake": {
+    "click": 40,
+    "starsAndDarken": 40,
+    "undarken": 60,
+    "fanfare": 95,
+    "monDestroyed": 315
+   },
+   "darken": "ball palette blended 6/16 black at 40, faded 6 -> 0 (+2 every 3 frames) from 60",
+   "stars": "paths.captureStars",
+   "fadeOut": "at 315 the ball blends to white and alpha-fades over 32 frames (SpriteCB_Ball_FadeOut)"
+  },
+  "failure": "SpriteCB_Ball_Release: 30 frames after the last shake the ball opens (particles) and the mon re-emerges",
+  "notes": "Ball sprites are 16x16, drawn centred on (x, y) with double-size affine (rotation about the centre). Timings from SpriteCB_Ball_Wobble_Step/_Capture_Step."
+ },
+ "sendOut": {
+  "source": "battle_controller_player.c PlayerHandleIntroTrainerBallThrow/Task_StartSendOutAnim, pokeball.c DoPokeballSendOutAnimation/SpriteCB_PlayerMonSendOut_2/SpriteCB_ReleaseMonFromBall/HandleBallAnimEnd",
+  "playerMon": {
+   "x": 72,
+   "y": "80 + backPicYOffset (sprite centre)"
+  },
+  "ballStart": [
+   24,
+   68
+  ],
+  "delay": "32 frames after the trainer starts sliding out",
+  "emerge": "mon scale 0x28/0x100 -> 1x (+0x12 per frame, 12 frames), y offset 16 px decreasing 288/256 px per frame; ball hidden when its open anim ends",
+  "path": "paths.sendOut.bySpecies[species].frames",
+  "note": "ball target y = monY + 24 per pokeball.c; ball OAM priority 2 is behind the text box BG0 (priority 0) near the bottom"
+ },
+ "backSprites": {
+  "species": {
+   "diancie": {
+    "src": "/rustboro/battle/back/diancie.png",
+    "shiny": false,
+    "backPicYOffset": 7
+   },
+   "yveltal": {
+    "src": "/rustboro/battle/back/yveltal.png",
+    "shiny": true,
+    "backPicYOffset": 10
+   },
+   "ceruledge": {
+    "src": "/rustboro/battle/back/ceruledge.png",
+    "shiny": true,
+    "backPicYOffset": 3
+   },
+   "greninja": {
+    "src": "/rustboro/battle/back/greninja.png",
+    "shiny": true,
+    "backPicYOffset": 11
+   },
+   "dragonite": {
+    "src": "/rustboro/battle/back/dragonite.png",
+    "shiny": true,
+    "backPicYOffset": 1
+   },
+   "fuecoco": {
+    "src": "/rustboro/battle/back/fuecoco.png",
+    "shiny": true,
+    "backPicYOffset": 4
+   }
+  },
+  "size": [
+   64,
+   64
+  ],
+  "source": "pokeemerald-expansion graphics/pokemon/<species>/back.png + normal/shiny.pal",
+  "notes": "Player mon sprite centre = (72, 80 + backPicYOffset); top-left = (40, 48 + backPicYOffset)."
+ }
+}

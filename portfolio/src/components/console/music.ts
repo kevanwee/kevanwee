@@ -1,9 +1,13 @@
 import music from "@/data/rustboro-music.json";
+import extras from "@/data/extras.json";
 
 /* Area music for the Sapphire cartridge: pokeemerald's songs rendered from the decomp's MIDI and instrument samples
    (scripts/worlds/export-music.py). Each song loops seamlessly between its loop points; changing area fades one
    song out and the next in. Muting is remembered per browser. */
 type Song = keyof typeof music.songs;
+/** Songs beyond the areas': Sapphire's title song (pokeruby; it has no loop markers, so it plays through and restarts). */
+const EXTRA: Record<string, { src: string; loopStart: number; loopEnd: number }> = { title: extras.titleMusic };
+const info = (song: string) => (music.songs as Record<string, { src: string; loopStart: number; loopEnd: number }>)[song] ?? EXTRA[song];
 const MUTE_KEY = "kevan-3ds-music-muted";
 const VOLUME = 0.45, FADE = 0.4;
 
@@ -28,7 +32,7 @@ function buffer(song: Song) {
   if (!b) {
     ctx ??= new AudioContext();
     const audio = ctx;
-    b = fetch(music.songs[song].src).then(r => r.arrayBuffer()).then(data => audio.decodeAudioData(data));
+    b = fetch(info(song).src).then(r => r.arrayBuffer()).then(data => audio.decodeAudioData(data));
     buffers.set(song, b);
   }
   return b;
@@ -48,13 +52,13 @@ export function play(song: string | null) {
     old.gain.gain.setTargetAtTime(0, old.gain.context.currentTime, FADE / 3);
     window.setTimeout(() => { try { old.source.stop(); } catch { /* already stopped */ } }, FADE * 1000 + 50);
   }
-  if (!song || isMuted() || !(song in music.songs)) return;
+  if (!song || isMuted() || !info(song)) return;
   buffer(song as Song).then(data => {
     if (wanted !== song || current?.song === song || !ctx) return;
     if (ctx.state === "suspended") void ctx.resume();
-    const info = music.songs[song as Song];
+    const loop = info(song);
     const source = ctx.createBufferSource(), gain = ctx.createGain();
-    source.buffer = data; source.loop = true; source.loopStart = info.loopStart; source.loopEnd = info.loopEnd;
+    source.buffer = data; source.loop = true; source.loopStart = loop.loopStart; source.loopEnd = loop.loopEnd;
     gain.gain.value = 0; gain.gain.setTargetAtTime(VOLUME, ctx.currentTime, FADE / 3);
     source.connect(gain).connect(ctx.destination);
     source.start();

@@ -1,4 +1,5 @@
 import sfx from "@/data/sfx.json";
+import extras from "@/data/extras.json";
 import { isMuted } from "./music";
 
 /* Emerald's own sound effects and every species' cry (scripts/worlds/export-sfx.py), played through Web Audio.
@@ -32,7 +33,7 @@ function play(src: string | undefined) {
 
 /** A sound effect by its Emerald role: select (cursor, confirm, back, advancing text), win_open (Start menu),
  *  door, exit, wall_hit, warp_in, warp_out, ball_open, pin, save, ... */
-export const se = (name: Se) => play(sfx.se[name]);
+export const se = (name: Se | "sliding_door") => play(name === "sliding_door" ? extras.sfx.sliding_door : sfx.se[name]);
 /** A Pokémon's cry, by species folder name (e.g. "ho_oh"). */
 export const cry = (species: string) => play((sfx.cries as Record<string, string>)[species]);
 /** Fetch a sound ahead of time so the first play isn't late. */
