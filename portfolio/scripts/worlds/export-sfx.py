@@ -95,6 +95,7 @@ SE = {
     'ball_click': ('se_rg_ball_click', [('src/battle_anim_throw.c', 'SpriteCB_Ball_Capture_Step', 'PlaySE(SE_RG_BALL_CLICK)')]),
     'caught': ('mus_rg_caught_intro', [('src/battle_anim_throw.c', 'SpriteCB_Ball_Capture_Step', 'PlaySE(MUS_RG_CAUGHT_INTRO)')]),
     'effective': ('se_effective', [('src/battle_script_commands.c', 'Cmd_effectivenesssound', 'SE_EFFECTIVE')]),
+    'shiny': ('se_shiny', [('src/battle_anim_throw.c', 'Task_ShinyStars', 'PlaySE12WithPanning(SE_SHINY')]),
 }
 OWN_GAIN = {'mus_rg_caught_intro', 'se_effective'}
 NOTES = {
@@ -125,6 +126,7 @@ NOTES = {
     'ball_click': 'the ball clicking shut on a capture',
     'caught': 'the capture jingle (played as a sound effect after the click)',
     'effective': 'a move hitting for normal damage',
+    'shiny': 'the sparkle when a shiny Pokemon appears in battle',
 }
 exp_sources = {}                              # expansion files: path -> sha256
 

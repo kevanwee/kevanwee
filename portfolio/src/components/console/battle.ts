@@ -1,6 +1,7 @@
 import data from "@/data/battle.json";
 import { cry, se } from "./gen3-audio";
 import { drawText, measure, type Rgb } from "./gen3-text";
+import { shinyOf, type ShinySet } from "./shiny";
 
 /* A Gen 3 wild battle against a legendary, from pokeemerald's own battle art and timings
    (scripts/worlds/export-battle.py): the grey flash and wipe, the battle background sliding in with the legendary,
@@ -46,6 +47,8 @@ const FLASH = data.transitions.introFlash;
 const WIPE = 24;
 /** Intro timeline (battle_intro.c): the window strip opens for 32 frames, then the slide runs 120 frames. */
 const SLIDE_START = 33, SLIDE_END = SLIDE_START + 120, HEALTHBOX_FRAMES = 23, INTRO_END = SLIDE_END + HEALTHBOX_FRAMES;
+/** A shiny legendary sparkles (Task_ShinyStars) as its healthbox slides in. */
+const SHINY_DELAY = 8, SHINY_FRAMES = 40;
 const BACK = data.backSprites.species as Record<string, { src: string; backPicYOffset: number }>;
 
 let paths: Paths | null = null;
@@ -77,7 +80,7 @@ type Step =
 export type Battle = ReturnType<typeof startBattle>;
 
 /** A new battle with `species` (its Pokédex sprite for the place's era at `front`), the lead POKéMON sent out. */
-export function startBattle(o: { species: string; name: string; front: string; env: string; owned: boolean; lead: Lead }) {
+export function startBattle(o: { species: string; name: string; front: string; set: string; shiny: boolean; env: string; owned: boolean; lead: Lead }) {
   loadPaths();
   const maxHp = Math.floor(((2 * 100 + 31) * LEVEL) / 100) + LEVEL + 10;
   const b = {
@@ -227,6 +230,7 @@ export function stepBattle(b: Battle, dt: number) {
   if (b.phase === "wipe" && b.t >= WIPE) { b.phase = "intro"; b.t = 0; }
   if (b.phase === "intro") {
     if (b.t >= SLIDE_END && !(b as { cried?: boolean }).cried) { (b as { cried?: boolean }).cried = true; cry(b.species); }
+    if (b.shiny && b.t >= SLIDE_END + SHINY_DELAY && !(b as { sparkled?: boolean }).sparkled) { (b as { sparkled?: boolean }).sparkled = true; se("shiny"); }
     b.enemyBox = b.t < SLIDE_END ? -115 : Math.min(0, -115 + 5 * (b.t - SLIDE_END));
     if (b.t >= INTRO_END) { b.phase = "run"; b.enemyBox = 0; begin(b); }
   }
@@ -314,7 +318,7 @@ export const showsField = (b: Battle) => b.phase === "flash" || b.phase === "wip
 
 let scratch: HTMLCanvasElement | null = null;
 /** An image drawn with its opaque pixels blended toward `colour` by `amount` (0-1), as a palette blend does. */
-function tinted(img: HTMLImageElement, sx: number, sy: number, sw: number, sh: number, w: number, h: number, colour: string, amount: number) {
+function tinted(img: CanvasImageSource, sx: number, sy: number, sw: number, sh: number, w: number, h: number, colour: string, amount: number) {
   scratch ??= document.createElement("canvas");
   scratch.width = Math.max(1, Math.ceil(w)); scratch.height = Math.max(1, Math.ceil(h));
   const c = scratch.getContext("2d")!;
@@ -385,15 +389,24 @@ export function drawBattle(ctx: CanvasRenderingContext2D, b: Battle, img: Img, r
     }
   }
   // The legendary
-  const front = img(b.front);
-  if (ready(front) && b.enemyShown && !(b.hitT >= 0 && Math.floor(b.hitT / 4) % 2 === 1)) {
+  const front = img(b.front), art0 = b.shiny ? shinyOf(b.set as ShinySet, b.species, b.front, img, ready) : front;
+  if (ready(front) && art0 && b.enemyShown && !(b.hitT >= 0 && Math.floor(b.hitT / 4) % 2 === 1)) {
     const k = Math.min(1, 64 / Math.max(front.naturalWidth, front.naturalHeight)), w = front.naturalWidth * k, h = front.naturalHeight * k;
     if (!b.enemyCy) { b.enemyCy = 72 - feetOf(front) * k + h / 2; }
     const slideX = intro ? -Math.max(0, 240 - 2 * Math.max(0, t - SLIDE_START)) : 0;
     const darken = intro ? (t < SLIDE_END ? 10 / 16 : Math.max(0, 10 / 16 - (t - SLIDE_END) / 16 / 2)) : 0;
     const sw = w * b.enemyScale, sh = h * b.enemyScale;
-    const art = tinted(front, 0, 0, front.naturalWidth, front.naturalHeight, Math.round(sw), Math.round(sh), darken ? "#424242" : b.enemyTintColor, darken || b.enemyTint);
+    const art = tinted(art0, 0, 0, front.naturalWidth, front.naturalHeight, Math.round(sw), Math.round(sh), darken ? "#424242" : b.enemyTintColor, darken || b.enemyTint);
     ctx.drawImage(art, Math.round(b.enemyCx + slideX - sw / 2), Math.round(b.enemyCy - sh / 2));
+  }
+  // Shiny sparkle: stars bursting out around the legendary
+  const sparkleAge = b.phase === "intro" ? t - SLIDE_END - SHINY_DELAY : b.phase === "run" ? t + INTRO_END - SLIDE_END - SHINY_DELAY : -1;
+  const sparks = img(data.balls.images.particles);
+  if (b.shiny && sparkleAge >= 0 && sparkleAge < SHINY_FRAMES && ready(sparks)) {
+    for (let k = 0; k < 5; k++) {
+      const a = (k * 2 * Math.PI) / 5 + sparkleAge * 0.12, rad = 6 + sparkleAge * 0.7;
+      ctx.drawImage(sparks, 3 * 8, 0, 8, 8, Math.round(b.enemyCx + Math.cos(a) * rad - 4), Math.round(b.enemyCy + Math.sin(a) * rad - 4), 8, 8);
+    }
   }
   // The lead, from behind (bobbing while you choose)
   const back = BACK[b.lead.species], bob = b.menu ? (Math.floor(tick / 16) % 2) : 0;
