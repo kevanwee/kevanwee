@@ -193,6 +193,13 @@ Voracity is a separate repository and app. The two share some artwork and code, 
 
 Changes to any of these should land in both repositories.
 
+## 3DS console (`portfolio/src/components/console/`)
+
+The 3DS in the left panel opens a pop-up console whose Sapphire cartridge is a Pokémon game written in TypeScript
+on a canvas, with art, maps, music and sound decoded from the pret decompilations by Python exporters
+(`portfolio/scripts/worlds/`). See [Architecture](portfolio/docs/3ds-console/ARCHITECTURE.md),
+[C4 diagrams](portfolio/docs/3ds-console/C4.md) and [How everything works](portfolio/docs/3ds-console/HOW-IT-WORKS.md).
+
 ## Licensing
 
 Original code and content are all rights reserved (`LICENSE`). Third-party material and its terms are listed in `NOTICE.md`; Pokémon artwork remains its owners'.
