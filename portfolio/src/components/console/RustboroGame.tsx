@@ -105,6 +105,8 @@ const LEGEND_ROOMS = Object.keys(ROOMS).filter(k => k.startsWith("legend-"));
  *  likely. */
 const ROOMS_BY_LEGEND = LEGEND_ROOMS.reduce<Record<string, string[]>>((acc, k) => { (acc[ROOMS[k].legend!] ??= []).push(k); return acc; }, {});
 const PORTALS_MIN = 2, PORTALS_MAX = 3;
+/** Menu key repeat: frames before a held arrow repeats, then frames between repeats. */
+const HOLD_DELAY = 20, HOLD_EVERY = 4;
 /** Door animations (field_door.c): per Rustboro door, its strip of 16x32 frames and the open/close sequences
  *  ([frame, game frames]; frame -1 is the map's own closed door). Doors are always on a building's south face. */
 type DoorAnim = { x: number; y: number; src: string; open: number[][]; close: number[][]; sound: string };
@@ -220,6 +222,8 @@ function fresh() {
     portals: [] as Portal[], back: null as { x: number; y: number; dir: Dir } | null,
     bumped: -99, jumpSteps: 0, door: null as { anim: DoorAnim; t: number; mode: "open" | "in" | "opened" | "close"; then?: () => void } | null, surfing: false, landing: false, climbing: false, popup: null as { name: string; theme: string; t: number } | null, ripples: [] as { x: number; y: number; t: number }[],
     grassFx: [] as { x: number; y: number; kind: string; t: number }[],
+    /** An arrow held in a menu: long lists (Pokédex, bag) keep scrolling while it's down. */
+    menuHold: null as { dir: Dir; t: number } | null,
   };
 }
 /** A Hoopa ring somewhere on the big map, leading to one legendary room. */
@@ -630,7 +634,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
 
   useImperativeHandle(ref, () => ({
     hold: dir => {
-      if (s.ui.kind !== "none") { if (dir) moveCursor(dir); return; }
+      if (s.ui.kind !== "none") { s.menuHold = dir ? { dir, t: 0 } : null; if (dir) moveCursor(dir); return; }
       // Gen 3: a tap in a new direction only turns on the spot; holding it walks after a short beat.
       if (dir && dir !== s.dir && !s.moving && !s.held) { s.dir = dir; s.pause = 8; }
       s.held = dir; if (dir) { s.queue = []; s.goal = null; }
@@ -1148,9 +1152,18 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         if (!s.fade.done && s.fade.t >= 12) { s.fade.done = true; s.fade.then(); }
         if (s.fade.t >= 24) s.fade = null;
       }
+      // Holding up/down in the Pokédex or bag list scrolls on after a short beat, a row every few frames.
+      const mh = s.menuHold;
+      if (mh && ((ui.kind === "dex" && !ui.entry) || (ui.kind === "bag" && ui.action === null)) && (mh.dir === "up" || mh.dir === "down")) {
+        const before = mh.t; mh.t += dt;
+        // A held arrow stops at the ends of the list (a single press still wraps round).
+        const rows = ui.kind === "dex" ? dexList().length : POCKETS[ui.pocket].items.length + 1;
+        const atEnd = mh.dir === "up" ? ui.cursor === 0 : ui.cursor === rows - 1;
+        if (!atEnd && mh.t >= HOLD_DELAY && Math.floor((mh.t - HOLD_DELAY) / HOLD_EVERY) > Math.floor((before - HOLD_DELAY) / HOLD_EVERY)) moveCursor(mh.dir);
+      } else if (mh && ui.kind === "none") s.menuHold = null;
       if (ui.kind === "none" || ui.kind === "talk") {
         const speed = s.running || s.surfing ? RUN : WALK;
-        let carry = 0, petCarry = 0;
+        let carry = 0;
         if (s.moving) {
           s.t += dt;
           if (s.t >= speed) {
@@ -1166,11 +1179,11 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         }
         for (const rp of s.ripples) rp.t += dt;
         for (const g of s.grassFx) g.t += dt;
+        // The follower steps in lockstep with Seofon: it runs on his step clock and lands on the frame he does, so his
+        // next step never catches it mid-tile (a clock of its own drifted by the carried-over frames and made it snap).
         const pet = s.pet;
-        if (pet.moving) {
-          pet.t += dt;
-          if (pet.t >= speed) { petCarry = pet.t - speed; pet.x += DELTA[pet.moving][0]; pet.y += DELTA[pet.moving][1]; pet.moving = null; pet.t = 0; }
-        }
+        if (pet.moving && !s.moving) { pet.x += DELTA[pet.moving][0]; pet.y += DELTA[pet.moving][1]; pet.moving = null; pet.t = 0; }
+        if (pet.moving) pet.t = s.t;
         if (s.pause > 0) s.pause -= dt;
         const d = s.door;
         if (d) {
@@ -1183,7 +1196,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
           const next = s.held ?? s.queue.shift();
           if (next) step(next, queued);
           if (s.moving && s.t === 0) s.t = carry;                       // seamless from tile to tile
-          if (s.pet.moving && s.pet.t === 0) s.pet.t = petCarry;
+          if (s.pet.moving) s.pet.t = s.t;
           else if (s.goal === "talk") { s.goal = null; const host = room().host; const f = s.target ?? (host !== undefined ? s.folk[host] : null); s.target = null;
             if (f) { const dx = Math.sign(f.x - s.x), dy = Math.sign(f.y - s.y); s.dir = Math.abs(f.x - s.x) > Math.abs(f.y - s.y) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"); interact(); } }
         }
