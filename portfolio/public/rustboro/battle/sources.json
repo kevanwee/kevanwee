@@ -1,0 +1,554 @@
+[
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/trig.c",
+  "sha256": "7be9fec21002228f55e8a4bf36a83903991f48ca551fa02f1271ba7c8b51d5bf"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/charmap.txt",
+  "sha256": "e70b91cf9341d7c78239b14bd14e8f67be675d4f1b65d270fdb13d9a413c68d4"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/battle_setup.c",
+  "sha256": "704b442a53008e87f3030531578615b7de39824e33265a3caf88b64c3245f81d"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/battle_transition.c",
+  "sha256": "cda8a25859640c904f58198f9d32a58e49d10a37b410482e524f3d30a267615e"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/battle_intro.c",
+  "sha256": "2a047ddd0ed54e99b06141ed91186f2c809be27273270f7ce990b90296b28485"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/pokeball.c",
+  "sha256": "f57f6692f821aa2e871ea68138157f3a665d3a204b6966b43dc9691448845d8d"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/battle_controller_player.c",
+  "sha256": "c4234153a31d54bd97beb6432ee3ff398fa7b3f12ae94a3453e4ef2d662192d9"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/battle_controller_opponent.c",
+  "sha256": "6cb600e2c78dbbbe223bab43124ecece2de502d3bee70388864b1d45633f5932"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/battle_anim_mons.c",
+  "sha256": "93e653135430d35734763b640f7f5446bca2ce881f5781796b1f370fae213c9d"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/battle_gfx_sfx_util.c",
+  "sha256": "510be3aa641aff55b336842230247e0eac19934842fece92cd05f3f223dba7fe"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/data.c",
+  "sha256": "2217702d52a4e99be7a9fe02d176a089482e10b0256b0b2532bf3259ebcc516a"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/gflib/palette.c",
+  "sha256": "3767afaa0298d037b5c59817dd76aa9d5af576f97433eee70f878bfe5c476951"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/menu.c",
+  "sha256": "f44e7734cb66eaec7a556d4d4eb15cd6a6cd8fec44b97c7646f75eb709eb83ef"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/strings.c",
+  "sha256": "9224efd012bd05096b9582002a68740a36334ab7dab894a8c093eac578e465ba"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/data/graphics/battle_environment.h",
+  "sha256": "f3e60d11781723dc2a54ea7f9472c67970bdc2ad58a5f0fcb582ebd257f1a97d"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/graphics.c",
+  "sha256": "00af45f19b811fe75c2d2196c66bb427695178a6808648426d30d286318667f1"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics_file_rules.mk",
+  "sha256": "d1a71e815fc985ec099de820ea50508b79306f19d47cf1fb53ede46931640059"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/fonts/latin_normal.png",
+  "sha256": "53450bb6bc813c0fca71a5ccf2945a422515f8785e70f251a1dc26e7ac310076"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/fonts.c",
+  "sha256": "b3c8acf550b483e3c2503891b2bfd6955c6ee70bf68a7c29909f71974dbae062"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/fonts/latin_small.png",
+  "sha256": "98a042076d6761862db6356068ff502b8e1965283bd68a48182aa3fd3c82f62a"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/battle_bg.c",
+  "sha256": "6585a71579c7e288d8bcc91bd88febcb6847e14264e7be6b4b85e382c5ad6cd4"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/battle_message.c",
+  "sha256": "5874441ca8fea30caed82e6762c7a1dca8be9c60c8bf8912b74517d0ef7e0f17"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/battle_interface.c",
+  "sha256": "a93b388893321ea9b0cf4bfd92fc6197336c250807ae917a4214e7ae30d82415"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/battle_main.c",
+  "sha256": "ee79b86ff0f681ab783b363135fd84d050e7123bea2a77c5530f2c7ddc8b8408"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/tall_grass/palette.pal",
+  "sha256": "54f048df28fbfe9d117bc1d8422288cb705024863a1102bfa7f21d1523d47bdc"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/tall_grass/tiles.png",
+  "sha256": "51718058919d02c824f8f4cba9587bb083e8f5306e935cb8450202c2c764f104"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/tall_grass/map.bin",
+  "sha256": "9998a214d3e803313279070772c3fff6eaa1506b49f9fff3cde6583a7bc2fb60"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/tall_grass/anim_tiles.png",
+  "sha256": "ae7f6c16d443392b78de08ecdb6e08b62972c803382df81dcf1c829124209380"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/tall_grass/anim_map.bin",
+  "sha256": "0525bc473cb557ba50d168089a13101d61f20828aae514499ab26ebbf8bf6a84"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/long_grass/palette.pal",
+  "sha256": "b45aad8047eb4ce7d1c45f0e40a934eebbc6064b083d4f3ef9cafa0a11ee3ffb"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/long_grass/tiles.png",
+  "sha256": "305a0ae2a4838138bc2b9055119b25c304b04cf4bccc4bb6766ea135a9197607"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/long_grass/map.bin",
+  "sha256": "9998a214d3e803313279070772c3fff6eaa1506b49f9fff3cde6583a7bc2fb60"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/long_grass/anim_tiles.png",
+  "sha256": "2104bf5d2d051a6d0376a97704c4f423f700c4fed18865fecc77841b77f136f9"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/long_grass/anim_map.bin",
+  "sha256": "f8767f4fccdc96d72dfac0ddae8396d8c0363aba046fc2bdaef8657b32cf3f58"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/sand/palette.pal",
+  "sha256": "787bd90dd0be0ae107b05d45205b5dd144d32e1caea9d6777a319403c8715d12"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/sand/tiles.png",
+  "sha256": "cad7bc8b88ac54ec1c64e4e9909c878e115e8097d6b0a77a3e52be5185db6621"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/sand/map.bin",
+  "sha256": "c69a7d15ae064148fa682dbf512eb8c7dd053139c09f439edfe5054b722d7f89"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/sand/anim_tiles.png",
+  "sha256": "f92b8d441dd773169fdc69f2723d70ade532e5fd379dac5902ed6257d6abaf28"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/sand/anim_map.bin",
+  "sha256": "6592d5a4756064051ca49c36a0437460191be396f91112d999dae125bb994d4d"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/underwater/palette.pal",
+  "sha256": "a43e4cb51c305a50b2da87e9ac4b53ccdda1298e27b28aedeaa0198dbc470ad6"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/underwater/tiles.png",
+  "sha256": "a3d84bfcf7cc4aef0930972098772542cb1937f25b7c7f8c773a955447eb7561"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/underwater/map.bin",
+  "sha256": "9998a214d3e803313279070772c3fff6eaa1506b49f9fff3cde6583a7bc2fb60"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/underwater/anim_tiles.png",
+  "sha256": "da7926f2f11b9fd490a1eec2167ee447b6152cfc2d58609fed91ecee58c2fb2f"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/underwater/anim_map.bin",
+  "sha256": "3d2fafeb8898ae4fa5abf80463e4e17d5b0546ef680b490d570bda0c3c07e196"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/water/palette.pal",
+  "sha256": "f526656c164f2ac68a5a87f01e5a26be4085ba34436d266142f6255d4fe7cc06"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/water/tiles.png",
+  "sha256": "c8ab099dbe18c0217ef97404f24e63d589e4634438291f5a88ef8b9ee2b8b477"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/water/map.bin",
+  "sha256": "9998a214d3e803313279070772c3fff6eaa1506b49f9fff3cde6583a7bc2fb60"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/water/anim_tiles.png",
+  "sha256": "5db36b4176c5a1042c25e0de340ef2e02df0db9fc85f876105f8cd0cc72f5334"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/water/anim_map.bin",
+  "sha256": "71ad6c86c3aead675b0035193d9e2e299632267390cff685a13d1d9c2060e78b"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/pond_water/palette.pal",
+  "sha256": "0e75626113510a098753b5a00640db70c8b9c596a551dfe428eb8b2b589aa033"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/pond_water/tiles.png",
+  "sha256": "58a151364135c494455825b5029caa0c1e498fbbc1d1cf2aae96ce67fc61a2ce"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/pond_water/map.bin",
+  "sha256": "9998a214d3e803313279070772c3fff6eaa1506b49f9fff3cde6583a7bc2fb60"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/pond_water/anim_tiles.png",
+  "sha256": "f7f9af218f6374dabdda1da516b9148bd53b247ede14119a8a2dc33556dac474"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/pond_water/anim_map.bin",
+  "sha256": "b4cdd73027e81d84b6b883cb260f92578af61bd0f5033a2574692e4e0db6d939"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/rock/palette.pal",
+  "sha256": "48da61da40073e93437aeed602d1d16780e1804f26b81451b07b8bc3941c5058"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/rock/tiles.png",
+  "sha256": "d39f66a0215ee81692c5e6eac53feda256575ef708f63b5200fd53ab351be0e7"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/rock/map.bin",
+  "sha256": "9998a214d3e803313279070772c3fff6eaa1506b49f9fff3cde6583a7bc2fb60"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/rock/anim_tiles.png",
+  "sha256": "b5fede85ba7f0c6205b494b6a969ea889f8d9fe293ad5a531085a5041ab5e495"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/rock/anim_map.bin",
+  "sha256": "6f973cac587723d191d5a948980ff06b0ac0b8c4e4d09beca4a7afe1d6c4471f"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/cave/palette.pal",
+  "sha256": "310ea59c3056a43ac0487a1eaf8a02e08f89744c5efa0231896cae4e4b33a236"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/cave/tiles.png",
+  "sha256": "654e7925004553ed5f4fe7d7c24c9d6c4a82e6cddc2985904fb31de2d0b56dbf"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/cave/map.bin",
+  "sha256": "9998a214d3e803313279070772c3fff6eaa1506b49f9fff3cde6583a7bc2fb60"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/cave/anim_tiles.png",
+  "sha256": "e6c12b78f363749af5f399b29a185d01b8427df6b28611c2d67283f14954068a"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/cave/anim_map.bin",
+  "sha256": "9be03e0dceffa46b9642b90fbfe0ff1d92df0555519d3ec565e9652a3264b363"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/building/palette.pal",
+  "sha256": "90ca0b2a5327a3e5205d20aae5670c4f9d1329b154e7a019cf298de8da848942"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/building/tiles.png",
+  "sha256": "cee1ec4edb3f719997a2ba0f96704f909068aa70e85b3df5ac6d5788d5731d84"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/building/map.bin",
+  "sha256": "c69a7d15ae064148fa682dbf512eb8c7dd053139c09f439edfe5054b722d7f89"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/building/anim_tiles.png",
+  "sha256": "1937b145fe21c89d47287f3eac20a96de9589ace568da8782dafcd85ac497df1"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/building/anim_map.bin",
+  "sha256": "dc2be1503a8e2f7aefe716bc1dc2092a6f90d9222bf86f5251855dbf92c35d79"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/plain/palette.pal",
+  "sha256": "25acbe8155c6883f16ed8493c04553c78e1f63bad11a4d6ccf8e233485dcdb1f"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/cave/groudon.pal",
+  "sha256": "f22b40395c5a7b5ad714af8553cbb609d5d59a4a98918b9cfd71bd0b89926c23"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/water/kyogre.pal",
+  "sha256": "57ff1e91bf3cd1a39a392bd1d921af740e4ddf9b9e720b034501a2db4522627b"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/sky/palette.pal",
+  "sha256": "56183679e25a35d4c6b1301786d742fd8d9ae148c0da3ce84dd722fe9951f662"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/sky/tiles.png",
+  "sha256": "52192faacb8597f22e1221d2c9085e3690229ad438a74999763855432309cc0f"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/sky/map.bin",
+  "sha256": "c69a7d15ae064148fa682dbf512eb8c7dd053139c09f439edfe5054b722d7f89"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/sky/anim_tiles.png",
+  "sha256": "4f4f5158055f225bccc6eb9802597774ec972524eb8db7e801a6676a8b74dbae"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_environment/sky/anim_map.bin",
+  "sha256": "ba079e1be2ff7f510c77ee712060edddfdb7de98041b00ec39b15d98387cb361"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_interface/textbox.png",
+  "sha256": "94c6a1891b600f7b622659c8c08fc34e905d29b453091a48c8bc2405ba05c50b"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_interface/textbox_0.pal",
+  "sha256": "e54b8c47edc9fd8adf603e871f4e19eda9b7353428c9e6faa724309529756808"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_interface/textbox_1.pal",
+  "sha256": "a7ec97d07daa3a0f8e6745e8bbb320127fdb3940bfa8ec54f32dcf5869bd53bc"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_interface/text.pal",
+  "sha256": "cc250ec47f3cb79045291561097bf043969b7fa2303f59da500081202f52d4b2"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_interface/textbox_map.bin",
+  "sha256": "469a866fe10af029afea67a23f5ab0c0102c675d6a16115089712d1717550d2d"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_interface/ball_status_bar.png",
+  "sha256": "d974b5ef0bf274d28898432e58b847e9c81f689c65780f236b635426d990e643"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_interface/ball_display.png",
+  "sha256": "ae1723f4e5ff4d36b8769e90d3246e3c083e405f6b89e759d068007571814ad3"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_interface/hpbar.png",
+  "sha256": "738ff4fcf4d7672e76e0f1bc99587f0499d7c71ae7a6ac87e5447d77fa3cdc05"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_interface/hpbar_anim.png",
+  "sha256": "873b522b60147b0d0afcea0fcef59b43a0a7c40cd950f963f29fba4b3585c5d8"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_interface/expbar.png",
+  "sha256": "a9c11f47536e1998dc3e1fd14aba21ad024dc04d4085c967c311d647eef56518"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_interface/ball_caught_indicator.png",
+  "sha256": "e0169b5fd229c821b29b75acc4fc3d23a229220bf7c4c767fdce541c0ac31831"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_interface/healthbox_singles_opponent.png",
+  "sha256": "84e7640560f66cd457bc3104aa1ffd16581ad8c7d3b8e38dc77f9a7c1b47bc6a"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_interface/healthbox_singles_player.png",
+  "sha256": "1132c0e2fb6cba10ada7ff7ef9b05603c68e19caf1a76276d59f9eb51b5a11fa"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_transitions/regis.png",
+  "sha256": "49feae56d534be12cbce47fd63a5c4255045d164aec99296c48e9a4a18ff1c15"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_transitions/regirock.pal",
+  "sha256": "f4437beea0195ebdc6d29ea70487f85d518e4f723b417808fc8d72db2caba440"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_transitions/regirock.bin",
+  "sha256": "79e5acd3fbc82a39815a23f0037127ffdee1a6e3412dfeb36c136c5817ee6f97"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_transitions/regice.pal",
+  "sha256": "279202dbc9b333352bc469fc3769b7782cebd0a9b553bde0b2079f0c905cb133"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_transitions/regice.bin",
+  "sha256": "7e199f081eb2435fc644858882fa7a9c3792428d19e29dbac93f54e50d068c8c"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_transitions/registeel.pal",
+  "sha256": "aacc78a6b71ebf06b68cedde96222bc7baf26a5c2edfca1a301b33971251ac01"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_transitions/registeel.bin",
+  "sha256": "c8106f8eb5a0d335c9d42797fa22c870e040598ac63cba400cdff60697e7889d"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_transitions/kyogre.png",
+  "sha256": "7de3221efa6b44d43ac01d521bf4119a09c4c8db936d5866b71798fd05075b45"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_transitions/kyogre.bin",
+  "sha256": "3943f46c2dcb74feaae617960dd43583627cc24b5c9c5d8d5c784eccf7c8c231"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_transitions/kyogre_pt1.pal",
+  "sha256": "7270bd0b650b73dfe6fdcd1ebbfe466385b0f57a7757b61c3fc18a758e42e521"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_transitions/kyogre_pt2.pal",
+  "sha256": "38ccf1aa6c0f5bfa326b97f3421b5b7664ea0c152bdcd23a9d2807f7345d3740"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_transitions/groudon.png",
+  "sha256": "aa054d28cfef368b47d43b6768bd166fb7c9d714fd49d295613158deb4c700aa"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_transitions/groudon.bin",
+  "sha256": "4fc52c8885386c615585032d0753594815d62564d2cad7687d1dc24c455ece9c"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_transitions/groudon_pt1.pal",
+  "sha256": "3ccb45aa5d6857829052c4602a0ecc9c3ec8c3060359668b8009aa98033ae10d"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_transitions/groudon_pt2.pal",
+  "sha256": "4b1c3a097d33fc3e6f3ed62bc1a76b75ad1cff84527c3e63d0f8472a10a0abcf"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_transitions/rayquaza.png",
+  "sha256": "2e1ba5e5b7b99a7e020c9fe31809f54b72bab9400808ab08c8f565f5fcf892d3"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_transitions/rayquaza.bin",
+  "sha256": "dc004b81b96def0068621c92ff2d24cb55029c5610b3b7617571829c7c126869"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_transitions/rayquaza.pal",
+  "sha256": "6520a00834f14598104b5349015bd278bb13c6be2d8f479b7713dba56db9415a"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/balls/poke.png",
+  "sha256": "7e8e78babd958f24d282a647f0ea9dfe41b20b6cd49800c7a7b2cffa8bd01450"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/balls/great.png",
+  "sha256": "f26dcd3a1a3d98248d2005887ffb681832b8ea5fd765b7835c24126d9ba31843"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/balls/safari.png",
+  "sha256": "50ec94a370c0d89f2be6b14a04803717a0b0db87d8947048cdd2e0c88433bc57"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/balls/ultra.png",
+  "sha256": "8442efe603aad83b193fd5633ea5958d1136e26ce5398d3a36d9800debb2f8fa"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/balls/master.png",
+  "sha256": "30d59915711139adcb3fc43ae01e993367c9f332fea2649a42d0cc0000540521"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/balls/net.png",
+  "sha256": "bfded953145856d9f71ee64db66d38a108f254ab7963f8d6ee377d08becfad29"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/balls/dive.png",
+  "sha256": "758681f7fecdb5525238aec41445fe8a1b35fc93adac2eb59fcd88023b3f79dc"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/balls/nest.png",
+  "sha256": "3ff994b7b4b78be481582173f6063e7f1f818c72183b7bf1df1856b7cb189988"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/balls/repeat.png",
+  "sha256": "6a02d1e55005cfdf877eadca717c1bb7689aa7d6dffe482b3ac42a53e22b7ddb"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/balls/timer.png",
+  "sha256": "5752bfc60f55a4dd0b0b1e1981be4fa4eea5d1765cdbf5d71b050e028dbe0fb3"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/balls/luxury.png",
+  "sha256": "819f3ce368ee4617f57e2b4cca5140528f342240327dca34ce8e3ebcb3b302ba"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/balls/premier.png",
+  "sha256": "fa318258aa03178e9d280fb0a9b370d8ec25f15bf76f6fbbf3256c5fafc8ccd9"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_anims/sprites/particles.png",
+  "sha256": "5a9aa7143de93fd5a55bc6efeb47afee3707e4b4b1052cc81693429433bf2427"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/graphics/battle_anims/sprites/circle_impact.png",
+  "sha256": "be74aa90719571aeec45d1ca6bbbcda44f2277c8739d470b1d05075664f5dc57"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/src/battle_anim_throw.c",
+  "sha256": "796ec9744e1136a7f8931b94d804a1c524de60f330bb1301cca10b17778a0de1"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/src/data/pokemon/species_info/gen_1_families.h",
+  "sha256": "17a6eaa188036905ecb88b2aeb69d27a46dd035bb33ed4de8b81a02bcc411f1e"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/src/data/pokemon/species_info/gen_6_families.h",
+  "sha256": "c3fa6a32b8b56f4aee9c597d5e580fc2fa7c5d01136be39743dd6b85db380d3c"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/src/data/pokemon/species_info/gen_9_families.h",
+  "sha256": "652cb3d1bbf2968d2e91a8ff7cad7274b15ac8fce3708efc3158c261b23217c1"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/diancie/back.png",
+  "sha256": "935c848fb2f3fb4d267df6c498ed9d099a9100ceef566b9af9f69fea2fe31a88"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/diancie/normal.pal",
+  "sha256": "1312192b1dd8739fbb462fb3fa5080ef4b132dd021b0cf780c7f1b3f5547059c"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/yveltal/back.png",
+  "sha256": "b85893f6f45079d54c9c3787c0e5d215e7531be24ad196d9772fe600e1bdd87c"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/yveltal/shiny.pal",
+  "sha256": "b6a77f80ebcf8463cd63aa356cc694782208f16e73b5904ab1d2e1a09aa4faa1"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/ceruledge/back.png",
+  "sha256": "934b5272e16f1a5779ca6b50ff37f01b10e8df34e4799f06fbcee0b8ed281ab8"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/ceruledge/shiny.pal",
+  "sha256": "96fc4b96cb6c3f4b3b931ed855865b1d27ba7076b5f3bb3f74ba17c0685a934b"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/greninja/back.png",
+  "sha256": "5d04ecad269d3304dc67c8696db09c035b02815acabdd9ad80dbcb2238278046"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/greninja/shiny.pal",
+  "sha256": "224ac3da3a62776e5fc56c4f2527309156e3c8039a1d2f5cb37d610342423028"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/dragonite/back.png",
+  "sha256": "1e5ec0f8440218a962b1976c80dba866d89b5046500ceff5712e7ff66b36a363"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/dragonite/shiny.pal",
+  "sha256": "d834e9205bae7ec663b169c18be14d19b130d8d34a32da41d80d6806cb8f1972"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/fuecoco/back.png",
+  "sha256": "6f5e6f25c2e01f57562ae7b56bc8d5e4407a06f9102f7272f582a422edf0a422"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/rh-hideout/pokeemerald-expansion/f878591dfb6ae73b1da1eee27115a0461a5c8ffa/graphics/pokemon/fuecoco/shiny.pal",
+  "sha256": "142f3216a7316e10a86aa393211669287edf7b8dc316f184e2f64a38b5a0e67c"
+ }
+]

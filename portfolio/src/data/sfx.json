@@ -16,7 +16,17 @@
   "boo": "/rustboro/sfx/se_boo.mp3",
   "ledge": "/rustboro/sfx/se_ledge.mp3",
   "bag_pocket": "/rustboro/sfx/se_select.mp3",
-  "rg_bag_pocket": "/rustboro/sfx/se_rg_bag_pocket.mp3"
+  "rg_bag_pocket": "/rustboro/sfx/se_rg_bag_pocket.mp3",
+  "ball_throw": "/rustboro/sfx/se_ball_throw.mp3",
+  "ball_trade": "/rustboro/sfx/se_ball_trade.mp3",
+  "ball_bounce_1": "/rustboro/sfx/se_ball_bounce_1.mp3",
+  "ball_bounce_2": "/rustboro/sfx/se_ball_bounce_2.mp3",
+  "ball_bounce_3": "/rustboro/sfx/se_ball_bounce_3.mp3",
+  "ball_bounce_4": "/rustboro/sfx/se_ball_bounce_4.mp3",
+  "ball_wobble": "/rustboro/sfx/se_ball.mp3",
+  "ball_click": "/rustboro/sfx/se_rg_ball_click.mp3",
+  "caught": "/rustboro/sfx/mus_rg_caught_intro.mp3",
+  "effective": "/rustboro/sfx/se_effective.mp3"
  },
  "seUsage": {
   "select": "SE_SELECT: menu cursor move / confirm, Start menu cursor, advancing dialog (A on the down arrow) (src/menu.c:Menu_ProcessInput; src/start_menu.c:HandleStartMenuInput; src/text.c:TextPrinterWaitWithDownArrow)",
@@ -35,7 +45,17 @@
   "boo": "SE_BOO: save failed / error (src/start_menu.c:SaveErrorCallback)",
   "ledge": "SE_LEDGE: jumping a ledge (src/field_player_avatar.c:PlayerJumpLedge)",
   "bag_pocket": "SE_SELECT: bag pocket switch (Emerald uses SE_SELECT) (src/item_menu.c:GetSwitchBagPocketDirection)",
-  "rg_bag_pocket": "SE_RG_BAG_POCKET: FRLG bag pocket switch; unused by Emerald code"
+  "rg_bag_pocket": "SE_RG_BAG_POCKET: FRLG bag pocket switch; unused by Emerald code",
+  "ball_throw": "SE_BALL_THROW: throwing a Poke Ball (src/battle_anim_throw.c:AnimTask_ThrowBall_StandingTrainer_Step)",
+  "ball_trade": "SE_BALL_TRADE: the Pokemon being drawn into the ball (src/battle_anim_throw.c:SpriteCB_Ball_MonShrink_Step)",
+  "ball_bounce_1": "SE_BALL_BOUNCE_1: first bounce of the ball on landing (src/battle_anim_throw.c:SpriteCB_Ball_Bounce_Step)",
+  "ball_bounce_2": "SE_BALL_BOUNCE_2: second bounce (src/battle_anim_throw.c:SpriteCB_Ball_Bounce_Step)",
+  "ball_bounce_3": "SE_BALL_BOUNCE_3: third bounce (src/battle_anim_throw.c:SpriteCB_Ball_Bounce_Step)",
+  "ball_bounce_4": "SE_BALL_BOUNCE_4: fourth bounce (src/battle_anim_throw.c:SpriteCB_Ball_Bounce_Step)",
+  "ball_wobble": "SE_BALL: each shake of the ball (src/battle_anim_throw.c:SpriteCB_Ball_Wobble_Step)",
+  "ball_click": "SE_RG_BALL_CLICK: the ball clicking shut on a capture (src/battle_anim_throw.c:SpriteCB_Ball_Capture_Step)",
+  "caught": "MUS_RG_CAUGHT_INTRO: the capture jingle (played as a sound effect after the click) (src/battle_anim_throw.c:SpriteCB_Ball_Capture_Step)",
+  "effective": "SE_EFFECTIVE: a move hitting for normal damage (src/battle_script_commands.c:Cmd_effectivenesssound)"
  },
  "cries": {
   "abomasnow": "/rustboro/cries/abomasnow.mp3",

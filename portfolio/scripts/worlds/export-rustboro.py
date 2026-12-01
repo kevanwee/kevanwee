@@ -531,6 +531,7 @@ def folk_of(events):
 EM_ANIMS = FR_ANIMS = {}
 EM_SURF = FR_SURF = set()
 EM_WATERFALL = FR_WATERFALL = None
+EM_JUMP = {}
 _tile_cache = {}
 
 
@@ -548,11 +549,19 @@ def fr_tiles(png):
 
 
 def main():
-    global EM_ANIMS, FR_ANIMS, EM_SURF, FR_SURF, EM_WATERFALL, FR_WATERFALL
+    global EM_ANIMS, FR_ANIMS, EM_SURF, FR_SURF, EM_WATERFALL, FR_WATERFALL, EM_JUMP
     OUT.mkdir(parents=True, exist_ok=True); (OUT / 'people').mkdir(exist_ok=True)
     EM_ANIMS, FR_ANIMS = tileset_anims.parse(get, EMERALD, 512), tileset_anims.parse(get, FIRERED, 640)
     EM_SURF, FR_SURF = surfable_behaviours(EMERALD, 'emerald'), surfable_behaviours(FIRERED, 'firered')
     EM_WATERFALL, FR_WATERFALL = behaviour_value(EMERALD, 'emerald', 'MB_WATERFALL'), behaviour_value(FIRERED, 'firered', 'MB_WATERFALL')
+    EM_JUMP = {d: behaviour_value(EMERALD, 'emerald', f'MB_JUMP_{n}') for d, n in (('e', 'EAST'), ('w', 'WEST'), ('n', 'NORTH'), ('s', 'SOUTH'))}
+    # The shadow under someone mid-jump (FLDEFF_SHADOW, shadow_medium 16x8; no palette of its own: the player's).
+    sh = Image.open(get(EMERALD, 'graphics/field_effects/pics/shadow_medium.png')); may = legacy.parse_jasc_pal(get(EMERALD, 'graphics/object_events/palettes/may.pal'))
+    shimg = Image.new('RGBA', sh.size, (0, 0, 0, 0)); sp = shimg.load(); si = sh.load()
+    for y in range(sh.height):
+        for x in range(sh.width):
+            if si[x, y]: sp[x, y] = (*may[si[x, y]], 255)
+    shimg.save(OUT / 'shadow.png', optimize=True)
     # The surf blob Seofon rides (field effect: 32x32 frames facing south, north, west; east is west mirrored).
     # Its sprite template has no palette (TAG_NONE): it borrows the player's, so it's coloured with May's.
     blob = Image.open(get(EMERALD, 'graphics/field_effects/pics/surf_blob.png')); rgba = Image.new('RGBA', blob.size, (0, 0, 0, 0))
@@ -636,6 +645,10 @@ def main():
         # Grass that rustles underfoot: 't' tall grass (MB_TALL_GRASS), 'l' long grass (MB_LONG_GRASS).
         grass = [''.join({2: 't', 3: 'l'}.get(meta(x, y)[1] & 0xFF if meta(x, y)[0] else -1, '.') for x in range(w)) for y in range(h)]
         if any(c != '.' for row in grass for c in row): out['grass'] = grass
+        # Ledges you hop down one way (MB_JUMP_EAST/WEST/NORTH/SOUTH): the direction of the hop, 'e' 'w' 'n' 's'.
+        hop = {EM_JUMP[k]: k for k in EM_JUMP}
+        ledges = [''.join(hop.get(meta(x, y)[1] & 0xFF if meta(x, y)[0] else -1, '.') for x in range(w)) for y in range(h)]
+        if any(c != '.' for row in ledges for c in row): out['ledges'] = ledges
         anim = dict(cells=cells, frames=frames)
         # The layout's border block: 2x2 metatiles the engine repeats beyond the map's edges (fieldmap.c).
         border_ids = struct.unpack('<4H', get(EMERALD, layout['border_filepath']).read_bytes()[:8])
@@ -666,6 +679,7 @@ def main():
     blocked = [['1'] * w for _ in range(h)]
     water = [['.'] * w for _ in range(h)]
     grass = [['.'] * w for _ in range(h)]
+    ledges = [['.'] * w for _ in range(h)]
     cells, frames = [], []
     steps = 1
     for *_, ranim, _a, _c, _at in parts: steps = math.lcm(steps, len(ranim['frames'][0]) if ranim['frames'] else 1)
@@ -678,6 +692,7 @@ def main():
                 blocked[ay + y - y0][ax + x - x0] = r['blocked'][y][x]
                 if r.get('water'): water[ay + y - y0][ax + x - x0] = r['water'][y][x]
                 if r.get('grass'): grass[ay + y - y0][ax + x - x0] = r['grass'][y][x]
+                if r.get('ledges'): ledges[ay + y - y0][ax + x - x0] = r['ledges'][y][x]
         for (cx, cy), cf in zip(ranim['cells'], ranim['frames']):
             if x0 <= cx < x1 and y0 <= cy < y1:
                 cells.append((ax + cx - x0, ay + cy - y0)); frames.append([cf[k % len(cf)] for k in range(steps)])
@@ -697,7 +712,7 @@ def main():
     big_ground.save(OUT / 'ground.png', optimize=True)
     big_above.save(OUT / 'above.png', optimize=True)
     town.update(width=w, height=h, blocked=[''.join(row) for row in blocked], water=[''.join(row) for row in water],
-                grass=[''.join(row) for row in grass],
+                grass=[''.join(row) for row in grass], ledges=[''.join(row) for row in ledges],
                 anim=save_anim('', cells, frames, ANIM_STEP))
     for f in town['folk']: f['y'] += oy
 

@@ -261,6 +261,7 @@ def voicegroup(label):
     name = label.replace('voicegroup_', '')
     for path in (f'sound/voicegroups/{name}.inc',
                  f'sound/voicegroups/drumsets/{name.removesuffix("_drumset")}.inc',
+                 f'sound/voicegroups/drumsets/{name.replace("_drumset", "")}.inc',   # frlg_fanfare_drumset_1 -> frlg_fanfare_1
                  f'sound/voicegroups/keysplits/{name.removesuffix("_keysplit")}.inc'):
         try:
             src = text(path)

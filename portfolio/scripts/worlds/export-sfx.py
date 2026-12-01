@@ -84,7 +84,19 @@ SE = {
     # but never played by Emerald code). Both are exported: bag_pocket = what Emerald does.
     'bag_pocket': ('se_select', [('src/item_menu.c', 'GetSwitchBagPocketDirection', 'PlaySE(SE_SELECT)')]),
     'rg_bag_pocket': ('se_rg_bag_pocket', []),
+    # Catching a wild Pokémon (battle_anim_throw.c)
+    'ball_throw': ('se_ball_throw', [('src/battle_anim_throw.c', 'AnimTask_ThrowBall_StandingTrainer_Step', 'PlaySE12WithPanning(SE_BALL_THROW')]),
+    'ball_trade': ('se_ball_trade', [('src/battle_anim_throw.c', 'SpriteCB_Ball_MonShrink_Step', 'PlaySE(SE_BALL_TRADE)')]),
+    'ball_bounce_1': ('se_ball_bounce_1', [('src/battle_anim_throw.c', 'SpriteCB_Ball_Bounce_Step', 'PlaySE(SE_BALL_BOUNCE_1)')]),
+    'ball_bounce_2': ('se_ball_bounce_2', [('src/battle_anim_throw.c', 'SpriteCB_Ball_Bounce_Step', 'PlaySE(SE_BALL_BOUNCE_2)')]),
+    'ball_bounce_3': ('se_ball_bounce_3', [('src/battle_anim_throw.c', 'SpriteCB_Ball_Bounce_Step', 'PlaySE(SE_BALL_BOUNCE_3)')]),
+    'ball_bounce_4': ('se_ball_bounce_4', [('src/battle_anim_throw.c', 'SpriteCB_Ball_Bounce_Step', 'PlaySE(SE_BALL_BOUNCE_4)')]),
+    'ball_wobble': ('se_ball', [('src/battle_anim_throw.c', 'SpriteCB_Ball_Wobble_Step', 'PlaySE(SE_BALL)')]),
+    'ball_click': ('se_rg_ball_click', [('src/battle_anim_throw.c', 'SpriteCB_Ball_Capture_Step', 'PlaySE(SE_RG_BALL_CLICK)')]),
+    'caught': ('mus_rg_caught_intro', [('src/battle_anim_throw.c', 'SpriteCB_Ball_Capture_Step', 'PlaySE(MUS_RG_CAUGHT_INTRO)')]),
+    'effective': ('se_effective', [('src/battle_script_commands.c', 'Cmd_effectivenesssound', 'SE_EFFECTIVE')]),
 }
+OWN_GAIN = {'mus_rg_caught_intro', 'se_effective'}
 NOTES = {
     'select': 'menu cursor move / confirm, Start menu cursor, advancing dialog (A on the down arrow)',
     'win_open': 'Start button opens the Start menu',
@@ -103,6 +115,16 @@ NOTES = {
     'ledge': 'jumping a ledge',
     'bag_pocket': 'bag pocket switch (Emerald uses SE_SELECT)',
     'rg_bag_pocket': 'FRLG bag pocket switch; unused by Emerald code',
+    'ball_throw': 'throwing a Poke Ball',
+    'ball_trade': 'the Pokemon being drawn into the ball',
+    'ball_bounce_1': 'first bounce of the ball on landing',
+    'ball_bounce_2': 'second bounce',
+    'ball_bounce_3': 'third bounce',
+    'ball_bounce_4': 'fourth bounce',
+    'ball_wobble': 'each shake of the ball',
+    'ball_click': 'the ball clicking shut on a capture',
+    'caught': 'the capture jingle (played as a sound effect after the click)',
+    'effective': 'a move hitting for normal damage',
 }
 exp_sources = {}                              # expansion files: path -> sha256
 
@@ -348,11 +370,14 @@ def main():
     for song in dict.fromkeys(s for s, _ in SE.values()):
         x, eng = render_se(song, cfg)
         renders[song] = (x, eng)
-    raw_peak = max(float(np.abs(x).max()) for x, _ in renders.values())
+    # Sounds added for battles after the field set was published: the capture fanfare (music played through the SE
+    # player) and SE_EFFECTIVE peak above every field SE, so letting them set the shared gain would re-encode every
+    # SE and cry. They get their own clip-safe gain instead (same as the shared one unless that would clip).
+    raw_peak = max(float(np.abs(x).max()) for song, (x, _) in renders.items() if song not in OWN_GAIN)
     gain = PEAK / raw_peak
     files, total = {}, 0
     for song, (x, eng) in renders.items():
-        y = trim(x * gain, RATE)
+        y = trim(x * (min(gain, PEAK / float(np.abs(x).max())) if song in OWN_GAIN else gain), RATE)
         kbps = 64 if np.abs(y[0] - y[1]).max() < 1e-6 else 96
         size, ch = encode(y, RATE, kbps, SFX_OUT / f'{song}.mp3')
         total += size
