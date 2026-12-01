@@ -26,7 +26,8 @@
   "ball_wobble": "/rustboro/sfx/se_ball.mp3",
   "ball_click": "/rustboro/sfx/se_rg_ball_click.mp3",
   "caught": "/rustboro/sfx/mus_rg_caught_intro.mp3",
-  "effective": "/rustboro/sfx/se_effective.mp3"
+  "effective": "/rustboro/sfx/se_effective.mp3",
+  "shiny": "/rustboro/sfx/se_shiny.mp3"
  },
  "seUsage": {
   "select": "SE_SELECT: menu cursor move / confirm, Start menu cursor, advancing dialog (A on the down arrow) (src/menu.c:Menu_ProcessInput; src/start_menu.c:HandleStartMenuInput; src/text.c:TextPrinterWaitWithDownArrow)",
@@ -55,7 +56,8 @@
   "ball_wobble": "SE_BALL: each shake of the ball (src/battle_anim_throw.c:SpriteCB_Ball_Wobble_Step)",
   "ball_click": "SE_RG_BALL_CLICK: the ball clicking shut on a capture (src/battle_anim_throw.c:SpriteCB_Ball_Capture_Step)",
   "caught": "MUS_RG_CAUGHT_INTRO: the capture jingle (played as a sound effect after the click) (src/battle_anim_throw.c:SpriteCB_Ball_Capture_Step)",
-  "effective": "SE_EFFECTIVE: a move hitting for normal damage (src/battle_script_commands.c:Cmd_effectivenesssound)"
+  "effective": "SE_EFFECTIVE: a move hitting for normal damage (src/battle_script_commands.c:Cmd_effectivenesssound)",
+  "shiny": "SE_SHINY: the sparkle when a shiny Pokemon appears in battle (src/battle_anim_throw.c:Task_ShinyStars)"
  },
  "cries": {
   "abomasnow": "/rustboro/cries/abomasnow.mp3",
