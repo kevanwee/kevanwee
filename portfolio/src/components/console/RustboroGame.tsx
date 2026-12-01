@@ -8,6 +8,7 @@ import gen3 from "@/data/gen3-ui.json";
 import dexCard from "@/data/dex-card.json";
 import extras from "@/data/extras.json";
 import { drawTitle, TITLE_READY } from "./title";
+import { hasShiny, loadShiny, rollShiny, shinyOf } from "./shiny";
 import { arrowBattle, drawBattle, envFor, pressBattle, preloadBattle, showsField, startBattle, stepBattle, tapBattle, type Battle } from "./battle";
 import { art, drawDialog, drawPopup, drawMenu, drawText, drawWindow, INK, ITEM_INDEX, measure, pages, wrap } from "./gen3-text";
 import { BADGES, FOLK_SPECIAL, FOLLOWER_LINES, folkLine, HOST_LINES, PARTY, POCKETS, signLine, stats } from "./rustboro-content";
@@ -42,7 +43,9 @@ type Folk = { id: string; src: string; h: number; x: number; y: number; dir: Dir
    *  Diamond/Pearl (fw x h frames: a two-frame idle, or Shaymin's walking sheet). */
   sheet: "gen1" | "single" | "dp" | null; fw: number; frames: number;
   /** A legendary out of reach (in lava or a pool Seofon can't get onto) comes ashore along these steps when he's near. */
-  approach: Dir[] | null };
+  approach: Dir[] | null;
+  /** Shiny (Shiny Charm odds); `sparkle` counts frames since its sparkle started on screen (-1: not yet). */
+  shiny: boolean; sparkle: number };
 type Ui =
   | { kind: "none" }
   | { kind: "talk"; pages: string[][]; page: number; section?: string; cursor: number; act?: (choice: number) => void }
@@ -105,6 +108,8 @@ const LEGEND_ROOMS = Object.keys(ROOMS).filter(k => k.startsWith("legend-"));
  *  likely. */
 const ROOMS_BY_LEGEND = LEGEND_ROOMS.reduce<Record<string, string[]>>((acc, k) => { (acc[ROOMS[k].legend!] ??= []).push(k); return acc; }, {});
 const PORTALS_MIN = 2, PORTALS_MAX = 3;
+/** Menu key repeat: frames before a held arrow repeats, then frames between repeats. */
+const HOLD_DELAY = 20, HOLD_EVERY = 4;
 /** Door animations (field_door.c): per Rustboro door, its strip of 16x32 frames and the open/close sequences
  *  ([frame, game frames]; frame -1 is the map's own closed door). Doors are always on a building's south face. */
 type DoorAnim = { x: number; y: number; src: string; open: number[][]; close: number[][]; sound: string };
@@ -131,7 +136,9 @@ const spawnFolk = (r: Room): Folk[] => r.folk.map(f => ({
   home: [f.x, f.y], wait: 60 + Math.random() * 180, moves: f.moves, looks: f.looks, bw2: Boolean(f.bw2),
   mon: Boolean(f.mon), roam: f.roam ?? null, wild: false,
   sheet: f.gen1 ? "gen1" : f.single ? "single" : f.dp ? "dp" : null, fw: f.fw ?? 16, frames: f.frames ?? 1,
-  approach: r.legend === f.id ? approachFor(r, f.x, f.y) : null }));
+  approach: r.legend === f.id ? approachFor(r, f.x, f.y) : null,
+  // Legendaries can be shiny too, except in Red/Blue's rooms (Gen 1 had no shiny Pokémon).
+  shiny: r.legend === f.id && eraOf(r) !== "gen1" && rollShiny(), sparkle: -1 }));
 /** Follower-style POKéMON never stand still: their two frames loop like sAnim_Go*2F (0,1,1,0), faster on the move. */
 const monStep = (tick: number, moving: boolean) => [0, 1, 1, 0][Math.floor(tick / (moving ? 6 : 10)) % 4];
 /** Every species' follower sprite: [frame size, asymmetric]. */
@@ -203,7 +210,7 @@ const SAVE_KEY = "kevan-3ds-sapphire-v2";
 /** The Pokédex (species seen, with the eras of their sprites) and play time: kept apart from the game save, which may
  *  be reset when maps change, and never versioned away. */
 const DEX_KEY = "kevan-3ds-pokedex";
-type Dex = { seen: Record<string, string[]>; time: number; owned?: string[] }; // v2: routes stitched on (town coordinates moved)
+type Dex = { seen: Record<string, string[]>; time: number; owned?: string[]; shiny?: Record<string, string[]> }; // v2: routes stitched on (town coordinates moved)
 const FOLLOW = gen3.followers as Record<string, { size: number; asym: boolean }>;
 function fresh() {
   return {
@@ -216,10 +223,14 @@ function fresh() {
     playFrames: 0,
     /** Legendaries caught (the party is owned too, but not listed here). Caught ones no longer wait behind rings. */
     owned: [] as string[],
+    /** Species seen shiny, with the eras of the shiny sprites seen. */
+    shinySeen: {} as Record<string, string[]>,
     pet: { x: town.start[0], y: town.start[1], dir: "down", moving: null, t: 0, shown: false } as Pet,
     portals: [] as Portal[], back: null as { x: number; y: number; dir: Dir } | null,
     bumped: -99, jumpSteps: 0, door: null as { anim: DoorAnim; t: number; mode: "open" | "in" | "opened" | "close"; then?: () => void } | null, surfing: false, landing: false, climbing: false, popup: null as { name: string; theme: string; t: number } | null, ripples: [] as { x: number; y: number; t: number }[],
     grassFx: [] as { x: number; y: number; kind: string; t: number }[],
+    /** An arrow held in a menu: long lists (Pokédex, bag) keep scrolling while it's down. */
+    menuHold: null as { dir: Dir; t: number } | null,
   };
 }
 /** A Hoopa ring somewhere on the big map, leading to one legendary room. */
@@ -279,6 +290,7 @@ function load(): State {
     game.playFrames = Math.max(dex?.time ?? 0, saved?.time ?? 0);
     for (const seen of [saved?.seen, dex?.seen]) if (seen) for (const [k, eras] of Object.entries(seen)) game.seen[k] = [...new Set([...(game.seen[k] ?? []), ...eras])];
     game.owned = (dex?.owned ?? []).filter(k => LEGENDARY.has(k));
+    game.shinySeen = dex?.shiny ?? {};
   } catch { /* storage unavailable: start fresh */ }
   game.portals = placePortals(game.owned);
   keep();
@@ -291,7 +303,7 @@ function keep() {
 function save(g: State) {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify({ map: g.map, x: g.x, y: g.y, dir: g.dir, order: g.order, surf: g.surfing } satisfies Save));
-    localStorage.setItem(DEX_KEY, JSON.stringify({ seen: g.seen, time: Math.floor(g.playFrames), owned: g.owned } satisfies Dex));
+    localStorage.setItem(DEX_KEY, JSON.stringify({ seen: g.seen, time: Math.floor(g.playFrames), owned: g.owned, shiny: g.shinySeen } satisfies Dex));
   } catch { /* storage unavailable or full */ }
 }
 /** Settle anything mid-step or mid-fade so the game resumes cleanly, then save. */
@@ -311,6 +323,15 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
   const s = useRef(load()).current;
   if (!titleShown) { titleShown = true; s.ui = { kind: "title", t: 0 }; }
   const team = () => s.order.map(i => PARTY[i]);
+  /** Record a shiny sighting for the Pokédex (species, era of the sprite). */
+  const seeShiny = (species: string, era: string) => {
+    const had = s.shinySeen[species] ?? [];
+    if (!had.includes(era)) { s.shinySeen[species] = [...had, era]; save(s); }
+  };
+  /** A Pokédex entry's sprites: each era seen, then each era seen shiny. */
+  const dexVariants = (species: string): [string, boolean][] => [
+    ...(s.seen[species] ?? ["gen3"]).map(e => [e, false] as [string, boolean]),
+    ...(s.shinySeen[species] ?? []).map(e => [e, true] as [string, boolean])];
   /** The Pokédex list: every species seen, in National Dex order. */
   const dexList = () => Object.keys(s.seen).filter(k => DEX.species[k]).sort((a, b) => DEX.species[a].num - DEX.species[b].num);
   const handlers = useRef({ onSection, onLink }); handlers.current = { onSection, onLink };
@@ -445,11 +466,13 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       if (who.mon || who.sheet || r.legend === who.id) cry(who.id); else se("select");  // Pokémon cry when spoken to
       const index = s.folk.indexOf(who);
       if (s.map !== "town" && index === r.host) say(HOST_LINES[s.map], s.map);
-      else if (who.wild) say(`The wild ${monName(who.id)} is looking at you curiously.`);
+      else if (who.wild) say(who.shiny ? [`The wild ${monName(who.id)} is looking at you curiously.`, "Its colours are unlike any you have seen… It's a shiny POKéMON!"] : `The wild ${monName(who.id)} is looking at you curiously.`);
       else if (r.legend && who.id === r.legend) {  // the legendary's cry, then a wild battle (as Emerald's scripts do)
         const lead = team()[0], era = eraOf(r);
         s.queue = []; s.held = null; s.goal = null;
-        s.ui = { kind: "battle", b: startBattle({ species: who.id, name: monName(who.id), front: dexSprite(who.id, era) ?? dexSprite(who.id, "gen3")!,
+        const set = dexSprite(who.id, era) ? era : "gen3";
+        if (who.shiny && hasShiny(set)) seeShiny(who.id, set);
+        s.ui = { kind: "battle", b: startBattle({ species: who.id, name: monName(who.id), front: dexSprite(who.id, set)!, set, shiny: who.shiny && hasShiny(set),
           env: envFor(who.id, r.name ?? "", Boolean(r.grass)), owned: s.owned.includes(who.id),
           lead: { species: lead.species, name: lead.name, level: lead.level, maxHp: stats(lead).values[0] } }) };
       }
@@ -502,7 +525,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       const list = dexList();
       if (v && list.length) { ui.cursor = (ui.cursor + v + list.length) % list.length; ui.era = 0; se("select"); }
       else if (!v && ui.entry) {
-        const eras = s.seen[list[ui.cursor]] ?? ["gen3"];
+        const eras = dexVariants(list[ui.cursor]);
         if (eras.length > 1) { ui.era = (ui.era + (dir === "right" ? 1 : -1) + eras.length) % eras.length; se("select"); }
       }
     }
@@ -630,7 +653,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
 
   useImperativeHandle(ref, () => ({
     hold: dir => {
-      if (s.ui.kind !== "none") { if (dir) moveCursor(dir); return; }
+      if (s.ui.kind !== "none") { s.menuHold = dir ? { dir, t: 0 } : null; if (dir) moveCursor(dir); return; }
       // Gen 3: a tap in a new direction only turns on the spot; holding it walks after a short beat.
       if (dir && dir !== s.dir && !s.moving && !s.held) { s.dir = dir; s.pause = 8; }
       s.held = dir; if (dir) { s.queue = []; s.goal = null; }
@@ -727,7 +750,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     PARTY.forEach(m => img(`/rustboro/ui/follow-${m.species}.png`));
     const ready = (i: HTMLImageElement) => i.complete && i.naturalWidth > 0;
     let raf = 0, last = performance.now(), area = "";
-    preloadBattle();
+    preloadBattle(); loadShiny();
     if (!s.popup) announce();  // the place's name when the game starts
 
     /** Wild POKéMON: any species from any region, roaming anywhere Seofon can walk. */
@@ -741,7 +764,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       const species = SPECIES[Math.floor(Math.random() * SPECIES.length)];
       s.folk.push({ id: species, src: `/rustboro/mons/${species}.png`, h: MONS[species][0], x, y, dir: DIRS[Math.floor(Math.random() * 4)],
         moving: null, t: 0, step: 0, home: [x, y], wait: 30 + Math.random() * 120, moves: true, looks: false, bw2: false, mon: true, roam: null, wild: true,
-        sheet: null, fw: 32, frames: 1, approach: null });
+        sheet: null, fw: 32, frames: 1, approach: null, shiny: rollShiny(), sparkle: -1 });
     };
 
     const updateFolk = (dt: number) => {
@@ -840,6 +863,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         }
         if (f.mon) {  // a POKéMON: follower sheet, frames 0-1 down, 2-3 up, 4-5 left, right mirrored or 6-7
           const [size, asym] = MONS[f.id] ?? [32, false];
+          const sheet = (f.shiny && shinyOf("ow", f.id, f.src, img, ready)) || img(f.src);
           const base = { down: 0, up: 2, left: 4, right: asym ? 6 : 4 }[f.dir];
           const fr = base + monStep(s.tick, Boolean(f.moving));
           const mx = x + 8 - size / 2, my = y + 16 - size, flip = f.dir === "right" && !asym;
@@ -931,8 +955,21 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         if (sx < -T || sy < -T || sx > VIEW_W || sy > VIEW_H) continue;
         const era = r.legend === f.id ? eraOf(r) : "gen3", had = s.seen[f.id];
         if (!had?.includes(era)) { s.seen[f.id] = [...(had ?? []), era]; save(s); }
+        // A shiny drawn with its follower sprite shows its colours: it sparkles with SE_SHINY the first time it's on
+        // screen and counts as seen shiny.
+        if (f.shiny && f.mon && f.sparkle < 0) { f.sparkle = 0; se("shiny"); seeShiny(f.id, "gen3"); }
       }
       sprites.sort((a, b) => a.y - b.y).forEach(sp => sp.draw());
+      const stars = img("/rustboro/battle/ball-particles.png");
+      for (const f of s.folk) {  // shiny sparkle: four stars spiralling out from the Pokémon for 40 frames
+        if (f.sparkle < 0 || f.sparkle >= 40 || !ready(stars)) continue;
+        const off = f.moving ? (f.t / WALK) * T : 0;
+        const cx = f.x * T + (f.moving ? DELTA[f.moving][0] * off : 0) - cam.x + 8, cy = f.y * T + (f.moving ? DELTA[f.moving][1] * off : 0) - cam.y;
+        for (let k = 0; k < 4; k++) {
+          const a = k * Math.PI / 2 + f.sparkle * 0.15, rad = 4 + f.sparkle * 0.4;
+          ctx.drawImage(stars, 3 * 8, 0, 8, 8, Math.round(cx + Math.cos(a) * rad - 4), Math.round(cy + Math.sin(a) * rad - 4), 8, 8);
+        }
+      }
       // pokeemerald's BG1: the top half of NORMAL and SPLIT metatiles, over every sprite (field_camera.c). While a
       // door is animating its frame replaces both layers of its two cells, so the above layer skips them.
       if (ready(above)) {
@@ -1097,10 +1134,11 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       const bg = img(DEX.info), LI = DEX.layout.info;
       if (ready(bg)) ctx.drawImage(bg, 0, 0);
       if (!species || !info) return;
-      const eras = s.seen[species] ?? ["gen3"], era = eras[ui.era % eras.length];
-      const spritePath = dexSprite(species, era) ?? dexSprite(species, "gen3"), sprite = spritePath ? img(spritePath) : null;
-      if (sprite && ready(sprite)) {  // fit the era's sprite (56px Gen 1 up to 96px BW2) into the 64x64 frame
-        const k = Math.min(1, 64 / Math.max(sprite.naturalWidth, sprite.naturalHeight)), w = sprite.naturalWidth * k, h = sprite.naturalHeight * k;
+      const eras = dexVariants(species), [era, shiny] = eras[ui.era % eras.length];
+      const set = dexSprite(species, era) ? era : "gen3", spritePath = dexSprite(species, set), base = spritePath ? img(spritePath) : null;
+      const sprite = base && shiny && hasShiny(set) ? shinyOf(set, species, spritePath!, img, ready) : base;
+      if (sprite && base && ready(base)) {  // fit the era's sprite (56px Gen 1 up to 96px BW2) into the 64x64 frame
+        const k = Math.min(1, 64 / Math.max(base.naturalWidth, base.naturalHeight)), w = base.naturalWidth * k, h = base.naturalHeight * k;
         ctx.drawImage(sprite, Math.round(48 - w / 2), Math.round(56 - h / 2), Math.round(w), Math.round(h));
       }
       drawText(ctx, `No.${String(info.num).padStart(3, "0")}`, LI.number[0], LI.number[1], D, DS);
@@ -1111,6 +1149,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       // The Pokédex's own entry text (Emerald's for No.1-386, the expansion's after), centred four lines; the game
       // prints Pokémon names in capitals, so later entries' names are capitalised to match.
       dexLines(species).forEach((l, i) => drawText(ctx, l, Math.floor((240 - measure(l)) / 2), LI.description.y + i * 16, D, DS));
+      if (shiny) drawText(ctx, "SHINY", 18, 24, INK.red, INK.redShadow, "small");  // the shiny sprite, marked in the frame's corner
       if (eras.length > 1) { const tag = `← ${ERA_NAMES[era]} →`; drawText(ctx, tag, Math.max(2, 48 - Math.floor(measure(tag, "small") / 2)), 78, D, DS, "small"); }
     };
 
@@ -1148,9 +1187,18 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         if (!s.fade.done && s.fade.t >= 12) { s.fade.done = true; s.fade.then(); }
         if (s.fade.t >= 24) s.fade = null;
       }
+      // Holding up/down in the Pokédex or bag list scrolls on after a short beat, a row every few frames.
+      const mh = s.menuHold;
+      if (mh && ((ui.kind === "dex" && !ui.entry) || (ui.kind === "bag" && ui.action === null)) && (mh.dir === "up" || mh.dir === "down")) {
+        const before = mh.t; mh.t += dt;
+        // A held arrow stops at the ends of the list (a single press still wraps round).
+        const rows = ui.kind === "dex" ? dexList().length : POCKETS[ui.pocket].items.length + 1;
+        const atEnd = mh.dir === "up" ? ui.cursor === 0 : ui.cursor === rows - 1;
+        if (!atEnd && mh.t >= HOLD_DELAY && Math.floor((mh.t - HOLD_DELAY) / HOLD_EVERY) > Math.floor((before - HOLD_DELAY) / HOLD_EVERY)) moveCursor(mh.dir);
+      } else if (mh && ui.kind === "none") s.menuHold = null;
       if (ui.kind === "none" || ui.kind === "talk") {
         const speed = s.running || s.surfing ? RUN : WALK;
-        let carry = 0, petCarry = 0;
+        let carry = 0;
         if (s.moving) {
           s.t += dt;
           if (s.t >= speed) {
@@ -1166,11 +1214,11 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         }
         for (const rp of s.ripples) rp.t += dt;
         for (const g of s.grassFx) g.t += dt;
+        // The follower steps in lockstep with Seofon: it runs on his step clock and lands on the frame he does, so his
+        // next step never catches it mid-tile (a clock of its own drifted by the carried-over frames and made it snap).
         const pet = s.pet;
-        if (pet.moving) {
-          pet.t += dt;
-          if (pet.t >= speed) { petCarry = pet.t - speed; pet.x += DELTA[pet.moving][0]; pet.y += DELTA[pet.moving][1]; pet.moving = null; pet.t = 0; }
-        }
+        if (pet.moving && !s.moving) { pet.x += DELTA[pet.moving][0]; pet.y += DELTA[pet.moving][1]; pet.moving = null; pet.t = 0; }
+        if (pet.moving) pet.t = s.t;
         if (s.pause > 0) s.pause -= dt;
         const d = s.door;
         if (d) {
@@ -1183,11 +1231,12 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
           const next = s.held ?? s.queue.shift();
           if (next) step(next, queued);
           if (s.moving && s.t === 0) s.t = carry;                       // seamless from tile to tile
-          if (s.pet.moving && s.pet.t === 0) s.pet.t = petCarry;
+          if (s.pet.moving) s.pet.t = s.t;
           else if (s.goal === "talk") { s.goal = null; const host = room().host; const f = s.target ?? (host !== undefined ? s.folk[host] : null); s.target = null;
             if (f) { const dx = Math.sign(f.x - s.x), dy = Math.sign(f.y - s.y); s.dir = Math.abs(f.x - s.x) > Math.abs(f.y - s.y) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"); interact(); } }
         }
         updateFolk(dt);
+        for (const f of s.folk) if (f.sparkle >= 0 && f.sparkle < 40) f.sparkle += dt;
       }
       if (ui.kind === "title") { drawTitle(ctx, ui.t, img, ready); ui.t += dt; }
       else if (ui.kind === "battle") {
