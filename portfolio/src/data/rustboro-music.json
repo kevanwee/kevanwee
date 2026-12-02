@@ -25,6 +25,11 @@
       "loopStart": 6.5407,
       "loopEnd": 45.8022
     },
+    "mus_littleroot": {
+      "src": "/rustboro/music/mus_littleroot.mp3",
+      "loopStart": 2.2384,
+      "loopEnd": 55.8149
+    },
     "mus_vs_rayquaza": {
       "src": "/rustboro/music/mus_vs_rayquaza.mp3",
       "loopStart": 10.4217,
@@ -148,7 +153,9 @@
     "experience": "mus_gym",
     "contact": "mus_poke_center",
     "media": "mus_poke_mart",
-    "about": "mus_rustboro",
+    "about": "mus_littleroot",
+    "about-2f": "mus_littleroot",
+    "cutters": "mus_rustboro",
     "legend-sky-pillar": "mus_vs_rayquaza",
     "legend-marine-cave": "mus_vs_kyogre_groudon",
     "legend-terra-cave": "mus_vs_kyogre_groudon",
@@ -252,6 +259,10 @@
     {
       "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/data/maps/RustboroCity_Mart/map.json",
       "sha256": "aae893adb06834ab25b25323fb1316a7d3934568eac57628b8721a5bea9a7c92"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/data/maps/LittlerootTown/map.json",
+      "sha256": "5bdd4157ca532864c0ba4bc8d0246e4b9e55c82e52b4d373d58270836ae9330f"
     },
     {
       "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/data/maps/RustboroCity_CuttersHouse/map.json",
@@ -492,6 +503,14 @@
     {
       "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/songs/midi/mus_poke_mart.mid",
       "sha256": "407a4163c5ba9f97336fd80ee8579782a9a98c2beb2f1da1b7f839d52d352a23"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/littleroot.inc",
+      "sha256": "922fa53a9a5456610d70258bb45926d1363d87365fa443c563aa5774001fc197"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/songs/midi/mus_littleroot.mid",
+      "sha256": "935ff859d90abd20c621dd8474e4604c18c258ef5b358d84fb361b7f5beb88c7"
     },
     {
       "url": "https://raw.githubusercontent.com/pret/pokeemerald/5eff78649e7170a877b961ef0b3da13b81a16038/sound/voicegroups/vs_rayquaza.inc",

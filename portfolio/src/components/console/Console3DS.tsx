@@ -36,7 +36,8 @@ const inserted = () => { try { const id = localStorage.getItem(CART_KEY); return
 const insert = (id: string | null) => { try { if (id) localStorage.setItem(CART_KEY, id); else localStorage.removeItem(CART_KEY); } catch { /* ignore */ } };
 /** Asks the page to scroll to a section (page.tsx listens). */
 export const NAVIGATE_EVENT = "portfolio:navigate";
-const BUILDINGS = town.doors.filter((d, i, all) => d.section && all.findIndex(o => o.section === d.section) === i);
+/** The portfolio's buildings (one entry per section). Cutter's House is a plain Emerald house again, not a section. */
+const BUILDINGS = town.doors.filter((d, i, all) => d.section && d.section !== "cutters" && all.findIndex(o => o.section === d.section) === i);
 const DIRS: Key[] = ["up", "down", "left", "right"];
 /** Keyboard, after mGBA's defaults (X is A, Z is B, Enter is START, Backspace is SELECT), plus J / K laid out like the on-screen B / A (B on the left). */
 const KEYS: Record<string, Key> = {
