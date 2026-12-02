@@ -97,7 +97,9 @@ MAPS = {
     'experience': 'RustboroCity_Gym',
     'contact': 'RustboroCity_PokemonCenter_1F',
     'media': 'RustboroCity_Mart',
-    'about': 'RustboroCity_CuttersHouse',
+    'about': 'LittlerootTown',           # Seofon's House (Rustboro Flat 1): Littleroot's theme on every floor
+    'about-2f': 'LittlerootTown',
+    'cutters': 'RustboroCity_CuttersHouse',
 }
 RATE = 44100                    # output sample rate
 PCM_FREQ = 13379                # Emerald: SOUND_MODE_FREQ_13379 -> (597275 * 224 + 5000) / 10000

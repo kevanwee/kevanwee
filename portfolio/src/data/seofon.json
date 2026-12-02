@@ -1,0 +1,2164 @@
+{
+ "doors": {
+  "1": {
+   "section": "about",
+   "name": "Seofon's House"
+  },
+  "8": {
+   "section": "cutters",
+   "name": "Cutter's House"
+  }
+ },
+ "music": {},
+ "binders": {
+  "greninja": {
+   "title": "GRENINJA",
+   "cards": [
+    {
+     "src": "/rustboro/cards/greninja-1.jpg",
+     "name": "Sparkling Greninja",
+     "set": "VSTAR Universe",
+     "code": "S12a No.33"
+    },
+    {
+     "src": "/rustboro/cards/greninja-2.jpg",
+     "name": "Greninja & Zoroark",
+     "set": "GX - Tag All Stars",
+     "code": "SM12a No.72"
+    },
+    {
+     "src": "/rustboro/cards/greninja-3.jpg",
+     "name": "Mega Greninja ex",
+     "set": "Ninja Spinner",
+     "code": "M4 No.98"
+    },
+    {
+     "src": "/rustboro/cards/greninja-4.jpg",
+     "name": "Froakie",
+     "set": "Ninja Spinner",
+     "code": "M4 No.86"
+    },
+    {
+     "src": "/rustboro/cards/greninja-5.jpg",
+     "name": "Frogadier",
+     "set": "Ninja Spinner",
+     "code": "M4 No.87"
+    },
+    {
+     "src": "/rustboro/cards/greninja-6.jpg",
+     "name": "Mega Greninja ex",
+     "set": "Ninja Spinner",
+     "code": "M4 No.114"
+    },
+    {
+     "src": "/rustboro/cards/greninja-7.jpg",
+     "name": "Greninja",
+     "set": "Sword & Shield Promotional Cards",
+     "code": "SP No.339"
+    },
+    {
+     "src": "/rustboro/cards/greninja-8.jpg",
+     "name": "Greninja ex",
+     "set": "30th Celebration",
+     "code": "M6a No.125"
+    },
+    {
+     "src": "/rustboro/cards/greninja-9.jpg",
+     "name": "Greninja BREAK",
+     "set": "Best of XY",
+     "code": "XY No.28"
+    }
+   ]
+  },
+  "diancie": {
+   "title": "DIANCIE",
+   "cards": [
+    {
+     "src": "/rustboro/cards/diancie-1.jpg",
+     "name": "Mega Diancie ex",
+     "set": "MEGA Starter Set Mega Diancie ex",
+     "code": "MBD No.5"
+    },
+    {
+     "src": "/rustboro/cards/diancie-2.jpg",
+     "name": "Mega Diancie ex",
+     "set": "Mega Dream ex",
+     "code": "M2a No.227"
+    },
+    {
+     "src": "/rustboro/cards/diancie-3.jpg",
+     "name": "Mega Diancie ex",
+     "set": "Mega Dream ex",
+     "code": "M2a No.238"
+    },
+    {
+     "src": "/rustboro/cards/diancie-4.jpg",
+     "name": "Diancie EX",
+     "set": "XY Promotional Cards",
+     "code": "XYP No.92"
+    },
+    {
+     "src": "/rustboro/cards/diancie-5.jpg",
+     "name": "Carbink",
+     "set": "Ascended Heroes",
+     "code": "ASC No.242"
+    },
+    {
+     "src": "/rustboro/cards/diancie-6.jpg",
+     "name": "M Diancie EX",
+     "set": "XY Promotional Cards",
+     "code": "XYP No.93"
+    },
+    {
+     "src": "/rustboro/cards/diancie-7.jpg",
+     "name": "Diancie",
+     "set": "XY Promotional Cards",
+     "code": "XYP No.54"
+    },
+    {
+     "src": "/rustboro/cards/diancie-8.jpg",
+     "name": "Diancie",
+     "set": "VSTAR Universe",
+     "code": "S12a No.186"
+    },
+    {
+     "src": "/rustboro/cards/diancie-9.jpg",
+     "name": "Diancie",
+     "set": "Pokekyun Collection",
+     "code": "CP3 No.27"
+    }
+   ]
+  },
+  "ceruledge": {
+   "title": "CERULEDGE",
+   "cards": [
+    {
+     "src": "/rustboro/cards/ceruledge-1.jpg",
+     "name": "Ceruledge",
+     "set": "Simplified Chinese",
+     "code": "150/07"
+    },
+    {
+     "src": "/rustboro/cards/ceruledge-2.jpg",
+     "name": "Ceruledge ex",
+     "set": "Terastal Fest ex",
+     "code": "SV8a No.203"
+    },
+    {
+     "src": "/rustboro/cards/ceruledge-3.jpg",
+     "name": "Ceruledge",
+     "set": "Super Electric Breaker",
+     "code": "SV8 No.109"
+    },
+    {
+     "src": "/rustboro/cards/ceruledge-4.jpg",
+     "name": "Ceruledge",
+     "set": "Shiny Treasure ex",
+     "code": "SV4a No.268"
+    },
+    {
+     "src": "/rustboro/cards/ceruledge-5.jpg",
+     "name": "Charcadet",
+     "set": "Shiny Treasure ex",
+     "code": "SV4a No.217"
+    },
+    {
+     "src": "/rustboro/cards/ceruledge-6.jpg",
+     "name": "Armarouge",
+     "set": "Shiny Treasure ex",
+     "code": "SV4a No.218"
+    },
+    {
+     "src": "/rustboro/cards/ceruledge-7.jpg",
+     "name": "Armarouge",
+     "set": "Scarlet ex",
+     "code": "SV1S No.80"
+    },
+    {
+     "src": "/rustboro/cards/ceruledge-8.jpg",
+     "name": "Charcadet",
+     "set": "Inferno X",
+     "code": "M2 No.83"
+    },
+    {
+     "src": "/rustboro/cards/ceruledge-9.jpg",
+     "name": "Armarouge",
+     "set": "Abyss Eye",
+     "code": "M5 No.83"
+    }
+   ]
+  },
+  "trainers": {
+   "title": "TRAINERS",
+   "cards": [
+    {
+     "src": "/rustboro/cards/trainers-1.jpg",
+     "name": "Zinnia's Trust",
+     "set": "Storm Emeralda",
+     "code": "M6 No.102"
+    },
+    {
+     "src": "/rustboro/cards/trainers-2.jpg",
+     "name": "Zinnia's Trust",
+     "set": "Storm Emeralda",
+     "code": "M6 No.112"
+    },
+    {
+     "src": "/rustboro/cards/trainers-3.jpg",
+     "name": "Braixen",
+     "set": "Incandescent Arcana",
+     "code": "S11a No.69"
+    },
+    {
+     "src": "/rustboro/cards/trainers-4.jpg",
+     "name": "Rosa's Encouragement",
+     "set": "Nihil Zero",
+     "code": "M3 No.107"
+    },
+    {
+     "src": "/rustboro/cards/trainers-5.jpg",
+     "name": "Rosa's Encouragement",
+     "set": "Nihil Zero",
+     "code": "M3 No.115"
+    },
+    {
+     "src": "/rustboro/cards/trainers-6.jpg",
+     "name": "Serperior V",
+     "set": "Silver Tempest",
+     "code": "SIT No.TG13"
+    },
+    {
+     "src": "/rustboro/cards/trainers-7.jpg",
+     "name": "Elesa's Sparkle",
+     "set": "Fusion Arts",
+     "code": "S8 No.113"
+    },
+    {
+     "src": "/rustboro/cards/trainers-8.jpg",
+     "name": "Elesa's Sparkle",
+     "set": "VSTAR Universe",
+     "code": "S12a No.246"
+    },
+    {
+     "src": "/rustboro/cards/trainers-9.jpg",
+     "name": "Flaaffy",
+     "set": "VMAX Climax",
+     "code": "S8b No.194"
+    }
+   ]
+  }
+ },
+ "cards": {
+  "greninja-6": {
+   "src": "/rustboro/cards/greninja-6.jpg",
+   "name": "Mega Greninja ex",
+   "set": "Ninja Spinner",
+   "code": "M4 No.114"
+  },
+  "diancie-3": {
+   "src": "/rustboro/cards/diancie-3.jpg",
+   "name": "Mega Diancie ex",
+   "set": "Mega Dream ex",
+   "code": "M2a No.238"
+  },
+  "ceruledge-2": {
+   "src": "/rustboro/cards/ceruledge-2.jpg",
+   "name": "Ceruledge ex",
+   "set": "Terastal Fest ex",
+   "code": "SV8a No.203"
+  }
+ },
+ "clock": {
+  "face": "/rustboro/seofon/clock-face.png",
+  "hands": "/rustboro/seofon/clock-hands.png",
+  "backdrop": "#41415a",
+  "centre": [
+   120,
+   80
+  ],
+  "coords": [
+   [
+    0,
+    -24
+   ],
+   [
+    1,
+    -25
+   ],
+   [
+    1,
+    -25
+   ],
+   [
+    2,
+    -25
+   ],
+   [
+    2,
+    -25
+   ],
+   [
+    2,
+    -25
+   ],
+   [
+    3,
+    -24
+   ],
+   [
+    3,
+    -25
+   ],
+   [
+    4,
+    -25
+   ],
+   [
+    4,
+    -25
+   ],
+   [
+    4,
+    -25
+   ],
+   [
+    5,
+    -25
+   ],
+   [
+    5,
+    -25
+   ],
+   [
+    6,
+    -24
+   ],
+   [
+    6,
+    -24
+   ],
+   [
+    6,
+    -24
+   ],
+   [
+    7,
+    -24
+   ],
+   [
+    7,
+    -24
+   ],
+   [
+    7,
+    -24
+   ],
+   [
+    8,
+    -24
+   ],
+   [
+    8,
+    -24
+   ],
+   [
+    9,
+    -24
+   ],
+   [
+    9,
+    -24
+   ],
+   [
+    10,
+    -23
+   ],
+   [
+    10,
+    -23
+   ],
+   [
+    11,
+    -22
+   ],
+   [
+    11,
+    -22
+   ],
+   [
+    11,
+    -22
+   ],
+   [
+    12,
+    -22
+   ],
+   [
+    12,
+    -21
+   ],
+   [
+    13,
+    -21
+   ],
+   [
+    13,
+    -21
+   ],
+   [
+    13,
+    -21
+   ],
+   [
+    14,
+    -21
+   ],
+   [
+    14,
+    -21
+   ],
+   [
+    14,
+    -20
+   ],
+   [
+    14,
+    -20
+   ],
+   [
+    15,
+    -20
+   ],
+   [
+    15,
+    -19
+   ],
+   [
+    16,
+    -19
+   ],
+   [
+    16,
+    -19
+   ],
+   [
+    16,
+    -19
+   ],
+   [
+    16,
+    -18
+   ],
+   [
+    16,
+    -18
+   ],
+   [
+    17,
+    -18
+   ],
+   [
+    17,
+    -17
+   ],
+   [
+    17,
+    -17
+   ],
+   [
+    18,
+    -17
+   ],
+   [
+    18,
+    -17
+   ],
+   [
+    18,
+    -16
+   ],
+   [
+    18,
+    -16
+   ],
+   [
+    19,
+    -16
+   ],
+   [
+    19,
+    -15
+   ],
+   [
+    19,
+    -15
+   ],
+   [
+    20,
+    -15
+   ],
+   [
+    20,
+    -14
+   ],
+   [
+    20,
+    -14
+   ],
+   [
+    20,
+    -13
+   ],
+   [
+    20,
+    -13
+   ],
+   [
+    21,
+    -13
+   ],
+   [
+    21,
+    -13
+   ],
+   [
+    21,
+    -12
+   ],
+   [
+    22,
+    -12
+   ],
+   [
+    22,
+    -12
+   ],
+   [
+    22,
+    -11
+   ],
+   [
+    22,
+    -11
+   ],
+   [
+    22,
+    -10
+   ],
+   [
+    23,
+    -10
+   ],
+   [
+    23,
+    -9
+   ],
+   [
+    23,
+    -9
+   ],
+   [
+    23,
+    -9
+   ],
+   [
+    23,
+    -9
+   ],
+   [
+    23,
+    -8
+   ],
+   [
+    23,
+    -8
+   ],
+   [
+    23,
+    -7
+   ],
+   [
+    23,
+    -7
+   ],
+   [
+    23,
+    -6
+   ],
+   [
+    24,
+    -6
+   ],
+   [
+    24,
+    -6
+   ],
+   [
+    25,
+    -5
+   ],
+   [
+    25,
+    -5
+   ],
+   [
+    24,
+    -4
+   ],
+   [
+    25,
+    -4
+   ],
+   [
+    24,
+    -3
+   ],
+   [
+    25,
+    -3
+   ],
+   [
+    25,
+    -3
+   ],
+   [
+    25,
+    -2
+   ],
+   [
+    25,
+    -2
+   ],
+   [
+    24,
+    -1
+   ],
+   [
+    25,
+    -1
+   ],
+   [
+    24,
+    0
+   ],
+   [
+    24,
+    0
+   ],
+   [
+    24,
+    0
+   ],
+   [
+    24,
+    1
+   ],
+   [
+    24,
+    1
+   ],
+   [
+    25,
+    2
+   ],
+   [
+    24,
+    2
+   ],
+   [
+    25,
+    2
+   ],
+   [
+    24,
+    3
+   ],
+   [
+    24,
+    3
+   ],
+   [
+    25,
+    4
+   ],
+   [
+    24,
+    4
+   ],
+   [
+    24,
+    5
+   ],
+   [
+    24,
+    5
+   ],
+   [
+    24,
+    5
+   ],
+   [
+    24,
+    6
+   ],
+   [
+    23,
+    6
+   ],
+   [
+    23,
+    6
+   ],
+   [
+    23,
+    7
+   ],
+   [
+    23,
+    8
+   ],
+   [
+    23,
+    8
+   ],
+   [
+    23,
+    8
+   ],
+   [
+    23,
+    9
+   ],
+   [
+    23,
+    9
+   ],
+   [
+    23,
+    10
+   ],
+   [
+    22,
+    10
+   ],
+   [
+    22,
+    10
+   ],
+   [
+    22,
+    11
+   ],
+   [
+    22,
+    11
+   ],
+   [
+    22,
+    11
+   ],
+   [
+    22,
+    12
+   ],
+   [
+    21,
+    12
+   ],
+   [
+    21,
+    12
+   ],
+   [
+    21,
+    13
+   ],
+   [
+    20,
+    13
+   ],
+   [
+    20,
+    13
+   ],
+   [
+    19,
+    13
+   ],
+   [
+    19,
+    13
+   ],
+   [
+    19,
+    14
+   ],
+   [
+    19,
+    14
+   ],
+   [
+    19,
+    15
+   ],
+   [
+    19,
+    15
+   ],
+   [
+    18,
+    15
+   ],
+   [
+    18,
+    16
+   ],
+   [
+    17,
+    16
+   ],
+   [
+    17,
+    16
+   ],
+   [
+    17,
+    17
+   ],
+   [
+    17,
+    17
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    16,
+    18
+   ],
+   [
+    16,
+    18
+   ],
+   [
+    15,
+    18
+   ],
+   [
+    14,
+    18
+   ],
+   [
+    15,
+    19
+   ],
+   [
+    14,
+    19
+   ],
+   [
+    14,
+    19
+   ],
+   [
+    13,
+    19
+   ],
+   [
+    13,
+    20
+   ],
+   [
+    13,
+    20
+   ],
+   [
+    13,
+    20
+   ],
+   [
+    12,
+    20
+   ],
+   [
+    12,
+    20
+   ],
+   [
+    12,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    10,
+    21
+   ],
+   [
+    10,
+    22
+   ],
+   [
+    10,
+    22
+   ],
+   [
+    9,
+    22
+   ],
+   [
+    9,
+    22
+   ],
+   [
+    8,
+    22
+   ],
+   [
+    7,
+    22
+   ],
+   [
+    7,
+    23
+   ],
+   [
+    7,
+    23
+   ],
+   [
+    6,
+    23
+   ],
+   [
+    6,
+    23
+   ],
+   [
+    5,
+    23
+   ],
+   [
+    5,
+    23
+   ],
+   [
+    5,
+    24
+   ],
+   [
+    4,
+    24
+   ],
+   [
+    4,
+    24
+   ],
+   [
+    4,
+    24
+   ],
+   [
+    3,
+    24
+   ],
+   [
+    2,
+    24
+   ],
+   [
+    2,
+    24
+   ],
+   [
+    1,
+    24
+   ],
+   [
+    1,
+    24
+   ],
+   [
+    0,
+    24
+   ],
+   [
+    0,
+    24
+   ],
+   [
+    -1,
+    23
+   ],
+   [
+    0,
+    24
+   ],
+   [
+    0,
+    24
+   ],
+   [
+    -1,
+    24
+   ],
+   [
+    -1,
+    24
+   ],
+   [
+    -2,
+    24
+   ],
+   [
+    -2,
+    24
+   ],
+   [
+    -3,
+    24
+   ],
+   [
+    -3,
+    24
+   ],
+   [
+    -4,
+    24
+   ],
+   [
+    -4,
+    24
+   ],
+   [
+    -5,
+    24
+   ],
+   [
+    -5,
+    23
+   ],
+   [
+    -5,
+    23
+   ],
+   [
+    -6,
+    23
+   ],
+   [
+    -6,
+    23
+   ],
+   [
+    -7,
+    23
+   ],
+   [
+    -7,
+    23
+   ],
+   [
+    -7,
+    23
+   ],
+   [
+    -8,
+    23
+   ],
+   [
+    -8,
+    22
+   ],
+   [
+    -9,
+    22
+   ],
+   [
+    -9,
+    22
+   ],
+   [
+    -10,
+    22
+   ],
+   [
+    -10,
+    22
+   ],
+   [
+    -10,
+    21
+   ],
+   [
+    -11,
+    21
+   ],
+   [
+    -11,
+    21
+   ],
+   [
+    -11,
+    21
+   ],
+   [
+    -11,
+    20
+   ],
+   [
+    -12,
+    20
+   ],
+   [
+    -12,
+    20
+   ],
+   [
+    -13,
+    20
+   ],
+   [
+    -13,
+    20
+   ],
+   [
+    -13,
+    19
+   ],
+   [
+    -14,
+    19
+   ],
+   [
+    -14,
+    19
+   ],
+   [
+    -14,
+    19
+   ],
+   [
+    -14,
+    18
+   ],
+   [
+    -15,
+    18
+   ],
+   [
+    -15,
+    18
+   ],
+   [
+    -15,
+    17
+   ],
+   [
+    -16,
+    17
+   ],
+   [
+    -16,
+    17
+   ],
+   [
+    -17,
+    17
+   ],
+   [
+    -17,
+    16
+   ],
+   [
+    -17,
+    16
+   ],
+   [
+    -18,
+    16
+   ],
+   [
+    -17,
+    15
+   ],
+   [
+    -18,
+    15
+   ],
+   [
+    -18,
+    15
+   ],
+   [
+    -19,
+    15
+   ],
+   [
+    -19,
+    14
+   ],
+   [
+    -19,
+    14
+   ],
+   [
+    -19,
+    13
+   ],
+   [
+    -19,
+    13
+   ],
+   [
+    -20,
+    13
+   ],
+   [
+    -20,
+    12
+   ],
+   [
+    -20,
+    12
+   ],
+   [
+    -21,
+    12
+   ],
+   [
+    -21,
+    12
+   ],
+   [
+    -21,
+    11
+   ],
+   [
+    -21,
+    11
+   ],
+   [
+    -21,
+    10
+   ],
+   [
+    -21,
+    10
+   ],
+   [
+    -21,
+    9
+   ],
+   [
+    -22,
+    9
+   ],
+   [
+    -22,
+    9
+   ],
+   [
+    -22,
+    8
+   ],
+   [
+    -22,
+    8
+   ],
+   [
+    -22,
+    7
+   ],
+   [
+    -23,
+    7
+   ],
+   [
+    -23,
+    7
+   ],
+   [
+    -23,
+    6
+   ],
+   [
+    -23,
+    6
+   ],
+   [
+    -23,
+    5
+   ],
+   [
+    -24,
+    5
+   ],
+   [
+    -23,
+    4
+   ],
+   [
+    -23,
+    4
+   ],
+   [
+    -24,
+    4
+   ],
+   [
+    -24,
+    4
+   ],
+   [
+    -24,
+    3
+   ],
+   [
+    -24,
+    3
+   ],
+   [
+    -24,
+    2
+   ],
+   [
+    -24,
+    2
+   ],
+   [
+    -24,
+    1
+   ],
+   [
+    -24,
+    1
+   ],
+   [
+    -24,
+    1
+   ],
+   [
+    -24,
+    0
+   ],
+   [
+    -25,
+    0
+   ],
+   [
+    -24,
+    -1
+   ],
+   [
+    -25,
+    -1
+   ],
+   [
+    -24,
+    -1
+   ],
+   [
+    -24,
+    -2
+   ],
+   [
+    -24,
+    -2
+   ],
+   [
+    -24,
+    -3
+   ],
+   [
+    -24,
+    -3
+   ],
+   [
+    -24,
+    -4
+   ],
+   [
+    -24,
+    -4
+   ],
+   [
+    -24,
+    -4
+   ],
+   [
+    -24,
+    -5
+   ],
+   [
+    -24,
+    -5
+   ],
+   [
+    -24,
+    -6
+   ],
+   [
+    -24,
+    -6
+   ],
+   [
+    -23,
+    -6
+   ],
+   [
+    -23,
+    -7
+   ],
+   [
+    -23,
+    -7
+   ],
+   [
+    -23,
+    -8
+   ],
+   [
+    -23,
+    -8
+   ],
+   [
+    -23,
+    -9
+   ],
+   [
+    -23,
+    -9
+   ],
+   [
+    -22,
+    -9
+   ],
+   [
+    -22,
+    -9
+   ],
+   [
+    -22,
+    -10
+   ],
+   [
+    -22,
+    -10
+   ],
+   [
+    -21,
+    -10
+   ],
+   [
+    -21,
+    -11
+   ],
+   [
+    -22,
+    -11
+   ],
+   [
+    -22,
+    -12
+   ],
+   [
+    -21,
+    -12
+   ],
+   [
+    -21,
+    -13
+   ],
+   [
+    -21,
+    -13
+   ],
+   [
+    -20,
+    -13
+   ],
+   [
+    -21,
+    -14
+   ],
+   [
+    -20,
+    -14
+   ],
+   [
+    -20,
+    -14
+   ],
+   [
+    -19,
+    -14
+   ],
+   [
+    -19,
+    -15
+   ],
+   [
+    -19,
+    -15
+   ],
+   [
+    -18,
+    -16
+   ],
+   [
+    -18,
+    -16
+   ],
+   [
+    -18,
+    -16
+   ],
+   [
+    -18,
+    -17
+   ],
+   [
+    -18,
+    -17
+   ],
+   [
+    -17,
+    -17
+   ],
+   [
+    -17,
+    -18
+   ],
+   [
+    -17,
+    -18
+   ],
+   [
+    -16,
+    -18
+   ],
+   [
+    -16,
+    -18
+   ],
+   [
+    -16,
+    -19
+   ],
+   [
+    -16,
+    -19
+   ],
+   [
+    -15,
+    -19
+   ],
+   [
+    -15,
+    -19
+   ],
+   [
+    -15,
+    -20
+   ],
+   [
+    -14,
+    -20
+   ],
+   [
+    -14,
+    -20
+   ],
+   [
+    -14,
+    -21
+   ],
+   [
+    -13,
+    -21
+   ],
+   [
+    -13,
+    -21
+   ],
+   [
+    -13,
+    -21
+   ],
+   [
+    -12,
+    -21
+   ],
+   [
+    -12,
+    -22
+   ],
+   [
+    -11,
+    -22
+   ],
+   [
+    -11,
+    -22
+   ],
+   [
+    -11,
+    -22
+   ],
+   [
+    -10,
+    -22
+   ],
+   [
+    -10,
+    -22
+   ],
+   [
+    -9,
+    -22
+   ],
+   [
+    -9,
+    -23
+   ],
+   [
+    -9,
+    -23
+   ],
+   [
+    -8,
+    -23
+   ],
+   [
+    -8,
+    -23
+   ],
+   [
+    -7,
+    -23
+   ],
+   [
+    -7,
+    -23
+   ],
+   [
+    -7,
+    -24
+   ],
+   [
+    -6,
+    -24
+   ],
+   [
+    -6,
+    -24
+   ],
+   [
+    -5,
+    -24
+   ],
+   [
+    -5,
+    -24
+   ],
+   [
+    -4,
+    -24
+   ],
+   [
+    -4,
+    -24
+   ],
+   [
+    -4,
+    -24
+   ],
+   [
+    -4,
+    -25
+   ],
+   [
+    -3,
+    -25
+   ],
+   [
+    -2,
+    -25
+   ],
+   [
+    -2,
+    -24
+   ],
+   [
+    -2,
+    -24
+   ],
+   [
+    -1,
+    -25
+   ],
+   [
+    -1,
+    -25
+   ],
+   [
+    0,
+    -25
+   ]
+  ],
+  "minute": [
+   0,
+   0,
+   64,
+   64
+  ],
+  "hour": [
+   0,
+   64,
+   64,
+   64
+  ],
+  "am": [
+   0,
+   128,
+   16,
+   16
+  ],
+  "pm": [
+   16,
+   128,
+   16,
+   16
+  ],
+  "timezone": "Asia/Singapore"
+ },
+ "rooms": {
+  "about": {
+   "width": 14,
+   "height": 8,
+   "name": "SEOFON'S HOUSE",
+   "popup": "wood",
+   "ground": "/rustboro/seofon/1f-day.png",
+   "above": "/rustboro/seofon/above.png",
+   "groundByTime": {
+    "day": "/rustboro/seofon/1f-day.png",
+    "sunset": "/rustboro/seofon/1f-sunset.png",
+    "night": "/rustboro/seofon/1f-night.png"
+   },
+   "blocked": [
+    "11111111111111",
+    "11111111111111",
+    "00001110110010",
+    "00000000000010",
+    "00000011000010",
+    "00000011000000",
+    "00000000000000",
+    "00000000000000"
+   ],
+   "folk": [
+    {
+     "id": "teddiursa",
+     "x": 9,
+     "y": 5,
+     "src": "/rustboro/mons/teddiursa-shiny.png",
+     "h": 32,
+     "facing": "left",
+     "moves": true,
+     "looks": false,
+     "mon": true,
+     "roam": [
+      8,
+      3,
+      13,
+      7
+     ]
+    },
+    {
+     "id": "froakie",
+     "x": 10,
+     "y": 6,
+     "src": "/rustboro/mons/froakie-shiny.png",
+     "h": 32,
+     "facing": "down",
+     "moves": true,
+     "looks": false,
+     "mon": true,
+     "roam": [
+      0,
+      2,
+      13,
+      7
+     ]
+    },
+    {
+     "id": "ica",
+     "x": 2,
+     "y": 5,
+     "src": "/rustboro/mons/ica.png",
+     "h": 32,
+     "facing": "down",
+     "moves": true,
+     "looks": false,
+     "mon": true,
+     "roam": [
+      0,
+      2,
+      4,
+      7
+     ]
+    }
+   ],
+   "host": 0,
+   "exits": [
+    {
+     "x": 6,
+     "y": 7,
+     "to": 1
+    },
+    {
+     "x": 7,
+     "y": 7,
+     "to": 1
+    }
+   ],
+   "closed": [],
+   "warps": [
+    {
+     "x": 2,
+     "y": 1,
+     "to": "about-2f",
+     "tx": 2,
+     "ty": 2,
+     "dir": "down"
+    }
+   ],
+   "seat": {
+    "x": 6,
+    "y": 3,
+    "src": "/rustboro/seofon/chair.png",
+    "dx": -3,
+    "dy": -10
+   },
+   "rgb": {
+    "x": 72,
+    "y": 40,
+    "n": 7,
+    "step": 3
+   },
+   "inspect": [
+    {
+     "x": 4,
+     "y": 2,
+     "text": "A laptop sits open on the desk."
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "text": "A KEYCHRON K8 PRO, maroon and gold keycaps, its RGB lighting rippling across the keys."
+    },
+    {
+     "x": 6,
+     "y": 2,
+     "kind": "yoasobi",
+     "text": "YOASOBI is playing on the monitor."
+    },
+    {
+     "x": 8,
+     "y": 2,
+     "kind": "trophies",
+     "text": "Law books line the shelf beside the scales of justice and a holo POKéMON card."
+    },
+    {
+     "x": 9,
+     "y": 2,
+     "kind": "trophies",
+     "text": "Law books line the shelf beside the scales of justice and a holo POKéMON card."
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "text": [
+      "A 1971 topographic map of Singapore is spread across the table.",
+      "A keepsake from the owner's Military Intelligence days."
+     ]
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "text": [
+      "A 1971 topographic map of Singapore is spread across the table.",
+      "A keepsake from the owner's Military Intelligence days."
+     ]
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "text": [
+      "A 1971 topographic map of Singapore is spread across the table.",
+      "A keepsake from the owner's Military Intelligence days."
+     ]
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "text": [
+      "A 1971 topographic map of Singapore is spread across the table.",
+      "A keepsake from the owner's Military Intelligence days."
+     ]
+    },
+    {
+     "x": 12,
+     "y": 2,
+     "text": "A comfy bed. LITTLE ICA's favourite spot."
+    },
+    {
+     "x": 12,
+     "y": 3,
+     "text": "A comfy bed. LITTLE ICA's favourite spot."
+    },
+    {
+     "x": 12,
+     "y": 4,
+     "text": "A comfy bed. LITTLE ICA's favourite spot."
+    },
+    {
+     "x": 7,
+     "y": 1,
+     "text": "RUSTBORO glitters through the window."
+    },
+    {
+     "x": 10,
+     "y": 1,
+     "text": "RUSTBORO glitters through the window."
+    },
+    {
+     "x": 11,
+     "y": 1,
+     "text": "RUSTBORO glitters through the window."
+    },
+    {
+     "x": 12,
+     "y": 1,
+     "text": "RUSTBORO glitters through the window."
+    },
+    {
+     "x": 13,
+     "y": 1,
+     "text": "RUSTBORO glitters through the window."
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "kind": "clock"
+    }
+   ]
+  },
+  "about-2f": {
+   "width": 14,
+   "height": 8,
+   "name": "2F",
+   "popup": "wood",
+   "ground": "/rustboro/seofon/2f.png",
+   "above": "/rustboro/seofon/above.png",
+   "blocked": [
+    "11111111111111",
+    "11111111111111",
+    "00000000000000",
+    "00000010101000",
+    "00000010101000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000"
+   ],
+   "folk": [
+    {
+     "id": "dratini",
+     "x": 12,
+     "y": 5,
+     "src": "/rustboro/mons/dratini.png",
+     "h": 32,
+     "facing": "left",
+     "moves": true,
+     "looks": false,
+     "mon": true,
+     "shiny": true,
+     "roam": [
+      3,
+      2,
+      13,
+      7
+     ]
+    }
+   ],
+   "exits": [],
+   "closed": [],
+   "warps": [
+    {
+     "x": 2,
+     "y": 1,
+     "to": "about",
+     "tx": 2,
+     "ty": 2,
+     "dir": "down"
+    },
+    {
+     "x": 12,
+     "y": 1,
+     "to": null,
+     "text": "The stairs up to 3F are still being built. Please come back later!"
+    }
+   ],
+   "inspect": [
+    {
+     "x": 4,
+     "y": 1,
+     "kind": "binder",
+     "page": "greninja"
+    },
+    {
+     "x": 5,
+     "y": 1,
+     "kind": "binder",
+     "page": "greninja"
+    },
+    {
+     "x": 6,
+     "y": 1,
+     "kind": "binder",
+     "page": "diancie"
+    },
+    {
+     "x": 7,
+     "y": 1,
+     "kind": "binder",
+     "page": "diancie"
+    },
+    {
+     "x": 8,
+     "y": 1,
+     "kind": "binder",
+     "page": "ceruledge"
+    },
+    {
+     "x": 9,
+     "y": 1,
+     "kind": "binder",
+     "page": "ceruledge"
+    },
+    {
+     "x": 10,
+     "y": 1,
+     "kind": "binder",
+     "page": "trainers"
+    },
+    {
+     "x": 11,
+     "y": 1,
+     "kind": "binder",
+     "page": "trainers"
+    },
+    {
+     "x": 6,
+     "y": 3,
+     "kind": "card",
+     "card": "greninja-6"
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "card",
+     "card": "greninja-6"
+    },
+    {
+     "x": 8,
+     "y": 3,
+     "kind": "card",
+     "card": "diancie-3"
+    },
+    {
+     "x": 8,
+     "y": 4,
+     "kind": "card",
+     "card": "diancie-3"
+    },
+    {
+     "x": 10,
+     "y": 3,
+     "kind": "card",
+     "card": "ceruledge-2"
+    },
+    {
+     "x": 10,
+     "y": 4,
+     "kind": "card",
+     "card": "ceruledge-2"
+    }
+   ]
+  },
+  "cutters": {
+   "width": 11,
+   "height": 9,
+   "ground": "/rustboro/about-ground.png",
+   "above": "/rustboro/about-above.png",
+   "blocked": [
+    "11111111111",
+    "11111111111",
+    "00000000000",
+    "00000000000",
+    "00000000110",
+    "00000000110",
+    "00000000000",
+    "00000000000",
+    "11000000000"
+   ],
+   "name": "Cutter's House",
+   "exits": [
+    {
+     "x": 5,
+     "y": 8,
+     "to": 8
+    },
+    {
+     "x": 6,
+     "y": 8,
+     "to": 8
+    }
+   ],
+   "closed": [],
+   "folk": [
+    {
+     "id": "brendan",
+     "x": 7,
+     "y": 5,
+     "src": "/rustboro/people/brendan.png",
+     "h": 32,
+     "facing": "left",
+     "moves": false,
+     "looks": true
+    },
+    {
+     "id": "may",
+     "x": 9,
+     "y": 2,
+     "src": "/rustboro/people/may.png",
+     "h": 32,
+     "facing": "down",
+     "moves": false,
+     "looks": true
+    }
+   ]
+  }
+ }
+}
