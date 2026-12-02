@@ -97,6 +97,7 @@ export const FOLK_SPECIAL: Record<string, string[]> = {
     "It's like we all fell into a DISTORTION WORLD!",
     "It bears some parallels with the owner of this dimension.",
   ],
+  dratini: ["Dra! Dratini!", "The floors here showcase the owner of this dimension's cards."],
   froakie: ["Froa! Froakie!", "FROAKIE is keeping watch over the house."],
   appletun: ["App…?", "I'm craving some apple pie…"],
   fidough: ["Fido…", "…is he from 86?"],
