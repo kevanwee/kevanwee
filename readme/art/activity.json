@@ -1,7 +1,37 @@
 {
- "generatedAt": "2026-12-02T08:33:54+00:00",
+ "generatedAt": "2026-12-02T14:50:25+00:00",
  "speaker": "Diancie",
  "lines": [
+  {
+   "mood": "Normal",
+   "when": "2026-12-02T14:49:49+00:00",
+   "parts": [
+    [
+     "name",
+     "Kevan"
+    ],
+    [
+     "text",
+     " opened pull request "
+    ],
+    [
+     "number",
+     "#123"
+    ],
+    [
+     "text",
+     " on "
+    ],
+    [
+     "place",
+     "kevanwee"
+    ],
+    [
+     "text",
+     "."
+    ]
+   ]
+  },
   {
    "mood": "Normal",
    "when": "2026-12-02T01:32:51+00:00",
@@ -69,36 +99,6 @@
     [
      "number",
      "#121"
-    ],
-    [
-     "text",
-     " was merged into "
-    ],
-    [
-     "place",
-     "kevanwee"
-    ],
-    [
-     "text",
-     "!"
-    ]
-   ]
-  },
-  {
-   "mood": "Joyous",
-   "when": "2026-12-01T00:32:28+00:00",
-   "parts": [
-    [
-     "name",
-     "Kevan"
-    ],
-    [
-     "text",
-     "'s pull request "
-    ],
-    [
-     "number",
-     "#120"
     ],
     [
      "text",
