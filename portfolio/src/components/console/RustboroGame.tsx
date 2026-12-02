@@ -1014,7 +1014,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         const shadow = img("/rustboro/shadow.png");
         if (s.jumpSteps && ready(shadow)) sprites.push({ y: py - 0.5, draw: () => ctx.drawImage(shadow, px, py + 10) });
         const seat = r.seat, seated = seat && !s.moving && s.x === seat.x && s.y === seat.y && s.dir === "up";
-        sprites.push({ y: py, draw: () => ctx.drawImage(rosa, (s.jumpSteps ? ROW[s.dir] * town.rosa.steps : sheetFrame) * FRAME, 0, FRAME, FRAME, px - 8, py - 16 + lift + (seated ? seat.dy : 0), FRAME, FRAME) });
+        sprites.push({ y: py, draw: () => ctx.drawImage(rosa, (s.jumpSteps ? ROW[s.dir] * town.rosa.steps : sheetFrame) * FRAME, 0, FRAME, FRAME, px - 8 + (seated ? seat.dx : 0), py - 16 + lift + (seated ? seat.dy : 0), FRAME, FRAME) });   // centred in the chair
       }
       if (r.seat) {   // the chair: drawn after Seofon when he sits in it, so only his head and shoulders show above the backrest
         const seat = r.seat, chair = img(seat.src), cy = seat.y * T - cam.y, seated = !s.moving && s.x === seat.x && s.y === seat.y && s.dir === "up";
