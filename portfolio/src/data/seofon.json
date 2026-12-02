@@ -255,17 +255,23 @@
    "set": "Ninja Spinner",
    "code": "M4 No.114"
   },
-  "diancie-3": {
-   "src": "/rustboro/cards/diancie-3.jpg",
-   "name": "Mega Diancie ex",
-   "set": "Mega Dream ex",
-   "code": "M2a No.238"
+  "diancie-6": {
+   "src": "/rustboro/cards/diancie-6.jpg",
+   "name": "M Diancie EX",
+   "set": "XY Promotional Cards",
+   "code": "XYP No.93"
   },
   "ceruledge-2": {
    "src": "/rustboro/cards/ceruledge-2.jpg",
    "name": "Ceruledge ex",
    "set": "Terastal Fest ex",
    "code": "SV8a No.203"
+  },
+  "trainers-5": {
+   "src": "/rustboro/cards/trainers-5.jpg",
+   "name": "Rosa's Encouragement",
+   "set": "Nihil Zero",
+   "code": "M3 No.115"
   }
  },
  "clock": {
@@ -1778,6 +1784,7 @@
      "moves": true,
      "looks": false,
      "mon": true,
+     "shiny": true,
      "roam": [
       8,
       3,
@@ -1800,7 +1807,8 @@
       2,
       13,
       7
-     ]
+     ],
+     "shiny": true
     },
     {
      "id": "ica",
@@ -1976,8 +1984,8 @@
     "11111111111111",
     "11111111111111",
     "00000000000000",
-    "00000010101000",
-    "00000010101000",
+    "00001010101000",
+    "00001010101000",
     "00000000000000",
     "00000000000000",
     "00000000000000"
@@ -2070,40 +2078,52 @@
      "page": "trainers"
     },
     {
-     "x": 6,
+     "x": 4,
      "y": 3,
      "kind": "card",
      "card": "greninja-6"
     },
     {
-     "x": 6,
+     "x": 4,
      "y": 4,
      "kind": "card",
      "card": "greninja-6"
     },
     {
-     "x": 8,
+     "x": 6,
      "y": 3,
      "kind": "card",
-     "card": "diancie-3"
+     "card": "diancie-6"
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "card",
+     "card": "diancie-6"
     },
     {
      "x": 8,
-     "y": 4,
-     "kind": "card",
-     "card": "diancie-3"
-    },
-    {
-     "x": 10,
      "y": 3,
      "kind": "card",
      "card": "ceruledge-2"
     },
     {
-     "x": 10,
+     "x": 8,
      "y": 4,
      "kind": "card",
      "card": "ceruledge-2"
+    },
+    {
+     "x": 10,
+     "y": 3,
+     "kind": "card",
+     "card": "trainers-5"
+    },
+    {
+     "x": 10,
+     "y": 4,
+     "kind": "card",
+     "card": "trainers-5"
     }
    ]
   },

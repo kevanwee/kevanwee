@@ -175,7 +175,8 @@ def blocked(w, h, cells):
 # ---------------------------------------------------------------- 2F: the card gallery
 PAGES = ['greninja', 'diancie', 'ceruledge', 'trainers']
 PAGE_TITLES = {'greninja': 'GRENINJA', 'diancie': 'DIANCIE', 'ceruledge': 'CERULEDGE', 'trainers': 'TRAINERS'}
-FEATURED = [(6, 'greninja-6'), (8, 'diancie-3'), (10, 'ceruledge-2')]
+# one highlight from each binder page, in a glass case under its page
+FEATURED = [(4, 'greninja-6'), (6, 'diancie-6'), (8, 'ceruledge-2'), (10, 'trainers-5')]
 FRAME_X = [62 + i * 31 for i in range(4)]
 # The cards: names and printings (scripts/worlds/cards.json; images in public/rustboro/cards from LimitlessTCG's scans)
 CARDS = {k: dict(name=v['name'], set=v.get('set', ''), code=v.get('code', '')) for k, v in json.loads((HERE / 'cards.json').read_text(encoding='utf-8'))['cards'].items()}
@@ -216,8 +217,8 @@ def floor_2f():
     room.alpha_composite(wall_from(F2, list(range(11))), (0, 0))          # Flat 1's own wall: stairs down at column 2
     room.alpha_composite(wall_from(F1, [1, 2, 3]), (11 * T, 0))             # and Flat 1's stairs up, at the right (to 3F, later)
     d = ImageDraw.Draw(room)
-    d.rectangle((5 * T + 4, 2 * T + 4, 11 * T - 4, 8 * T - 1), fill=(63, 122, 118, 255))
-    d.rectangle((5 * T + 6, 2 * T + 6, 11 * T - 6, 8 * T - 1), outline=(127, 188, 170, 255))
+    d.rectangle((4 * T + 4, 2 * T + 4, 11 * T - 4, 8 * T - 1), fill=(63, 122, 118, 255))
+    d.rectangle((4 * T + 6, 2 * T + 6, 11 * T - 6, 8 * T - 1), outline=(127, 188, 170, 255))
     for fx, page in zip(FRAME_X, PAGES):
         d.rectangle((fx + 11, 0, fx + 19, 1), fill=(60, 60, 70, 255))
         room.alpha_composite(binder_frame(page), (fx, 1))
@@ -293,8 +294,8 @@ def main():
             ground=f'/rustboro/seofon/1f-day.png', above='/rustboro/seofon/above.png',
             groundByTime={t: f'/rustboro/seofon/1f-{t}.png' for t in ('day', 'sunset', 'night')},
             blocked=blocked(14, 8, [(4, 2), (5, 2), (6, 2), (8, 2), (9, 2), (6, 4), (7, 4), (6, 5), (7, 5), (12, 2), (12, 3), (12, 4)]),
-            folk=[dict(about['folk'][0], x=9, y=5, facing='left', moves=True, roam=[8, 3, 13, 7]),     # Teddiursa, the host, wandering
-                  dict(about['folk'][1], x=10, y=6, roam=[0, 2, 13, 7]),                              # Froakie
+            folk=[dict(about['folk'][0], x=9, y=5, facing='left', moves=True, shiny=True, roam=[8, 3, 13, 7]),     # Teddiursa, the host, wandering
+                  dict(about['folk'][1], x=10, y=6, shiny=True, roam=[0, 2, 13, 7]),                              # Froakie
                   dict(id='ica', x=2, y=5, src='/rustboro/mons/ica.png', h=32, facing='down', moves=True, looks=False, mon=True, roam=[0, 2, 4, 7])],
             host=0, exits=[dict(x=6, y=7, to=1), dict(x=7, y=7, to=1)], closed=[],
             warps=[dict(x=sx, y=1, to='about-2f', tx=sx, ty=2, dir='down')],
