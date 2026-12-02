@@ -1,0 +1,221 @@
+{
+ "note": "The owner's binder pages. Images: LimitlessTCG's card scans (Japanese printings unless lang is en); ceruledge-1 (Simplified Chinese) is a scan the owner supplied.",
+ "cards": {
+  "greninja-1": {
+   "name": "Sparkling Greninja",
+   "set": "VSTAR Universe",
+   "code": "S12a No.33",
+   "lang": "jp"
+  },
+  "greninja-2": {
+   "name": "Greninja & Zoroark",
+   "set": "GX - Tag All Stars",
+   "code": "SM12a No.72",
+   "lang": "jp"
+  },
+  "greninja-3": {
+   "name": "Mega Greninja ex",
+   "set": "Ninja Spinner",
+   "code": "M4 No.98",
+   "lang": "jp"
+  },
+  "greninja-4": {
+   "name": "Froakie",
+   "set": "Ninja Spinner",
+   "code": "M4 No.86",
+   "lang": "jp"
+  },
+  "greninja-5": {
+   "name": "Frogadier",
+   "set": "Ninja Spinner",
+   "code": "M4 No.87",
+   "lang": "jp"
+  },
+  "greninja-6": {
+   "name": "Mega Greninja ex",
+   "set": "Ninja Spinner",
+   "code": "M4 No.114",
+   "lang": "jp"
+  },
+  "greninja-7": {
+   "name": "Greninja",
+   "set": "Sword & Shield Promotional Cards",
+   "code": "SP No.339",
+   "lang": "jp"
+  },
+  "greninja-8": {
+   "name": "Greninja ex",
+   "set": "30th Celebration",
+   "code": "M6a No.125",
+   "lang": "jp"
+  },
+  "greninja-9": {
+   "name": "Greninja BREAK",
+   "set": "Best of XY",
+   "code": "XY No.28",
+   "lang": "jp"
+  },
+  "diancie-1": {
+   "name": "Mega Diancie ex",
+   "set": "MEGA Starter Set Mega Diancie ex",
+   "code": "MBD No.5",
+   "lang": "jp"
+  },
+  "diancie-2": {
+   "name": "Mega Diancie ex",
+   "set": "Mega Dream ex",
+   "code": "M2a No.227",
+   "lang": "jp"
+  },
+  "diancie-3": {
+   "name": "Mega Diancie ex",
+   "set": "Mega Dream ex",
+   "code": "M2a No.238",
+   "lang": "jp"
+  },
+  "diancie-4": {
+   "name": "Diancie EX",
+   "set": "XY Promotional Cards",
+   "code": "XYP No.92",
+   "lang": "jp"
+  },
+  "diancie-5": {
+   "name": "Carbink",
+   "set": "Ascended Heroes",
+   "code": "ASC No.242",
+   "lang": "en"
+  },
+  "diancie-6": {
+   "name": "M Diancie EX",
+   "set": "XY Promotional Cards",
+   "code": "XYP No.93",
+   "lang": "jp"
+  },
+  "diancie-7": {
+   "name": "Diancie",
+   "set": "XY Promotional Cards",
+   "code": "XYP No.54",
+   "lang": "jp"
+  },
+  "diancie-8": {
+   "name": "Diancie",
+   "set": "VSTAR Universe",
+   "code": "S12a No.186",
+   "lang": "jp"
+  },
+  "diancie-9": {
+   "name": "Diancie",
+   "set": "Pokekyun Collection",
+   "code": "CP3 No.27",
+   "lang": "jp"
+  },
+  "ceruledge-1": {
+   "name": "Ceruledge",
+   "set": "Simplified Chinese",
+   "code": "150/07",
+   "lang": "zh"
+  },
+  "ceruledge-2": {
+   "name": "Ceruledge ex",
+   "set": "Terastal Fest ex",
+   "code": "SV8a No.203",
+   "lang": "jp"
+  },
+  "ceruledge-3": {
+   "name": "Ceruledge",
+   "set": "Super Electric Breaker",
+   "code": "SV8 No.109",
+   "lang": "jp"
+  },
+  "ceruledge-4": {
+   "name": "Ceruledge",
+   "set": "Shiny Treasure ex",
+   "code": "SV4a No.268",
+   "lang": "jp"
+  },
+  "ceruledge-5": {
+   "name": "Charcadet",
+   "set": "Shiny Treasure ex",
+   "code": "SV4a No.217",
+   "lang": "jp"
+  },
+  "ceruledge-6": {
+   "name": "Armarouge",
+   "set": "Shiny Treasure ex",
+   "code": "SV4a No.218",
+   "lang": "jp"
+  },
+  "ceruledge-7": {
+   "name": "Armarouge",
+   "set": "Scarlet ex",
+   "code": "SV1S No.80",
+   "lang": "jp"
+  },
+  "ceruledge-8": {
+   "name": "Charcadet",
+   "set": "Inferno X",
+   "code": "M2 No.83",
+   "lang": "jp"
+  },
+  "ceruledge-9": {
+   "name": "Armarouge",
+   "set": "Abyss Eye",
+   "code": "M5 No.83",
+   "lang": "jp"
+  },
+  "trainers-1": {
+   "name": "Zinnia's Trust",
+   "set": "Storm Emeralda",
+   "code": "M6 No.102",
+   "lang": "jp"
+  },
+  "trainers-2": {
+   "name": "Zinnia's Trust",
+   "set": "Storm Emeralda",
+   "code": "M6 No.112",
+   "lang": "jp"
+  },
+  "trainers-3": {
+   "name": "Braixen",
+   "set": "Incandescent Arcana",
+   "code": "S11a No.69",
+   "lang": "jp"
+  },
+  "trainers-4": {
+   "name": "Rosa's Encouragement",
+   "set": "Nihil Zero",
+   "code": "M3 No.107",
+   "lang": "jp"
+  },
+  "trainers-5": {
+   "name": "Rosa's Encouragement",
+   "set": "Nihil Zero",
+   "code": "M3 No.115",
+   "lang": "jp"
+  },
+  "trainers-6": {
+   "name": "Serperior V",
+   "set": "Silver Tempest",
+   "code": "SIT No.TG13",
+   "lang": "en"
+  },
+  "trainers-7": {
+   "name": "Elesa's Sparkle",
+   "set": "Fusion Arts",
+   "code": "S8 No.113",
+   "lang": "jp"
+  },
+  "trainers-8": {
+   "name": "Elesa's Sparkle",
+   "set": "VSTAR Universe",
+   "code": "S12a No.246",
+   "lang": "jp"
+  },
+  "trainers-9": {
+   "name": "Flaaffy",
+   "set": "VMAX Climax",
+   "code": "S8b No.194",
+   "lang": "jp"
+  }
+ }
+}

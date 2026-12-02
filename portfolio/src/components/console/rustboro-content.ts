@@ -85,6 +85,10 @@ export const BADGES: string[] = [
 
 /** Townsfolk with lines of their own, by sprite id. */
 export const FOLK_SPECIAL: Record<string, string[]> = {
+  // Seofon's House: LITTLE ICA, and Brendan and May visiting Cutter's House (lines to come).
+  ica: ["BRRRR BRRRRRRR!"],
+  brendan: ["…"],
+  may: ["…"],
   // Elesa, the Nimbasa Gym Leader, out of place on purpose: a wink at a portfolio that mixes law, code and
   // consulting the way this town mixes Hoenn, Unova, Kalos and Paldea.
   elesa: [
@@ -120,7 +124,7 @@ export function signLine(script: string) {
   if (script.includes("Pokemart")) return "POKé MART · KEVAN in the media";
   if (script.includes("PokemonCenter")) return "POKéMON CENTER · Get in touch with KEVAN";
   if (script.includes("Devon")) return "DEVON CORPORATION · KEVAN's projects";
-  if (script.includes("Cutter")) return "SEOFON'S HOUSE · About KEVAN";
+  if (script.includes("Cutter")) return "CUTTER'S HOUSE";
   if (script.includes("Tunnel")) return "RUSTURF TUNNEL is closed for now. Come back later!";
   return "RUSTBORO CITY · KEVAN's portfolio. Walk into a building to look inside.";
 }
