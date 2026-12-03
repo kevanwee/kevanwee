@@ -5,11 +5,12 @@ The rooms are built from pokeemerald's own tiles at the pinned revision (Rustbor
 stairs, Brendan's house for the room's floor, bed and rug) with Kevan's furniture drawn on top (seofon_art.py: the
 desk with the YOASOBI monitor and the Keychron, the T1 chair, the bookcase with the trophies, the coffee table with
 the 1971 map, the floor-to-ceiling window at day / sunset / night). The gallery hangs the owner's binder pages and
-shows three featured cards in glass cases.
+shows a featured card from each page in a glass case. The rooftop above (Emerald's Lilycove Department Store roof)
+has Yangyang at the railing; after her first words each visit her picture pops up and birds sweep in.
 
 Writes public/rustboro/seofon/*.png, public/rustboro/people/{brendan,may}.png and src/data/seofon.json, which the game
-merges over rustboro.json (rooms, door remapping, binder pages). Ica's follower sheet (public/rustboro/mons/ica.png)
-and the card images (public/rustboro/cards/) are made separately and only referenced here.
+merges over rustboro.json (rooms, door remapping, binder pages). Ica's follower sheet (public/rustboro/mons/ica.png),
+Yangyang's sheet, portrait and cutscene picture (public/rustboro/people/yangyang.png, seofon/yangyang-*.png) and the card images (public/rustboro/cards/) are made separately and only referenced here.
 
 Run explicitly: python scripts/worlds/export-seofon.py
 """
@@ -268,6 +269,30 @@ def wallclock():
                 timezone='Asia/Singapore')
 
 
+# ---------------------------------------------------------------- the rooftop (the house's top floor for now)
+ROOF = 'LAYOUT_LILYCOVE_CITY_DEPARTMENT_STORE_ROOFTOP'     # Emerald's Lilycove Department Store rooftop, its people left out
+ROOF_STAIRS = (13, 3)                                     # its warp (the stairwell door)
+YANG = (8, 2)                                             # Yangyang, at the back railing by the vending machines
+# The birds that sweep in once Yangyang has spoken (each visit) (landing tile, where they fly in from in px, delay in frames)
+FLOCK = [('pidgey', 6, 2, (-150, -90), 0), ('taillow', 10, 2, (150, -100), 8), ('swablu', 5, 3, (-170, -20), 16),
+         ('wingull', 11, 3, (170, -40), 22), ('swellow', 6, 4, (-140, -140), 30), ('starly', 10, 4, (140, -150), 36),
+         ('pelipper', 3, 6, (-180, 30), 44), ('fletchling', 12, 5, (180, 10), 50)]
+
+def rooftop():
+    """The rooftop's ground and above layers, and its collision, drawn the way export-rustboro.py draws maps."""
+    t = Tiles(ROOF); L = t.L; w, h = L['width'], L['height']
+    layers = []
+    for top in (False, True):
+        img = Image.new('RGBA', (w * T, h * T), (0, 0, 0, 0)); px = img.load()
+        for y in range(h):
+            for x in range(w):
+                refs, attr = legacy.lookup_metatile(t.blocks[y * w + x] & 0x3FF, t.mp, t.ms, t.ap, t.sa)
+                if refs: er.draw_metatile(px, x * T, y * T, refs, (attr >> 12) & 0xF, top, t.tp, t.ts, t.pals, {}, 512)
+        layers.append(img)
+    grid = legacy.build_collision_grid(t.blocks, w, h)
+    return layers[0], layers[1], [''.join('1' if c else '0' for c in row) for row in grid], w, h
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     clock_data = wallclock()
@@ -275,6 +300,8 @@ def main():
     art.chair().image().save(OUT / 'chair.png', optimize=True)
     floor_2f().save(OUT / '2f.png', optimize=True)
     empty = Image.new('RGBA', (14 * T, 8 * T), (0, 0, 0, 0)); empty.save(OUT / 'above.png', optimize=True)
+    roof_ground, roof_above, roof_blocked, rw, rh = rooftop()
+    roof_ground.save(OUT / 'roof.png', optimize=True); roof_above.save(OUT / 'roof-above.png', optimize=True)
 
     # Brendan and May, visiting Cutter's House (their Emerald overworld sheets)
     people = {}
@@ -321,11 +348,26 @@ def main():
             folk=[dict(id='dratini', x=12, y=5, src='/rustboro/mons/dratini.png', h=32, facing='left', moves=True, looks=False, mon=True, shiny=True, roam=[3, 2, 13, 7])],
             exits=[], closed=[],
             warps=[dict(x=sx, y=1, to='about', tx=sx, ty=2, dir='down'),
-                   dict(x=12, y=1, to=None, text="The stairs up to 3F are still being built. Please come back later!")],
+                   dict(x=12, y=1, to='about-roof', tx=ROOF_STAIRS[0], ty=ROOF_STAIRS[1] + 1, dir='down')],   # the top floor for now: the roof
             inspect=[
                 *[dict(x=x, y=1, kind='binder', page=page) for page, cols in zip(PAGES, ((4, 5), (6, 7), (8, 9), (10, 11))) for x in cols],
                 *[dict(x=x, y=y, kind='card', card=card) for x, card in FEATURED for y in (3, 4)],
             ]),
+        'about-roof': dict(
+            width=rw, height=rh, name='ROOFTOP', popup='wood',
+            ground='/rustboro/seofon/roof.png', above='/rustboro/seofon/roof-above.png', blocked=roof_blocked,
+            # "Hear the Wind Sing" (Wuthering Waves OST, the official upload: KURO GAMES via YouTube) through YouTube's
+            # embed while Seofon is up here; Littleroot's theme instead when the sound is off.
+            tube=dict(id='yA8jQc2KneE', title='Hear the Wind Sing'),
+            flockLines=['{NAME} is riding the wind.', '{NAME} is preening its feathers.', '{NAME} is keeping close to YANGYANG.'],
+            folk=[dict(id='yangyang', x=YANG[0], y=YANG[1], src='/rustboro/people/yangyang.png', h=32, facing='down', moves=False, looks=False, mon=True,
+                       portrait='/rustboro/seofon/yangyang-portrait.png', cutscene='/rustboro/seofon/yangyang-cutscene.png')],
+            # ...and once her first line each visit is over and her picture has popped up, the birds sweep in
+            flock=[dict(id=b, x=x, y=y, src=f'/rustboro/mons/{b}.png', h=32, facing='down', moves=False, looks=True, mon=True, fly=[ox, oy, delay])
+                   for b, x, y, (ox, oy), delay in FLOCK],
+            exits=[], closed=[],
+            warps=[dict(x=ROOF_STAIRS[0], y=ROOF_STAIRS[1], to='about-2f', tx=12, ty=2, dir='down')],
+            inspect=[dict(x=x, y=1, text="A vending machine. It's sold out of FRESH WATER.") for x in (9, 10)]),
         'cutters': dict(
             {k: v for k, v in about.items() if k not in ('folk', 'host')}, name="Cutter's House",
             folk=[dict(id='brendan', x=7, y=5, src=people['brendan'][0], h=people['brendan'][1], facing='left', moves=False, looks=True),
@@ -333,7 +375,7 @@ def main():
     }
     data = dict(
         doors={'1': dict(section='about', name="Seofon's House"), '8': dict(section='cutters', name="Cutter's House")},
-        music={},   # each floor has its own entry in rustboro-music.json (export-music.py MAPS)
+        music={'about-roof': 'about'},   # 1F and 2F have entries in rustboro-music.json (export-music.py MAPS); the roof borrows 1F's
         binders={p: dict(title=PAGE_TITLES[p], cards=[dict(src=f'/rustboro/cards/{p}-{i}.jpg', **CARDS[f'{p}-{i}']) for i in range(1, 10)]) for p in PAGES},
         cards={c: dict(src=f'/rustboro/cards/{c}.jpg', **CARDS[c]) for _, c in FEATURED},
         clock=clock_data,

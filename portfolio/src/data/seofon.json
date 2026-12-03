@@ -9,7 +9,9 @@
    "name": "Cutter's House"
   }
  },
- "music": {},
+ "music": {
+  "about-roof": "about"
+ },
  "binders": {
   "greninja": {
    "title": "GRENINJA",
@@ -2024,8 +2026,10 @@
     {
      "x": 12,
      "y": 1,
-     "to": null,
-     "text": "The stairs up to 3F are still being built. Please come back later!"
+     "to": "about-roof",
+     "tx": 13,
+     "ty": 4,
+     "dir": "down"
     }
    ],
    "inspect": [
@@ -2124,6 +2128,206 @@
      "y": 4,
      "kind": "card",
      "card": "trainers-5"
+    }
+   ]
+  },
+  "about-roof": {
+   "width": 18,
+   "height": 12,
+   "name": "ROOFTOP",
+   "popup": "wood",
+   "ground": "/rustboro/seofon/roof.png",
+   "above": "/rustboro/seofon/roof-above.png",
+   "blocked": [
+    "111111111111111100",
+    "100000000110111100",
+    "100000000000111111",
+    "111000000000101001",
+    "100000000000000011",
+    "111001100110000011",
+    "100000000000000001",
+    "111111111111111111",
+    "111111111111111111",
+    "111111111111111111",
+    "111111111111111111",
+    "111111111111111111"
+   ],
+   "tube": {
+    "id": "yA8jQc2KneE",
+    "title": "Hear the Wind Sing"
+   },
+   "flockLines": [
+    "{NAME} is riding the wind.",
+    "{NAME} is preening its feathers.",
+    "{NAME} is keeping close to YANGYANG."
+   ],
+   "folk": [
+    {
+     "id": "yangyang",
+     "x": 8,
+     "y": 2,
+     "src": "/rustboro/people/yangyang.png",
+     "h": 32,
+     "facing": "down",
+     "moves": false,
+     "looks": false,
+     "mon": true,
+     "portrait": "/rustboro/seofon/yangyang-portrait.png",
+     "cutscene": "/rustboro/seofon/yangyang-cutscene.png"
+    }
+   ],
+   "flock": [
+    {
+     "id": "pidgey",
+     "x": 6,
+     "y": 2,
+     "src": "/rustboro/mons/pidgey.png",
+     "h": 32,
+     "facing": "down",
+     "moves": false,
+     "looks": true,
+     "mon": true,
+     "fly": [
+      -150,
+      -90,
+      0
+     ]
+    },
+    {
+     "id": "taillow",
+     "x": 10,
+     "y": 2,
+     "src": "/rustboro/mons/taillow.png",
+     "h": 32,
+     "facing": "down",
+     "moves": false,
+     "looks": true,
+     "mon": true,
+     "fly": [
+      150,
+      -100,
+      8
+     ]
+    },
+    {
+     "id": "swablu",
+     "x": 5,
+     "y": 3,
+     "src": "/rustboro/mons/swablu.png",
+     "h": 32,
+     "facing": "down",
+     "moves": false,
+     "looks": true,
+     "mon": true,
+     "fly": [
+      -170,
+      -20,
+      16
+     ]
+    },
+    {
+     "id": "wingull",
+     "x": 11,
+     "y": 3,
+     "src": "/rustboro/mons/wingull.png",
+     "h": 32,
+     "facing": "down",
+     "moves": false,
+     "looks": true,
+     "mon": true,
+     "fly": [
+      170,
+      -40,
+      22
+     ]
+    },
+    {
+     "id": "swellow",
+     "x": 6,
+     "y": 4,
+     "src": "/rustboro/mons/swellow.png",
+     "h": 32,
+     "facing": "down",
+     "moves": false,
+     "looks": true,
+     "mon": true,
+     "fly": [
+      -140,
+      -140,
+      30
+     ]
+    },
+    {
+     "id": "starly",
+     "x": 10,
+     "y": 4,
+     "src": "/rustboro/mons/starly.png",
+     "h": 32,
+     "facing": "down",
+     "moves": false,
+     "looks": true,
+     "mon": true,
+     "fly": [
+      140,
+      -150,
+      36
+     ]
+    },
+    {
+     "id": "pelipper",
+     "x": 3,
+     "y": 6,
+     "src": "/rustboro/mons/pelipper.png",
+     "h": 32,
+     "facing": "down",
+     "moves": false,
+     "looks": true,
+     "mon": true,
+     "fly": [
+      -180,
+      30,
+      44
+     ]
+    },
+    {
+     "id": "fletchling",
+     "x": 12,
+     "y": 5,
+     "src": "/rustboro/mons/fletchling.png",
+     "h": 32,
+     "facing": "down",
+     "moves": false,
+     "looks": true,
+     "mon": true,
+     "fly": [
+      180,
+      10,
+      50
+     ]
+    }
+   ],
+   "exits": [],
+   "closed": [],
+   "warps": [
+    {
+     "x": 13,
+     "y": 3,
+     "to": "about-2f",
+     "tx": 12,
+     "ty": 2,
+     "dir": "down"
+    }
+   ],
+   "inspect": [
+    {
+     "x": 9,
+     "y": 1,
+     "text": "A vending machine. It's sold out of FRESH WATER."
+    },
+    {
+     "x": 10,
+     "y": 1,
+     "text": "A vending machine. It's sold out of FRESH WATER."
     }
    ]
   },

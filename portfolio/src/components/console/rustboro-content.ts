@@ -103,6 +103,17 @@ export const FOLK_SPECIAL: Record<string, string[]> = {
   fidough: ["Fido…", "…is he from 86?"],
 };
 
+/** Residents who say one of their lines at random each time (Yangyang, on the rooftop of Seofon's House). */
+export const FOLK_QUOTES: Record<string, string[]> = {
+  yangyang: [
+    "Protection takes many forms. It can be stepping up for the defenseless, lifting someone out of hardship, or simply offering a quiet ear for someone who's hurting. But whatever the case may be, you must be strong enough to support others.",
+    "The wind has taught and guided me. Perhaps, it's up to me to search for the final answer. And I believe it lies within the wind.",
+    "Follow the wind's lead.",
+    "These wings will soar across the skies and the wilds, reach shores no one has set foot on before... and build a bridge that channels all voices of the world.",
+    "Even if your journey takes you somewhere winds don't blow; even if the Streams no longer carry your voice... As long as you carry it and call my name, I will find my way back to you.",
+  ],
+};
+
 export function folkLine(map: string, index: number) {
   const lines = FOLK_LINES[map] ?? FOLK_LINES.town;
   return lines[index % lines.length];
