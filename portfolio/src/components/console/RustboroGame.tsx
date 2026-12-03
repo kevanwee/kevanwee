@@ -13,7 +13,7 @@ import { hasShiny, loadShiny, rollShiny, shinyOf } from "./shiny";
 import { arrowBattle, drawBattle, envFor, pressBattle, preloadBattle, showsField, startBattle, stepBattle, tapBattle, type Battle } from "./battle";
 import { art, drawDialog, drawPopup, drawMenu, drawText, drawWindow, INK, ITEM_INDEX, measure, pages, wrap } from "./gen3-text";
 import { achievements } from "@/data/index";
-import { BADGES, FOLK_SPECIAL, FOLLOWER_LINES, folkLine, HOST_LINES, PARTY, POCKETS, signLine, stats } from "./rustboro-content";
+import { BADGES, FOLK_QUOTES, FOLK_SPECIAL, FOLLOWER_LINES, folkLine, HOST_LINES, PARTY, POCKETS, signLine, stats } from "./rustboro-content";
 
 /* Rustboro City on the 3DS's top screen (240x160, the GBA's own size). Seofon walks pokeemerald's real map and the
    six buildings the portfolio uses (scripts/worlds/export-rustboro.py) on their tile grids. Townsfolk wander and
@@ -23,7 +23,7 @@ import { BADGES, FOLK_SPECIAL, FOLLOWER_LINES, folkLine, HOST_LINES, PARTY, POCK
 export type Dir = "up" | "down" | "left" | "right";
 export type Button = "a" | "b" | "start" | "select";
 export type GameHandle = { hold: (dir: Dir | null) => void; press: (key: Button) => void; run: (on: boolean) => void; walkTo: (section: string) => void };
-type Room = { width: number; height: number; ground: string; above: string; blocked: string[]; folk: ((typeof town.folk)[number] & { bw2?: boolean; mon?: boolean; roam?: number[]; gen1?: boolean; single?: boolean; dp?: boolean; fw?: number; frames?: number })[];
+type Room = { width: number; height: number; ground: string; above: string; blocked: string[]; folk: ((typeof town.folk)[number] & { bw2?: boolean; mon?: boolean; roam?: number[]; gen1?: boolean; single?: boolean; dp?: boolean; fw?: number; frames?: number; portrait?: string; fly?: number[]; cutscene?: string })[];
   exits?: { x: number; y: number; to: number }[]; closed?: number[][]; host?: number; name?: string | null;
   /** Legendary rooms: the return ring's tile, where Seofon arrives, and the legendary waiting there. */
   ring?: number[]; arrive?: number[]; legend?: string;
@@ -44,6 +44,11 @@ type Room = { width: number; height: number; ground: string; above: string; bloc
   /** A keyboard's RGB underglow: `n` lights `step` px apart from (x, y), cycling through a rainbow that flows along. */
   rgb?: { x: number; y: number; n: number; step: number };
   seat?: { x: number; y: number; src: string; dx: number; dy: number };
+  /** A song (YouTube video id) that plays through YouTube's embed while Seofon is in this room, sound on. */
+  tube?: { id: string; title: string };
+  /** Birds that fly in once a resident's cutscene ends (the rooftop), and what they say ({NAME}: the species). */
+  flock?: Room["folk"];
+  flockLines?: string[];
   inspect?: { x: number; y: number; text?: string | string[]; kind?: string; page?: string; card?: string }[] };
 type Folk = { id: string; src: string; h: number; x: number; y: number; dir: Dir; moving: Dir | null; t: number; step: number;
   home: [number, number]; wait: number; moves: boolean; looks: boolean; bw2: boolean;
@@ -55,10 +60,15 @@ type Folk = { id: string; src: string; h: number; x: number; y: number; dir: Dir
   /** A legendary out of reach (in lava or a pool Seofon can't get onto) comes ashore along these steps when he's near. */
   approach: Dir[] | null;
   /** Shiny (Shiny Charm odds); `sparkle` counts frames since its sparkle started on screen (-1: not yet). */
-  shiny: boolean; sparkle: number };
+  shiny: boolean; sparkle: number;
+  /** Flying in (the rooftop's birds): frames since arrival, where it comes from (px from its tile), its delay. */
+  fly: { t: number; ox: number; oy: number; delay: number } | null;
+  /** Art shown beside the dialogue box when Seofon talks to them, and the picture that pops up after (once a visit). */
+  portrait: string | null; cutscene: string | null };
 type Ui =
   | { kind: "none" }
-  | { kind: "talk"; pages: string[][]; page: number; section?: string; cursor: number; act?: (choice: number) => void }
+  | { kind: "talk"; pages: string[][]; page: number; section?: string; cursor: number; act?: (choice: number) => void; portrait?: string; then?: () => void }
+  | { kind: "cutscene"; src: string; t: number; closing: number | null; then: () => void }
   | { kind: "start"; cursor: number }
   | { kind: "party"; cursor: number; note: string | null; menu: number | null; switching: number | null }
   | { kind: "summary"; mon: number; page: number; ribbon: number }
@@ -90,14 +100,16 @@ const clockTime = (): [number, number] => {
 const timeOfDay = (): "day" | "sunset" | "night" => { const h = new Date().getHours(); return h >= 7 && h < 17 ? "day" : (h >= 17 && h < 19) || (h >= 5 && h < 7) ? "sunset" : "night"; };
 /** YOASOBI's "Ano Yume o Nazotte" (official video, YOASOBI's channel), played through YouTube's own embed, unseen,
  *  while Seofon listens at the monitor. Only after the visitor presses A there; stops on leaving or closing. */
-const YOASOBI = "https://www.youtube-nocookie.com/embed/sAuEeM_6zpk?autoplay=1&controls=0&playsinline=1";
 let yt: HTMLIFrameElement | null = null;
-const startYoasobi = () => {
+/** A song through YouTube's own embed (no-cookie), unseen; one at a time. */
+const startTube = (id: string, title: string) => {
   if (yt) return;
-  yt = document.createElement("iframe"); yt.src = YOASOBI; yt.allow = "autoplay; encrypted-media"; yt.title = "YOASOBI - Ano Yume o Nazotte";
+  yt = document.createElement("iframe"); yt.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&controls=0&playsinline=1&loop=1&playlist=${id}`;
+  yt.allow = "autoplay; encrypted-media"; yt.title = title;
   Object.assign(yt.style, { position: "fixed", width: "2px", height: "2px", left: "-20px", top: "-20px", opacity: "0", pointerEvents: "none", border: "0" });
   document.body.appendChild(yt);
 };
+const startYoasobi = () => startTube("sAuEeM_6zpk", "YOASOBI - Ano Yume o Nazotte");
 const stopYoasobi = () => { yt?.remove(); yt = null; };
 const T = town.tile, VIEW_W = 240, VIEW_H = 160, FRAME = town.rosa.frame;
 const WALK = 16, RUN = 8;                                  // frames per tile: Gen 3 walking and running pace
@@ -178,11 +190,16 @@ const spawnFolk = (r: Room): Folk[] => r.folk.map(f => ({
   sheet: f.gen1 ? "gen1" : f.single ? "single" : f.dp ? "dp" : null, fw: f.fw ?? 16, frames: f.frames ?? 1,
   approach: r.legend === f.id ? approachFor(r, f.x, f.y) : null,
   // Legendaries can be shiny too, except in Red/Blue's rooms (Gen 1 had no shiny Pokémon).
-  shiny: (f as { shiny?: boolean }).shiny === true || (r.legend === f.id && eraOf(r) !== "gen1" && rollShiny()), sparkle: -1 }));
+  shiny: (f as { shiny?: boolean }).shiny === true || (r.legend === f.id && eraOf(r) !== "gen1" && rollShiny()), sparkle: -1,
+  fly: f.fly ? { t: 0, ox: f.fly[0], oy: f.fly[1], delay: f.fly[2] ?? 0 } : null, portrait: f.portrait ?? null, cutscene: f.cutscene ?? null }));
+/** Frames a bird takes to glide in from off screen to its tile. */
+const FLY = 72;
 /** Follower-style POKéMON never stand still: their two frames loop like sAnim_Go*2F (0,1,1,0), faster on the move. */
 const monStep = (tick: number, moving: boolean) => [0, 1, 1, 0][Math.floor(tick / (moving ? 6 : 10)) % 4];
 /** Every species' follower sprite: [frame size, asymmetric]. */
 const MONS = (town as unknown as { mons: Record<string, [number, boolean]> }).mons;
+/** Residents on follower-style sheets who aren't POKéMON: [frame size, asymmetric] (Yangyang's right frames are her own). */
+const SHEETS: Record<string, [number, boolean]> = { yangyang: [32, true] };
 /** Species that wait behind a Hoopa ring never roam the overworld, so meeting them stays a surprise. */
 const LEGENDARY = new Set(Object.values(ROOMS).map(r => r.legend).filter(Boolean) as string[]);
 const SPECIES = Object.keys(MONS).filter(m => !LEGENDARY.has(m));
@@ -266,6 +283,8 @@ function fresh() {
     /** Species seen shiny, with the eras of the shiny sprites seen. */
     shinySeen: {} as Record<string, string[]>,
     pet: { x: town.start[0], y: town.start[1], dir: "down", moving: null, t: 0, shown: false } as Pet,
+    /** The rooftop's birds have come this visit (after Yangyang's cutscene). */
+    flocked: false,
     portals: [] as Portal[], back: null as { x: number; y: number; dir: Dir } | null,
     bumped: -99, jumpSteps: 0, door: null as { anim: DoorAnim; t: number; mode: "open" | "in" | "opened" | "close"; then?: () => void } | null, surfing: false, landing: false, climbing: false, popup: null as { name: string; theme: string; t: number } | null, ripples: [] as { x: number; y: number; t: number }[],
     grassFx: [] as { x: number; y: number; kind: string; t: number }[],
@@ -353,7 +372,7 @@ function settle(g: State) {
   if (g.pet.moving) { g.pet.x += DELTA[g.pet.moving][0]; g.pet.y += DELTA[g.pet.moving][1]; g.pet.moving = null; }
   if (g.fade) { if (!g.fade.done) g.fade.then(); g.fade = null; if (g.moving) settle(g); }
   g.held = null; g.queue = []; g.running = false; g.goal = null;
-  if (g.ui.kind === "talk") g.ui = { kind: "none" };
+  if (g.ui.kind === "talk" || g.ui.kind === "cutscene") g.ui = { kind: "none" };
   save(g);
 }
 const dirTo = (dx: number, dy: number): Dir => (dx > 0 ? "right" : dx < 0 ? "left" : dy > 0 ? "down" : "up");
@@ -377,6 +396,15 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
   const handlers = useRef({ onSection, onLink }); handlers.current = { onSection, onLink };
 
   const room = () => ROOMS[s.map];
+  /** The rooftop's birds take off for their tiles (any whose tile Seofon or his POKéMON is on stays away). */
+  const releaseFlock = () => {
+    const r = room(); s.flocked = true; s.ui = { kind: "none" };
+    if (!r.flock?.length) return;
+    const taken = (x: number, y: number) => (s.x === x && s.y === y) || (s.pet.shown && s.pet.x === x && s.pet.y === y);
+    const birds = spawnFolk({ ...r, folk: r.flock }).filter(b => !taken(b.x, b.y));
+    s.folk.push(...birds);
+    if (birds[0]) cry(birds[0].id);
+  };
   const folkAt = (x: number, y: number) => s.folk.find(f => (f.x === x && f.y === y) ||
     (f.moving && f.x + DELTA[f.moving][0] === x && f.y + DELTA[f.moving][1] === y));
   const say = (text: string | string[], section?: string, act?: (choice: number) => void) => {
@@ -417,9 +445,10 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     se("exit"); stopYoasobi();
     fadeTo(() => {
       const r = ROOMS[w.to!], x = w.tx!, y = w.ty!, dir = w.dir ?? "down";
-      Object.assign(s, { map: w.to!, x, y, dir, moving: null, folk: spawnFolk(r) });
+      Object.assign(s, { map: w.to!, x, y, dir, moving: null, folk: spawnFolk(r), flocked: false });
       s.pet = { x, y, dir, moving: null, t: 0, shown: false }; s.surfing = s.climbing = s.landing = false; save(s);
-      announce();   // the floor's name: SEOFON'S HOUSE, 2F, ...
+      announce();   // the floor's name: SEOFON'S HOUSE, 2F, ROOFTOP
+      if (r.tube && !isMuted()) startTube(r.tube.id, r.tube.title);
     });
   };
   /** Steps from the mat to where Seofon can speak to the host (beside them, or across a counter). */
@@ -547,6 +576,15 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
           env: envFor(who.id, r.name ?? "", Boolean(r.grass)), owned: s.owned.includes(who.id),
           lead: { species: lead.species, name: lead.name, level: lead.level, maxHp: stats(lead).values[0] } }) };
       }
+      else if (FOLK_QUOTES[who.id]) {   // one of their lines at random, with their portrait beside the box
+        const lines = FOLK_QUOTES[who.id];
+        say(lines[Math.floor(Math.random() * lines.length)]);
+        if (who.portrait && s.ui.kind === "talk") s.ui.portrait = who.portrait;
+        // The first time each visit: her picture pops up as the dialogue closes, then the birds sweep in.
+        const pic = who.cutscene;
+        if (pic && !s.flocked && s.ui.kind === "talk") s.ui.then = () => { s.ui = { kind: "cutscene", src: pic, t: 0, closing: null, then: releaseFlock }; };
+      }
+      else if (who.mon && r.flockLines && !FOLK_SPECIAL[who.id]) say(r.flockLines[Math.floor(Math.random() * r.flockLines.length)].replace("{NAME}", monName(who.id)));
       else say(FOLK_SPECIAL[who.id] ?? folkLine(s.map, index));
       return;
     }
@@ -670,9 +708,10 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         s.ui = { kind: "none" }; if (choice) se("select"); act(choice); return;
       }
       if (ui.section && key === "a" && ui.cursor === 0) { se("select"); s.ui = { kind: "none" }; handlers.current.onSection(ui.section); return; }
-      if (key === "a" || key === "b") { se("select"); s.ui = { kind: "none" }; }
+      if (key === "a" || key === "b") { se("select"); s.ui = { kind: "none" }; ui.then?.(); }
       return;
     }
+    if (ui.kind === "cutscene") { if ((key === "a" || key === "b") && ui.t >= 16 && ui.closing === null) { ui.closing = 0; se("select"); } return; }
     if (ui.kind === "start") {
       const item = START_ITEMS[ui.cursor];
       if (key === "b" || key === "start" || (key === "a" && item === "EXIT")) { se("select"); s.ui = { kind: "none" }; }
@@ -787,7 +826,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       return;
     }
     if (ui.kind === "title") { press("a"); return; }
-    if (ui.kind === "clock") { press("b"); return; }
+    if (ui.kind === "clock" || ui.kind === "cutscene") { press("b"); return; }
     if (ui.kind === "binder") {
       if (ui.zoom) { press("b"); return; }
       const c = Math.floor((px - 64) / 39), r = Math.floor((py - 18) / 46);
@@ -857,13 +896,18 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       const species = SPECIES[Math.floor(Math.random() * SPECIES.length)];
       s.folk.push({ id: species, src: `/rustboro/mons/${species}.png`, h: MONS[species][0], x, y, dir: DIRS[Math.floor(Math.random() * 4)],
         moving: null, t: 0, step: 0, home: [x, y], wait: 30 + Math.random() * 120, moves: true, looks: false, bw2: false, mon: true, roam: null, wild: true,
-        sheet: null, fw: 32, frames: 1, approach: null, shiny: rollShiny(), sparkle: -1 });
+        sheet: null, fw: 32, frames: 1, approach: null, shiny: rollShiny(), sparkle: -1, fly: null, portrait: null, cutscene: null });
     };
 
     const updateFolk = (dt: number) => {
       updateWild();
       const r = room();
       for (const f of s.folk) {
+        if (f.fly) {   // gliding in: lands facing down once its flight is over
+          f.fly.t += dt;
+          if (f.fly.t >= f.fly.delay + FLY) { f.fly = null; f.dir = "down"; f.wait = 60 + Math.random() * 120; }
+          continue;
+        }
         if (f.moving) {
           f.t += dt;
           if (f.t >= WALK) { f.x += DELTA[f.moving][0]; f.y += DELTA[f.moving][1]; f.moving = null; f.t = 0; f.step++; }
@@ -964,15 +1008,25 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
           continue;
         }
         if (f.mon) {  // a POKéMON: follower sheet, frames 0-1 down, 2-3 up, 4-5 left, right mirrored or 6-7
-          const [size, asym] = MONS[f.id] ?? [32, false];
+          const [size, asym] = MONS[f.id] ?? SHEETS[f.id] ?? [32, false];
           const sheet = (f.shiny && shinyOf("ow", f.id, f.src, img, ready)) || img(f.src);
           const base = { down: 0, up: 2, left: 4, right: asym ? 6 : 4 }[f.dir];
           const fr = base + monStep(s.tick, Boolean(f.moving));
-          const mx = x + 8 - size / 2, my = y + 16 - size, flip = f.dir === "right" && !asym;
-          sprites.push({ y, draw: () => {
+          let mx = x + 8 - size / 2, my = y + 16 - size, flip = f.dir === "right" && !asym, shadow: [number, number] | null = null;
+          if (f.fly) {   // still in the air: slides in from (ox, oy), coming down as it nears its tile, its shadow under it
+            if (f.fly.t < f.fly.delay) continue;
+            const k = Math.min(1, (f.fly.t - f.fly.delay) / FLY), e = 1 - (1 - k) * (1 - k), away = 1 - e;
+            mx += Math.round(f.fly.ox * away); my += Math.round(f.fly.oy * away);
+            shadow = [mx + size / 2, my + size - 2];
+            my -= Math.round(24 * away);
+            flip = f.fly.ox < 0 && !asym;   // facing the way it flies: left-facing frames, mirrored when it comes from the left
+          }
+          const fr2 = f.fly ? 4 + monStep(s.tick, true) : fr;
+          sprites.push({ y: f.fly ? y + 64 : y, draw: () => {
+            if (shadow) { ctx.fillStyle = "rgba(0,0,0,0.25)"; ctx.beginPath(); ctx.ellipse(shadow[0], shadow[1], 6, 2, 0, 0, Math.PI * 2); ctx.fill(); }
             ctx.save();
-            if (flip) { ctx.translate(mx + size, 0); ctx.scale(-1, 1); ctx.drawImage(sheet, fr * size, 0, size, size, 0, my, size, size); }
-            else ctx.drawImage(sheet, fr * size, 0, size, size, mx, my, size, size);
+            if (flip) { ctx.translate(mx + size, 0); ctx.scale(-1, 1); ctx.drawImage(sheet, fr2 * size, 0, size, size, 0, my, size, size); }
+            else ctx.drawImage(sheet, fr2 * size, 0, size, size, mx, my, size, size);
             ctx.restore();
           } });
           continue;
@@ -1058,6 +1112,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       // Pokédex: every POKéMON that comes on screen is seen (legendaries earn their room's era sprite).
       for (const f of s.folk) {
         if (!f.mon && !f.sheet && !(f.bw2 && r.legend === f.id)) continue;
+        if (f.mon && !MONS[f.id]) continue;   // residents drawn on follower sheets (Ica, Yangyang) aren't POKéMON
         const sx = f.x * T - cam.x, sy = f.y * T - cam.y;
         if (sx < -T || sy < -T || sx > VIEW_W || sy > VIEW_H) continue;
         const era = r.legend === f.id ? eraOf(r) : "gen3", had = s.seen[f.id];
@@ -1311,6 +1366,21 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       hand(CLOCK.minute, mm * 6);
       hand(CLOCK.hour, (hh % 12) * 30 + Math.floor(mm / 2));
     };
+    /** A cutscene picture (Yangyang, before the birds come): the screen washes pale, then a window opens from the
+     *  centre over 12 frames with the picture; A or B (or 6 seconds) closes it over 10 frames and the scene goes on. */
+    const drawCutscene = (ui: Extract<Ui, { kind: "cutscene" }>) => {
+      drawWorld();
+      const open = Math.min(1, ui.t / 12), k = ui.closing === null ? open : Math.max(0, 1 - ui.closing / 10);
+      ctx.fillStyle = `rgba(232,240,255,${0.55 * k})`; ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+      const PW = 224, PH = 120, w = Math.max(2, Math.round(PW * k)), h = Math.max(2, Math.round(PH * k));
+      const x = Math.round((VIEW_W - w) / 2), y = Math.round((VIEW_H - h) / 2);
+      if (k > 0) drawWindow(ctx, x, y, w, h);
+      const pic = img(ui.src);
+      if (k === 1 && ready(pic)) ctx.drawImage(pic, x, y, PW, PH);
+      ui.t += 1;
+      if (ui.closing === null && ui.t > 360) ui.closing = 0;
+      if (ui.closing !== null && (ui.closing += 1) > 10) ui.then();
+    };
     const drawBag = (ui: Extract<Ui, { kind: "bag" }>) => {
       const pocket = POCKETS[ui.pocket];
       if (ready(art.bag)) ctx.drawImage(art.bag, 0, 0);
@@ -1336,6 +1406,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       const dt = Math.min(3, (now - last) / (1000 / 60)); last = now;
       // The title song, then each area's own song (legendary rooms already play their battle theme); a capture
       // silences it for the fanfare.
+      if (yt && isMuted()) stopYoasobi();   // the sound switched off: the YouTube song stops too
       const want = s.ui.kind === "title" ? "title" : (s.ui.kind === "battle" && s.ui.b.silence) || yt ? "" : s.map;
       if (area !== want) { area = want; playMusic(want === "title" ? "title" : want ? songFor(MUSIC_ALIAS[s.map] ?? s.map) : null); }
       s.tick += dt; s.playFrames += dt;
@@ -1421,10 +1492,12 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       else if (ui.kind === "bag") drawBag(ui);
       else if (ui.kind === "binder") drawBinder(ui);
       else if (ui.kind === "clock") drawClock();
+      else if (ui.kind === "cutscene") drawCutscene(ui);
       else {
         drawWorld();
         if (ui.kind === "talk") {
           const last = ui.page === ui.pages.length - 1;
+          if (ui.portrait) { const pic = img(ui.portrait); if (ready(pic)) ctx.drawImage(pic, VIEW_W - pic.width + 2, 118 - pic.height); }
           drawDialog(ctx, ui.pages[ui.page], !last, s.tick);
           if (last && ui.section) drawMenu(ctx, 136, 72, 96, CHOICES, ui.cursor);
           else if (last && ui.act) drawMenu(ctx, 192, 72, 40, YES_NO, ui.cursor);
