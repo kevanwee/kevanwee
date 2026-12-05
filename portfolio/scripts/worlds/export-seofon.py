@@ -6,7 +6,8 @@ stairs, Brendan's house for the room's floor, bed and rug) with Kevan's furnitur
 desk with the YOASOBI monitor and the Keychron, the T1 chair, the bookcase with the trophies, the coffee table with
 the 1971 map, the floor-to-ceiling window at day / sunset / night). The gallery hangs the owner's binder pages and
 shows a featured card from each page in a glass case. The rooftop above (Emerald's Lilycove Department Store roof)
-has Yangyang at the railing; after her first words each visit her picture pops up and birds sweep in.
+has Yangyang at the railing; after her first words each visit her picture pops up and birds sweep in. A Hoopa ring on
+2F leads to the museum (seofon_museum.py: FireRed's Pewter Museum with the rest of the owner's cards, a sorted page per stand).
 
 Writes public/rustboro/seofon/*.png, public/rustboro/people/{brendan,may}.png and src/data/seofon.json, which the game
 merges over rustboro.json (rooms, door remapping, binder pages). Ica's follower sheet (public/rustboro/mons/ica.png),
@@ -23,6 +24,7 @@ sys.path.insert(0, str(HERE))
 _spec = importlib.util.spec_from_file_location('export_rustboro', HERE / 'export-rustboro.py')
 er = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(er)
 import seofon_art as art
+import seofon_museum as museum
 
 PORTFOLIO = HERE.parents[1]
 OUT = PORTFOLIO / 'public/rustboro/seofon'
@@ -179,6 +181,7 @@ PAGE_TITLES = {'greninja': 'GRENINJA', 'diancie': 'DIANCIE', 'ceruledge': 'CERUL
 # one highlight from each binder page, in a glass case under its page
 FEATURED = [(4, 'greninja-6'), (6, 'diancie-6'), (8, 'ceruledge-2'), (10, 'trainers-5')]
 FRAME_X = [62 + i * 31 for i in range(4)]
+RING_2F = (1, 4)                                          # the ring to the museum (back through it: arrive below it)
 # The cards: names and printings (scripts/worlds/cards.json; images in public/rustboro/cards from LimitlessTCG's scans)
 CARDS = {k: dict(name=v['name'], set=v.get('set', ''), code=v.get('code', '')) for k, v in json.loads((HERE / 'cards.json').read_text(encoding='utf-8'))['cards'].items()}
 
@@ -302,6 +305,7 @@ def main():
     empty = Image.new('RGBA', (14 * T, 8 * T), (0, 0, 0, 0)); empty.save(OUT / 'above.png', optimize=True)
     roof_ground, roof_above, roof_blocked, rw, rh = rooftop()
     roof_ground.save(OUT / 'roof.png', optimize=True); roof_above.save(OUT / 'roof-above.png', optimize=True)
+    museum_rooms, museum_binders, museum_arrive = museum.build(er, OUT, RING_2F)
 
     # Brendan and May, visiting Cutter's House (their Emerald overworld sheets)
     people = {}
@@ -347,6 +351,9 @@ def main():
             blocked=blocked(14, 8, [(x, y) for x, _ in FEATURED for y in (3, 4)]),
             folk=[dict(id='dratini', x=12, y=5, src='/rustboro/mons/dratini.png', h=32, facing='left', moves=True, looks=False, mon=True, shiny=True, roam=[3, 2, 13, 7])],
             exits=[], closed=[],
+            # a Hoopa ring in the corner by the stairs: through it, the museum
+            rings=[dict(x=RING_2F[0], y=RING_2F[1], to=museum_arrive['map'], tx=museum_arrive['tx'], ty=museum_arrive['ty'], dir=museum_arrive['dir'],
+                        text=["A golden ring is floating in midair… Through it, glass cases glimmer in a grand hall.", "Step through the ring?"])],
             warps=[dict(x=sx, y=1, to='about', tx=sx, ty=2, dir='down'),
                    dict(x=12, y=1, to='about-roof', tx=ROOF_STAIRS[0], ty=ROOF_STAIRS[1] + 1, dir='down')],   # the top floor for now: the roof
             inspect=[
@@ -368,6 +375,7 @@ def main():
             exits=[], closed=[],
             warps=[dict(x=ROOF_STAIRS[0], y=ROOF_STAIRS[1], to='about-2f', tx=12, ty=2, dir='down')],
             inspect=[dict(x=x, y=1, text="A vending machine. It's sold out of FRESH WATER.") for x in (9, 10)]),
+        **museum_rooms,
         'cutters': dict(
             {k: v for k, v in about.items() if k not in ('folk', 'host')}, name="Cutter's House",
             folk=[dict(id='brendan', x=7, y=5, src=people['brendan'][0], h=people['brendan'][1], facing='left', moves=False, looks=True),
@@ -375,8 +383,9 @@ def main():
     }
     data = dict(
         doors={'1': dict(section='about', name="Seofon's House"), '8': dict(section='cutters', name="Cutter's House")},
-        music={'about-roof': 'about'},   # 1F and 2F have entries in rustboro-music.json (export-music.py MAPS); the roof borrows 1F's
-        binders={p: dict(title=PAGE_TITLES[p], cards=[dict(src=f'/rustboro/cards/{p}-{i}.jpg', **CARDS[f'{p}-{i}']) for i in range(1, 10)]) for p in PAGES},
+        music={'about-roof': 'about', 'about-museum': 'about', 'about-museum-2f': 'about'},   # 1F and 2F have entries in rustboro-music.json (export-music.py MAPS); the roof borrows 1F's
+        binders={**{p: dict(title=PAGE_TITLES[p], cards=[dict(src=f'/rustboro/cards/{p}-{i}.jpg', **CARDS[f'{p}-{i}']) for i in range(1, 10)]) for p in PAGES},
+                 **museum_binders},
         cards={c: dict(src=f'/rustboro/cards/{c}.jpg', **CARDS[c]) for _, c in FEATURED},
         clock=clock_data,
         rooms=rooms,

@@ -14,6 +14,7 @@ This is the GitHub profile repo (`kevanwee/kevanwee`). It contains three generat
 - `portfolio/public/` is deployed verbatim. **Never let personal or unrelated files sit there**, even untracked — one `git add -A` publishes them.
 - Pokémon sprite/cursor conventions are in `tasks/lessons.md` — read it before touching cursor/sprite code.
 - Live map work is limited to Route 111/Mauville and their focus mode. The user rejected broader cursor, navigation and document viewer changes; preserve the original portfolio UI. World logic lives in `portfolio/src/lib/pokemon-world.ts`; run `npm run test:world` in `portfolio/`. Export map assets with `python portfolio/scripts/export_worlds.py`; item provenance is in `portfolio/public/worlds/items/sources.json`.
+- The card collection outside the gallery binders lives in `portfolio/scripts/worlds/collection/`: `collection.json` (the source of truth), `sorter.py` (sorts it into 3x3 pages, writes `pages.json`), `admin.py` (local-only editor at http://127.0.0.1:8765, never deployed) and `images.json` (where each scan in `public/rustboro/museum/` came from). After changing it, run `python portfolio/scripts/worlds/export-seofon.py` to rebuild the museum (behind the ring on Seofon's House 2F).
 - Deploys happen automatically on push to `main` (Vercel watches the repo).
 
 ## Workflow Orchestration

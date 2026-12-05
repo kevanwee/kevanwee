@@ -87,6 +87,12 @@ export const BADGES: string[] = [
 export const FOLK_SPECIAL: Record<string, string[]> = {
   // Seofon's House: LITTLE ICA, and Brendan and May visiting Cutter's House (lines to come).
   ica: ["BRRRR BRRRRRRR!"],
+  // The museum through the ring on 2F, at its front desk.
+  curator: [
+    "Welcome to the MUSEUM!",
+    "Every page in these cases is from the collection of the owner of this dimension.",
+    "There's more upstairs, KYOGRE included.",
+  ],
   brendan: ["…"],
   may: ["…"],
   // Elesa, the Nimbasa Gym Leader, out of place on purpose: a wink at a portfolio that mixes law, code and
