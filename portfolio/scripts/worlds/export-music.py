@@ -101,6 +101,13 @@ MAPS = {
     'about-2f': 'LittlerootTown',
     'cutters': 'RustboroCity_CuttersHouse',
 }
+# Portfolio area -> the pokefirered map whose music it plays: the museum behind the ring is FireRed's Pewter Museum of
+# Science (seofon_museum.py), so it plays that map's song. Emerald ships FireRed's songs as mus_rg_* (MUS_PEWTER is
+# mus_rg_pewter), so they render like Emerald's own.
+FR_MAPS = {
+    'about-museum': 'PewterCity_Museum_1F',
+    'about-museum-2f': 'PewterCity_Museum_2F',
+}
 RATE = 44100                    # output sample rate
 PCM_FREQ = 13379                # Emerald: SOUND_MODE_FREQ_13379 -> (597275 * 224 + 5000) / 10000
 PCM_PER_FRAME = 224             # gPcmSamplesPerVBlankTable[3]
@@ -1022,6 +1029,9 @@ def main():
     for area, m in MAPS.items():
         music = json.loads(text(f'data/maps/{m}/map.json'))['music']
         maps[area] = music.lower()
+    for area, m in FR_MAPS.items():
+        music = json.loads(get(FIRERED, f'data/maps/{m}/map.json').read_text())['music']
+        maps[area] = 'mus_rg_' + music.lower()[len('mus_'):]
     for key, room in json.loads(RUSTBORO.read_text(encoding='utf-8'))['interiors'].items():
         if key.startswith('legend-'):
             maps[key] = LEGEND_SONGS[room.get('era')][room['legend']]

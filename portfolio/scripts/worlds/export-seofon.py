@@ -383,7 +383,7 @@ def main():
     }
     data = dict(
         doors={'1': dict(section='about', name="Seofon's House"), '8': dict(section='cutters', name="Cutter's House")},
-        music={'about-roof': 'about', 'about-museum': 'about', 'about-museum-2f': 'about'},   # 1F and 2F have entries in rustboro-music.json (export-music.py MAPS); the roof borrows 1F's
+        music={'about-roof': 'about'},   # 1F, 2F and the museum have entries in rustboro-music.json (export-music.py MAPS, FR_MAPS); the roof borrows 1F's
         binders={**{p: dict(title=PAGE_TITLES[p], cards=[dict(src=f'/rustboro/cards/{p}-{i}.jpg', **CARDS[f'{p}-{i}']) for i in range(1, 10)]) for p in PAGES},
                  **museum_binders},
         cards={c: dict(src=f'/rustboro/cards/{c}.jpg', **CARDS[c]) for _, c in FEATURED},
