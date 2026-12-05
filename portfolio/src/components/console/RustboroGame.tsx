@@ -41,6 +41,8 @@ type Room = { width: number; height: number; ground: string; above: string; bloc
    *  another room, the chair Seofon can sit on, and things to examine. */
   groundByTime?: Record<"day" | "sunset" | "night", string>;
   warps?: { x: number; y: number; to: string | null; tx?: number; ty?: number; dir?: Dir; text?: string }[];
+  /** Hoopa rings to another room (2F to the museum and back): where they stand, where Seofon lands, and the prompt. */
+  rings?: { x: number; y: number; to: string; tx: number; ty: number; dir: Dir; text: string[] }[];
   /** A keyboard's RGB underglow: `n` lights `step` px apart from (x, y), cycling through a rainbow that flows along. */
   rgb?: { x: number; y: number; n: number; step: number };
   seat?: { x: number; y: number; src: string; dx: number; dy: number };
@@ -293,7 +295,8 @@ function fresh() {
   };
 }
 /** A Hoopa ring somewhere on the big map, leading to one legendary room. */
-type Portal = { x: number; y: number; to: string };
+/** A ring: in town to a legendary room, in a legendary room home to town, or between rooms (`room`: a Room ring). */
+type Portal = { x: number; y: number; to: string; room?: NonNullable<Room["rings"]>[number] };
 /** 2-3 rings at random open tiles anywhere on the map (not by doors or where someone stands), each to a random
  *  legendary room. Placed afresh on every visit. */
 function placePortals(owned: string[]): Portal[] {
@@ -506,6 +509,8 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
   /** The ring at a tile: in town one of the scattered rings, in a legendary room the ring home. */
   const portalAt = (x: number, y: number): Portal | null => {
     const r = room();
+    const link = r.rings?.find(g => g.x === x && g.y === y);
+    if (link) return { x, y, to: link.to, room: link };
     if (r.ring) return r.ring[0] === x && r.ring[1] === y ? { x, y, to: "town" } : null;
     return s.map === "town" ? s.portals.find(p => p.x === x && p.y === y) ?? null : null;
   };
@@ -515,7 +520,12 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     se("warp_in");
     fadeTo(() => {
       window.setTimeout(() => se("warp_out"), 250);
-      if (portal.to === "town") {
+      if (portal.room) {         // a ring between rooms: straight to its landing spot, like the stairs
+        const r = ROOMS[portal.to], { tx, ty, dir } = portal.room;
+        stopYoasobi();
+        Object.assign(s, { map: portal.to, x: tx, y: ty, dir, moving: null, folk: spawnFolk(r), flocked: false });
+        if (r.tube && !isMuted()) startTube(r.tube.id, r.tube.title);
+      } else if (portal.to === "town") {
         const back = s.back ?? { x: town.start[0], y: town.start[1], dir: "down" as Dir };
         Object.assign(s, { map: "town", x: back.x, y: back.y, dir: back.dir, moving: null, folk: spawnFolk(ROOMS.town) });
       } else {
@@ -612,7 +622,8 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
     const ring = portalAt(fx, fy);
     if (ring) {
       se("select");
-      if (ring.to === "town") say(["The golden ring hums softly. Through it, the streets of RUSTBORO CITY shimmer.", "Go back through the ring?"], undefined, c => { if (c === 0) travel(ring); });
+      if (ring.room) say(ring.room.text, undefined, c => { if (c === 0) travel(ring); });
+      else if (ring.to === "town") say(["The golden ring hums softly. Through it, the streets of RUSTBORO CITY shimmer.", "Go back through the ring?"], undefined, c => { if (c === 0) travel(ring); });
       else say(["A golden ring is floating in midair… It swirls with a strange, faraway power.", "Something seems to be waiting on the other side. Step through the ring?"], undefined, c => { if (c === 0) travel(ring); });
       return;
     }
@@ -630,7 +641,8 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       if (ui.zoom) return;
       const c = ui.cursor % 3, r = Math.floor(ui.cursor / 3);
       const nc = dir === "left" ? Math.max(0, c - 1) : dir === "right" ? Math.min(2, c + 1) : c, nr = Math.max(0, Math.min(2, r + v));
-      if (nr * 3 + nc !== ui.cursor) { ui.cursor = nr * 3 + nc; se("select"); }
+      const filled = BINDERS[ui.page]?.cards.length ?? 9;      // a page that isn't full: the cursor stays on the cards
+      if (nr * 3 + nc !== ui.cursor && nr * 3 + nc < filled) { ui.cursor = nr * 3 + nc; se("select"); }
       return;
     }
     if (ui.kind === "talk" && (ui.section || ui.act) && ui.page === ui.pages.length - 1 && v) { ui.cursor = ui.cursor ? 0 : 1; se("select"); }
@@ -1091,7 +1103,7 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
           ctx.restore();
         } });
       }
-      const rings: Portal[] = r.ring ? [{ x: r.ring[0], y: r.ring[1], to: "town" }] : s.map === "town" ? s.portals : [];
+      const rings: Portal[] = r.ring ? [{ x: r.ring[0], y: r.ring[1], to: "town" }] : s.map === "town" ? s.portals : r.rings ?? [];
       for (const ring of rings) {
         const x = ring.x * T - cam.x, y = ring.y * T - cam.y;
         if (x < -32 || y < -32 || x > VIEW_W + 32 || y > VIEW_H + 32) continue;
@@ -1325,7 +1337,11 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
         if (book) {
           const smooth = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
           ctx.fillStyle = "#0f1220"; ctx.fillRect(60, 16, 120, 142);
-          book.cards.forEach((c, i) => { const im = img(c.src); if (ready(im)) ctx.drawImage(im, 64 + (i % 3) * 39, 18 + Math.floor(i / 3) * 46, 33, 44); });
+          for (let i = 0; i < 9; i++) {      // each pocket: the card's scan, a plain card while it loads, or an empty sleeve
+            const c = book.cards[i], im = c && img(c.src), x = 64 + (i % 3) * 39, y = 18 + Math.floor(i / 3) * 46;
+            if (im && ready(im)) ctx.drawImage(im, x, y, 33, 44);
+            else { ctx.fillStyle = c ? "#3a4060" : "#171b2c"; ctx.fillRect(x, y, 33, 44); }
+          }
           ctx.imageSmoothingEnabled = smooth;
           const x = 64 + (ui.cursor % 3) * 39, y = 18 + Math.floor(ui.cursor / 3) * 46;
           ctx.strokeStyle = "#f8d858"; ctx.lineWidth = 2; ctx.strokeRect(x - 1, y - 1, 35, 46);
@@ -1340,9 +1356,10 @@ const RustboroGame = forwardRef<GameHandle, { onSection: (section: string) => vo
       const x = Math.round(120 - w / 2), y = Math.round(8 + (CH - h) / 2);
       drawWindow(ctx, x, y, w, h);
       const im = img(card.src);
-      if (k === 1 && ready(im)) {
+      if (k === 1) {      // the scan once it has loaded (a museum card without one yet keeps the plain window); the caption either way
         const smooth = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-        ctx.drawImage(im, x, y, CW, CH); ctx.imageSmoothingEnabled = smooth;
+        if (ready(im)) ctx.drawImage(im, x, y, CW, CH);
+        ctx.imageSmoothingEnabled = smooth;
         const name = card.name.replace(/[A-Za-z']+/g, w => (w === "ex" ? w : w.toUpperCase()));   // names in capitals, as Gen 3 prints them; modern "ex" stays lower case
         drawDialog(ctx, [name, [card.set, card.code].filter(Boolean).join(" · ")], false, s.tick);
       }

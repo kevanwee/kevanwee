@@ -1,0 +1,236 @@
+{
+ "pages": [
+  {
+   "key": "fam:dratini",
+   "cards": [
+    "d01",
+    "d07",
+    "l01",
+    "d02",
+    "d05",
+    "d08",
+    "l03",
+    "d03",
+    "d06"
+   ],
+   "filler": [],
+   "theme": "Dratini line"
+  },
+  {
+   "key": "grp:rodent",
+   "cards": [
+    "k01",
+    "k02",
+    "k03",
+    "l22",
+    "k04",
+    "k06",
+    "k07",
+    "k08",
+    "l16"
+   ],
+   "filler": [],
+   "theme": "Electric rodents"
+  },
+  {
+   "key": "fam:fuecoco",
+   "cards": [
+    "l05",
+    "h02",
+    "f01",
+    "f03",
+    "f04",
+    "l31",
+    "f02",
+    "f05",
+    "f06"
+   ],
+   "filler": [
+    "l05",
+    "h02"
+   ],
+   "theme": "Fire types"
+  },
+  {
+   "key": "grp:legendary",
+   "cards": [
+    "l14",
+    "p08",
+    "p04",
+    "p05",
+    "p06",
+    "e07",
+    "e08",
+    "e09"
+   ],
+   "filler": [],
+   "theme": "Legendaries"
+  },
+  {
+   "key": "grp:legendary",
+   "cards": [
+    "p02",
+    "l02",
+    "p07",
+    "g05",
+    "p01",
+    "p03",
+    "l08",
+    "l30",
+    "l18"
+   ],
+   "filler": [
+    "g05"
+   ],
+   "theme": "Legendaries and mythicals"
+  },
+  {
+   "key": "fam:zorua",
+   "cards": [
+    "l20",
+    "l26",
+    "l27",
+    "l09",
+    "l28"
+   ],
+   "filler": [],
+   "theme": "Zorua line"
+  },
+  {
+   "key": "fam:eevee",
+   "cards": [
+    "a09",
+    "l34",
+    "l35",
+    "e01",
+    "e02",
+    "e06",
+    "l32",
+    "e03"
+   ],
+   "filler": [
+    "a09",
+    "l34",
+    "l35"
+   ],
+   "theme": "Eevee & Growlithe lines"
+  },
+  {
+   "key": "grp:starter",
+   "cards": [
+    "l10",
+    "s03",
+    "l04",
+    "l07",
+    "s06",
+    "l06"
+   ],
+   "filler": [],
+   "theme": "Starters"
+  },
+  {
+   "key": "grp:starter",
+   "cards": [
+    "g09",
+    "s04",
+    "s01",
+    "s05",
+    "l33",
+    "s02",
+    "g08"
+   ],
+   "filler": [
+    "g09"
+   ],
+   "theme": "Starters"
+  },
+  {
+   "key": "fam:applin",
+   "cards": [
+    "a07",
+    "a08",
+    "f07",
+    "h04",
+    "f08",
+    "f09"
+   ],
+   "filler": [
+    "a07",
+    "a08"
+   ],
+   "theme": "Applin line & Fossils"
+  },
+  {
+   "key": "set:celebration",
+   "cards": [
+    "l12",
+    "l23",
+    "l25",
+    "l15",
+    "l24",
+    "l17",
+    "d04",
+    "l11",
+    "l21"
+   ],
+   "filler": [],
+   "theme": "Anniversary stamps"
+  },
+  {
+   "key": "type:steel",
+   "cards": [
+    "a03",
+    "a06",
+    "g04",
+    "g06",
+    "h03",
+    "a02",
+    "d09",
+    "k05"
+   ],
+   "filler": [
+    "k05"
+   ],
+   "theme": "Steel types"
+  },
+  {
+   "key": "type:normal",
+   "cards": [
+    "l29",
+    "g02",
+    "s09",
+    "p09",
+    "g07",
+    "e04",
+    "e05",
+    "l19"
+   ],
+   "filler": [
+    "e05",
+    "l19"
+   ],
+   "theme": "Normal types & Trainers"
+  },
+  {
+   "key": "gen:3",
+   "cards": [
+    "s08",
+    "g03",
+    "a04",
+    "a05",
+    "h01",
+    "a01",
+    "g01",
+    "s07",
+    "l13"
+   ],
+   "filler": [
+    "a05",
+    "l13",
+    "g01",
+    "s07"
+   ],
+   "theme": "Hoenn"
+  }
+ ]
+}

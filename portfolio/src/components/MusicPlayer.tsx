@@ -2,6 +2,10 @@
 
 import { useRef, useState, useEffect } from "react";
 
+/** Fired on window when the 3DS opens (detail: true) and closes (false): the game has its own music, so the site's
+ *  theme steps aside while it's open and comes back afterwards if it was playing. */
+export const CONSOLE_EVENT = "portfolio:console";
+
 export default function MusicPlayer() {
   const [playing, setPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -11,6 +15,18 @@ export default function MusicPlayer() {
     if (!audio) return;
     audio.volume = 0.5;
     audio.play().then(() => setPlaying(true)).catch(() => {/* blocked by browser — user must click */});
+  }, []);
+
+  useEffect(() => {
+    let resume = false;
+    const onConsole = (e: Event) => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      if ((e as CustomEvent<boolean>).detail) { resume = !audio.paused; audio.pause(); setPlaying(false); }
+      else if (resume) { resume = false; audio.play().then(() => setPlaying(true)).catch(() => {}); }
+    };
+    window.addEventListener(CONSOLE_EVENT, onConsole);
+    return () => window.removeEventListener(CONSOLE_EVENT, onConsole);
   }, []);
 
   const toggle = () => {

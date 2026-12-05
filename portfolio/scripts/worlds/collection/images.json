@@ -1,0 +1,1003 @@
+{
+ "note": "Official scans for the owner's collection (collection.json), matched by artwork/set mark/number from the photos on 2026-12-05. Images saved to public/rustboro/museum/<id>.jpg at 367x512. Japanese scans from LimitlessTCG; English from LimitlessTCG or pokemontcg.io. Chinese cards (f07, h04) use the Japanese printing of the same artwork. Vintage Japanese cards (d01, d02, e01) use the English print of the same artwork because Limitless has no vintage JP scans. k03 (McDonald's 2024 Pikachu) uses the MEW 025 scan of the same artwork. l08, l15, l18, l23, l24 are 30th Celebration (M6a) reprints that have CDN scans but no Limitless card page yet, so page is null. The '30' Pikachu stamp on 2026 cards is the 30th anniversary mark (M6a, MF, M-P promos), not the 25th. Eight scans (d01, d02, e01, f02, f07, h04, k02, s03) are the owner's own, for printings Limitless has no scan of (vintage Japanese, Chinese exclusives); their url is null and source is 'owner'. Every match was confirmed by the owner.",
+ "cards": {
+  "d01": {
+   "url": null,
+   "page": null,
+   "set": "Base Expansion",
+   "code": "No.147",
+   "confidence": "sure",
+   "source": "owner",
+   "why": "the owner's own scan of this printing (Limitless has no scan of it)"
+  },
+  "d02": {
+   "url": null,
+   "page": null,
+   "set": "Team Rocket",
+   "code": "No.148",
+   "confidence": "sure",
+   "source": "owner",
+   "why": "the owner's own scan of this printing (Limitless has no scan of it)"
+  },
+  "d03": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SVP/SVP_134_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SVP/134",
+   "set": "Scarlet & Violet Promotional Cards",
+   "code": "134/SV-P",
+   "confidence": "sure",
+   "why": "Dragonite EX with the Extra Battle Day stamp; artwork and stamp match (Limitless files it under SV promos)"
+  },
+  "d04": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6a/M6a_119_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M6a/119",
+   "set": "30th Celebration",
+   "code": "M6a 119/103 AR",
+   "confidence": "sure",
+   "why": "Kommo-o AR (city-at-dusk art) with 30th Pikachu stamp, Blazing Upper 250"
+  },
+  "d05": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV2a/SV2a_182_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV2a/182",
+   "set": "Pokémon Card 151",
+   "code": "SV2a 182/165 AR",
+   "confidence": "sure",
+   "why": "code read from photo; artwork matches"
+  },
+  "d06": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M2a/M2a_232_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M2a/232",
+   "set": "Mega Dream ex",
+   "code": "M2a 232/193 SAR",
+   "confidence": "sure",
+   "why": "RYUNO GLIDE Mega Dragonite ex artwork matches"
+  },
+  "d07": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M2a/M2a_124_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M2a/124",
+   "set": "Mega Dream ex",
+   "code": "M2a 124/193",
+   "confidence": "sure",
+   "why": "Dratini 80HP in pond with waterfall, number 12x/193 legible"
+  },
+  "d08": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M2a/M2a_125_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M2a/125",
+   "set": "Mega Dream ex",
+   "code": "M2a 125/193",
+   "confidence": "sure",
+   "why": "Dragonair waterfall art, Dragon Gate ability, Tail Whip 60"
+  },
+  "d09": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S12a/S12a_196_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/S12a/196",
+   "set": "VSTAR Universe",
+   "code": "S12a 196/172 AR",
+   "confidence": "sure",
+   "why": "Hisuian Goodra stage 2 non-V full art (Heavy Impact); heavy glare, art layout matches the S12a AR (confirmed by the owner)"
+  },
+  "p01": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV3a/SV3a_71_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV3a/71",
+   "set": "Raging Surf",
+   "code": "SV3a 071/062 AR",
+   "confidence": "sure",
+   "why": "Yveltal AR swirling art; code read"
+  },
+  "p02": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV7a/SV7a_70_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV7a/70",
+   "set": "Paradise Dragona",
+   "code": "SV7a 070/064 AR",
+   "confidence": "sure",
+   "why": "code read; sunset Latios art"
+  },
+  "p03": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M3/M3_98_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M3/98",
+   "set": "Nihil Zero",
+   "code": "M3 098/080 SR",
+   "confidence": "sure",
+   "why": "Yveltal ex SR red art; code read"
+  },
+  "p04": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV2a/SV2a_183_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV2a/183",
+   "set": "Pokémon Card 151",
+   "code": "SV2a 183/165 AR",
+   "confidence": "sure",
+   "why": "code read; artwork matches"
+  },
+  "p05": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/XY8r/XY8r_28_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/XY8r/28",
+   "set": "Red Light Flash",
+   "code": "XY8r 028/059 RR",
+   "confidence": "sure",
+   "why": "M Mewtwo EX (Y) PSYCHIC INFINITY art; 028/059 RR legible (Red Flash)"
+  },
+  "p06": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6a/M6a_128_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M6a/128",
+   "set": "30th Celebration",
+   "code": "M6a 128/103 SAR",
+   "confidence": "sure",
+   "why": "Art-deco Mewtwo ex SAR with 30th stamp"
+  },
+  "p07": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S12a/S12a_111_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/S12a/111",
+   "set": "VSTAR Universe",
+   "code": "S12a 111/172 RRR",
+   "confidence": "sure",
+   "why": "Giratina VSTAR regular RRR art (S11 081 shares art; s12a set mark read) (confirmed by the owner)"
+  },
+  "p08": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S12a/S12a_188_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/S12a/188",
+   "set": "VSTAR Universe",
+   "code": "S12a 188/172 AR",
+   "confidence": "sure",
+   "why": "Galarian Zapdos AR (Farfetchd watching); code read"
+  },
+  "p09": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/MBD/MBD_22_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/MBD/22",
+   "set": "MEGA Starter Set Mega Diancie ex",
+   "code": "MBD 022/021 AR",
+   "confidence": "sure",
+   "why": "Meloetta among orange flowers artwork matches"
+  },
+  "f01": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV1a/SV1a_78_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV1a/78",
+   "set": "Triplet Beat",
+   "code": "SV1a 078/073 AR",
+   "confidence": "sure",
+   "why": "Fuecoco in shopping cart AR"
+  },
+  "f03": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6a/M6a_124_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M6a/124",
+   "set": "30th Celebration",
+   "code": "M6a 124/103 SAR",
+   "confidence": "sure",
+   "why": "Fuecoco ex 210HP SAR festival art with 30th stamp"
+  },
+  "f04": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV4a/SV4a_215_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV4a/215",
+   "set": "Shiny Treasure ex",
+   "code": "SV4a 215/190 S",
+   "confidence": "sure",
+   "why": "shiny Fuecoco; Limitless number 215 (Crocalor shiny is 216)"
+  },
+  "f05": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV4a/SV4a_216_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV4a/216",
+   "set": "Shiny Treasure ex",
+   "code": "SV4a 216/190 S",
+   "confidence": "sure",
+   "why": "shiny Crocalor; 216/190 legible in photo"
+  },
+  "f06": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV4a/SV4a_324_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV4a/324",
+   "set": "Shiny Treasure ex",
+   "code": "SV4a 324/190 SSR",
+   "confidence": "sure",
+   "why": "Skeledirge ex shiny SSR"
+  },
+  "f07": {
+   "url": null,
+   "page": null,
+   "set": "",
+   "code": "CBB5C 2007/07",
+   "confidence": "sure",
+   "source": "owner",
+   "why": "the owner's own scan of this printing (Limitless has no scan of it)"
+  },
+  "f08": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV7a/SV7a_75_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV7a/75",
+   "set": "Paradise Dragona",
+   "code": "SV7a 075/064 AR",
+   "confidence": "sure",
+   "why": "Appletun AR with apple crates"
+  },
+  "f09": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/FST/FST_026_R_EN_LG.png",
+   "page": "https://limitlesstcg.com/cards/FST/26",
+   "set": "Fusion Strike",
+   "code": "FST 026/264",
+   "confidence": "sure",
+   "why": "English Appletun V; heavy glare, art and layout match Fusion Strike regular V (no full-art Appletun V exists in English) (confirmed by the owner)"
+  },
+  "k01": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/MP1/MP1_6_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/MP1/6",
+   "set": "Starter Decks 100 Battle Collection CoroCiao ver.",
+   "code": "MP1 006/023",
+   "confidence": "sure",
+   "why": "Pikachu ex Volt Tackle 210 art; 006/02x legible"
+  },
+  "k03": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEW/MEW_025_R_EN_LG.png",
+   "page": "https://limitlesstcg.com/cards/MEW/25",
+   "set": "Pokémon 151",
+   "code": "McDonald's 2024 002/015 (MEW 025 scan)",
+   "confidence": "sure",
+   "why": "English Pikachu 002/015 with confetti holo (McDonald's promo); same Naoyo Kimura art as MEW 025, whose scan is used (no scan of the promo found) (confirmed by the owner)"
+  },
+  "k04": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/PAF/PAF_226_R_EN_LG.png",
+   "page": "https://limitlesstcg.com/cards/PAF/226",
+   "set": "Paldean Fates",
+   "code": "PAF 226/091",
+   "confidence": "sure",
+   "why": "Pawmi illustration rare (Pawmot family in grass)"
+  },
+  "k05": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M2/M2_86_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M2/86",
+   "set": "Inferno X",
+   "code": "M2 086/080 AR",
+   "confidence": "sure",
+   "why": "Yamper on bed AR"
+  },
+  "k06": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV4a/SV4a_247_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV4a/247",
+   "set": "Shiny Treasure ex",
+   "code": "SV4a 247/190 S",
+   "confidence": "sure",
+   "why": "shiny Pawmi"
+  },
+  "k07": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV4a/SV4a_248_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV4a/248",
+   "set": "Shiny Treasure ex",
+   "code": "SV4a 248/190 S",
+   "confidence": "sure",
+   "why": "shiny Pawmo"
+  },
+  "k08": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV4a/SV4a_249_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV4a/249",
+   "set": "Shiny Treasure ex",
+   "code": "SV4a 249/190 S",
+   "confidence": "sure",
+   "why": "shiny Pawmot"
+  },
+  "s01": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M2/M2_85_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M2/85",
+   "set": "Inferno X",
+   "code": "M2 085/080 AR",
+   "confidence": "sure",
+   "why": "Piplup in snow AR; code read"
+  },
+  "s02": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M3/M3_82_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M3/82",
+   "set": "Nihil Zero",
+   "code": "M3 082/080 AR",
+   "confidence": "sure",
+   "why": "Rowlet AR; code read"
+  },
+  "s04": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV5a/SV5a_70_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV5a/70",
+   "set": "Crimson Haze",
+   "code": "SV5a 070/066 AR",
+   "confidence": "sure",
+   "why": "Infernape AR"
+  },
+  "s05": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11W/SV11W_104_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV11W/104",
+   "set": "White Flare",
+   "code": "SV11W 104/086 AR",
+   "confidence": "sure",
+   "why": "Samurott AR; code read"
+  },
+  "s06": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV10/SV10_101_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV10/101",
+   "set": "Glory of Team Rocket",
+   "code": "SV10 101/098 AR",
+   "confidence": "sure",
+   "why": "Blaziken AR"
+  },
+  "s07": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M3/M3_87_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M3/87",
+   "set": "Nihil Zero",
+   "code": "M3 087/080 AR",
+   "confidence": "sure",
+   "why": "Espurr AR"
+  },
+  "s08": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S12a/S12a_208_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/S12a/208",
+   "set": "VSTAR Universe",
+   "code": "S12a 208/172 AR",
+   "confidence": "sure",
+   "why": "Poochyena AR"
+  },
+  "s09": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV5K/SV5K_83_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV5K/83",
+   "set": "Wild Force",
+   "code": "SV5K 083/071 AR",
+   "confidence": "sure",
+   "why": "Cinccino AR with Azurill (not the SV11B one)"
+  },
+  "a01": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M2/M2_88_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M2/88",
+   "set": "Inferno X",
+   "code": "M2 088/080 AR",
+   "confidence": "sure",
+   "why": "Flygon AR"
+  },
+  "a02": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M3/M3_91_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M3/91",
+   "set": "Nihil Zero",
+   "code": "M3 091/080 AR",
+   "confidence": "sure",
+   "why": "Doublade AR; code read"
+  },
+  "a03": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV7a/SV7a_73_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV7a/73",
+   "set": "Paradise Dragona",
+   "code": "SV7a 073/064 AR",
+   "confidence": "sure",
+   "why": "code read"
+  },
+  "a04": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M1S/M1S_78_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M1S/78",
+   "set": "Mega Symphonia",
+   "code": "M1S 078/063 SR",
+   "confidence": "sure",
+   "why": "Mega Gardevoir ex SR art"
+  },
+  "a05": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV8a/SV8a_213_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV8a/213",
+   "set": "Terastal Fest ex",
+   "code": "SV8a 213/187 SAR",
+   "confidence": "sure",
+   "why": "Iron Valiant ex SAR; code read"
+  },
+  "a06": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M3/M3_99_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M3/99",
+   "set": "Nihil Zero",
+   "code": "M3 099/080 SR",
+   "confidence": "sure",
+   "why": "Mega Skarmory ex SR"
+  },
+  "a07": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M3/M3_89_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M3/89",
+   "set": "Nihil Zero",
+   "code": "M3 089/080 AR",
+   "confidence": "sure",
+   "why": "Tyrunt AR"
+  },
+  "a08": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M3/M3_84_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M3/84",
+   "set": "Nihil Zero",
+   "code": "M3 084/080 AR",
+   "confidence": "sure",
+   "why": "Aurorus AR"
+  },
+  "a09": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6/M6_78_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M6/78",
+   "set": "Storm Emeralda",
+   "code": "M6 078/076 AR",
+   "confidence": "sure",
+   "why": "Growlithe in doorway AR"
+  },
+  "e01": {
+   "url": null,
+   "page": null,
+   "set": "Team Rocket",
+   "code": "No.133",
+   "confidence": "sure",
+   "source": "owner",
+   "why": "the owner's own scan of this printing (Limitless has no scan of it)"
+  },
+  "e02": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV8a/SV8a_224_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV8a/224",
+   "set": "Terastal Fest ex",
+   "code": "SV8a 224/187 SAR",
+   "confidence": "sure",
+   "why": "code read"
+  },
+  "e03": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S8b/S8b_101_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/S8b/101",
+   "set": "VMAX Climax",
+   "code": "S8b 101/184 RRR",
+   "confidence": "sure",
+   "why": "Umbreon VMAX regular art; code read"
+  },
+  "e04": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M5/M5_93_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M5/93",
+   "set": "Abyss Eye",
+   "code": "M5 093/081 AR",
+   "confidence": "sure",
+   "why": "Silvally AR"
+  },
+  "e05": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M5/M5_116_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M5/116",
+   "set": "Abyss Eye",
+   "code": "M5 116/081 SAR",
+   "confidence": "sure",
+   "why": "Gladion's Resolve SAR; code read"
+  },
+  "e06": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S8b/S8b_188_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/S8b/188",
+   "set": "VMAX Climax",
+   "code": "S8b 188/184 CHR",
+   "confidence": "sure",
+   "why": "Flareon with Blue CHR"
+  },
+  "e07": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6/M6_80_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M6/80",
+   "set": "Storm Emeralda",
+   "code": "M6 080/076 AR",
+   "confidence": "sure",
+   "why": "Kyogre AR; connects with Legendary Ocean Trench"
+  },
+  "e08": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6/M6_71_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M6/71",
+   "set": "Storm Emeralda",
+   "code": "M6 071/076",
+   "confidence": "sure",
+   "why": "Legendary Ocean Trench, left half of the two-card stadium"
+  },
+  "e09": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6/M6_72_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M6/72",
+   "set": "Storm Emeralda",
+   "code": "M6 072/076",
+   "confidence": "sure",
+   "why": "Legendary Ocean Trench, right half (green rules box bottom right)"
+  },
+  "g01": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M3/M3_81_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M3/81",
+   "set": "Nihil Zero",
+   "code": "M3 081/080 AR",
+   "confidence": "sure",
+   "why": "Spewpa on bench AR"
+  },
+  "g02": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6/M6_86_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M6/86",
+   "set": "Storm Emeralda",
+   "code": "M6 086/076 AR",
+   "confidence": "sure",
+   "why": "Azurill AR; code read"
+  },
+  "g03": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M2a/M2a_194_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M2a/194",
+   "set": "Mega Dream ex",
+   "code": "M2a 194/193 AR",
+   "confidence": "sure",
+   "why": "Beautifly AR; code read"
+  },
+  "g04": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M5/M5_91_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M5/91",
+   "set": "Abyss Eye",
+   "code": "M5 091/081 AR",
+   "confidence": "sure",
+   "why": "Bastiodon AR"
+  },
+  "g05": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M5/M5_46_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M5/46",
+   "set": "Abyss Eye",
+   "code": "M5 046/081 RR",
+   "confidence": "sure",
+   "why": "Mega Darkrai ex RR; code read"
+  },
+  "g06": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M5/M5_101_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M5/101",
+   "set": "Abyss Eye",
+   "code": "M5 101/081 SR",
+   "confidence": "sure",
+   "why": "Mega Excadrill ex full art; 101/081 legible"
+  },
+  "g07": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M5/M5_92_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M5/92",
+   "set": "Abyss Eye",
+   "code": "M5 092/081 AR",
+   "confidence": "sure",
+   "why": "Toucannon AR"
+  },
+  "g08": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M5/M5_85_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M5/85",
+   "set": "Abyss Eye",
+   "code": "M5 085/081 AR",
+   "confidence": "sure",
+   "why": "Primarina AR"
+  },
+  "g09": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M5/M5_84_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M5/84",
+   "set": "Abyss Eye",
+   "code": "M5 084/081 AR",
+   "confidence": "sure",
+   "why": "Goldeen AR"
+  },
+  "h01": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M5/M5_86_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M5/86",
+   "set": "Abyss Eye",
+   "code": "M5 086/081 AR",
+   "confidence": "sure",
+   "why": "Manectric AR; code read"
+  },
+  "h02": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M5/M5_36_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M5/36",
+   "set": "Abyss Eye",
+   "code": "M5 036/081 RR",
+   "confidence": "sure",
+   "why": "Mega Chandelure ex RR; code read"
+  },
+  "h03": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11B/SV11B_148_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV11B/148",
+   "set": "Black Bolt",
+   "code": "SV11B 148/086 AR",
+   "confidence": "sure",
+   "why": "Bisharp AR; code read"
+  },
+  "h04": {
+   "url": null,
+   "page": null,
+   "set": "",
+   "code": "001/008",
+   "confidence": "sure",
+   "source": "owner",
+   "why": "the owner's own scan of this printing (Limitless has no scan of it)"
+  },
+  "l01": {
+   "url": "https://images.pokemontcg.io/ecard1/107_hires.png",
+   "page": "https://api.pokemontcg.io/v2/cards/ecard1-107",
+   "set": "Expedition Base Set",
+   "code": "Expedition 107/165",
+   "confidence": "sure",
+   "why": "English Expedition Dratini"
+  },
+  "l02": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM12a/SM12a_99_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SM12a/99",
+   "set": "Tag All Stars",
+   "code": "SM12a 099/173 RR",
+   "confidence": "sure",
+   "why": "Garchomp & Giratina GX, sm12a mark read"
+  },
+  "l03": {
+   "url": "https://images.pokemontcg.io/neo4/22_hires.png",
+   "page": "https://api.pokemontcg.io/v2/cards/neo4-22",
+   "set": "Neo Destiny",
+   "code": "Neo Destiny 22/105",
+   "confidence": "sure",
+   "why": "English Neo Destiny Light Dragonair"
+  },
+  "l04": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/MP/MP_107_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/MP/107",
+   "set": "Mega Promotional Cards",
+   "code": "107/M-P",
+   "confidence": "sure",
+   "why": "Treecko 30th promo; code read"
+  },
+  "l05": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6/M6_79_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M6/79",
+   "set": "Storm Emeralda",
+   "code": "M6 079/076 AR",
+   "confidence": "sure",
+   "why": "Magmortar AR; code read"
+  },
+  "l06": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/MP/MP_109_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/MP/109",
+   "set": "Mega Promotional Cards",
+   "code": "109/M-P",
+   "confidence": "sure",
+   "why": "Mudkip 30th promo (pair of Treecko 107 / Torchic 108)"
+  },
+  "l07": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/MP/MP_108_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/MP/108",
+   "set": "Mega Promotional Cards",
+   "code": "108/M-P",
+   "confidence": "sure",
+   "why": "Torchic 30th promo; code read"
+  },
+  "l08": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6a/M6a_158_R_JP_LG.png",
+   "page": null,
+   "set": "30th Celebration",
+   "code": "M6a 158/103",
+   "confidence": "sure",
+   "why": "Solgaleo GX reprint with 30th stamp; 158/103 legible. Scan from the Limitless CDN (no card page yet)"
+  },
+  "l09": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S12a/S12a_234_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/S12a/234",
+   "set": "VSTAR Universe",
+   "code": "S12a 234/172 SAR",
+   "confidence": "sure",
+   "why": "code read"
+  },
+  "l10": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV2a/SV2a_170_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV2a/170",
+   "set": "Pokémon Card 151",
+   "code": "SV2a 170/165 AR",
+   "confidence": "sure",
+   "why": "code read; Arita Squirtle on beach"
+  },
+  "l11": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/MF/MF_42_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/MF/42",
+   "set": "30th Celebration Premium Deck Set Espeon & Umbreon",
+   "code": "MF 042/040",
+   "confidence": "sure",
+   "why": "Zeraora full art with 30th stamp; 042/040 legible"
+  },
+  "l12": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6a/M6a_131_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M6a/131",
+   "set": "30th Celebration",
+   "code": "M6a 131/103 SAR",
+   "confidence": "sure",
+   "why": "Gengar ex SAR haunted-house art"
+  },
+  "l13": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV1S/SV1S_85_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV1S/85",
+   "set": "Scarlet ex",
+   "code": "SV1S 085/078 AR",
+   "confidence": "sure",
+   "why": "Fidough in bakery; code read"
+  },
+  "l14": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6a/M6a_108_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M6a/108",
+   "set": "30th Celebration",
+   "code": "M6a 108/103 AR",
+   "confidence": "sure",
+   "why": "Zapdos AR with Farfetchd, 30th stamp"
+  },
+  "l15": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6a/M6a_156_R_JP_LG.png",
+   "page": null,
+   "set": "30th Celebration",
+   "code": "M6a 156/103",
+   "confidence": "sure",
+   "why": "M Gardevoir EX (BRILLIANT ARROW) reprint with 30th stamp. Scan from the Limitless CDN (no card page yet)"
+  },
+  "l16": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6a/M6a_123_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M6a/123",
+   "set": "30th Celebration",
+   "code": "M6a 123/103 AR",
+   "confidence": "sure",
+   "why": "Maushold AR crowd-of-mice art"
+  },
+  "l17": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6a/M6a_132_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M6a/132",
+   "set": "30th Celebration",
+   "code": "M6a 132/103 SAR",
+   "confidence": "sure",
+   "why": "Jirachi ex SAR"
+  },
+  "l18": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6a/M6a_161_R_JP_LG.png",
+   "page": null,
+   "set": "30th Celebration",
+   "code": "M6a 161/103",
+   "confidence": "sure",
+   "why": "Zacian V reprint with 30th stamp; 161/103 legible. Scan from the Limitless CDN (no card page yet)"
+  },
+  "l19": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/PFL/PFL_118_R_EN_LG.png",
+   "page": "https://limitlesstcg.com/cards/PFL/118",
+   "set": "Phantasmal Flames",
+   "code": "PFL 118/094",
+   "confidence": "sure",
+   "why": "English Dawn full art; code read"
+  },
+  "l20": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6a/M6a_122_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M6a/122",
+   "set": "30th Celebration",
+   "code": "M6a 122/103 AR",
+   "confidence": "sure",
+   "why": "code read"
+  },
+  "l21": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6a/M6a_109_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M6a/109",
+   "set": "30th Celebration",
+   "code": "M6a 109/103 AR",
+   "confidence": "sure",
+   "why": "code read"
+  },
+  "l22": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6a/M6a_110_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/M6a/110",
+   "set": "30th Celebration",
+   "code": "M6a 110/103 AR",
+   "confidence": "sure",
+   "why": "code read"
+  },
+  "l23": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6a/M6a_163_R_JP_LG.png",
+   "page": null,
+   "set": "30th Celebration",
+   "code": "M6a 163/103",
+   "confidence": "sure",
+   "why": "Mew VMAX reprint with 30th stamp. Scan from the Limitless CDN (no card page yet)"
+  },
+  "l24": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M6a/M6a_143_R_JP_LG.png",
+   "page": null,
+   "set": "30th Celebration",
+   "code": "M6a 143/103",
+   "confidence": "sure",
+   "why": "Delcatty (Energy Draw) reprint with 30th stamp. Scan from the Limitless CDN (no card page yet)"
+  },
+  "l25": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/30C/30C_158_R_EN_LG.png",
+   "page": "https://limitlesstcg.com/cards/30C/158",
+   "set": "30th Celebration",
+   "code": "30C 158",
+   "confidence": "sure",
+   "why": "English Mew ex (Memory Helix) pastel special illustration with anniversary stamp"
+  },
+  "l26": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/MEZ/MEZ_20_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/MEZ/20",
+   "set": "ex Starter Set Zorua & Zoroark ex",
+   "code": "MEZ 020/019",
+   "confidence": "sure",
+   "why": "Zorua over rooftops; code read"
+  },
+  "l27": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV6a/SV6a_72_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV6a/72",
+   "set": "Night Wanderer",
+   "code": "SV6a 072/064 AR",
+   "confidence": "sure",
+   "why": "code read"
+  },
+  "l28": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11W/SV11W_141_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV11W/141",
+   "set": "White Flare",
+   "code": "SV11W 141/086 AR",
+   "confidence": "sure",
+   "why": "Zoroark AR"
+  },
+  "l29": {
+   "url": "https://images.pokemontcg.io/ecard1/130_hires.png",
+   "page": "https://api.pokemontcg.io/v2/cards/ecard1-130",
+   "set": "Expedition Base Set",
+   "code": "Expedition 130/165",
+   "confidence": "sure",
+   "why": "English Expedition Spearow"
+  },
+  "l30": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM11b/SM11b_20_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SM11b/20",
+   "set": "Dream League",
+   "code": "SM11b 020/049 RR",
+   "confidence": "sure",
+   "why": "Solgaleo & Lunala GX regular art with Lillie"
+  },
+  "l31": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/MP/MP_126_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/MP/126",
+   "set": "Mega Promotional Cards",
+   "code": "126/M-P",
+   "confidence": "sure",
+   "why": "Fuecoco 30th promo, flamethrower art"
+  },
+  "l32": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV8a/SV8a_202_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/SV8a/202",
+   "set": "Terastal Fest ex",
+   "code": "SV8a 202/187 SAR",
+   "confidence": "sure",
+   "why": "Flareon ex SAR"
+  },
+  "l33": {
+   "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/MP/MP_118_R_JP_LG.png",
+   "page": "https://limitlesstcg.com/cards/jp/MP/118",
+   "set": "Mega Promotional Cards",
+   "code": "118/M-P",
+   "confidence": "sure",
+   "why": "Froakie 30th promo"
+  },
+  "l34": {
+   "url": "https://images.pokemontcg.io/base1/28_hires.png",
+   "page": "https://api.pokemontcg.io/v2/cards/base1-28",
+   "set": "Base",
+   "code": "Base Set 28/102",
+   "confidence": "sure",
+   "why": "English Base Set Growlithe"
+  },
+  "l35": {
+   "url": "https://images.pokemontcg.io/base1/23_hires.png",
+   "page": "https://api.pokemontcg.io/v2/cards/base1-23",
+   "set": "Base",
+   "code": "Base Set 23/102",
+   "confidence": "sure",
+   "why": "English Base Set Arcanine"
+  },
+  "f02": {
+   "url": null,
+   "page": null,
+   "set": "",
+   "code": "CBB5C 2307/07",
+   "confidence": "sure",
+   "source": "owner",
+   "why": "the owner's own scan of this printing (Limitless has no scan of it)"
+  },
+  "k02": {
+   "url": null,
+   "page": null,
+   "set": "",
+   "code": "csDC 001/024",
+   "confidence": "sure",
+   "source": "owner",
+   "why": "the owner's own scan of this printing (Limitless has no scan of it)"
+  },
+  "s03": {
+   "url": null,
+   "page": null,
+   "set": "",
+   "code": "003/30th-P",
+   "confidence": "sure",
+   "source": "owner",
+   "why": "the owner's own scan of this printing (Limitless has no scan of it)"
+  }
+ },
+ "corrections": {
+  "d03": {
+   "code": "134/SV-P",
+   "why": "2024 Extra Battle Day reprint (XY regulation mark, (c)2024, 134/SV-P), not an XY-era promo"
+  },
+  "d04": {
+   "rarity": "AR",
+   "code": "M6a 119/103"
+  },
+  "d09": {
+   "rarity": "AR",
+   "code": "S12a 196/172"
+  },
+  "p08": {
+   "rarity": "AR",
+   "code": "S12a 188/172",
+   "why": "188/172 AR from VSTAR Universe, not a CHR"
+  },
+  "p09": {
+   "celebration": false,
+   "code": "MBD 022/021",
+   "why": "no anniversary stamp visible; MBD 022 has none"
+  },
+  "f03": {
+   "name": "Fuecoco ex",
+   "rarity": "SAR",
+   "code": "M6a 124/103",
+   "why": "card reads ホゲータex 210HP, 124/103 SAR"
+  },
+  "f04": {
+   "code": "SV4a 215/190",
+   "why": "shiny Fuecoco is 215; 216 is shiny Crocalor"
+  },
+  "f05": {
+   "code": "SV4a 216/190",
+   "why": "216/190 printed on the card; 217 is not Crocalor"
+  },
+  "f09": {
+   "rarity": "RR",
+   "code": "FST 026/264",
+   "why": "regular Appletun V (no English full-art Appletun V exists); glare makes this a likely, not sure, call"
+  },
+  "k01": {
+   "rarity": "RR",
+   "code": "MP1 006/023"
+  },
+  "k03": {
+   "code": "McDonald's 2024 002/015"
+  },
+  "g06": {
+   "rarity": "SR",
+   "code": "M5 101/081",
+   "why": "101/081 is above the set count: full-art SR, not RR"
+  },
+  "h04": {
+   "rarity": "CHR",
+   "why": "Chinese print of the S8b 186/184 CHR artwork (Flapple with Lass)"
+  },
+  "e05": {
+   "code": "M5 116/081"
+  },
+  "e06": {
+   "code": "S8b 188/184"
+  },
+  "e07": {
+   "code": "M6 080/076"
+  },
+  "e08": {
+   "code": "M6 071/076",
+   "name": "Legendary Ocean Trench (left half)"
+  },
+  "e09": {
+   "name": "Legendary Ocean Trench (right half)",
+   "stadium": true,
+   "code": "M6 072/076",
+   "why": "the glare card is the right half of the two-card Legendary Ocean Trench stadium"
+  },
+  "l06": {
+   "code": "109/M-P"
+  },
+  "l08": {
+   "code": "M6a 158/103"
+  },
+  "l11": {
+   "code": "MF 042/040"
+  },
+  "l15": {
+   "code": "M6a 156/103"
+  },
+  "l18": {
+   "code": "M6a 161/103"
+  },
+  "l23": {
+   "code": "M6a 163/103"
+  },
+  "l24": {
+   "code": "M6a 143/103"
+  },
+  "l25": {
+   "celebration": true,
+   "code": "30C 158",
+   "why": "English 30th Celebration special illustration Mew ex with anniversary stamp"
+  },
+  "l29": {
+   "code": "Expedition 130/165"
+  },
+  "s03": {
+   "code": "003/30th-P"
+  }
+ }
+}
