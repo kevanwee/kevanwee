@@ -3125,11 +3125,65 @@
      "id": "curator",
      "x": 16,
      "y": 5,
-     "src": "/rustboro/people/scientist_1.png",
+     "src": "/rustboro/people/may.png",
      "h": 32,
      "facing": "left",
      "moves": false,
      "looks": true
+    },
+    {
+     "id": "treecko",
+     "x": 20,
+     "y": 4,
+     "src": "/rustboro/mons/treecko.png",
+     "h": 32,
+     "facing": "down",
+     "moves": true,
+     "looks": false,
+     "mon": true,
+     "shiny": true,
+     "roam": [
+      17,
+      2,
+      26,
+      8
+     ]
+    },
+    {
+     "id": "torchic",
+     "x": 23,
+     "y": 6,
+     "src": "/rustboro/mons/torchic.png",
+     "h": 32,
+     "facing": "down",
+     "moves": true,
+     "looks": false,
+     "mon": true,
+     "shiny": true,
+     "roam": [
+      17,
+      2,
+      26,
+      8
+     ]
+    },
+    {
+     "id": "mudkip",
+     "x": 19,
+     "y": 7,
+     "src": "/rustboro/mons/mudkip.png",
+     "h": 32,
+     "facing": "down",
+     "moves": true,
+     "looks": false,
+     "mon": true,
+     "shiny": true,
+     "roam": [
+      17,
+      2,
+      26,
+      8
+     ]
     }
    ],
    "exits": [],
