@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Collection admin</title>
+<style>
+  :root { --bg: #14161c; --panel: #1d2029; --line: #2c303c; --text: #e6e8ee; --dim: #8b90a0; --accent: #6cc4b0; --warn: #e8b04a; --bad: #e46a6a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.4 system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; }
+  header { display: flex; gap: 12px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  header h1 { font-size: 15px; margin: 0 12px 0 0; }
+  header .stat { color: var(--dim); }
+  header .spacer { flex: 1; }
+  button { background: #2a2f3c; color: var(--text); border: 1px solid #3a4050; border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #0d1714; border-color: var(--accent); font-weight: 600; }
+  button.primary:disabled { opacity: .4; cursor: default; }
+  input, select { background: #12141a; color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; font: inherit; }
+  main { flex: 1; display: grid; grid-template-columns: minmax(640px, 52%) 1fr; min-height: 0; }
+  section { overflow: auto; min-height: 0; }
+  #cards { border-right: 1px solid var(--line); }
+  .tools { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; padding: 10px 12px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .tools input { flex: 1; }
+  table { width: 100%; border-collapse: collapse; }
+  th { position: sticky; top: 49px; background: var(--bg); text-align: left; color: var(--dim); font-weight: 500; padding: 4px 6px; border-bottom: 1px solid var(--line); z-index: 1; }
+  td { padding: 2px 4px; border-bottom: 1px solid #1f222b; vertical-align: middle; }
+  td input[type=text] { width: 100%; border-color: transparent; background: transparent; }
+  td input[type=text]:hover, td input[type=text]:focus { border-color: var(--line); background: #12141a; }
+  tr.sel { background: #22303a; }
+  tr.excluded td { opacity: .45; }
+  td.id { color: var(--dim); font-family: ui-monospace, monospace; font-size: 12px; white-space: nowrap; }
+  td.flags { white-space: nowrap; }
+  td.flags label { margin-right: 6px; color: var(--dim); }
+  td.flags input { margin: 0 2px 0 0; vertical-align: -2px; }
+  td:nth-child(2) { min-width: 130px; } td:nth-child(3) { min-width: 100px; } td:nth-child(4) { width: 38px; } td:nth-child(5) { width: 54px; }
+  .x { color: var(--dim); border: 0; background: none; padding: 2px 6px; }
+  .x:hover { color: var(--bad); }
+  #warnings { margin: 10px 12px; padding: 8px 10px; border: 1px solid var(--warn); border-radius: 6px; color: var(--warn); display: none; }
+  #pages { padding: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; align-content: start; }
+  .page { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+  .page h3 { margin: 0 0 8px; font-size: 13px; display: flex; justify-content: space-between; gap: 8px; }
+  .page h3 small { color: var(--dim); font-weight: 400; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .pocket { aspect-ratio: 63 / 88; border-radius: 4px; background: #12141a; border: 1px dashed #2a2e38; position: relative; overflow: hidden; }
+  .card { cursor: pointer; border: 1px solid rgba(255,255,255,.12); border-style: solid; display: flex; flex-direction: column; justify-content: flex-end; padding: 4px; font-size: 10.5px; line-height: 1.2; }
+  .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .card span { position: relative; text-shadow: 0 1px 2px #000, 0 0 4px #000; }
+  .card.filler::after { content: "fill"; position: absolute; top: 3px; right: 3px; font-size: 9px; background: rgba(0,0,0,.55); padding: 0 4px; border-radius: 3px; color: var(--warn); }
+  .card.check::before { content: "?"; position: absolute; top: 3px; left: 3px; font-size: 10px; background: var(--warn); color: #000; width: 14px; height: 14px; border-radius: 7px; text-align: center; line-height: 14px; font-weight: 700; }
+  .card.sel { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .dirty { color: var(--warn); }
+  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #0d1714; padding: 8px 14px; border-radius: 6px; font-weight: 600; display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Collection admin</h1>
+  <span class="stat" id="stat"></span>
+  <span class="dirty" id="dirty"></span>
+  <span class="spacer"></span>
+  <button id="revert">Revert</button>
+  <button class="primary" id="save" disabled>Save</button>
+</header>
+<main>
+  <section id="cards">
+    <div class="tools">
+      <input id="filter" placeholder="Filter by name, species, id, page…">
+      <button id="add">+ Card</button>
+    </div>
+    <div id="warnings"></div>
+    <table>
+      <thead><tr><th>id</th><th>name</th><th>species</th><th>lang</th><th>rarity</th><th>art</th><th>pin</th><th>flags</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+  <section id="pages"></section>
+</main>
+<div id="toast"></div>
+<script>
+const TYPE = { normal: '#9a9a7c', fire: '#d9703a', water: '#4f86d6', grass: '#5fa548', electric: '#d8b52c', ice: '#7cc6c6', fighting: '#b0443c',
+  poison: '#94499a', ground: '#c9a55a', flying: '#8f84d8', psychic: '#d8557f', bug: '#93a52a', rock: '#a8913c', ghost: '#5e4c8a',
+  dragon: '#5c3fd6', dark: '#5a4a40', steel: '#8c8ca8', fairy: '#d68ab0' };
+let saved = null, data = null, species = {}, images = new Set(), pages = [], selected = null, timer = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pageOf = {};
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.status);
+  return j;
+}
+
+async function load() {
+  const s = await api('/api/state');
+  saved = JSON.stringify(s.collection); data = s.collection; species = s.species; images = new Set(s.images);
+  show(s); renderRows();
+}
+
+function show({ pages: p, warnings }) {
+  pages = p;
+  for (const k in pageOf) delete pageOf[k];
+  p.forEach((pg, n) => pg.cards.forEach(id => pageOf[id] = n + 1));
+  const w = $('warnings'); w.style.display = warnings.length ? 'block' : 'none';
+  w.innerHTML = warnings.map(esc).join('<br>');
+  const active = data.cards.filter(c => !c.exclude).length;
+  $('stat').textContent = `${data.cards.length} cards · ${active} sorted · ${p.length} pages (minimum ${Math.ceil(active / 9)})`;
+  const dirty = JSON.stringify(data) !== saved;
+  $('dirty').textContent = dirty ? '● unsaved changes' : ''; $('save').disabled = !dirty;
+  renderPages();
+}
+
+function colour(c) {
+  const sp = (c.species || [])[0], row = species[sp];
+  const t = row ? row[2].split(' ') : [];
+  const a = TYPE[t[0]] || '#4a4f5c', b = TYPE[t[1]] || a;
+  return `linear-gradient(160deg, ${a}, ${b} 70%, #111 140%)`;
+}
+
+function renderPages() {
+  const byId = Object.fromEntries(data.cards.map(c => [c.id, c]));
+  $('pages').innerHTML = pages.map((pg, n) => {
+    const pockets = [];
+    for (let i = 0; i < 9; i++) {
+      const id = pg.cards[i], c = byId[id];
+      if (!c) { pockets.push('<div class="pocket"></div>'); continue; }
+      const cls = ['pocket', 'card', pg.filler.includes(id) && 'filler', c.check && 'check', selected === id && 'sel'].filter(Boolean).join(' ');
+      const img = images.has(id) ? `<img src="/img/${esc(id)}.jpg" alt="">` : '';
+      pockets.push(`<div class="${cls}" data-id="${esc(id)}" style="background:${colour(c)}" title="${esc(c.name)} (${esc(id)})">${img}<span>${esc(c.name)}</span></div>`);
+    }
+    return `<div class="page"><h3>${n + 1}. ${esc(pg.theme)} <small>${pg.cards.length}/9</small></h3><div class="grid">${pockets.join('')}</div></div>`;
+  }).join('');
+}
+
+const FIELDS = ['name', 'species', 'lang', 'rarity', 'art', 'pin'];
+function renderRows() {
+  const q = $('filter').value.trim().toLowerCase();
+  $('rows').innerHTML = data.cards.map((c, i) => {
+    const hay = [c.id, c.name, (c.species || []).join(' '), c.art, c.pin, c.code, 'p' + (pageOf[c.id] || '')].join(' ').toLowerCase();
+    if (q && !hay.includes(q)) return '';
+    const cell = f => {
+      const v = f === 'species' ? (c.species || []).join(', ') : c[f] ?? '';
+      const list = f === 'species' ? ' list="species-list"' : '';
+      return `<td><input type="text" data-i="${i}" data-f="${f}" value="${esc(v)}"${list}></td>`;
+    };
+    const flag = (f, label) => `<label><input type="checkbox" data-i="${i}" data-f="${f}"${c[f] ? ' checked' : ''}> ${label}</label>`;
+    return `<tr data-id="${esc(c.id)}" class="${[selected === c.id && 'sel', c.exclude && 'excluded'].filter(Boolean).join(' ')}">
+      <td class="id" title="${esc(c.code || '')}">${esc(c.id)}<br>p${pageOf[c.id] || '–'}</td>${FIELDS.map(cell).join('')}
+      <td class="flags">${flag('exclude', 'excl')}${flag('check', 'check')}${flag('celebration', '★')}</td>
+      <td><button class="x" data-del="${i}" title="Delete">✕</button></td></tr>`;
+  }).join('') + `<datalist id="species-list">${Object.keys(species).map(s => `<option value="${esc(s)}">`).join('')}</datalist>`;
+}
+
+function edit(i, f, v) {
+  const c = data.cards[i];
+  if (f === 'species') v = v.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+  if (v === '' || v === false || (Array.isArray(v) && !v.length && f !== 'species')) delete c[f]; else c[f] = v;
+  resort();
+}
+
+function resort() {
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    try { show(await api('/api/sort', { collection: data })); renderRows(); }
+    catch (e) { $('warnings').style.display = 'block'; $('warnings').textContent = e.message; }
+  }, 250);
+}
+
+function select(id, scroll) {
+  selected = id; renderPages();
+  document.querySelectorAll('#rows tr').forEach(tr => tr.classList.toggle('sel', tr.dataset.id === id));
+  if (scroll) {
+    const tr = document.querySelector(`#rows tr[data-id="${CSS.escape(id)}"]`);
+    if (!tr) { $('filter').value = ''; renderRows(); }
+    document.querySelector(`#rows tr[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'center' });
+  }
+}
+
+$('rows').addEventListener('change', e => {
+  const t = e.target; if (!t.dataset.f) return;
+  edit(+t.dataset.i, t.dataset.f, t.type === 'checkbox' ? t.checked : t.value.trim());
+});
+$('rows').addEventListener('click', e => {
+  if (e.target.dataset.del !== undefined) {
+    const c = data.cards[+e.target.dataset.del];
+    if (confirm(`Delete ${c.name} (${c.id})?`)) { data.cards.splice(+e.target.dataset.del, 1); renderRows(); resort(); }
+    return;
+  }
+  const tr = e.target.closest('tr'); if (tr) select(tr.dataset.id, false);
+});
+$('pages').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) select(el.dataset.id, true); });
+$('filter').addEventListener('input', renderRows);
+$('add').addEventListener('click', () => {
+  let n = 1; while (data.cards.some(c => c.id === 'n' + String(n).padStart(2, '0'))) n++;
+  const id = 'n' + String(n).padStart(2, '0');
+  data.cards.push({ id, name: 'New card', species: [], lang: 'jp' });
+  $('filter').value = ''; renderRows(); resort(); select(id, true);
+  document.querySelector(`#rows tr[data-id="${id}"] input[data-f=name]`)?.select();
+});
+$('save').addEventListener('click', async () => {
+  const s = await api('/api/save', { collection: data });
+  saved = JSON.stringify(s.collection); show(s); renderRows();
+  const t = $('toast'); t.textContent = 'Saved collection.json and pages.json'; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2000);
+});
+$('revert').addEventListener('click', () => { if (confirm('Discard unsaved changes?')) load(); });
+window.addEventListener('beforeunload', e => { if (JSON.stringify(data) !== saved) e.preventDefault(); });
+load();
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ import { playSfx, unlockSfx } from "@/lib/pmd-sfx";
 import RustboroGame, { type Button, type Dir, type GameHandle } from "./RustboroGame";
 import town from "@/data/rustboro.json";
 import { isMuted, setMuted } from "./music";
+import { CONSOLE_EVENT } from "@/components/MusicPlayer";
 import "./console.css";
 
 /* The owner's red Pokemon X/Y 3DS XL as a pop-up: the lid (public/ds/cover.png, traced from their photo) swings
@@ -71,7 +72,11 @@ export default function Console3DS({ onClose }: { onClose: () => void }) {
     dialog.current?.focus();
     const overflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
-    return () => { timers.forEach(clearTimeout); document.documentElement.style.overflow = overflow; };
+    window.dispatchEvent(new CustomEvent(CONSOLE_EVENT, { detail: true }));      // the site's music pauses while the 3DS is open
+    return () => {
+      timers.forEach(clearTimeout); document.documentElement.style.overflow = overflow;
+      window.dispatchEvent(new CustomEvent(CONSOLE_EVENT, { detail: false }));
+    };
   }, [still]);
 
   const close = useCallback(() => { playSfx("cancel"); onClose(); }, [onClose]);
