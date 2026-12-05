@@ -10,7 +10,9 @@
   }
  },
  "music": {
-  "about-roof": "about"
+  "about-roof": "about",
+  "about-museum": "about",
+  "about-museum-2f": "about"
  },
  "binders": {
   "greninja": {
@@ -246,6 +248,759 @@
      "name": "Flaaffy",
      "set": "VMAX Climax",
      "code": "S8b No.194"
+    }
+   ]
+  },
+  "museum-1": {
+   "title": "DRATINI LINE",
+   "cards": [
+    {
+     "src": "/rustboro/museum/d01.jpg",
+     "name": "Dratini",
+     "set": "Base Expansion",
+     "code": "No.147"
+    },
+    {
+     "src": "/rustboro/museum/d07.jpg",
+     "name": "Dratini",
+     "set": "Mega Dream ex",
+     "code": "M2a 124/193"
+    },
+    {
+     "src": "/rustboro/museum/l01.jpg",
+     "name": "Dratini",
+     "set": "Expedition Base Set",
+     "code": "Expedition 107/165"
+    },
+    {
+     "src": "/rustboro/museum/d02.jpg",
+     "name": "Dark Dragonair",
+     "set": "Team Rocket",
+     "code": "No.148"
+    },
+    {
+     "src": "/rustboro/museum/d05.jpg",
+     "name": "Dragonair",
+     "set": "Pokémon Card 151",
+     "code": "SV2a 182/165 AR"
+    },
+    {
+     "src": "/rustboro/museum/d08.jpg",
+     "name": "Dragonair",
+     "set": "Mega Dream ex",
+     "code": "M2a 125/193"
+    },
+    {
+     "src": "/rustboro/museum/l03.jpg",
+     "name": "Light Dragonair",
+     "set": "Neo Destiny",
+     "code": "Neo Destiny 22/105"
+    },
+    {
+     "src": "/rustboro/museum/d03.jpg",
+     "name": "Dragonite EX",
+     "set": "Scarlet & Violet Promotional Cards",
+     "code": "134/SV-P"
+    },
+    {
+     "src": "/rustboro/museum/d06.jpg",
+     "name": "Mega Dragonite ex",
+     "set": "Mega Dream ex",
+     "code": "M2a 232/193 SAR"
+    }
+   ]
+  },
+  "museum-2": {
+   "title": "ELECTRIC RODENTS",
+   "cards": [
+    {
+     "src": "/rustboro/museum/k01.jpg",
+     "name": "Pikachu ex",
+     "set": "Starter Decks 100 Battle Collection CoroCiao ver.",
+     "code": "MP1 006/023"
+    },
+    {
+     "src": "/rustboro/museum/k02.jpg",
+     "name": "Pikachu",
+     "set": "",
+     "code": "csDC 001/024"
+    },
+    {
+     "src": "/rustboro/museum/k03.jpg",
+     "name": "Pikachu",
+     "set": "Pokémon 151",
+     "code": "McDonald's 2024 002/015 (MEW 025 scan)"
+    },
+    {
+     "src": "/rustboro/museum/l22.jpg",
+     "name": "Morpeko",
+     "set": "30th Celebration",
+     "code": "M6a 110/103 AR"
+    },
+    {
+     "src": "/rustboro/museum/k04.jpg",
+     "name": "Pawmi",
+     "set": "Paldean Fates",
+     "code": "PAF 226/091"
+    },
+    {
+     "src": "/rustboro/museum/k06.jpg",
+     "name": "Pawmi",
+     "set": "Shiny Treasure ex",
+     "code": "SV4a 247/190 S"
+    },
+    {
+     "src": "/rustboro/museum/k07.jpg",
+     "name": "Pawmo",
+     "set": "Shiny Treasure ex",
+     "code": "SV4a 248/190 S"
+    },
+    {
+     "src": "/rustboro/museum/k08.jpg",
+     "name": "Pawmot",
+     "set": "Shiny Treasure ex",
+     "code": "SV4a 249/190 S"
+    },
+    {
+     "src": "/rustboro/museum/l16.jpg",
+     "name": "Maushold",
+     "set": "30th Celebration",
+     "code": "M6a 123/103 AR"
+    }
+   ]
+  },
+  "museum-3": {
+   "title": "FIRE TYPES",
+   "cards": [
+    {
+     "src": "/rustboro/museum/l05.jpg",
+     "name": "Magmortar",
+     "set": "Storm Emeralda",
+     "code": "M6 079/076 AR"
+    },
+    {
+     "src": "/rustboro/museum/h02.jpg",
+     "name": "Mega Chandelure ex",
+     "set": "Abyss Eye",
+     "code": "M5 036/081 RR"
+    },
+    {
+     "src": "/rustboro/museum/f01.jpg",
+     "name": "Fuecoco",
+     "set": "Triplet Beat",
+     "code": "SV1a 078/073 AR"
+    },
+    {
+     "src": "/rustboro/museum/f03.jpg",
+     "name": "Fuecoco ex",
+     "set": "30th Celebration",
+     "code": "M6a 124/103 SAR"
+    },
+    {
+     "src": "/rustboro/museum/f04.jpg",
+     "name": "Fuecoco",
+     "set": "Shiny Treasure ex",
+     "code": "SV4a 215/190 S"
+    },
+    {
+     "src": "/rustboro/museum/l31.jpg",
+     "name": "Fuecoco",
+     "set": "Mega Promotional Cards",
+     "code": "126/M-P"
+    },
+    {
+     "src": "/rustboro/museum/f02.jpg",
+     "name": "Crocalor",
+     "set": "",
+     "code": "CBB5C 2307/07"
+    },
+    {
+     "src": "/rustboro/museum/f05.jpg",
+     "name": "Crocalor",
+     "set": "Shiny Treasure ex",
+     "code": "SV4a 216/190 S"
+    },
+    {
+     "src": "/rustboro/museum/f06.jpg",
+     "name": "Skeledirge ex",
+     "set": "Shiny Treasure ex",
+     "code": "SV4a 324/190 SSR"
+    }
+   ]
+  },
+  "museum-4": {
+   "title": "LEGENDARIES",
+   "cards": [
+    {
+     "src": "/rustboro/museum/l14.jpg",
+     "name": "Zapdos",
+     "set": "30th Celebration",
+     "code": "M6a 108/103 AR"
+    },
+    {
+     "src": "/rustboro/museum/p08.jpg",
+     "name": "Galarian Zapdos",
+     "set": "VSTAR Universe",
+     "code": "S12a 188/172 AR"
+    },
+    {
+     "src": "/rustboro/museum/p04.jpg",
+     "name": "Mewtwo",
+     "set": "Pokémon Card 151",
+     "code": "SV2a 183/165 AR"
+    },
+    {
+     "src": "/rustboro/museum/p05.jpg",
+     "name": "M Mewtwo EX",
+     "set": "Red Light Flash",
+     "code": "XY8r 028/059 RR"
+    },
+    {
+     "src": "/rustboro/museum/p06.jpg",
+     "name": "Mewtwo ex",
+     "set": "30th Celebration",
+     "code": "M6a 128/103 SAR"
+    },
+    {
+     "src": "/rustboro/museum/e07.jpg",
+     "name": "Kyogre",
+     "set": "Storm Emeralda",
+     "code": "M6 080/076 AR"
+    },
+    {
+     "src": "/rustboro/museum/e08.jpg",
+     "name": "Legendary Ocean Trench (left half)",
+     "set": "Storm Emeralda",
+     "code": "M6 071/076"
+    },
+    {
+     "src": "/rustboro/museum/e09.jpg",
+     "name": "Legendary Ocean Trench (right half)",
+     "set": "Storm Emeralda",
+     "code": "M6 072/076"
+    }
+   ]
+  },
+  "museum-5": {
+   "title": "LEGENDARIES AND MYTHICALS",
+   "cards": [
+    {
+     "src": "/rustboro/museum/p02.jpg",
+     "name": "Latios",
+     "set": "Paradise Dragona",
+     "code": "SV7a 070/064 AR"
+    },
+    {
+     "src": "/rustboro/museum/l02.jpg",
+     "name": "Garchomp & Giratina GX",
+     "set": "Tag All Stars",
+     "code": "SM12a 099/173 RR"
+    },
+    {
+     "src": "/rustboro/museum/p07.jpg",
+     "name": "Giratina VSTAR",
+     "set": "VSTAR Universe",
+     "code": "S12a 111/172 RRR"
+    },
+    {
+     "src": "/rustboro/museum/g05.jpg",
+     "name": "Mega Darkrai ex",
+     "set": "Abyss Eye",
+     "code": "M5 046/081 RR"
+    },
+    {
+     "src": "/rustboro/museum/p01.jpg",
+     "name": "Yveltal",
+     "set": "Raging Surf",
+     "code": "SV3a 071/062 AR"
+    },
+    {
+     "src": "/rustboro/museum/p03.jpg",
+     "name": "Yveltal ex",
+     "set": "Nihil Zero",
+     "code": "M3 098/080 SR"
+    },
+    {
+     "src": "/rustboro/museum/l08.jpg",
+     "name": "Solgaleo GX",
+     "set": "30th Celebration",
+     "code": "M6a 158/103"
+    },
+    {
+     "src": "/rustboro/museum/l30.jpg",
+     "name": "Solgaleo & Lunala GX",
+     "set": "Dream League",
+     "code": "SM11b 020/049 RR"
+    },
+    {
+     "src": "/rustboro/museum/l18.jpg",
+     "name": "Zacian V",
+     "set": "30th Celebration",
+     "code": "M6a 161/103"
+    }
+   ]
+  },
+  "museum-6": {
+   "title": "ZORUA LINE",
+   "cards": [
+    {
+     "src": "/rustboro/museum/l20.jpg",
+     "name": "Hisuian Zorua",
+     "set": "30th Celebration",
+     "code": "M6a 122/103 AR"
+    },
+    {
+     "src": "/rustboro/museum/l26.jpg",
+     "name": "Zorua",
+     "set": "ex Starter Set Zorua & Zoroark ex",
+     "code": "MEZ 020/019"
+    },
+    {
+     "src": "/rustboro/museum/l27.jpg",
+     "name": "Zorua",
+     "set": "Night Wanderer",
+     "code": "SV6a 072/064 AR"
+    },
+    {
+     "src": "/rustboro/museum/l09.jpg",
+     "name": "Hisuian Zoroark VSTAR",
+     "set": "VSTAR Universe",
+     "code": "S12a 234/172 SAR"
+    },
+    {
+     "src": "/rustboro/museum/l28.jpg",
+     "name": "Zoroark",
+     "set": "White Flare",
+     "code": "SV11W 141/086 AR"
+    }
+   ]
+  },
+  "museum-7": {
+   "title": "EEVEE & GROWLITHE LINES",
+   "cards": [
+    {
+     "src": "/rustboro/museum/a09.jpg",
+     "name": "Growlithe",
+     "set": "Storm Emeralda",
+     "code": "M6 078/076 AR"
+    },
+    {
+     "src": "/rustboro/museum/l34.jpg",
+     "name": "Growlithe",
+     "set": "Base",
+     "code": "Base Set 28/102"
+    },
+    {
+     "src": "/rustboro/museum/l35.jpg",
+     "name": "Arcanine",
+     "set": "Base",
+     "code": "Base Set 23/102"
+    },
+    {
+     "src": "/rustboro/museum/e01.jpg",
+     "name": "Eevee",
+     "set": "Team Rocket",
+     "code": "No.133"
+    },
+    {
+     "src": "/rustboro/museum/e02.jpg",
+     "name": "Eevee ex",
+     "set": "Terastal Fest ex",
+     "code": "SV8a 224/187 SAR"
+    },
+    {
+     "src": "/rustboro/museum/e06.jpg",
+     "name": "Flareon",
+     "set": "VMAX Climax",
+     "code": "S8b 188/184 CHR"
+    },
+    {
+     "src": "/rustboro/museum/l32.jpg",
+     "name": "Flareon ex",
+     "set": "Terastal Fest ex",
+     "code": "SV8a 202/187 SAR"
+    },
+    {
+     "src": "/rustboro/museum/e03.jpg",
+     "name": "Umbreon VMAX",
+     "set": "VMAX Climax",
+     "code": "S8b 101/184 RRR"
+    }
+   ]
+  },
+  "museum-8": {
+   "title": "STARTERS",
+   "cards": [
+    {
+     "src": "/rustboro/museum/l10.jpg",
+     "name": "Squirtle",
+     "set": "Pokémon Card 151",
+     "code": "SV2a 170/165 AR"
+    },
+    {
+     "src": "/rustboro/museum/s03.jpg",
+     "name": "Squirtle",
+     "set": "",
+     "code": "003/30th-P"
+    },
+    {
+     "src": "/rustboro/museum/l04.jpg",
+     "name": "Treecko",
+     "set": "Mega Promotional Cards",
+     "code": "107/M-P"
+    },
+    {
+     "src": "/rustboro/museum/l07.jpg",
+     "name": "Torchic",
+     "set": "Mega Promotional Cards",
+     "code": "108/M-P"
+    },
+    {
+     "src": "/rustboro/museum/s06.jpg",
+     "name": "Blaziken",
+     "set": "Glory of Team Rocket",
+     "code": "SV10 101/098 AR"
+    },
+    {
+     "src": "/rustboro/museum/l06.jpg",
+     "name": "Mudkip",
+     "set": "Mega Promotional Cards",
+     "code": "109/M-P"
+    }
+   ]
+  },
+  "museum-9": {
+   "title": "STARTERS",
+   "cards": [
+    {
+     "src": "/rustboro/museum/g09.jpg",
+     "name": "Goldeen",
+     "set": "Abyss Eye",
+     "code": "M5 084/081 AR"
+    },
+    {
+     "src": "/rustboro/museum/s04.jpg",
+     "name": "Infernape",
+     "set": "Crimson Haze",
+     "code": "SV5a 070/066 AR"
+    },
+    {
+     "src": "/rustboro/museum/s01.jpg",
+     "name": "Piplup",
+     "set": "Inferno X",
+     "code": "M2 085/080 AR"
+    },
+    {
+     "src": "/rustboro/museum/s05.jpg",
+     "name": "Samurott",
+     "set": "White Flare",
+     "code": "SV11W 104/086 AR"
+    },
+    {
+     "src": "/rustboro/museum/l33.jpg",
+     "name": "Froakie",
+     "set": "Mega Promotional Cards",
+     "code": "118/M-P"
+    },
+    {
+     "src": "/rustboro/museum/s02.jpg",
+     "name": "Rowlet",
+     "set": "Nihil Zero",
+     "code": "M3 082/080 AR"
+    },
+    {
+     "src": "/rustboro/museum/g08.jpg",
+     "name": "Primarina",
+     "set": "Abyss Eye",
+     "code": "M5 085/081 AR"
+    }
+   ]
+  },
+  "museum-10": {
+   "title": "APPLIN LINE & FOSSILS",
+   "cards": [
+    {
+     "src": "/rustboro/museum/a07.jpg",
+     "name": "Tyrunt",
+     "set": "Nihil Zero",
+     "code": "M3 089/080 AR"
+    },
+    {
+     "src": "/rustboro/museum/a08.jpg",
+     "name": "Aurorus",
+     "set": "Nihil Zero",
+     "code": "M3 084/080 AR"
+    },
+    {
+     "src": "/rustboro/museum/f07.jpg",
+     "name": "Applin",
+     "set": "",
+     "code": "CBB5C 2007/07"
+    },
+    {
+     "src": "/rustboro/museum/h04.jpg",
+     "name": "Flapple",
+     "set": "",
+     "code": "001/008"
+    },
+    {
+     "src": "/rustboro/museum/f08.jpg",
+     "name": "Appletun",
+     "set": "Paradise Dragona",
+     "code": "SV7a 075/064 AR"
+    },
+    {
+     "src": "/rustboro/museum/f09.jpg",
+     "name": "Appletun V",
+     "set": "Fusion Strike",
+     "code": "FST 026/264"
+    }
+   ]
+  },
+  "museum-11": {
+   "title": "ANNIVERSARY STAMPS",
+   "cards": [
+    {
+     "src": "/rustboro/museum/l12.jpg",
+     "name": "Gengar ex",
+     "set": "30th Celebration",
+     "code": "M6a 131/103 SAR"
+    },
+    {
+     "src": "/rustboro/museum/l23.jpg",
+     "name": "Mew VMAX",
+     "set": "30th Celebration",
+     "code": "M6a 163/103"
+    },
+    {
+     "src": "/rustboro/museum/l25.jpg",
+     "name": "Mew ex",
+     "set": "30th Celebration",
+     "code": "30C 158"
+    },
+    {
+     "src": "/rustboro/museum/l15.jpg",
+     "name": "M Gardevoir EX",
+     "set": "30th Celebration",
+     "code": "M6a 156/103"
+    },
+    {
+     "src": "/rustboro/museum/l24.jpg",
+     "name": "Delcatty",
+     "set": "30th Celebration",
+     "code": "M6a 143/103"
+    },
+    {
+     "src": "/rustboro/museum/l17.jpg",
+     "name": "Jirachi ex",
+     "set": "30th Celebration",
+     "code": "M6a 132/103 SAR"
+    },
+    {
+     "src": "/rustboro/museum/d04.jpg",
+     "name": "Kommo-o",
+     "set": "30th Celebration",
+     "code": "M6a 119/103 AR"
+    },
+    {
+     "src": "/rustboro/museum/l11.jpg",
+     "name": "Zeraora",
+     "set": "30th Celebration Premium Deck Set Espeon & Umbreon",
+     "code": "MF 042/040"
+    },
+    {
+     "src": "/rustboro/museum/l21.jpg",
+     "name": "Toxtricity",
+     "set": "30th Celebration",
+     "code": "M6a 109/103 AR"
+    }
+   ]
+  },
+  "museum-12": {
+   "title": "STEEL TYPES",
+   "cards": [
+    {
+     "src": "/rustboro/museum/a03.jpg",
+     "name": "Skarmory",
+     "set": "Paradise Dragona",
+     "code": "SV7a 073/064 AR"
+    },
+    {
+     "src": "/rustboro/museum/a06.jpg",
+     "name": "Mega Skarmory ex",
+     "set": "Nihil Zero",
+     "code": "M3 099/080 SR"
+    },
+    {
+     "src": "/rustboro/museum/g04.jpg",
+     "name": "Bastiodon",
+     "set": "Abyss Eye",
+     "code": "M5 091/081 AR"
+    },
+    {
+     "src": "/rustboro/museum/g06.jpg",
+     "name": "Mega Excadrill ex",
+     "set": "Abyss Eye",
+     "code": "M5 101/081 SR"
+    },
+    {
+     "src": "/rustboro/museum/h03.jpg",
+     "name": "Bisharp",
+     "set": "Black Bolt",
+     "code": "SV11B 148/086 AR"
+    },
+    {
+     "src": "/rustboro/museum/a02.jpg",
+     "name": "Doublade",
+     "set": "Nihil Zero",
+     "code": "M3 091/080 AR"
+    },
+    {
+     "src": "/rustboro/museum/d09.jpg",
+     "name": "Hisuian Goodra",
+     "set": "VSTAR Universe",
+     "code": "S12a 196/172 AR"
+    },
+    {
+     "src": "/rustboro/museum/k05.jpg",
+     "name": "Yamper",
+     "set": "Inferno X",
+     "code": "M2 086/080 AR"
+    }
+   ]
+  },
+  "museum-13": {
+   "title": "NORMAL TYPES & TRAINERS",
+   "cards": [
+    {
+     "src": "/rustboro/museum/l29.jpg",
+     "name": "Spearow",
+     "set": "Expedition Base Set",
+     "code": "Expedition 130/165"
+    },
+    {
+     "src": "/rustboro/museum/g02.jpg",
+     "name": "Azurill",
+     "set": "Storm Emeralda",
+     "code": "M6 086/076 AR"
+    },
+    {
+     "src": "/rustboro/museum/s09.jpg",
+     "name": "Cinccino",
+     "set": "Wild Force",
+     "code": "SV5K 083/071 AR"
+    },
+    {
+     "src": "/rustboro/museum/p09.jpg",
+     "name": "Meloetta",
+     "set": "MEGA Starter Set Mega Diancie ex",
+     "code": "MBD 022/021 AR"
+    },
+    {
+     "src": "/rustboro/museum/g07.jpg",
+     "name": "Toucannon",
+     "set": "Abyss Eye",
+     "code": "M5 092/081 AR"
+    },
+    {
+     "src": "/rustboro/museum/e04.jpg",
+     "name": "Silvally",
+     "set": "Abyss Eye",
+     "code": "M5 093/081 AR"
+    },
+    {
+     "src": "/rustboro/museum/e05.jpg",
+     "name": "Gladion's Resolve",
+     "set": "Abyss Eye",
+     "code": "M5 116/081 SAR"
+    },
+    {
+     "src": "/rustboro/museum/l19.jpg",
+     "name": "Dawn",
+     "set": "Phantasmal Flames",
+     "code": "PFL 118/094"
+    }
+   ]
+  },
+  "museum-14": {
+   "title": "HOENN",
+   "cards": [
+    {
+     "src": "/rustboro/museum/s08.jpg",
+     "name": "Poochyena",
+     "set": "VSTAR Universe",
+     "code": "S12a 208/172 AR"
+    },
+    {
+     "src": "/rustboro/museum/g03.jpg",
+     "name": "Beautifly",
+     "set": "Mega Dream ex",
+     "code": "M2a 194/193 AR"
+    },
+    {
+     "src": "/rustboro/museum/a04.jpg",
+     "name": "Mega Gardevoir ex",
+     "set": "Mega Symphonia",
+     "code": "M1S 078/063 SR"
+    },
+    {
+     "src": "/rustboro/museum/a05.jpg",
+     "name": "Iron Valiant ex",
+     "set": "Terastal Fest ex",
+     "code": "SV8a 213/187 SAR"
+    },
+    {
+     "src": "/rustboro/museum/h01.jpg",
+     "name": "Manectric",
+     "set": "Abyss Eye",
+     "code": "M5 086/081 AR"
+    },
+    {
+     "src": "/rustboro/museum/a01.jpg",
+     "name": "Flygon",
+     "set": "Inferno X",
+     "code": "M2 088/080 AR"
+    },
+    {
+     "src": "/rustboro/museum/g01.jpg",
+     "name": "Spewpa",
+     "set": "Nihil Zero",
+     "code": "M3 081/080 AR"
+    },
+    {
+     "src": "/rustboro/museum/s07.jpg",
+     "name": "Espurr",
+     "set": "Nihil Zero",
+     "code": "M3 087/080 AR"
+    },
+    {
+     "src": "/rustboro/museum/l13.jpg",
+     "name": "Fidough",
+     "set": "Scarlet ex",
+     "code": "SV1S 085/078 AR"
+    }
+   ]
+  },
+  "museum-kyogre": {
+   "title": "KYOGRE",
+   "cards": [
+    {
+     "src": "/rustboro/museum/e07.jpg",
+     "name": "Kyogre",
+     "set": "Storm Emeralda",
+     "code": "M6 080/076 AR"
+    },
+    {
+     "src": "/rustboro/museum/e08.jpg",
+     "name": "Legendary Ocean Trench (left half)",
+     "set": "Storm Emeralda",
+     "code": "M6 071/076"
+    },
+    {
+     "src": "/rustboro/museum/e09.jpg",
+     "name": "Legendary Ocean Trench (right half)",
+     "set": "Storm Emeralda",
+     "code": "M6 072/076"
     }
    ]
   }
@@ -2014,6 +2769,20 @@
    ],
    "exits": [],
    "closed": [],
+   "rings": [
+    {
+     "x": 1,
+     "y": 4,
+     "to": "about-museum",
+     "tx": 14,
+     "ty": 8,
+     "dir": "up",
+     "text": [
+      "A golden ring is floating in midair… Through it, glass cases glimmer in a grand hall.",
+      "Step through the ring?"
+     ]
+    }
+   ],
    "warps": [
     {
      "x": 2,
@@ -2328,6 +3097,362 @@
      "x": 10,
      "y": 1,
      "text": "A vending machine. It's sold out of FRESH WATER."
+    }
+   ]
+  },
+  "about-museum": {
+   "width": 28,
+   "height": 11,
+   "name": "MUSEUM",
+   "popup": "wood",
+   "ground": "/rustboro/seofon/museum.png",
+   "above": "/rustboro/seofon/museum-above.png",
+   "blocked": [
+    "1111111111111111111111111111",
+    "1111111111111111111111111111",
+    "0101010101010101000000000000",
+    "0000000000000001000000100001",
+    "0001111000000001000000000001",
+    "0000000000000001000000000000",
+    "0000000000010001000000000001",
+    "0001111001110001110000000001",
+    "0000000001110000010000000000",
+    "1000000001110000110000001100",
+    "1111111111111111111111111111"
+   ],
+   "folk": [
+    {
+     "id": "curator",
+     "x": 16,
+     "y": 5,
+     "src": "/rustboro/people/scientist_1.png",
+     "h": 32,
+     "facing": "left",
+     "moves": false,
+     "looks": true
+    }
+   ],
+   "exits": [],
+   "closed": [],
+   "inspect": [
+    {
+     "x": 3,
+     "y": 4,
+     "text": [
+      "AERODACTYL Fossil",
+      "A primitive and rare POKéMON."
+     ]
+    },
+    {
+     "x": 3,
+     "y": 7,
+     "text": [
+      "KABUTOPS Fossil",
+      "A primitive and rare POKéMON."
+     ]
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "text": [
+      "AERODACTYL Fossil",
+      "A primitive and rare POKéMON."
+     ]
+    },
+    {
+     "x": 4,
+     "y": 7,
+     "text": [
+      "KABUTOPS Fossil",
+      "A primitive and rare POKéMON."
+     ]
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "text": [
+      "AERODACTYL Fossil",
+      "A primitive and rare POKéMON."
+     ]
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "text": [
+      "KABUTOPS Fossil",
+      "A primitive and rare POKéMON."
+     ]
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "text": [
+      "AERODACTYL Fossil",
+      "A primitive and rare POKéMON."
+     ]
+    },
+    {
+     "x": 6,
+     "y": 7,
+     "text": [
+      "KABUTOPS Fossil",
+      "A primitive and rare POKéMON."
+     ]
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "kind": "binder",
+     "page": "museum-1"
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "kind": "binder",
+     "page": "museum-2"
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "kind": "binder",
+     "page": "museum-3"
+    },
+    {
+     "x": 7,
+     "y": 2,
+     "kind": "binder",
+     "page": "museum-4"
+    },
+    {
+     "x": 9,
+     "y": 2,
+     "kind": "binder",
+     "page": "museum-5"
+    },
+    {
+     "x": 11,
+     "y": 2,
+     "kind": "binder",
+     "page": "museum-6"
+    },
+    {
+     "x": 13,
+     "y": 2,
+     "kind": "binder",
+     "page": "museum-7"
+    }
+   ],
+   "warps": [
+    {
+     "x": 8,
+     "y": 8,
+     "to": "about-museum-2f",
+     "tx": 12,
+     "ty": 8,
+     "dir": "right"
+    }
+   ],
+   "rings": [
+    {
+     "x": 14,
+     "y": 9,
+     "to": "about-2f",
+     "tx": 1,
+     "ty": 5,
+     "dir": "down",
+     "text": [
+      "The golden ring hums softly. Through it, the gallery on 2F shimmers.",
+      "Go back through the ring?"
+     ]
+    }
+   ]
+  },
+  "about-museum-2f": {
+   "width": 19,
+   "height": 10,
+   "name": "MUSEUM 2F",
+   "popup": "wood",
+   "ground": "/rustboro/seofon/museum-2f.png",
+   "above": "/rustboro/seofon/museum-2f-above.png",
+   "blocked": [
+    "1111111111111111111",
+    "1111111111111111111",
+    "0101010100010101000",
+    "0000000000000000000",
+    "0000000000000011100",
+    "0011110000000011100",
+    "0011110010000000000",
+    "0000000011100111000",
+    "0000000011100000000",
+    "1100000011100000011"
+   ],
+   "folk": [],
+   "exits": [],
+   "closed": [],
+   "inspect": [
+    {
+     "x": 2,
+     "y": 5,
+     "text": [
+      "Meteorite that fell on MT. MOON.",
+      "(MOON STONE)"
+     ]
+    },
+    {
+     "x": 2,
+     "y": 6,
+     "text": [
+      "Meteorite that fell on MT. MOON.",
+      "(MOON STONE)"
+     ]
+    },
+    {
+     "x": 3,
+     "y": 5,
+     "text": [
+      "Meteorite that fell on MT. MOON.",
+      "(MOON STONE)"
+     ]
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "text": [
+      "Meteorite that fell on MT. MOON.",
+      "(MOON STONE)"
+     ]
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "text": [
+      "Meteorite that fell on MT. MOON.",
+      "(MOON STONE)"
+     ]
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "text": [
+      "Meteorite that fell on MT. MOON.",
+      "(MOON STONE)"
+     ]
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "text": [
+      "Meteorite that fell on MT. MOON.",
+      "(MOON STONE)"
+     ]
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "text": [
+      "Meteorite that fell on MT. MOON.",
+      "(MOON STONE)"
+     ]
+    },
+    {
+     "x": 14,
+     "y": 4,
+     "text": "SPACE SHUTTLE"
+    },
+    {
+     "x": 14,
+     "y": 5,
+     "text": "SPACE SHUTTLE"
+    },
+    {
+     "x": 15,
+     "y": 4,
+     "text": "SPACE SHUTTLE"
+    },
+    {
+     "x": 15,
+     "y": 5,
+     "text": "SPACE SHUTTLE"
+    },
+    {
+     "x": 16,
+     "y": 4,
+     "text": "SPACE SHUTTLE"
+    },
+    {
+     "x": 16,
+     "y": 5,
+     "text": "SPACE SHUTTLE"
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "kind": "binder",
+     "page": "museum-8"
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "kind": "binder",
+     "page": "museum-9"
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "kind": "binder",
+     "page": "museum-10"
+    },
+    {
+     "x": 7,
+     "y": 2,
+     "kind": "binder",
+     "page": "museum-11"
+    },
+    {
+     "x": 11,
+     "y": 2,
+     "kind": "binder",
+     "page": "museum-12"
+    },
+    {
+     "x": 13,
+     "y": 2,
+     "kind": "binder",
+     "page": "museum-13"
+    },
+    {
+     "x": 15,
+     "y": 2,
+     "kind": "binder",
+     "page": "museum-14"
+    },
+    {
+     "x": 13,
+     "y": 7,
+     "kind": "binder",
+     "page": "museum-kyogre"
+    },
+    {
+     "x": 14,
+     "y": 7,
+     "kind": "binder",
+     "page": "museum-kyogre"
+    },
+    {
+     "x": 15,
+     "y": 7,
+     "kind": "binder",
+     "page": "museum-kyogre"
+    }
+   ],
+   "warps": [
+    {
+     "x": 11,
+     "y": 8,
+     "to": "about-museum",
+     "tx": 7,
+     "ty": 8,
+     "dir": "left"
     }
    ]
   },
