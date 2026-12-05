@@ -4,7 +4,8 @@ The building is FireRed's Pewter Museum of Science (PewterCity_Museum_1F and _2F
 drawn from its own tiles the way export-rustboro.py draws FireRed maps (FRLG's 640/7 tileset split, 32-bit metatile
 attributes). Its stairs join the two floors; the ring home stands on the front door's mat. The museum's own exhibits
 stay (the fossils, the MOON STONE, the SPACE SHUTTLE) and the pages stand in glass cases along each floor's back
-wall; on 2F the KYOGRE cards (connecting art) have a long case of their own.
+wall; on 2F the KYOGRE cards (connecting art) have a long case of their own. May keeps the front desk, with shiny
+Treecko, Torchic and Mudkip wandering the lobby.
 
 The pages come from collection/pages.json (collection/sorter.py over collection/collection.json, editable with
 collection/admin.py). Each stand shows its page's cards in miniature and opens the binder viewer. The card scans are
@@ -25,7 +26,9 @@ F1, F2 = 'PewterCity_Museum_1F', 'PewterCity_Museum_2F'
 RING, ARRIVE = (14, 9), (14, 8)                   # 1F: the ring on the front door's mat, Seofon one step inside
 STAIRS_1F, STAIRS_2F = (8, 8), (11, 8)            # the maps' own stair warps; arriving, Seofon steps off them
 LAND_1F, LAND_2F = (7, 8), (12, 8)
-CURATOR = (16, 5)                                 # behind the front desk, where the museum's receptionist stands
+CURATOR = (16, 5)                                 # May, behind the front desk where the museum's receptionist stands
+LOBBY = [17, 2, 26, 8]                            # where the Hoenn starters (shiny) wander, out front of the desk
+STARTERS = [('treecko', 20, 4), ('torchic', 23, 6), ('mudkip', 19, 7)]
 # glass stands along the back walls, pages in order: 1F's exhibit hall first, then 2F
 STANDS_1F = [(1, 2), (3, 2), (5, 2), (7, 2), (9, 2), (11, 2), (13, 2)]
 STANDS_2F = [(1, 2), (3, 2), (5, 2), (7, 2), (11, 2), (13, 2), (15, 2)]
@@ -153,9 +156,10 @@ def build(er, out_dir, home):
                           ground=f'/rustboro/seofon/{stem}.png', above=f'/rustboro/seofon/{stem}-above.png',
                           blocked=[''.join(r) for r in blocked], folk=[], exits=[], closed=[], inspect=inspect)
 
-    scientist = er.person('OBJ_EVENT_GFX_SCIENTIST_1')
     f1, f2 = rooms['about-museum'], rooms['about-museum-2f']
-    f1['folk'] = [dict(id='curator', x=CURATOR[0], y=CURATOR[1], src=scientist[1], h=scientist[2], facing='left', moves=False, looks=True)]
+    f1['folk'] = [dict(id='curator', x=CURATOR[0], y=CURATOR[1], src='/rustboro/people/may.png', h=32, facing='left', moves=False, looks=True),
+                  *[dict(id=mon, x=x, y=y, src=f'/rustboro/mons/{mon}.png', h=32, facing='down', moves=True, looks=False, mon=True, shiny=True,
+                         roam=LOBBY) for mon, x, y in STARTERS]]
     f1['warps'] = [dict(x=STAIRS_1F[0], y=STAIRS_1F[1], to='about-museum-2f', tx=LAND_2F[0], ty=LAND_2F[1], dir='right')]
     f2['warps'] = [dict(x=STAIRS_2F[0], y=STAIRS_2F[1], to='about-museum', tx=LAND_1F[0], ty=LAND_1F[1], dir='left')]
     f1['rings'] = [dict(x=RING[0], y=RING[1], to='about-2f', tx=home[0], ty=home[1] + 1, dir='down',
