@@ -1,7 +1,29 @@
 {
- "generatedAt": "2026-12-11T00:27:01+00:00",
+ "generatedAt": "2026-12-12T07:48:32+00:00",
  "speaker": "Diancie",
  "lines": [
+  {
+   "mood": "Happy",
+   "when": "2026-12-10T12:46:18+00:00",
+   "parts": [
+    [
+     "name",
+     "Kevan"
+    ],
+    [
+     "text",
+     " pushed new work to "
+    ],
+    [
+     "place",
+     "a hidden dungeon"
+    ],
+    [
+     "text",
+     "!"
+    ]
+   ]
+  },
   {
    "mood": "Happy",
    "when": "2026-12-05T07:33:56+00:00",
@@ -77,36 +99,6 @@
     [
      "number",
      "#127"
-    ],
-    [
-     "text",
-     " was merged into "
-    ],
-    [
-     "place",
-     "kevanwee"
-    ],
-    [
-     "text",
-     "!"
-    ]
-   ]
-  },
-  {
-   "mood": "Joyous",
-   "when": "2026-12-05T05:40:49+00:00",
-   "parts": [
-    [
-     "name",
-     "Kevan"
-    ],
-    [
-     "text",
-     "'s pull request "
-    ],
-    [
-     "number",
-     "#126"
     ],
     [
      "text",
