@@ -1,7 +1,29 @@
 {
- "generatedAt": "2026-12-16T06:09:38+00:00",
+ "generatedAt": "2026-12-16T23:23:53+00:00",
  "speaker": "Diancie",
  "lines": [
+  {
+   "mood": "Happy",
+   "when": "2026-12-16T14:26:00+00:00",
+   "parts": [
+    [
+     "name",
+     "Kevan"
+    ],
+    [
+     "text",
+     " pushed new work to "
+    ],
+    [
+     "place",
+     "legal-bom"
+    ],
+    [
+     "text",
+     "!"
+    ]
+   ]
+  },
   {
    "mood": "Happy",
    "when": "2026-12-14T00:21:49+00:00",
@@ -61,36 +83,6 @@
     [
      "place",
      "legal-bom"
-    ],
-    [
-     "text",
-     " ("
-    ],
-    [
-     "number",
-     "\u00d72"
-    ],
-    [
-     "text",
-     ")"
-    ]
-   ]
-  },
-  {
-   "mood": "Happy",
-   "when": "2026-12-13T12:33:29+00:00",
-   "parts": [
-    [
-     "name",
-     "Kevan"
-    ],
-    [
-     "text",
-     " pushed new work to "
-    ],
-    [
-     "place",
-     "a hidden dungeon"
     ],
     [
      "text",
