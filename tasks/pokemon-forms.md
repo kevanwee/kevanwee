@@ -39,7 +39,7 @@ the portfolio cursor matches Voracity's. Keep the two copies in step; Voracity's
 - `public/icons/dragonite.png` — shiny Dragonite portrait from PMD SpriteCollab, like the others.
 - `public/icons/forms/` — PMD SpriteCollab portraits: base Diancie (0719), Mega Diancie (0719/0001),
   shiny Mega Latias (0380/0001/0001), Latios (0381/0001/0001), Greninja (0658/0002/0001), Dragonite
-  (0149/0001/0001); partners Armarouge (0936), Darkrai (0491), shiny Complete Zygarde
+  (0149/0001/0001); partners shiny Armarouge (0936/0000/0001), Darkrai (0491), shiny Complete Zygarde
   (0718/0002/0001). `dna-splicers.png` is the PokeAPI item sprite; `mega-badge.png` is the Mega
   symbol at native size.
 Pokémon, items and the Mega symbol are © The Pokémon Company / Nintendo.
