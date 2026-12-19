@@ -1,10 +1,10 @@
 """Adventure Record portraits. Run explicitly; builds never fetch third-party assets.
 
-Portraits come from PMD SpriteCollab at a pinned revision. Four of the requested shinies
-(Armarouge, Fuecoco, Yveltal, Entei) have no shiny portrait there, so at the owner's request
-they are recoloured from the official normal portrait: each portrait colour moves by the
-colour shift between the official normal and shiny Pokemon HOME renders (pixel-aligned pairs,
-PokeAPI/sprites at a pinned revision). Every output is recorded in sources.json.
+Portraits come from PMD SpriteCollab at a pinned revision, every shiny from its own official
+shiny portrait. A roster entry can still be marked to recolour the normal portrait instead (each
+colour moves by the shift between the official normal and shiny Pokemon HOME renders, PokeAPI/sprites
+at a pinned revision), for a shiny SpriteCollab doesn't have yet; none needs it now. Every output is
+recorded in sources.json.
 """
 import hashlib, io, json, urllib.request
 from pathlib import Path
@@ -12,7 +12,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public/pmd/record'
-COLLAB_REV = '4cc2bf30ef9710550f8b560d14e8177ba05e8b79'
+COLLAB_REV = 'e5d07e1b0f79ab9b850ae8bd10eba28350dd9289'
 POKEAPI_REV = 'c0542f7c51215d9672439012838c99f520596cbd'
 COLLAB = f'https://raw.githubusercontent.com/PMDCollab/SpriteCollab/{COLLAB_REV}/portrait/'
 HOME = f'https://raw.githubusercontent.com/PokeAPI/sprites/{POKEAPI_REV}/sprites/pokemon/other/home/'
@@ -21,19 +21,19 @@ HOME = f'https://raw.githubusercontent.com/PokeAPI/sprites/{POKEAPI_REV}/sprites
 ROSTER = [
     ('mega-diancie', 'Mega Diancie', 719, '0001', False),
     ('shiny-ceruledge', 'Shiny Ceruledge', 937, None, False),  # already on the site: /pmd/ceruledge-shiny.png
-    ('shiny-armarouge', 'Shiny Armarouge', 936, '', True),
+    ('shiny-armarouge', 'Shiny Armarouge', 936, '0000/0001', False),
     ('shiny-mega-greninja', 'Shiny Mega Greninja', 658, '0002/0001', False),
     ('shiny-mega-dragonite', 'Shiny Mega Dragonite', 149, '0001/0001', False),
     ('appletun', 'Appletun', 842, '', False),
-    ('shiny-fuecoco', 'Shiny Fuecoco', 909, '', True),
-    ('shiny-yveltal', 'Shiny Yveltal', 717, '', True),
+    ('shiny-fuecoco', 'Shiny Fuecoco', 909, '0000/0001', False),
+    ('shiny-yveltal', 'Shiny Yveltal', 717, '0000/0001', False),
     ('kyogre', 'Kyogre', 382, '', False),
     ('zapdos', 'Zapdos', 145, '', False),
     ('shiny-latios', 'Shiny Latios', 381, '0000/0001', False),
     ('shiny-mega-blastoise', 'Shiny Mega Blastoise', 9, '0001/0001', False),
     ('shiny-mega-sceptile', 'Shiny Mega Sceptile', 254, '0001/0001', False),
     ('shiny-hisuian-zorua', 'Shiny Hisuian Zorua', 570, '0001/0001', False),
-    ('shiny-entei', 'Shiny Entei', 244, '', True),
+    ('shiny-entei', 'Shiny Entei', 244, '0000/0001', False),
     ('shiny-teddiursa', 'Shiny Teddiursa', 216, '0000/0001', False),
     ('shiny-silvally', 'Shiny Silvally', 773, '0000/0001', False),
 ]
