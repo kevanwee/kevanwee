@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-22T09:38:20+00:00",
+ "generatedAt": "2026-12-22T17:11:57+00:00",
  "speaker": "Diancie",
  "lines": [
   {
-   "mood": "Normal",
-   "when": "2026-12-22T09:38:07+00:00",
+   "mood": "Joyous",
+   "when": "2026-12-22T16:23:56+00:00",
    "parts": [
     [
      "name",
@@ -12,15 +12,15 @@
     ],
     [
      "text",
-     " opened pull request "
+     "'s pull request "
     ],
     [
      "number",
-     "#7"
+     "#8"
     ],
     [
      "text",
-     " on "
+     " was merged into "
     ],
     [
      "place",
@@ -28,13 +28,13 @@
     ],
     [
      "text",
-     "."
+     "!"
     ]
    ]
   },
   {
-   "mood": "Normal",
-   "when": "2026-12-22T09:38:02+00:00",
+   "mood": "Joyous",
+   "when": "2026-12-22T15:22:57+00:00",
    "parts": [
     [
      "name",
@@ -42,7 +42,7 @@
     ],
     [
      "text",
-     " opened a pull request on "
+     "'s pull request was merged into "
     ],
     [
      "place",
@@ -50,13 +50,13 @@
     ],
     [
      "text",
-     "."
+     "!"
     ]
    ]
   },
   {
-   "mood": "Normal",
-   "when": "2026-12-22T09:38:00+00:00",
+   "mood": "Joyous",
+   "when": "2026-12-22T15:22:53+00:00",
    "parts": [
     [
      "name",
@@ -64,45 +64,53 @@
     ],
     [
      "text",
-     " opened a pull request on "
-    ],
-    [
-     "place",
-     "a hidden dungeon"
-    ],
-    [
-     "text",
-     "."
-    ]
-   ]
-  },
-  {
-   "mood": "Happy",
-   "when": "2026-12-19T06:45:52+00:00",
-   "parts": [
-    [
-     "name",
-     "Kevan"
-    ],
-    [
-     "text",
-     " pushed new work to "
-    ],
-    [
-     "place",
-     "kevanwee"
-    ],
-    [
-     "text",
-     " ("
+     "'s pull request "
     ],
     [
      "number",
-     "\u00d72"
+     "#3"
     ],
     [
      "text",
-     ")"
+     " was merged into "
+    ],
+    [
+     "place",
+     "oblig-register"
+    ],
+    [
+     "text",
+     "!"
+    ]
+   ]
+  },
+  {
+   "mood": "Joyous",
+   "when": "2026-12-22T15:22:48+00:00",
+   "parts": [
+    [
+     "name",
+     "Kevan"
+    ],
+    [
+     "text",
+     "'s pull request "
+    ],
+    [
+     "number",
+     "#1"
+    ],
+    [
+     "text",
+     " was merged into "
+    ],
+    [
+     "place",
+     "citecheck"
+    ],
+    [
+     "text",
+     "!"
     ]
    ]
   }
