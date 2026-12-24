@@ -1,0 +1,15 @@
+ok: open index.html
+ok: fill Membership number 40718
+ok: click Borrow
+ok: see Enter the six digits
+ok: shot .scrum/evidence/US-1-five-digits.png
+
+Visible text:
+Fern Street Tool Library
+Cordless drill
+
+Available
+
+Membership number
+Borrow
+Enter the six digits on your membership card

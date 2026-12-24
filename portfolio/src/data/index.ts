@@ -535,14 +535,14 @@ export const featuredProjects: FeaturedProject[] = [
   {
     id: "scrum-skill",
     title: "scrum-skill",
-    summary: "Codex and Claude Code skill that runs Scrum with AI teammates, from backlog to review and handoff, so a human product owner can deliver bounded work and resume it reliably.",
+    summary: "Claude Code and Codex skill that takes a goal through repeated Sprints: agents plan and build it, different agents check it, and a human product owner stays accountable.",
     role: "Creator",
     description:
-      "Scrum coordination for Codex and Claude Code. Invoke it to create or resume a Scrum workspace, refine a backlog, plan and deliver a bounded slice, verify outcomes and leave a reliable handoff, with engineering, QA, design and domain reviewers chosen per project and a human Product Owner accountable for decisions. Ships as a plugin for both hosts, with a project dashboard skill.",
+      "An orchestration layer for Claude Code and Codex. Give it a goal and it writes story cards, has the plan checked, assigns builders, and sends each finished story to a different agent that uses it and saves proof. Each retrospective changes how the next Sprint works, and Sprints end when the work is done, not on a date. Ships as a plugin for both hosts, with a skill that checks the records and puts them on one page.",
     tags: ["AI Agents", "Claude Code", "Codex", "Scrum", "Python"],
     github: "https://github.com/kevanwee/scrum-skill",
     external: null,
-    preview: { src: "/previews/scrum-skill-v2.mp4", poster: "/previews/scrum-skill-v2.jpg" },
+    preview: { src: "/previews/scrum-skill-v3.mp4", poster: "/previews/scrum-skill-v3.jpg" },
     isPrivate: false,
     collab: null,
   },

@@ -1,0 +1,1 @@
+scrum-skill runs a goal through Sprints in Claude Code or Codex. One agent builds each story, another has to use it and save proof, and each retrospective changes how the next Sprint works.

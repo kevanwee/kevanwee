@@ -8,7 +8,7 @@ args = parser.parse_args()
 root = Path(__file__).resolve().parent
 repo = root.parents[1]
 # Supply the already-published local font files used by this authoring package.
-for slug in ['lq-plugins', 'bart', 'sal-citation']:
+for slug in ['lq-plugins', 'bart', 'sal-citation', 'scrum-skill']:
     assets = root / slug / 'assets'
     (assets / 'music').mkdir(parents=True, exist_ok=True)
     (assets / 'fonts').mkdir(exist_ok=True)
@@ -24,4 +24,7 @@ for slug in ['lq-plugins', 'bart', 'sal-citation']:
     if slug == 'sal-citation':
         shutil.copyfile(root / 'fixtures/sal-flow.mp4', assets / 'flow.mp4')
         shutil.copyfile(root / 'fixtures/sal-final.png', assets / 'sal-final.png')
-print('Prepared three compositions. Install/run Hyperframes 0.8.186 with FFmpeg and FFprobe on PATH.')
+    if slug == 'scrum-skill':
+        for filename in ['checked-first.png', 'checked-again.png', 'records-page-burndown.png']:
+            shutil.copyfile(root / slug / 'evidence' / filename, assets / filename)
+print('Prepared four compositions. Install/run Hyperframes 0.8.186 with FFmpeg and FFprobe on PATH.')

@@ -5,5 +5,6 @@
   "sal_source_commit": "588f6b154baac942eace5795551c3d8c7dbd7438",
   "bart_material": "existing portfolio/public/projects/bart/image3.png and image5.png; recorded case-study material",
   "hyperframes_version": "0.8.186",
-  "voice": false
+  "voice": false,
+  "scrum_skill_source_commit": "1589a8dd24c1bc0a8cd63539a02f5ac84252e4d7"
 }

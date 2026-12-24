@@ -1,6 +1,6 @@
 # Editable project demo videos
 
-Three Brag stories, rendered locally using Hyperframes 0.8.186. See [the story and provenance notes](../../docs/project-demo-videos.md).
+Four Brag stories, rendered locally using Hyperframes 0.8.186. See [the story and provenance notes](../../docs/project-demo-videos.md).
 
 ## Prepare
 
@@ -20,7 +20,7 @@ npx hyperframes@0.8.186 preview --background
 npx hyperframes@0.8.186 render --quality delivery --workers 1 --output brag.mp4
 ```
 
-The public portfolio files include the chosen poster as frame zero. If re-rendering, select a settled frame (`lq-plugins`: 14.7s; `bart`: 15s; `sal-citation`: 17.9s), extract the JPG, and replace only the first video's frame using the Brag delivery instructions before copying the MP4/JPG into `portfolio/public/previews/`.
+The public portfolio files include the chosen poster as frame zero. If re-rendering, select a settled frame (`lq-plugins`: 14.7s; `bart`: 15s; `sal-citation`: 17.9s; `scrum-skill`: 12.2s), extract the JPG, and replace only the first video's frame using the Brag delivery instructions before copying the MP4/JPG into `portfolio/public/previews/`.
 
 ## Verification
 
@@ -28,5 +28,6 @@ The public portfolio files include the chosen poster as frame zero. If re-render
 - `render-verification.json`: delivered stream codecs, dimensions, duration and frame count.
 - Each composition's `verification.json`: zero errors/warnings in Hyperframes lint, runtime, layout, motion, contrast and craft checks.
 - `lq-plugins/evidence/`: actual helper outputs for fictional inputs, including a blocked scope-difference case. Semantic assessments are explicitly supplied demonstration judgments, not independent lawyer verification.
+- `scrum-skill/evidence/`: browser checks, records-command output and burndown from scrum-skill 0.6.0 on an invented project.
 
 Run the portfolio browser check with a local server at `BASE_URL` and Playwright installed (or its module path in `PLAYWRIGHT_MODULE`): `node portfolio/scripts/test-project-demo-previews.cjs`.
