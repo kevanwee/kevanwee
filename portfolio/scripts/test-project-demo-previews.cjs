@@ -17,9 +17,10 @@ const fs = require("node:fs");
   await page.goto(process.env.BASE_URL || "http://127.0.0.1:8815", {
     waitUntil: "networkidle",
   });
-  const ids = ["legalquants", "bart", "bpmn-workflow-skill"];
+  const ids = ["project-legalquants", "project-bart", "project-bpmn-workflow-skill", "card-scrum-skill"];
+  await page.getByRole("button", { name: /^Show all/ }).click();
   for (const id of ids) {
-    const card = page.locator(`[data-overworld-surface="project-${id}"]`);
+    const card = page.locator(`[data-overworld-surface="${id}"]`);
     await card.scrollIntoViewIfNeeded();
     await page.waitForTimeout(400);
     await card.hover();
@@ -39,8 +40,8 @@ const fs = require("node:fs");
       muted: v.muted,
       time: v.currentTime,
     }));
-    assert.equal(meta.width, 1920);
-    assert.equal(meta.height, 1080);
+    assert.equal(meta.width, 960);
+    assert.equal(meta.height, 540);
     assert.equal(meta.muted, true);
     const a = await video.evaluate((v) => v.currentTime);
     await page.waitForTimeout(250);

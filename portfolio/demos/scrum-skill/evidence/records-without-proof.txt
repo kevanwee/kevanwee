@@ -1,0 +1,1 @@
+Counted as Done, but EVIDENCE.md has test cases that nobody showed working: US-1 (no saved proof, no saved screenshot of its screen)

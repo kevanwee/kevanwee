@@ -1,0 +1,14 @@
+ok: open index.html
+ok: fill Membership number 40718
+ok: click Borrow
+FAILED: see Enter the six digits: not on the page
+
+Visible text:
+Fern Street Tool Library
+Cordless drill
+
+On loan
+
+Membership number
+Borrow
+Borrowed. Bring it back by Thu 7 Jan
