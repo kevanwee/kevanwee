@@ -71,16 +71,11 @@
         "height": 540,
         "r_frame_rate": "30/1",
         "nb_frames": "750"
-      },
-      {
-        "codec_name": "aac",
-        "r_frame_rate": "0/0",
-        "nb_frames": "1173"
       }
     ],
     "format": {
       "duration": "25.000000",
-      "size": "1008039"
+      "size": "371581"
     }
   }
 }

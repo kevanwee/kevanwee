@@ -4,7 +4,7 @@
 For people who use Claude Code or Codex. Show that building and checking are done by different agents, and that Done needs proof.
 
 ## Output
-1920x1080, 30fps, 25s; scaled to 960x540 with the poster baked in as frame zero.
+1920x1080, 30fps, 25s; scaled to 960x540, without audio, with the poster baked in as frame zero.
 
 ## Source material
 scrum-skill 0.6.0: `browse.py`, `generate_dashboard.py --records` and the records page, run on an invented tool library. See `evidence/`.
