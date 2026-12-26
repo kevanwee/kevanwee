@@ -1,7 +1,67 @@
 {
- "generatedAt": "2026-12-26T03:05:09+00:00",
+ "generatedAt": "2026-12-26T09:43:32+00:00",
  "speaker": "Diancie",
  "lines": [
+  {
+   "mood": "Joyous",
+   "when": "2026-12-26T05:43:42+00:00",
+   "parts": [
+    [
+     "name",
+     "Kevan"
+    ],
+    [
+     "text",
+     "'s pull request "
+    ],
+    [
+     "number",
+     "#20"
+    ],
+    [
+     "text",
+     " was merged into "
+    ],
+    [
+     "place",
+     "scrum-skill"
+    ],
+    [
+     "text",
+     "!"
+    ]
+   ]
+  },
+  {
+   "mood": "Joyous",
+   "when": "2026-12-26T03:28:03+00:00",
+   "parts": [
+    [
+     "name",
+     "Kevan"
+    ],
+    [
+     "text",
+     "'s pull request "
+    ],
+    [
+     "number",
+     "#19"
+    ],
+    [
+     "text",
+     " was merged into "
+    ],
+    [
+     "place",
+     "scrum-skill"
+    ],
+    [
+     "text",
+     "!"
+    ]
+   ]
+  },
   {
    "mood": "Joyous",
    "when": "2026-12-24T10:51:08+00:00",
@@ -55,66 +115,6 @@
     [
      "place",
      "bpmn-workflow-skill"
-    ],
-    [
-     "text",
-     "!"
-    ]
-   ]
-  },
-  {
-   "mood": "Joyous",
-   "when": "2026-12-24T10:42:28+00:00",
-   "parts": [
-    [
-     "name",
-     "Kevan"
-    ],
-    [
-     "text",
-     "'s pull request "
-    ],
-    [
-     "number",
-     "#5"
-    ],
-    [
-     "text",
-     " was merged into "
-    ],
-    [
-     "place",
-     "oblig-register"
-    ],
-    [
-     "text",
-     "!"
-    ]
-   ]
-  },
-  {
-   "mood": "Joyous",
-   "when": "2026-12-24T10:36:54+00:00",
-   "parts": [
-    [
-     "name",
-     "Kevan"
-    ],
-    [
-     "text",
-     "'s pull request "
-    ],
-    [
-     "number",
-     "#3"
-    ],
-    [
-     "text",
-     " was merged into "
-    ],
-    [
-     "place",
-     "playbook-as-code"
     ],
     [
      "text",
