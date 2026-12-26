@@ -1,7 +1,37 @@
 {
- "generatedAt": "2026-12-26T19:46:57+00:00",
+ "generatedAt": "2026-12-26T23:04:15+00:00",
  "speaker": "Diancie",
  "lines": [
+  {
+   "mood": "Normal",
+   "when": "2026-12-26T21:11:34+00:00",
+   "parts": [
+    [
+     "name",
+     "Kevan"
+    ],
+    [
+     "text",
+     " opened pull request "
+    ],
+    [
+     "number",
+     "#21"
+    ],
+    [
+     "text",
+     " on "
+    ],
+    [
+     "place",
+     "scrum-skill"
+    ],
+    [
+     "text",
+     "."
+    ]
+   ]
+  },
   {
    "mood": "Normal",
    "when": "2026-12-26T12:57:25+00:00",
@@ -61,36 +91,6 @@
     [
      "number",
      "#20"
-    ],
-    [
-     "text",
-     " was merged into "
-    ],
-    [
-     "place",
-     "scrum-skill"
-    ],
-    [
-     "text",
-     "!"
-    ]
-   ]
-  },
-  {
-   "mood": "Joyous",
-   "when": "2026-12-26T03:28:03+00:00",
-   "parts": [
-    [
-     "name",
-     "Kevan"
-    ],
-    [
-     "text",
-     "'s pull request "
-    ],
-    [
-     "number",
-     "#19"
     ],
     [
      "text",
