@@ -514,6 +514,20 @@ export const legalQuantsProfile: MediaAppearance = {
 
 export const featuredProjects: FeaturedProject[] = [
   {
+    id: "somnoire",
+    title: "Somnoire",
+    summary: "Open-source skill stack that gives coding agents a legal method: it turns a rough request into a precise instruction, runs one of sixteen workflows, records every check and stops where a lawyer must decide.",
+    role: "Creator",
+    description:
+      "A legal engineering stack for Claude Code, Codex, GitHub Copilot CLI and Cursor. It turns a rough request into a precise legal instruction, chooses one of sixteen workflows, calls specialist skills in the right order and records what was checked. Its marketplace also lists seventeen component plugins, from Singapore research and citation checking to Word redlines and court bundles. Sending, filing, signing and conceding always wait for a lawyer.",
+    tags: ["Agent skills", "Legal AI", "Claude Code", "Codex", "Python"],
+    github: "https://github.com/kevanwee/somnoire",
+    external: "https://kevanwee.github.io/somnoire/",
+    preview: { src: "/previews/somnoire.mp4", poster: "/previews/somnoire.jpg" },
+    isPrivate: false,
+    collab: null,
+  },
+  {
     id: "legalquants",
     title: "LegalQuants Plugins",
     summary: "Open-source plugins of reusable legal workflows for litigators and transactional lawyers, launched with ChatGPT Enterprise for Astra for Law; I reviewed and contributed to the citation-check and playbook skills.",
@@ -541,7 +555,7 @@ export const featuredProjects: FeaturedProject[] = [
       "An orchestration layer for Claude Code and Codex. Give it a goal and it writes story cards, has the plan checked, assigns builders, and sends each finished story to a different agent that uses it and saves proof. Each retrospective changes how the next Sprint works, and Sprints end when the work is done, not on a date. Ships as a plugin for both hosts, with a skill that checks the records and puts them on one page.",
     tags: ["AI Agents", "Claude Code", "Codex", "Scrum", "Python"],
     github: "https://github.com/kevanwee/scrum-skill",
-    external: null,
+    external: "https://kevanwee.github.io/scrum-skill/",
     preview: { src: "/previews/scrum-skill-v3.mp4", poster: "/previews/scrum-skill-v3.jpg" },
     isPrivate: false,
     collab: null,
@@ -641,7 +655,7 @@ export const otherProjects: OtherProject[] = [
       "Structured contract negotiation playbooks with clause matching, review memos, and proposed amendments.",
     tags: ["Python", "YAML", "Contract Law"],
     github: "https://github.com/kevanwee/playbook-as-code",
-    external: null,
+    external: "https://kevanwee.github.io/playbook-as-code/",
   },
   {
     title: "crimewatch",
@@ -721,7 +735,7 @@ export const otherProjects: OtherProject[] = [
     description: "Deterministic Singapore deadline calculations, with an explicit rule and a derivation trace.",
     tags: ["Python", "Rules as data"],
     github: "https://github.com/kevanwee/sg-deadline",
-    external: null,
+    external: "https://kevanwee.github.io/sg-deadline/",
   },
   {
     title: "citecheck",
@@ -740,7 +754,7 @@ export const otherProjects: OtherProject[] = [
     description: "Litigation chronologies with source pincites, preserved provenance and evidential-gap checks.",
     tags: ["Python", "Litigation"],
     github: "https://github.com/kevanwee/chronology",
-    external: null,
+    external: "https://kevanwee.github.io/chronology/",
   },
   {
     title: "oblig-register",
@@ -749,7 +763,7 @@ export const otherProjects: OtherProject[] = [
     description: "Turns executed contracts into dated obligations registers and calendar reminders.",
     tags: ["Python", "Contracts"],
     github: "https://github.com/kevanwee/oblig-register",
-    external: null,
+    external: "https://kevanwee.github.io/oblig-register/",
   },
   {
     title: "ipatlas",
@@ -791,22 +805,67 @@ export const otherProjects: OtherProject[] = [
     preview: { src: "/previews/legal-extraction-skill.mp4", poster: "/previews/legal-extraction-skill.jpg" },
   },
   {
-    title: "Process modelling & runner",
-    summary: "Private engine that turns a lawyer's workflow narrative into an inspectable process model and runs released workflows with recorded state and human sign-off gates.",
+    title: "legal-eng-workbench",
+    summary: "Python CLI and agent skill that turn a description of legal work into a process model, rehearse its approval and rejection paths, and release it as a reviewed, versioned skill.",
     category: "process",
-    description: "Models legal work as inspectable steps and runs released workflows with recorded state and human decision gates. Private source; described in the public guide.",
-    tags: ["Process design", "Workflows"],
-    github: null,
-    external: "https://legal-engineering-defined.vercel.app/toolkit",
+    description: "Turns a description of legal work into a reviewed, versioned skill any agent host can run. A bundled compiler and runner enforce process state and human checkpoints, and release is blocked until a reviewer approves.",
+    tags: ["Process design", "Agent skills"],
+    github: "https://github.com/kevanwee/legal-eng-workbench",
+    external: "https://kevanwee.github.io/legal-eng-workbench/",
   },
   {
     title: "Singapore clause drafting",
-    summary: "Private agent skill that drafts Singapore-law contract clauses from checked research, keeping a traceable drafting note and a precedent library of approved clauses.",
+    summary: "Codex and Claude Code skill that drafts Singapore-law contract clauses from checked research, with a traceable drafting note and a precedent library of approved clauses.",
     category: "legal",
-    description: "Drafts from supplied research and records the drafting rationale; approved clauses can be retained as precedents. Private source; described in the public guide.",
+    description: "Drafts contract clauses under Singapore law from supplied research, and refuses any authority or pinpoint the research did not record. Approved clauses can be kept as precedents.",
     tags: ["Agent skills", "Drafting"],
-    github: null,
-    external: "https://legal-engineering-defined.vercel.app/toolkit",
+    github: "https://github.com/kevanwee/sg-drafting-skill",
+    external: null,
+  },
+  {
+    title: "word-redline",
+    summary: "Codex and Claude Code skill that writes tracked changes and comments in Word contracts, and accounts for every change in the other side's mark-up, tracked or not.",
+    category: "legal",
+    description: "Writes real tracked changes and comments in Word contracts, groups the other side's mark-up into positions with nothing left out, and finds changes made without tracking.",
+    tags: ["Agent skills", "Contracts"],
+    github: "https://github.com/kevanwee/word-redline",
+    external: null,
+  },
+  {
+    title: "licence-diff",
+    summary: "Python CLI that compares the IP rights in two versions of a licence, tying each change in territory, media, term or exclusivity to its exact source text for review.",
+    category: "legal",
+    description: "Compares contractual IP rights between two licence versions, with exact source evidence and an offline review page.",
+    tags: ["Python", "IP law"],
+    github: "https://github.com/kevanwee/licence-diff",
+    external: null,
+  },
+  {
+    title: "data-flow-diff",
+    summary: "Python CLI that compares two data-processing manifests against a policy and flags privacy-relevant changes, such as new vendors, overseas transfers or longer retention.",
+    category: "legal",
+    description: "Detects privacy-relevant changes between processing manifests with deterministic policy checks and an offline review page.",
+    tags: ["Python", "Privacy"],
+    github: "https://github.com/kevanwee/data-flow-diff",
+    external: null,
+  },
+  {
+    title: "lease-plan-check",
+    summary: "Python CLI that checks a lease's stated areas, frontage and access against a calibrated floor plan, and exports an annotated plan for property lawyers to review.",
+    category: "legal",
+    description: "Reconciles lease claims with calibrated premises geometry and exports annotated plans.",
+    tags: ["Python", "Property"],
+    github: "https://github.com/kevanwee/lease-plan-check",
+    external: null,
+  },
+  {
+    title: "legal-bom",
+    summary: "Research code that records the legal documents behind an AI agent's purchase as a CycloneDX bill of materials, with hashed sources, evidenced dependencies and diffs.",
+    category: "legal",
+    description: "A legal bill of materials (LBOM) for AI agent transactions: the tool, data and results behind one worked example of a browser agent buying from an online merchant.",
+    tags: ["Research", "Python"],
+    github: "https://github.com/kevanwee/legal-bom",
+    external: null,
   },
   {
     title: "PDPA assessment",
@@ -824,9 +883,19 @@ export const otherProjects: OtherProject[] = [
 
   {"category": "legal", "title": "lex lynx", "summary": "Python tool that summarises case-law PDFs with OpenAI or a local Ollama model into Facts, Issues, Holding and Reasoning for faster case reading.", "description": "openai wrapper that summarizes case law", "tags": ["Project"], "github": "https://github.com/kevanwee/lexlynx", "external": null},
 
-  {"category": "process", "title": "BPMN Workflow Skill", "summary": "Domain-neutral agent skill that generates readable BPMN from a process description and opens it in a local bpmn.io editor to inspect, edit and export.", "description": "Model roles, systems, decisions and handoffs; inspect and edit the result in bpmn.io.", "tags": ["Skill"], "github": "https://github.com/kevanwee/bpmn-workflow-skill", "external": null, "preview": { "src": "/previews/bpmn-workflow-skill-v2.mp4", "poster": "/previews/bpmn-workflow-skill-v2.jpg" }},
+  {"category": "process", "title": "BPMN Workflow Skill", "summary": "Domain-neutral agent skill that generates readable BPMN from a process description and opens it in a local bpmn.io editor to inspect, edit and export.", "description": "Model roles, systems, decisions and handoffs; inspect and edit the result in bpmn.io.", "tags": ["Skill"], "github": "https://github.com/kevanwee/bpmn-workflow-skill", "external": "https://kevanwee.github.io/bpmn-workflow-skill/", "preview": { "src": "/previews/bpmn-workflow-skill-v2.mp4", "poster": "/previews/bpmn-workflow-skill-v2.jpg" }},
 
   {"category": "agents", "title": "Voracity", "summary": "Private React and Firebase workspace that brings my notes, reminders, research tools and a Telegram assistant into one place for daily work.", "description": "A personal workspace for notes, reminders, research tools and a connected assistant.", "tags": ["Private source"], "github": null, "external": null, "preview": { "src": "/previews/voracity.mp4", "poster": "/previews/voracity.jpg" }},
+
+  {
+    title: "kw-coding-conventions",
+    summary: "One-page CLAUDE.md and matching Python guardrails that keep coding agents to small, root-cause changes, with a linter, strict checks and an edit hook to enforce them.",
+    category: "agents",
+    description: "CLAUDE.md guidelines and guardrails for coding: one page of rules for any language, plus the linter, check command and edit hook that enforce them in a Python project.",
+    tags: ["Claude Code", "Python"],
+    github: "https://github.com/kevanwee/kw-coding-conventions",
+    external: "https://kevanwee.github.io/kw-coding-conventions/",
+  },
 
   {"category": "agents", "title": "voracity watcher", "summary": "Scheduled GitHub Actions runner for Voracity that watches pages politely, honouring robots.txt, and sends change alerts and briefings to Telegram via Ica.", "description": "polite site watcher: obeys robots.txt and sends changes to telegram via ica", "tags": ["Project"], "github": "https://github.com/kevanwee/voracity-watcher", "external": null},
 
@@ -852,7 +921,7 @@ export const projectGroups: { id: ProjectCategory; title: string; description: s
   {
     "id": "legal",
     "title": "LegalTech",
-    "description": "Legal skills, community contributions, applications and legal data."
+    "description": "Skills from the Somnoire stack, community contributions, applications and legal data."
   },
   {
     "id": "process",
@@ -959,4 +1028,4 @@ export const adventureRecord = {
 };
 
 /** Featured projects by title, in order: they get visual cards; every other project goes in the filterable list. */
-export const featuredProjectTitles = ["LegalQuants Plugins", "BART", "BPMN Workflow Skill"] as const;
+export const featuredProjectTitles = ["Somnoire", "LegalQuants Plugins", "BART"] as const;

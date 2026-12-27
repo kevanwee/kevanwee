@@ -199,8 +199,7 @@ def wide_card(p,theme):
  sc.body.append(f'<text x="886" y="{L+32}" text-anchor="end" font-size="12" fill="{T["muted"]}">{html.escape(p["role"])}</text>')
  for i,line in enumerate(fit(p['desc'],14,850,2)):
   sc.body.append(f'<text x="24" y="{L+61+i*21}" font-size="14" fill="{T["muted"]}">{html.escape(line)}</text>')
- scope='Citation checking | Contract playbooks | Community contribution' if p['slug']=='lq-plugins' else 'Public framework and walkthrough | Private operational source | Simulated rehearsal'
- sc.body.append(f'<text x="24" y="{L+119}" font-size="12" fill="{T["muted"]}">{html.escape(scope)}</text>')
+ sc.body.append(f'<text x="24" y="{L+119}" font-size="12" fill="{T["muted"]}">{html.escape(p["scope"])}</text>')
  sc.body.append(resident(sc,p['who'],'walk',60,850,L+1,32))
  return sc.svg(p['title']+': '+p['desc'])
 

@@ -238,7 +238,7 @@ for (const [species, regions] of quadrants) assert.equal(regions.size, 4, `${spe
     ...['experience-divider', 'research-divider', 'projects-divider', 'media-divider', 'contact-divider'].map(id => ({ id, width: 790, divider: true, kind: 'divider' })),
     { id: 'skills-card', width: 790, divider: false, kind: 'skills' },
     { id: 'media-card', width: 280, divider: false, kind: 'media-card' },
-    ...['legalquants', 'bart', 'bpmn-workflow-skill'].map(id => ({ id: `project-${id}`, width: 250, divider: false, kind: 'featured' })),
+    ...['somnoire', 'legalquants', 'bart'].map(id => ({ id: `project-${id}`, width: 250, divider: false, kind: 'featured' })),
     { id: 'more-projects', width: 790, divider: false, kind: 'project-list' },
   ];
   for (let seed = 1; seed <= 64; seed++) {

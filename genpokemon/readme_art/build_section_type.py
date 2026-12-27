@@ -23,8 +23,7 @@ GROUPS = {
     "Agents & personal systems": ("agents-systems", "froakie"),
     "Other projects": ("other-projects", "jirachi"),
 }
-NOTES = ("Drafting remains private and links to the public guide. PDPA assessment is now public. "
-         "BART is a team case study; LegalBenchmarks.ai is a Steering Committee contribution. "
+NOTES = ("BART is a team case study; LegalBenchmarks.ai is a past Steering Committee contribution. "
          "Engineering checks do not certify legal conclusions.")
 
 

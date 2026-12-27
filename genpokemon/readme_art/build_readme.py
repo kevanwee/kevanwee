@@ -1,5 +1,6 @@
 """Proposal A (v2): the README in the garden's style. Writes design.md; art lives in ./readme/art/."""
 import json
+from html import escape
 from pathlib import Path
 
 ART = "./readme/art"
@@ -22,14 +23,22 @@ def path(name, alt=None):
     return f'<p align="center"><img src="{ART}/path-{name}.svg" alt="{alt}" /></p>'
 
 
+def project(p):
+    return themed(f'card-{p["slug"]}', escape(f'{p["title"]}: {p["desc"]}', quote=True), "804" if p.get("wide") else "400", p.get("url"))
+
+
+def pinned():
+    """The highlighted project: outside the folded sections, so it shows without opening anything."""
+    return "\n".join(project(p) for group in projects for p in group["items"] if p.get("pinned"))
+
+
 def recipes():
-    from html import escape
     out = ['<h2 align="center">skills &amp; projects</h2>']
     for group in projects:
         out.append('<table width="100%"><tr><td>')
         out.append(f'<h3>{escape(group["title"])}</h3>')
         out.append(f'<p>{escape(group.get("description", ""))}</p>')
-        cards = [themed(f'card-{p["slug"]}', escape(p["title"], quote=True), "804" if p.get("wide") else "400", p.get("url")) for p in group["items"]]
+        cards = [project(p) for p in group["items"] if not p.get("pinned")]
         out.append('<p align="center">' + "\n".join(cards) + '</p>')
         out.append('</td></tr></table>')
     return "\n".join(out)
@@ -82,6 +91,12 @@ readme = f"""<div align="center">
   <a href="#contacts">📮 contacts</a>
 </p>
 
+<!-- pinned:start -->
+<p align="center">
+{pinned()}
+</p>
+<!-- pinned:end -->
+
 <p align="center">
   <img src="{ART}/explorer-rank.svg" alt="explorer rank, from all-time contributions" />
 </p>
@@ -123,7 +138,7 @@ readme = f"""<div align="center">
   <p align="center">
     <a href="https://www.legalquants.com/lawyers/kevan-wee"><img src="https://img.shields.io/badge/LegalQuants-Member-163355?style=flat-square" /></a>
     &nbsp;
-    <a href="https://www.legalbenchmarks.ai/framework"><img src="https://img.shields.io/badge/LegalBenchmarks.ai-Steering_Committee-5B2D8E?style=flat-square&logo=openai&logoColor=white" /></a>
+    <a href="https://www.legalbenchmarks.ai/framework"><img src="https://img.shields.io/badge/LegalBenchmarks.ai-Past_Steering_Committee-5B2D8E?style=flat-square&logo=openai&logoColor=white" /></a>
     &nbsp;
     <a href="https://www.mensa.org.sg/"><img src="https://img.shields.io/badge/Mensa-Member-CC0000?style=flat-square" /></a>
   </p>
