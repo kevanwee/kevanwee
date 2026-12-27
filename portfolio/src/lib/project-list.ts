@@ -4,7 +4,7 @@ import cardResidents from "@/data/card-residents.json";
 import { GROUND_SPECIES, PAIRS, pickCardResidents } from "@/lib/pokemon-overworld";
 
 function skillRank(title: string) {
-  const order = ["Legal engineering workflow", "sg-legalresearch-skill", "legal-extraction-skill", "Singapore clause drafting", "PDPA assessment", "sg-deadline"];
+  const order = ["Legal engineering workflow", "sg-legalresearch-skill", "legal-extraction-skill", "word-redline", "Singapore clause drafting", "PDPA assessment", "sg-deadline"];
   const rank = order.indexOf(title);
   return rank < 0 ? order.length : rank;
 }

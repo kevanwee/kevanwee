@@ -1,9 +1,24 @@
 [
  {
   "title": "LegalTech",
-  "description": "Legal skills, community contributions, applications and legal data.",
+  "description": "Skills from the Somnoire stack, community contributions, applications and legal data.",
   "mascot": "fuecoco",
   "items": [
+   {
+    "slug": "somnoire",
+    "title": "Somnoire",
+    "desc": "Open-source skill stack that gives coding agents a legal method: it turns a rough request into a precise instruction, runs one of sixteen workflows, records every check and stops where a lawyer must decide.",
+    "url": "https://github.com/kevanwee/somnoire",
+    "who": "?",
+    "mode": "walk",
+    "repo": "somnoire",
+    "tags": [],
+    "label": "view project",
+    "wide": true,
+    "role": "Creator",
+    "pinned": true,
+    "scope": "12 skills | 16 workflows | 17 component plugins | Claude Code, Codex, Copilot CLI, Cursor"
+   },
    {
     "slug": "lq-plugins",
     "title": "LegalQuants Plugins",
@@ -15,7 +30,8 @@
     "tags": [],
     "label": "view project",
     "wide": true,
-    "role": "Contributor"
+    "role": "Contributor",
+    "scope": "Citation checking | Contract playbooks | Community contribution"
    },
    {
     "slug": "sg-legalresearch-skill",
@@ -44,17 +60,28 @@
     "role": "Creator"
    },
    {
+    "slug": "word-redline",
+    "title": "Word Redline",
+    "desc": "Codex and Claude Code skill that writes tracked changes and comments in Word contracts, and accounts for every change in the other side's mark-up, tracked or not.",
+    "url": "https://github.com/kevanwee/word-redline",
+    "who": "?",
+    "mode": "idle",
+    "repo": "word-redline",
+    "tags": [],
+    "label": "view project",
+    "wide": false,
+    "role": "Creator"
+   },
+   {
     "slug": "sg-drafting-skill",
     "title": "Singapore Clause Drafting",
-    "desc": "Private agent skill that drafts Singapore-law contract clauses from checked research, keeping a traceable drafting note and a precedent library of approved clauses.",
-    "url": "https://legal-engineering-defined.vercel.app/toolkit",
+    "desc": "Codex and Claude Code skill that drafts Singapore-law contract clauses from checked research, with a traceable drafting note and a precedent library of approved clauses.",
+    "url": "https://github.com/kevanwee/sg-drafting-skill",
     "who": "growlithe",
     "mode": "walk",
     "repo": "sg-drafting-skill",
-    "tags": [
-     "private"
-    ],
-    "label": "public guide",
+    "tags": [],
+    "label": "view project",
     "wide": false,
     "role": "Creator"
    },
@@ -128,7 +155,7 @@
    {
     "slug": "legalbenchmarks",
     "title": "LegalBenchmarks.ai",
-    "desc": "Open-access community benchmark giving legal teams evidence on how AI tools perform at drafting, extraction and workflows; I sit on its Steering Committee.",
+    "desc": "Open-access community benchmark giving legal teams evidence on how AI tools perform at drafting, extraction and workflows; I sat on its Steering Committee until Mar 2026.",
     "url": "https://www.legalbenchmarks.ai/",
     "who": "silvally",
     "mode": "walk",
@@ -136,7 +163,7 @@
     "tags": [],
     "label": "view project",
     "wide": false,
-    "role": "Steering Committee member"
+    "role": "Former Steering Committee member"
    },
    {
     "slug": "sg-legal-corpus",
@@ -224,6 +251,58 @@
     "who": "tyrunt",
     "mode": "walk",
     "repo": "ipatlas",
+    "tags": [],
+    "label": "view project",
+    "wide": false,
+    "role": "Creator"
+   },
+   {
+    "slug": "licence-diff",
+    "title": "licence diff",
+    "desc": "Python CLI that compares the IP rights in two versions of a licence, tying each change in territory, media, term or exclusivity to its exact source text for review.",
+    "url": "https://github.com/kevanwee/licence-diff",
+    "who": "?",
+    "mode": "idle",
+    "repo": "licence-diff",
+    "tags": [],
+    "label": "view project",
+    "wide": false,
+    "role": "Creator"
+   },
+   {
+    "slug": "data-flow-diff",
+    "title": "data flow diff",
+    "desc": "Python CLI that compares two data-processing manifests against a policy and flags privacy-relevant changes, such as new vendors, overseas transfers or longer retention.",
+    "url": "https://github.com/kevanwee/data-flow-diff",
+    "who": "?",
+    "mode": "idle",
+    "repo": "data-flow-diff",
+    "tags": [],
+    "label": "view project",
+    "wide": false,
+    "role": "Creator"
+   },
+   {
+    "slug": "lease-plan-check",
+    "title": "lease plan check",
+    "desc": "Python CLI that checks a lease's stated areas, frontage and access against a calibrated floor plan, and exports an annotated plan for property lawyers to review.",
+    "url": "https://github.com/kevanwee/lease-plan-check",
+    "who": "?",
+    "mode": "idle",
+    "repo": "lease-plan-check",
+    "tags": [],
+    "label": "view project",
+    "wide": false,
+    "role": "Creator"
+   },
+   {
+    "slug": "legal-bom",
+    "title": "legal bom",
+    "desc": "Research code that records the legal documents behind an AI agent's purchase as a CycloneDX bill of materials, with hashed sources, evidenced dependencies and diffs.",
+    "url": "https://github.com/kevanwee/legal-bom",
+    "who": "?",
+    "mode": "idle",
+    "repo": "legal-bom",
     "tags": [],
     "label": "view project",
     "wide": false,
@@ -382,7 +461,7 @@
    {
     "slug": "scrum-skill",
     "title": "Scrum Skill",
-    "desc": "Codex and Claude Code skill that runs Scrum with AI teammates, from backlog to review and handoff, so a human product owner can deliver bounded work and resume it reliably.",
+    "desc": "Claude Code and Codex skill that takes a goal through repeated Sprints: agents plan and build it, different agents check it, and a human product owner stays accountable.",
     "url": "https://github.com/kevanwee/scrum-skill",
     "who": "oshawott",
     "mode": "walk",
@@ -403,20 +482,19 @@
     "tags": [],
     "label": "view project",
     "wide": true,
-    "role": "Framework and implementation"
+    "role": "Framework and implementation",
+    "scope": "Public framework and walkthrough | Private operational source | Simulated rehearsal"
    },
    {
-    "slug": "legal-process-modelling",
-    "title": "process modelling & runner",
-    "desc": "Private engine that turns a lawyer's workflow narrative into an inspectable process model and runs released workflows with recorded state and human sign-off gates.",
-    "url": "https://legal-engineering-defined.vercel.app/toolkit",
-    "who": "riolu",
-    "mode": "walk",
-    "repo": "legal-process-modelling",
-    "tags": [
-     "private"
-    ],
-    "label": "public guide",
+    "slug": "legal-eng-workbench",
+    "title": "Legal Eng Workbench",
+    "desc": "Python CLI and agent skill that turn a description of legal work into a process model, rehearse its approval and rejection paths, and release it as a reviewed, versioned skill.",
+    "url": "https://github.com/kevanwee/legal-eng-workbench",
+    "who": "?",
+    "mode": "idle",
+    "repo": "legal-eng-workbench",
+    "tags": [],
+    "label": "view project",
     "wide": false,
     "role": "Creator"
    }
@@ -435,6 +513,19 @@
     "who": "riolu",
     "mode": "walk",
     "repo": "pmd-agents",
+    "tags": [],
+    "label": "view project",
+    "wide": false,
+    "role": "Creator"
+   },
+   {
+    "slug": "kw-coding-conventions",
+    "title": "kw coding conventions",
+    "desc": "One-page CLAUDE.md and matching Python guardrails that keep coding agents to small, root-cause changes, with a linter, strict checks and an edit hook to enforce them.",
+    "url": "https://github.com/kevanwee/kw-coding-conventions",
+    "who": "?",
+    "mode": "idle",
+    "repo": "kw-coding-conventions",
     "tags": [],
     "label": "view project",
     "wide": false,
