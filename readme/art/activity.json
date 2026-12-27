@@ -1,7 +1,29 @@
 {
- "generatedAt": "2026-12-27T09:05:30+00:00",
+ "generatedAt": "2026-12-27T16:01:05+00:00",
  "speaker": "Diancie",
  "lines": [
+  {
+   "mood": "Joyous",
+   "when": "2026-12-27T15:37:03+00:00",
+   "parts": [
+    [
+     "place",
+     "somnoire"
+    ],
+    [
+     "text",
+     " "
+    ],
+    [
+     "number",
+     "v0.3.0"
+    ],
+    [
+     "text",
+     " was released!"
+    ]
+   ]
+  },
   {
    "mood": "Joyous",
    "when": "2026-12-27T08:34:07+00:00",
@@ -21,6 +43,28 @@
     [
      "text",
      " was released!"
+    ]
+   ]
+  },
+  {
+   "mood": "Happy",
+   "when": "2026-12-27T04:29:26+00:00",
+   "parts": [
+    [
+     "name",
+     "Kevan"
+    ],
+    [
+     "text",
+     " pushed new work to "
+    ],
+    [
+     "place",
+     "scrum-skill"
+    ],
+    [
+     "text",
+     "!"
     ]
    ]
   },
@@ -47,50 +91,6 @@
     [
      "place",
      "scrum-skill"
-    ],
-    [
-     "text",
-     "!"
-    ]
-   ]
-  },
-  {
-   "mood": "Joyous",
-   "when": "2026-12-27T04:04:27+00:00",
-   "parts": [
-    [
-     "place",
-     "somnoire"
-    ],
-    [
-     "text",
-     " "
-    ],
-    [
-     "number",
-     "v0.2.1"
-    ],
-    [
-     "text",
-     " was released!"
-    ]
-   ]
-  },
-  {
-   "mood": "Happy",
-   "when": "2026-12-27T03:07:07+00:00",
-   "parts": [
-    [
-     "name",
-     "Kevan"
-    ],
-    [
-     "text",
-     " pushed new work to "
-    ],
-    [
-     "place",
-     "somnoire"
     ],
     [
      "text",
