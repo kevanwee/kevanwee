@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T20:27:07+00:00",
+ "generatedAt": "2026-12-28T00:05:51+00:00",
  "speaker": "Diancie",
  "lines": [
   {
@@ -55,30 +55,8 @@
    ]
   },
   {
-   "mood": "Joyous",
-   "when": "2026-12-27T15:37:03+00:00",
-   "parts": [
-    [
-     "place",
-     "somnoire"
-    ],
-    [
-     "text",
-     " "
-    ],
-    [
-     "number",
-     "v0.3.0"
-    ],
-    [
-     "text",
-     " was released!"
-    ]
-   ]
-  },
-  {
    "mood": "Happy",
-   "when": "2026-12-27T13:08:26+00:00",
+   "when": "2026-12-27T16:04:49+00:00",
    "parts": [
     [
      "name",
@@ -90,7 +68,37 @@
     ],
     [
      "place",
-     "sg-pdpa-skill"
+     "somnoire"
+    ],
+    [
+     "text",
+     " ("
+    ],
+    [
+     "number",
+     "\u00d76"
+    ],
+    [
+     "text",
+     ")"
+    ]
+   ]
+  },
+  {
+   "mood": "Happy",
+   "when": "2026-12-27T16:03:57+00:00",
+   "parts": [
+    [
+     "name",
+     "Kevan"
+    ],
+    [
+     "text",
+     " pushed new work to "
+    ],
+    [
+     "place",
+     "playbook-as-code"
     ],
     [
      "text",
