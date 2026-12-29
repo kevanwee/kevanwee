@@ -56,7 +56,7 @@ shallow clones safely trigger a build; pull requests get preview deployments.
 | `/` | `src/app/page.tsx` | The one-page portfolio |
 | `/terminal` | `src/app/terminal/page.tsx` | A shell over the site's data (`lib/terminal-shell.ts`) |
 | `/api/legalquants-stars` | `src/app/api/legalquants-stars/route.ts` | GitHub star count, uncached |
-| 404 | `src/app/not-found.tsx` | "Looks like we're lost": a random crystal cave with Diancie, three Carbink and a lost shiny Psyduck (`LostCave.tsx`) |
+| 404 | `src/app/not-found.tsx` | "Looks like we're lost": a lost shiny Psyduck, Diancie and Umbreon explore Frosty Forest (`DungeonScene.tsx`). If the dungeon cannot load, a random crystal cave takes its place (`LostCave.tsx`) |
 | `robots.txt`, `sitemap.xml`, OG image | `src/app/robots.ts`, `sitemap.ts`, `opengraph-image.tsx` | |
 
 ### Page composition
@@ -100,6 +100,13 @@ flowchart LR
   `localStorage` and apply to matching residents. See `portfolio/docs/POKEMON-PC.md`.
 - **Friend Areas** (`FriendAreas.tsx`, `FriendAreaScene.tsx`, `friend-areas.ts`). Transform
   Forest (the Eevee garden) plus 72 areas from `public/friend-areas/catalog.json`.
+- **Mystery dungeons** (`components/dungeon/`). "Enter a dungeon" in Transform Forest opens Tiny Woods,
+  Mt. Blaze or Frosty Forest: generated floors where the Eevee family explores and battles.
+  The engine in `engine/` is this site's own copy of the PMD Agents
+  dungeon, with one change: Pokémon keep a tile apart, walk around each other and turn back when a
+  corridor is taken. It stops drawing off screen, in hidden tabs and under reduced motion.
+  `public/dungeon/` is written by `scripts/dungeon/export-world.mts`, which needs a PMD Agents
+  checkout with its artwork pack beside this repository.
 - **Live data.** `lib/activity.ts` reads the README's `activity.json` for the dialogue box;
   `lib/contributions.ts` reads the contribution calendar; `lib/forecast.ts` reads NEA's
   forecast for Castform and the forest sky (`lib/forest-sky.ts`), with Open-Meteo as fallback.
@@ -155,6 +162,7 @@ Node scripts in `portfolio/scripts/` (no test runner):
 | --- | --- |
 | `npm run test:world`, `test:overworld`, `test:terminal` | World simulation, overworld behaviour, terminal commands |
 | `npm run test:friend-areas` | Every area's assets and three ten-minute visits on walkable floor |
+| `npm run test:dungeon` | Every dungeon picture; Pokémon keep apart, explore, battle and all reach the stairs |
 | `npm run test:*:browser` | Playwright checks against a running build (`BASE_URL`); set `PLAYWRIGHT_MODULE` if Playwright isn't installed locally |
 
 ## Profile README (`README.md`, `readme/`, `genpokemon/readme_art/`)

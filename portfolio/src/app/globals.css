@@ -266,6 +266,8 @@ html[data-theme="dark"] .contributions-foot { color:var(--muted); }
 /* The Mystery Dungeon dialogue box (components/MessageLog.tsx; ported from Voracity), matching the README's message-log.svg. The box is the
    game's own dark UI, so it keeps its colours in both themes. Pixelify Sans: SIL Open Font License. */
 @font-face { font-family:"Pixelify Sans"; src:url("/fonts/PixelifySans.woff2") format("woff2"); font-weight:400 700; font-display:swap; }
+/* The Red Rescue Team menu font. One pixel larger than Pixelify Sans gives the same height; Pixelify Sans fills in signs it lacks. */
+@font-face { font-family:"Rescue Team Menu"; src:url("/fonts/RescueTeamMenu.ttf") format("truetype"); font-display:swap; }
 .pmd-log { display:grid; grid-template-columns:auto minmax(0, 1fr); gap:8px; align-items:start;
   --pmd-navy:#0e1736; --pmd-edge:#a9bce4; --pmd-inner:#34477c; }
 .pmd-portrait, .pmd-box { background:var(--pmd-navy); border:2px solid var(--pmd-edge); border-radius:9px; box-shadow:inset 0 0 0 3px var(--pmd-navy), inset 0 0 0 4px var(--pmd-inner); }
@@ -275,10 +277,10 @@ html[data-theme="dark"] .contributions-foot { color:var(--muted); }
 .pmd-log { --pmd-height:138px; }
 .pmd-box { position:relative; min-width:0; height:var(--pmd-height); box-sizing:border-box; display:flex; flex-direction:column;
   padding:10px 14px 18px; color:#f8f8f8; cursor:pointer; overflow:hidden;
-  font:13px/1.55 "Pixelify Sans", "Courier New", monospace; letter-spacing:.2px; text-shadow:1px 1px 0 #00000080; }
+  font:14px/1.55 "Rescue Team Menu", "Pixelify Sans", "Courier New", monospace; text-shadow:1px 1px 0 #00000080; }
 .pmd-box:focus-visible { outline:2px solid #f8e058; outline-offset:2px; }
-.pmd-speaker { margin:0 0 4px; color:#f8e058; font-weight:600; }
-.pmd-speaker span { color:#f8f8f8; font-weight:400; }
+.pmd-speaker { margin:0 0 4px; color:#f8e058; }
+.pmd-speaker span { color:#f8f8f8; }
 /* The lines slide inside a clipped window (transform, not scrolling: see MessageLog.tsx). */
 .pmd-lines { flex:1; min-height:0; overflow:hidden;
   mask-image:linear-gradient(to bottom, transparent 0, #000 6px, #000 calc(100% - 4px), transparent 100%); }
@@ -299,11 +301,11 @@ html[data-theme="dark"] .contributions-foot { color:var(--muted); }
 .pmd-card { --pmd-navy:#0e1736; --pmd-edge:#a9bce4; --pmd-inner:#34477c;
   container-type:inline-size; background:var(--pmd-navy); border:2px solid var(--pmd-edge); border-radius:9px;
   box-shadow:inset 0 0 0 3px var(--pmd-navy), inset 0 0 0 4px var(--pmd-inner); padding:12px 14px;
-  color:#f8f8f8; font:13px/1.45 "Pixelify Sans", "Courier New", monospace; letter-spacing:.2px; text-shadow:1px 1px 0 #00000080; }
+  color:#f8f8f8; font:14px/1.45 "Rescue Team Menu", "Pixelify Sans", "Courier New", monospace; text-shadow:1px 1px 0 #00000080; }
 .pmd-card p { margin:0; }
-.pmd-label, .pmd-speaker { color:#f8e058; font-weight:600; }
-.pmd-speaker span { color:#f8f8f8; font-weight:400; }
-.pmd-note { color:#8f9ac2; font-size:11px; }
+.pmd-label, .pmd-speaker { color:#f8e058; }
+.pmd-speaker span { color:#f8f8f8; }
+.pmd-note { color:#8f9ac2; font-size:12px; }
 .pmd-number { color:#90f090; }
 
 /* Forecast: one period at a time; the arrows step through them. Castform roams the meadow (WeatherForecast.tsx). */
@@ -311,7 +313,7 @@ html[data-theme="dark"] .contributions-foot { color:var(--muted); }
 .pmd-period { display:grid; gap:6px; }
 .pmd-period-nav { display:grid; grid-template-columns:auto minmax(0, 1fr) auto; align-items:center; gap:8px; }
 .pmd-period-label { text-align:center; color:#f8e058; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.pmd-period-count { color:#8f9ac2; font-size:11px; }
+.pmd-period-count { color:#8f9ac2; font-size:12px; }
 .pmd-step { display:grid; place-items:center; width:26px; height:22px; border:1px solid var(--pmd-inner); border-radius:5px; background:#060b1d; color:#f8e058; }
 .pmd-step svg { width:10px; height:10px; fill:currentColor; }
 .pmd-step:hover:not(:disabled) { border-color:var(--pmd-edge); }
@@ -323,7 +325,7 @@ html[data-theme="dark"] .contributions-foot { color:var(--muted); }
 .pmd-castform > span { animation:pmd-bob 2.4s ease-in-out infinite; }
 .pmd-castform > .pmd-off { display:none !important; }
 .pmd-castform::after { content:""; position:absolute; z-index:-1; left:50%; bottom:-3px; translate:-50% 0; width:70%; height:5px; border-radius:50%; background:#0000003d; }
-.pmd-period-text { color:#68d0f8; font-size:12px; text-align:center; }
+.pmd-period-text { color:#68d0f8; font-size:13px; text-align:center; }
 @keyframes pmd-bob { 50% { transform:translateY(-3px); } }
 @container (min-width:520px) {
   .pmd-forecast-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
@@ -338,7 +340,7 @@ html[data-theme="dark"] .contributions-foot { color:var(--muted); }
 .pmd-pages { display:grid; }
 .pmd-pages > p { grid-area:1 / 1; margin:0; visibility:hidden; }
 .pmd-pages > p[data-current] { visibility:visible; }
-.pmd-page { position:absolute; left:16px; bottom:5px; color:#8f9ac2; font-size:10px; }
+.pmd-page { position:absolute; left:16px; bottom:5px; color:#8f9ac2; font-size:11px; }
 .pmd-untyped { color:transparent; text-shadow:none; }
 .pmd-bio .pmd-portrait img { width:64px; height:64px; }
 .pmd-bio-toggle { display:block; margin:8px 0 0 auto; padding:2px 10px; border:1px solid #e3ddcf; border-radius:999px;

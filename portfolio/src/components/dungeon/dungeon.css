@@ -1,0 +1,22 @@
+.dungeon { position: relative; margin: 0; overflow: hidden; border-radius: 16px; background: #0b1420; aspect-ratio: 280 / 224; }
+.dungeon canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.dungeon-fill { position: fixed; inset: 0; border-radius: 0; aspect-ratio: auto; }
+.dungeon-hud { position: absolute; left: 8px; top: 8px; padding: 0 10px; border: 2px solid #a9bce4; border-radius: 7px; background: #0e1736e6;
+  color: #f8f8f8; font: 14px/20px "Rescue Team Menu", "Pixelify Sans", "Courier New", monospace; pointer-events: none; }
+.dungeon-hud b { font-weight: 400; color: #f8e058; margin-right: 4px; }
+/* The game's menu frame and cursor. The frame turns yellow when the button is chosen. */
+.dungeon-door { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px 0 6px; border: 12px solid; border-width: 6px 12px;
+  border-image: url("/pmd/ui/choice-blue.png") 4 fill / 12px; background: none; color: #ffff07; image-rendering: pixelated; cursor: pointer;
+  font: 18px/22px "Rescue Team Menu", "Pixelify Sans", "Courier New", monospace; }
+.dungeon-door::before { content: ""; width: 10px; height: 16px; margin-right: 8px; background: url("/pmd/ui/cursor.png") 0 0 / 100% 100%; }
+.dungeon-door:hover, .dungeon-door:focus-visible { border-image-source: url("/pmd/ui/choice-yellow.png"); }
+.dungeon-door:focus-visible { outline: 2px solid #ffff07; outline-offset: 2px; }
+.dungeon-door:active { translate: 0 2px; }
+.dungeon-doors { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 10px 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .dungeon-door:hover::before { animation: dungeon-cursor .6s steps(2, jump-none) infinite; }
+}
+@keyframes dungeon-cursor { to { translate: 3px 0; } }
+.dungeon-lost { position: fixed; left: clamp(16px, 5vw, 64px); bottom: clamp(16px, 7vh, 64px); z-index: 1; width: min(380px, calc(100vw - 32px));
+  font: 17px/1.5 "Rescue Team Menu", "Pixelify Sans", "Courier New", monospace; }
+.dungeon-lost .dungeon-door { margin-top: 12px; text-shadow: none; }

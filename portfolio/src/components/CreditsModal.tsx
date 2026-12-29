@@ -68,10 +68,16 @@ const CREDITS = [
     description: "Weather data by Open-Meteo.com, used when NEA cannot be reached",
   },
   {
+    category: "Dungeons, menu font and frames",
+    name: "Pokémon Mystery Dungeon: Red Rescue Team",
+    href: "https://github.com/pret/pmd-red",
+    description: "Dungeon floors, move effects, dialogue font and button frames, from the pret/pmd-red decompilation. © Nintendo / Creatures / GAME FREAK / Spike Chunsoft",
+  },
+  {
     category: "Pixel font",
     name: "Pixelify Sans · SIL Open Font License",
     href: "https://fonts.google.com/specimen/Pixelify+Sans",
-    description: "Mystery Dungeon cards and dialogue box",
+    description: "Pokémon PC, console and signs that the game font lacks",
   },
   {
     category: "Pokémon IP",

@@ -12,12 +12,16 @@ import EeveeBase from "./EeveeBase";
 import type { Catalog, Resident } from "./friend-areas";
 import { declareFriendAreas } from "./pc/friend-areas";
 import { openPc } from "./pc/runtime";
+import { DUNGEONS } from "./dungeon/places";
+import "./dungeon/dungeon.css";
 const Scene = lazy(() => import("./FriendAreaScene"));
+const DungeonScene = lazy(() => import("./dungeon/DungeonScene"));
 
 export default function FriendAreas() {
   const [catalog, setCatalog] = useState<Catalog | null>(null),
     [selected, setSelected] = useState("transformforest"),
     [open, setOpen] = useState(false),
+    [dungeon, setDungeon] = useState(""),
     [error, setError] = useState("");
   const residents = useRef(new Map<string, Resident[]>());
   useEffect(() => {
@@ -55,6 +59,7 @@ export default function FriendAreas() {
     ...(catalog?.areas.map((a) => a.id) ?? []),
   ];
   function choose(id: string) {
+    setDungeon("");
     setSelected(id);
     try {
       localStorage.setItem("friend-area", id);
@@ -95,7 +100,11 @@ export default function FriendAreas() {
     </button>
   );
   const scene = (expanded: boolean) =>
-    area && catalog ? (
+    dungeon ? (
+      <Suspense fallback={<p>Entering the dungeon…</p>}>
+        <DungeonScene dungeon={dungeon} paused={!expanded && open} fallback={<p role="status">The dungeon could not load. The forest is still there.</p>} />
+      </Suspense>
+    ) : area && catalog ? (
       <Suspense fallback={<p>Opening {area.name}…</p>}>
         <Scene
           area={area}
@@ -107,6 +116,16 @@ export default function FriendAreas() {
     ) : (
       <EeveeBase inDialog={expanded} />
     );
+  const place = DUNGEONS.find(({ id }) => id === dungeon)?.name ?? area?.name ?? "Transform Forest";
+  const next = DUNGEONS[(DUNGEONS.findIndex(({ id }) => id === dungeon) + 1) % DUNGEONS.length];
+  const door = !area && (
+    <div className="dungeon-doors">
+      <button type="button" className="dungeon-door" onClick={() => setDungeon(next.id)}>
+        {dungeon ? `Go to ${next.name}` : "Enter a dungeon"}
+      </button>
+      {dungeon && <button type="button" className="dungeon-door" onClick={() => setDungeon("")}>Back to the forest</button>}
+    </div>
+  );
   return (
     <section aria-label="Friend Area">
       <div
@@ -136,10 +155,11 @@ export default function FriendAreas() {
           onClick={() => setOpen(true)}
           style={{ fontSize: 12, opacity: 0.8, padding: "8px 2px" }}
         >
-          {area?.name ?? "Transform Forest"} ↗
+          {place} ↗
         </button>
         {arrow(1)}
       </div>
+      {door}
       {/* The PC cabinet stands in Transform Forest; other areas reach it from here. */}
       {area && <button type="button" aria-label="Open Pokémon PC" aria-haspopup="dialog" onClick={openPc} style={{fontSize:12,padding:"6px 0"}}>Pokémon PC</button>}
       {error && <p role="status">{error}</p>}
@@ -232,6 +252,7 @@ export default function FriendAreas() {
               </span>
               {arrow(1)}
             </div>
+            {door}
             <p style={{ fontSize: 13, marginTop: 12 }}>
               {area?.description ?? "Your familiar Eevee garden."}
             </p>
