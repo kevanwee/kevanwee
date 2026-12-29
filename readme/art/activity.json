@@ -1,70 +1,10 @@
 {
- "generatedAt": "2026-12-28T15:46:50+00:00",
+ "generatedAt": "2026-12-29T00:18:55+00:00",
  "speaker": "Diancie",
  "lines": [
   {
-   "mood": "Normal",
-   "when": "2026-12-28T15:46:01+00:00",
-   "parts": [
-    [
-     "name",
-     "Kevan"
-    ],
-    [
-     "text",
-     " opened pull request "
-    ],
-    [
-     "number",
-     "#24"
-    ],
-    [
-     "text",
-     " on "
-    ],
-    [
-     "place",
-     "pmd-agents"
-    ],
-    [
-     "text",
-     "."
-    ]
-   ]
-  },
-  {
-   "mood": "Normal",
-   "when": "2026-12-28T14:44:20+00:00",
-   "parts": [
-    [
-     "name",
-     "Kevan"
-    ],
-    [
-     "text",
-     " opened pull request "
-    ],
-    [
-     "number",
-     "#23"
-    ],
-    [
-     "text",
-     " on "
-    ],
-    [
-     "place",
-     "pmd-agents"
-    ],
-    [
-     "text",
-     "."
-    ]
-   ]
-  },
-  {
    "mood": "Joyous",
-   "when": "2026-12-28T14:07:47+00:00",
+   "when": "2026-12-29T00:16:38+00:00",
    "parts": [
     [
      "name",
@@ -76,7 +16,7 @@
     ],
     [
      "number",
-     "#22"
+     "#32"
     ],
     [
      "text",
@@ -94,7 +34,7 @@
   },
   {
    "mood": "Joyous",
-   "when": "2026-12-28T12:56:49+00:00",
+   "when": "2026-12-29T00:01:26+00:00",
    "parts": [
     [
      "name",
@@ -106,7 +46,67 @@
     ],
     [
      "number",
-     "#21"
+     "#31"
+    ],
+    [
+     "text",
+     " was merged into "
+    ],
+    [
+     "place",
+     "pmd-agents"
+    ],
+    [
+     "text",
+     "!"
+    ]
+   ]
+  },
+  {
+   "mood": "Joyous",
+   "when": "2026-12-28T23:53:44+00:00",
+   "parts": [
+    [
+     "name",
+     "Kevan"
+    ],
+    [
+     "text",
+     "'s pull request "
+    ],
+    [
+     "number",
+     "#30"
+    ],
+    [
+     "text",
+     " was merged into "
+    ],
+    [
+     "place",
+     "pmd-agents"
+    ],
+    [
+     "text",
+     "!"
+    ]
+   ]
+  },
+  {
+   "mood": "Joyous",
+   "when": "2026-12-28T23:48:39+00:00",
+   "parts": [
+    [
+     "name",
+     "Kevan"
+    ],
+    [
+     "text",
+     "'s pull request "
+    ],
+    [
+     "number",
+     "#29"
     ],
     [
      "text",
