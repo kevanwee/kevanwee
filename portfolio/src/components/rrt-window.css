@@ -1,5 +1,5 @@
 /* Red Rescue Team menu windows: navy fill, a light-blue rounded border with an inner line, white
-   Pixelify Sans (SIL OFL) and a white ▶ cursor. The same frame as the site's dialogue boxes (.pmd-box).
+   the Rescue Team Menu font and a white ▶ cursor. The same frame as the site's dialogue boxes (.pmd-box).
    Game UI, so it keeps its colours in both themes. Used by MailForm and the Adventure Record. */
 .rrt-window, .adv-frame {
   --rrt-navy: #0e1736; --rrt-edge: #a9bce4; --rrt-inner: #34477c; --rrt-text: #f8f8f8;
@@ -13,7 +13,7 @@
   position: fixed; inset: 0; z-index: 70; /* under the Pokemon cursor (80) */
   display: grid; place-items: center; padding: 16px; overflow-y: auto;
   background: #0b1016b3; backdrop-filter: blur(2px);
-  font: 15px/1.5 "Pixelify Sans", "Courier New", monospace; letter-spacing: .2px;
+  font: 16px/1.5 "Rescue Team Menu", "Pixelify Sans", "Courier New", monospace;
 }
 .rrt-window { width: min(520px, 100%); padding: 16px 20px 18px; }
 @media (prefers-reduced-motion: no-preference) {
@@ -21,11 +21,11 @@
 }
 @keyframes rrt-open { from { transform: scaleY(.04); opacity: 0; } 40% { opacity: 1; } }
 
-.rrt-title { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--rrt-inner); font: inherit; font-size: 19px; }
-.rrt-title span { color: var(--rrt-yellow); font-size: 15px; margin-left: 6px; }
+.rrt-title { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--rrt-inner); font: inherit; font-size: 20px; }
+.rrt-title span { color: var(--rrt-yellow); font-size: 16px; margin-left: 6px; }
 
 .rrt-field { position: relative; display: grid; gap: 3px; margin-bottom: 10px; padding-left: 18px; }
-.rrt-field > span { color: var(--rrt-yellow); font-size: 14px; }
+.rrt-field > span { color: var(--rrt-yellow); font-size: 15px; }
 /* The cursor sits beside whichever field has focus, as on the game's menus. */
 .rrt-field[data-active]::before, .rrt-button[data-active]::before {
   content: ""; position: absolute; left: 2px; top: 6px;
@@ -46,13 +46,13 @@
 .rrt-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 6px; }
 .rrt-button {
   position: relative; padding: 4px 12px 4px 22px; border: 0; border-radius: 4px; background: none;
-  color: var(--rrt-text); font: inherit; font-size: 16px; text-shadow: inherit; cursor: pointer;
+  color: var(--rrt-text); font: inherit; font-size: 17px; text-shadow: inherit; cursor: pointer;
 }
 .rrt-button[data-active] { background: #ffffff1a; }
 .rrt-button[data-active]::before { left: 7px; top: 50%; translate: 0 -50%; }
 .rrt-button:focus-visible { outline: 2px solid var(--rrt-yellow); outline-offset: 1px; }
 .rrt-button:disabled { color: var(--rrt-faint); cursor: progress; }
-.rrt-error { margin: 0 0 6px; color: #f8a0a0; font-size: 14px; }
+.rrt-error { margin: 0 0 6px; color: #f8a0a0; font-size: 15px; }
 .rrt-done { display: grid; gap: 12px; justify-items: end; }
 .rrt-done p { margin: 0; justify-self: stretch; }
 
