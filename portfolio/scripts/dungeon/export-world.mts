@@ -3,7 +3,7 @@ import {dirname,join,resolve} from 'node:path';
 import {loadPack} from '../../../../pmd-agents/src/assets';
 import {loadDex,trackerFetch} from '../../../../pmd-agents/src/catalog';
 import {cachedFetch,importSpecies,REV,together} from '../../../../pmd-agents/src/importer';
-import {movesFor} from '../../../../pmd-agents/src/moves';
+import {movesFor} from 'dungeon-engine/dungeon';
 import {loadCast} from '../../../../pmd-agents/src/wild';
 import type {Species} from '../../../../pmd-agents/src/world';
 const PACK=resolve(process.argv[2]),OUTPUTS=process.argv.slice(3).map(path=>resolve(path)),WILD=10;
