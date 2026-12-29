@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motionPreference } from "@/lib/motion";
-import type { Dungeon } from "./engine";
+import type { OpenDungeon } from "dungeon-engine/dungeon";
 import { DUNGEONS } from "./places";
 import "./dungeon.css";
 
@@ -10,7 +10,7 @@ const FOREST_TEAM = ["eevee", "vaporeon", "jolteon", "flareon", "umbreon", "sylv
 export default function DungeonScene({ dungeon, team = FOREST_TEAM, paused = false, fill = false, fallback }: {
   dungeon: string; team?: string[]; paused?: boolean; fill?: boolean; fallback: ReactNode;
 }) {
-  const canvas = useRef<HTMLCanvasElement>(null), engine = useRef<Dungeon | null>(null), halted = useRef(paused);
+  const canvas = useRef<HTMLCanvasElement>(null), engine = useRef<OpenDungeon | null>(null), halted = useRef(paused);
   const [floor, setFloor] = useState(1), [status, setStatus] = useState(""), [failed, setFailed] = useState(false);
   const name = DUNGEONS.find((one) => one.id === dungeon)?.name ?? "", members = team.join();
   useEffect(() => {
@@ -18,7 +18,7 @@ export default function DungeonScene({ dungeon, team = FOREST_TEAM, paused = fal
     const motion = motionPreference(), wake = () => engine.current?.wake();
     motion.addEventListener("change", wake);
     setFailed(false);
-    import("./engine")
+    import("dungeon-engine/dungeon")
       .then(({ openDungeon }) => openDungeon(canvas.current!, {
         base: "/dungeon/", dungeon, team: members.split(","), still: () => motion.matches,
         onFloor: setFloor, onGreet: (who) => setStatus(`${who} is happy to see you.`),

@@ -30,6 +30,7 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "dungeon-engine": "file:vendor/dungeon-engine-1.0.0.tgz",
     "lenis": "^1.3.26",
     "next": "^16.1.6",
     "react": "^19.0.0",

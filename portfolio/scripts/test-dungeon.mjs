@@ -1,19 +1,7 @@
 // The dungeon's rules, without a browser: every picture exists, nobody walks through anybody, everyone gets about and leaves by the stairs.
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import os from "node:os";
-import path from "node:path";
-import { pathToFileURL } from "node:url";
-import ts from "typescript";
-
-const source = "src/components/dungeon/engine/", built = fs.mkdtempSync(path.join(os.tmpdir(), "dungeon-"));
-for (const file of fs.readdirSync(source)) {
-  const { outputText } = ts.transpileModule(fs.readFileSync(source + file, "utf8"), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } });
-  fs.writeFileSync(path.join(built, file.replace(".ts", ".mjs")), outputText.replace(/from '(\.\/\w+)'/g, "from '$1.mjs'"));
-}
-const load = (name) => import(pathToFileURL(path.join(built, name + ".mjs")).href);
-const { Crew } = await load("crew"), { generateFloor, tileAt, TILE } = await load("floor");
-fs.rmSync(built, { recursive: true });
+import { Crew, TILE, generateFloor, tileAt } from "dungeon-engine/dungeon";
 
 const root = "public/dungeon/", { wild, ...world } = JSON.parse(fs.readFileSync(root + "world.json", "utf8"));
 const pictures = [...[...world.sprites, ...Object.values(wild).flat()].flatMap(({ animations }) => Object.values(animations)), ...Object.values(world.moves.effects), ...Object.values(world.dungeons.tilesets)];
