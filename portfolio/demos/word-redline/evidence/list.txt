@@ -1,0 +1,18 @@
+3 changes, made up of 6 tracked elements; Marlin Legal: 3
+
+P2 | 1 | Fees. The Customer shall pay each invoice within [-30-]{+14+} days of receipt.
+  C1 replacement | Marlin Legal | 2026-12-30T08:15:25Z
+      - 30
+      + 14
+
+P4 | 3 | Renewal. This Agreement renews each [-year-]{+year,+} unless either party gives notice.
+  C2 replacement | Marlin Legal | 2026-12-30T08:15:25Z
+      - year
+      + year,
+
+P6 | 5 | Liability. [-Each party's-]{+The Supplier's+} total liability is limited to the Fees paid in the last 3 months.
+  C3 replacement | Marlin Legal | 2026-12-30T08:15:25Z
+      - Each party's
+      + The Supplier's
+
+0 comments

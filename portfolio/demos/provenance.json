@@ -6,5 +6,13 @@
   "bart_material": "existing portfolio/public/projects/bart/image3.png and image5.png; recorded case-study material",
   "hyperframes_version": "0.8.186",
   "voice": false,
-  "scrum_skill_source_commit": "1589a8dd24c1bc0a8cd63539a02f5ac84252e4d7"
+  "scrum_skill_source_commit": "1589a8dd24c1bc0a8cd63539a02f5ac84252e4d7",
+  "word_redline_and_tabular_review": {
+    "hyperframes_version": "0.10.81",
+    "inputs": "invented contracts written by each evidence/make.py",
+    "audio": false,
+    "drawn_by": "Microsoft Word and Excel",
+    "word_redline_source_commit": "d1604ff6a73629eec4a86d597b877f91673d087c",
+    "tabular_review_source_commit": "3dc6503d5940770a6b59055d73eb6bff110fb1ed"
+  }
 }

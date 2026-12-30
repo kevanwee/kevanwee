@@ -1,0 +1,7 @@
+{
+ "positions": [
+  {"title": "Payment period cut to 14 days", "changes": ["C1"]},
+  {"title": "Liability cap protects the Supplier only", "changes": ["C3"]}
+ ],
+ "cosmetic": ["C2"]
+}

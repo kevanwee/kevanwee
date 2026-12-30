@@ -1,0 +1,1 @@
+word-redline puts tracked changes and comments into a Word contract from Codex or Claude Code. When the other side sends it back, it accounts for every change, including any they did not track.

@@ -1,0 +1,1 @@
+tabular-review asks many contracts the same questions and returns one Excel table. Each answer links to its quotation and clause, and a wrong quotation stops the table.

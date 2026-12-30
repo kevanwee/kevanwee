@@ -24,7 +24,7 @@ EXCLUDED = {"vaporeon", "jolteon", "flareon", "umbreon", "sylveon", "teddiursa",
             "mega-diancie", "ceruledge", "greninja", "mega-greninja", "dragonite", "shiny-mega-dragonite", "ironvaliant", "yveltal",
             "darkrai", "zygarde", "armarouge", "mega-rayquaza", "primal-kyogre"}
 CARDS = {
-    "somnoire": ("zacian-crowned", "walk"), "word-redline": ("totodile", "walk"), "licence-diff": ("dachsbun", "idle"),
+    "somnoire": ("zacian-crowned", "walk"), "word-redline": ("totodile", "walk"), "tabular-review": ("castform", "walk"), "licence-diff": ("dachsbun", "idle"),
     "data-flow-diff": ("shiny-cyclizar", "walk"), "lease-plan-check": ("shiny-emboar", "idle"), "legal-bom": ("magby", "walk"),
     "legal-eng-workbench": ("kricketune", "idle"), "kw-coding-conventions": ("dragapult", "idle"),
     "lq-plugins": ("kleavor", "walk"), "bart": ("solgaleo", "idle"), "legalbenchmarks": ("silvally", "walk"), "voracity": ("eevee", "walk"), "scrum-skill": ("oshawott", "walk"), "pmd-agents": ("riolu", "walk"),

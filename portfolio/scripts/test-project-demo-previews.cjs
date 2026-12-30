@@ -17,7 +17,7 @@ const fs = require("node:fs");
   await page.goto(process.env.BASE_URL || "http://127.0.0.1:8815", {
     waitUntil: "networkidle",
   });
-  const ids = ["project-somnoire", "project-legalquants", "project-bart", "card-bpmn-workflow-skill", "card-scrum-skill"];
+  const ids = ["project-somnoire", "project-legalquants", "project-bart", "card-bpmn-workflow-skill", "card-scrum-skill", "card-word-redline", "card-tabular-review", "card-pmd-agents"];
   await page.getByRole("button", { name: /^Show all/ }).click();
   for (const id of ids) {
     const card = page.locator(`[data-overworld-surface="${id}"]`);

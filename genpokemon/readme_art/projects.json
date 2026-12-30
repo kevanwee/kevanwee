@@ -7,7 +7,7 @@
    {
     "slug": "somnoire",
     "title": "Somnoire",
-    "desc": "Open-source skill stack that gives coding agents a legal method: it turns a rough request into a precise instruction, runs one of sixteen workflows, records every check and stops where a lawyer must decide.",
+    "desc": "Open-source skill stack that gives coding agents a legal method: it turns a rough request into a precise instruction, runs one of eighteen workflows, records every check and stops where a lawyer must decide.",
     "url": "https://github.com/kevanwee/somnoire",
     "who": "?",
     "mode": "walk",
@@ -17,7 +17,7 @@
     "wide": true,
     "role": "Creator",
     "pinned": true,
-    "scope": "12 skills | 16 workflows | 17 component plugins | Claude Code, Codex, Copilot CLI, Cursor"
+    "scope": "12 skills | 18 workflows | 18 component plugins | Claude Code, Codex, Copilot CLI, Cursor"
    },
    {
     "slug": "lq-plugins",
@@ -67,6 +67,19 @@
     "who": "?",
     "mode": "idle",
     "repo": "word-redline",
+    "tags": [],
+    "label": "view project",
+    "wide": false,
+    "role": "Creator"
+   },
+   {
+    "slug": "tabular-review",
+    "title": "Tabular Review",
+    "desc": "Codex and Claude Code skill that asks many contracts the same questions and returns an Excel table, with a checked quotation behind every answer.",
+    "url": "https://github.com/kevanwee/tabular-review",
+    "who": "?",
+    "mode": "idle",
+    "repo": "tabular-review",
     "tags": [],
     "label": "view project",
     "wide": false,
@@ -508,7 +521,7 @@
    {
     "slug": "pmd-agents",
     "title": "PMD Agents",
-    "desc": "VS Code extension that shows developers their running Codex, Claude Code and terminal sessions as Pokémon Mystery Dungeon characters, so agent activity is visible at a glance.",
+    "desc": "VS Code extension that shows your Codex and Claude Code sessions as Pokémon, which explore a mystery dungeon and stop with a ! when they need you.",
     "url": "https://github.com/kevanwee/pmd-agents",
     "who": "riolu",
     "mode": "walk",

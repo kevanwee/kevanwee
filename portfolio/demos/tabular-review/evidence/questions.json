@@ -1,0 +1,26 @@
+[
+ {
+  "id": "law",
+  "heading": "Governing law",
+  "type": "text",
+  "question": "Which law governs the agreement?"
+ },
+ {
+  "id": "cap",
+  "heading": "Liability cap",
+  "type": "text",
+  "question": "What is the most the supplier can be liable for in total?"
+ },
+ {
+  "id": "notice",
+  "heading": "Notice to end",
+  "type": "duration",
+  "question": "How much notice stops the renewal?"
+ },
+ {
+  "id": "escrow",
+  "heading": "Source code escrow",
+  "type": "yes_no",
+  "question": "Must the supplier put its source code in escrow?"
+ }
+]

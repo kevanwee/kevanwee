@@ -1,6 +1,6 @@
 # Project story previews
 
-Four hover/focus videos are built with [Brag](https://github.com/latent-spaces/brag) and Hyperframes 0.8.186. Each identifies the intended user, demonstrates a specific task, and shows the result or decision. The earlier Scrum preview (`scrum-skill-v2`, no longer used on the site) was the reference for this story structure.
+Six hover/focus videos are built with [Brag](https://github.com/latent-spaces/brag) and Hyperframes. Each identifies the intended user, demonstrates a specific task, and shows the result or decision. The earlier Scrum preview (`scrum-skill-v2`, no longer used on the site) was the reference for this story structure.
 
 | Preview | Story | Provenance and boundary |
 | --- | --- | --- |
@@ -8,10 +8,12 @@ Four hover/focus videos are built with [Brag](https://github.com/latent-spaces/b
 | BART · 22s | Scan inside Word; inspect the version flag and source excerpt; find the Accept/Reject decision | Authentic project screenshots already published in the portfolio case study, with a deterministic inspection pan. Recorded case-study walkthrough, **not a live Word session** or fresh legal-currentness check. Team project attribution is retained. |
 | SAL Citation · 22s | Enter a source; cite it again; change a pinpoint; inspect Ibid/Id in the preview | A recording of the actual local app with fictional case details. Presentation-only framing collapses the masthead and scrolls the source panel independently so both panels remain visible; citation logic and controls are unchanged. Formatting is not authority verification. |
 | scrum-skill v3 · 25s | A goal becomes story cards; a different agent uses the page and it fails; the fix is checked again and proof saved; the records command refuses Done without proof; the retrospective adds a rule | Screenshots, records-command output and burndown came from running scrum-skill 0.6.0 scripts on an invented tool library. The project and its records were written for the video, **not produced by a live agent run**. The command output is shortened on screen; the full text is in `portfolio/demos/scrum-skill/evidence/`. |
+| word-redline · 22s | Ask for three changes; Word shows them tracked; the reply's three changes are listed; a fourth, untracked change is found | The pages are the tool’s own .docx files, drawn by Word. The counts and the untracked change are its real output, shortened: `account` prints “3 changes: 2 in 2 positions, 1 cosmetic, 0 unaccounted”. The words “2 to answer” are ours. All parties are invented. |
+| tabular-review · 22s | Ask four contracts the same questions; a misquotation stops the table; the Excel table; the clause and quotation behind an answer | The table and the Evidence sheet are the tool’s own .xlsx, drawn by Excel with columns narrowed for the video. The refusal is real output, shortened. The four document cards are drawn for the video. All parties are invented. |
 
-All four retain the current cream/sage portfolio visual language and use local assets. Videos are muted in the portfolio's hover previews. With reduced motion, the existing component displays the selected poster instead. Keyboard focus and Escape dismissal use the same existing preview behavior.
+All six retain the current cream/sage portfolio visual language and use local assets. Videos are muted in the portfolio's hover previews. With reduced motion, the existing component displays the selected poster instead. Keyboard focus and Escape dismissal use the same existing preview behavior.
 
-No Pokemon sprites occur inside these four products' demo screens. The portfolio's native resident sprites remain in the host and are checked for loaded sprite sheets, advancing animation frames and no preview-related regression. They are not replaced with generated approximations.
+No Pokemon sprites occur inside these six products' demo screens. The portfolio's native resident sprites remain in the host and are checked for loaded sprite sheets, advancing animation frames and no preview-related regression. They are not replaced with generated approximations.
 
 ## Authoring and reproduction
 

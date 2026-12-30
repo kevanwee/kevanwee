@@ -1,0 +1,7 @@
+Wrote marked.docx as Heron Legal: 3 edits, which make 2 tracked changes, and 1 comments.
+Rejecting them gives back the text of the original.
+
+P3 | 2 | Late payment. Overdue sums bear interest at [-12%-]{+6%+} per annum until paid.
+P4 | 3 | Renewal. This Agreement renews each year unless either party gives {+30 days' +}notice.
+P5 | 4 | Audit. The Supplier may audit the Customer's use of the Services.
+

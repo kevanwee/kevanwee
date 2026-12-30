@@ -1,0 +1,20 @@
+Every question is answered, and every quotation is in its document.
+
+Governing law
+  2 x Singapore: D01, D03
+  1 x England and Wales: D02
+  1 x Delaware: D04
+
+Liability cap
+  2 x 12 months' fees: D01, D03
+  1 x 24 months' fees: D02
+  1 x 3 months' fees: D04
+
+Notice to end
+  2 x 30 days: D01, D03
+  1 x 60 days: D02
+  1 x 90 days: D04
+
+Source code escrow
+  3 x Not addressed: D01, D02, D04
+  1 x Yes: D03
