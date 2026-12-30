@@ -73,14 +73,16 @@ export default function Home() {
   return (
     <PokemonCursorProvider>
     <PokemonPcHost />
+    {/* Outside the page, so they are not carried along when the phone drawer pushes it aside. */}
+    <PokemonCursor />
+    <FusionWheel />
+    <div className="portfolio-stage">
     <div
       className="portfolio-home relative min-h-screen bg-cream-50 selection:bg-sage-200 selection:text-sage-900"
       style={{ "--viewport-offset": "clamp(4rem, 12vh, 9rem)" } as CSSProperties}
     >
       <SmoothScroll />
       <MouseGradient />
-      <PokemonCursor />
-      <FusionWheel />
       <TeddiursaRoamer />
       <PokemonOverworld />
       <AdventureRecord />
@@ -112,6 +114,7 @@ export default function Home() {
         </div>
       </div>
 
+    </div>
     </div>
     </PokemonCursorProvider>
   );
