@@ -93,6 +93,8 @@ function Teddiursa() {
       if (!lastTsRef.current) lastTsRef.current = ts;
       const dt = Math.min(ts - lastTsRef.current, 40);
       lastTsRef.current = ts;
+      // Pushed aside by the phone drawer: the panel's position means nothing until the page is back.
+      if (document.documentElement.dataset.drawer) { rafRef.current = requestAnimationFrame(tick); return; }
 
       const m   = modeRef.current;
       const cfg = ANIMS[m];

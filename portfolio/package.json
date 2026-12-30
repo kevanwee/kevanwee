@@ -15,6 +15,7 @@
     "test:design:browser": "node scripts/test-design-refinements.cjs",
     "test:responsive:browser": "node scripts/test-responsive-panel.cjs",
     "test:navigation:browser": "node scripts/test-section-navigation.cjs",
+    "test:mobile-nav:browser": "node scripts/test-mobile-nav.cjs",
     "test:eevee-base:browser": "node scripts/test-eevee-base-browser.cjs",
     "lint": "next lint",
     "test:terminal": "node scripts/test-terminal.cjs",

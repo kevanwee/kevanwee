@@ -81,9 +81,22 @@ main :is(#experience,#research,#projects,#legal-engineering,#media,#contact) > d
 .mobile-nav-top { min-height: 50px; padding-top: 8px; padding-bottom: 4px; }
 .mobile-nav-name { opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .25s ease-out, transform .3s cubic-bezier(.16, 1, .3, 1); }
 .mobile-nav-top[data-show-name] .mobile-nav-name { opacity: 1; transform: none; pointer-events: auto; }
-.mobile-nav-chips { scrollbar-width: none; scroll-snap-type: x proximity; }
-.mobile-nav-chips::-webkit-scrollbar { display: none; }
-.mobile-nav-chips > button { scroll-snap-align: center; }
+.mobile-nav-tabs { scrollbar-width: none; }
+.mobile-nav-tabs::-webkit-scrollbar { display: none; }
+.mobile-nav-tab { flex: none; padding: 7px 13px; font-size: 12px; font-weight: 500; line-height: 16px; white-space: nowrap; color: #65574c; }
+/* The gliding pill (MobileNav.tsx): a dark copy of the row, clipped to the current tab. */
+@property --pill-left { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --pill-right { syntax: "<length>"; inherits: false; initial-value: 2000px; }
+.mobile-nav-pill { position: absolute; inset: 0; display: flex; gap: inherit; pointer-events: none; background: #1a1512;
+  clip-path: inset(0 var(--pill-right) 0 var(--pill-left) round 999px); }
+.mobile-nav-pill > .mobile-nav-tab { color: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+ .mobile-nav-pill[data-ready] { --lead: .26s cubic-bezier(.22, .8, .3, 1); --trail: .42s cubic-bezier(.4, 0, .15, 1); }
+ .mobile-nav-pill[data-ready][data-towards="right"] { transition: --pill-right var(--lead), --pill-left var(--trail); }
+ .mobile-nav-pill[data-ready][data-towards="left"] { transition: --pill-left var(--lead), --pill-right var(--trail); }
+}
+.mobile-nav-menu { display: grid; place-items: center; width: 32px; height: 32px; }
+.mobile-nav-menu > span { width: 18px; height: 12px; border-block: 2px solid #352b21; background: linear-gradient(#352b21, #352b21) left center / 12px 2px no-repeat; }
 /* Slim pills, full 44px touch targets. */
 .mobile-nav-chip::after { content: ""; position: absolute; inset: -6px -2px; }
 .mobile-nav-record { display: inline-grid; place-items: center; width: 30px; height: 28px; font: 12px/1 "Rescue Team Menu", "Pixelify Sans", monospace;

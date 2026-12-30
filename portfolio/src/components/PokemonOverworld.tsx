@@ -166,6 +166,8 @@ export default function PokemonOverworld() {
     function draw(now: number) {
       raf = 0;
       if (disposed || document.hidden) { last = 0; return; }
+      // The phone drawer pushes the whole page aside, this layer with it: hold every pose until it is back.
+      if (document.documentElement.dataset.drawer) { last = 0; if (!motion.matches) raf = requestAnimationFrame(draw); return; }
       // 30fps is ample for 16ms-tick pixel animations; no React renders per frame.
       if (!dirty && now - last < 32) { raf = requestAnimationFrame(draw); return; }
       const dt = last ? Math.min(now - last, 64) : 0;
