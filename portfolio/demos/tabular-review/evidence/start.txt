@@ -1,0 +1,10 @@
+D01 | ready | heron.docx
+     opens: Software Agreement between Alder Ltd and Heron Systems / 1 The Supplier shall keep the Customer's data in Singapore. / 2 The Supplier's total liability shall not exceed the Fees paid in the 12 months before the claim.
+D02 | ready | marlin.docx
+     opens: Software Agreement between Alder Ltd and Marlin Systems / 1 The Supplier may use subcontractors. / 2 The Supplier's total liability shall not exceed the Fees paid in the 24 months before the claim.
+D03 | ready | osprey.docx
+     opens: Software Agreement between Alder Ltd and Osprey Systems / 1 The Supplier shall deposit the source code with an escrow agent. / 2 The Supplier's total liability shall not exceed the Fees paid in the 12 months before the claim.
+D04 | ready | tern.docx
+     opens: Software Agreement between Alder Ltd and Tern Systems / 1 The Supplier may use subcontractors. / 2 The Supplier's total liability shall not exceed the Fees paid in the 3 months before the claim.
+
+4 documents, 4 questions.

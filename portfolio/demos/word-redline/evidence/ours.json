@@ -1,0 +1,14 @@
+[
+ {
+  "find": "at 12% per annum",
+  "replace": "at 6% per annum"
+ },
+ {
+  "find": "gives notice",
+  "replace": "gives 30 days' notice"
+ },
+ {
+  "find": "audit the Customer's use of the Services",
+  "comment": "Why is this audit right needed?"
+ }
+]

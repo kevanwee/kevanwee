@@ -1,0 +1,2 @@
+error: nothing was written.
+D04, cap: this quotation is not in the document: "The Supplier's total liability shall not exceed the Fees paid in the 12 months before the claim."

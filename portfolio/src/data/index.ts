@@ -516,10 +516,10 @@ export const featuredProjects: FeaturedProject[] = [
   {
     id: "somnoire",
     title: "Somnoire",
-    summary: "Open-source skill stack that gives coding agents a legal method: it turns a rough request into a precise instruction, runs one of sixteen workflows, records every check and stops where a lawyer must decide.",
+    summary: "Open-source skill stack that gives coding agents a legal method: it turns a rough request into a precise instruction, runs one of eighteen workflows, records every check and stops where a lawyer must decide.",
     role: "Creator",
     description:
-      "A legal engineering stack for Claude Code, Codex, GitHub Copilot CLI and Cursor. It turns a rough request into a precise legal instruction, chooses one of sixteen workflows, calls specialist skills in the right order and records what was checked. Its marketplace also lists seventeen component plugins, from Singapore research and citation checking to Word redlines and court bundles. Sending, filing, signing and conceding always wait for a lawyer.",
+      "A legal engineering stack for Claude Code, Codex, GitHub Copilot CLI and Cursor. It turns a rough request into a precise legal instruction, chooses one of eighteen workflows, calls specialist skills in the right order and records what was checked. Its marketplace also lists eighteen component plugins, from Singapore research and citation checking to Word redlines and court bundles. Sending, filing, signing and conceding always wait for a lawyer.",
     tags: ["Agent skills", "Legal AI", "Claude Code", "Codex", "Python"],
     github: "https://github.com/kevanwee/somnoire",
     external: "https://kevanwee.github.io/somnoire/",
@@ -618,14 +618,14 @@ export const otherProjects: OtherProject[] = [
   },
   {
     title: "pmd-agents",
-    summary: "VS Code extension that shows developers their running Codex, Claude Code and terminal sessions as Pokémon Mystery Dungeon characters, so agent activity is visible at a glance.",
+    summary: "VS Code extension that shows your Codex and Claude Code sessions as Pokémon, which explore a mystery dungeon and stop with a ! when they need you.",
     category: "agents",
     description:
-      "VS Code extension that shows your Codex and Claude Code sessions as Pokémon in a Mystery Dungeon guild, across 73 animated Friend Areas.",
+      "VS Code extension that shows your Codex and Claude Code sessions as Pokémon. They rest in any of 57 Friend Areas, walk into one of ten mystery dungeons when you prompt them, and stop with a ! when they need you.",
     tags: ["TypeScript", "VS Code", "AI Agents"],
     github: "https://github.com/kevanwee/pmd-agents",
-    external: null,
-    preview: { src: "/previews/pmd-agents-v2.mp4", poster: "/previews/pmd-agents-v2.jpg" },
+    external: "https://kevanwee.github.io/pmd-agents/",
+    preview: { src: "/previews/pmd-agents-v3.mp4", poster: "/previews/pmd-agents-v3.jpg" },
   },
   {
     title: "copycat",
@@ -830,6 +830,17 @@ export const otherProjects: OtherProject[] = [
     tags: ["Agent skills", "Contracts"],
     github: "https://github.com/kevanwee/word-redline",
     external: null,
+    preview: { src: "/previews/word-redline.mp4", poster: "/previews/word-redline.jpg" },
+  },
+  {
+    title: "tabular-review",
+    summary: "Codex and Claude Code skill that asks many contracts the same questions and returns an Excel table, with a checked quotation behind every answer.",
+    category: "legal",
+    description: "Asks the same questions of every contract and writes the answers to an Excel table. Each answer links to its quotation and clause, and no table is written if a quotation is not in its document.",
+    tags: ["Agent skills", "Contracts", "Python"],
+    github: "https://github.com/kevanwee/tabular-review",
+    external: null,
+    preview: { src: "/previews/tabular-review.mp4", poster: "/previews/tabular-review.jpg" },
   },
   {
     title: "licence-diff",

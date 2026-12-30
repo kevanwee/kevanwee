@@ -27,4 +27,13 @@ for slug in ['lq-plugins', 'bart', 'sal-citation', 'scrum-skill']:
     if slug == 'scrum-skill':
         for filename in ['checked-first.png', 'checked-again.png', 'records-page-burndown.png']:
             shutil.copyfile(root / slug / 'evidence' / filename, assets / filename)
-print('Prepared four compositions. Install/run Hyperframes 0.8.186 with FFmpeg and FFprobe on PATH.')
+# The Word and Excel demos are silent and use pictures of the tools' own files.
+for slug in ['word-redline', 'tabular-review']:
+    assets = root / slug / 'assets'
+    (assets / 'fonts').mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(args.gsap, assets / 'gsap.min.js')
+    for font in ['inter', 'playfair']:
+        shutil.copyfile(root / 'fonts' / (font + '.woff2'), assets / 'fonts' / (font + '.woff2'))
+    for picture in (root / slug / 'evidence').glob('*.png'):
+        shutil.copyfile(picture, assets / picture.name)
+print('Prepared six compositions. Install/run Hyperframes 0.8.186 (0.10.81 for word-redline and tabular-review) with FFmpeg and FFprobe on PATH.')

@@ -1,0 +1,14 @@
+[
+ {
+  "find": "within 30 days of receipt",
+  "replace": "within 14 days of receipt"
+ },
+ {
+  "find": "Each party's total liability",
+  "replace": "The Supplier's total liability"
+ },
+ {
+  "find": "each year unless",
+  "replace": "each year, unless"
+ }
+]

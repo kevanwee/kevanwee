@@ -1,0 +1,4 @@
+Untracked change 1, main text
+  Liability. Each party's total liability is limited to the Fees paid in the last [-12-]{+3+} months.
+
+Images, page layout and paragraph styles were not compared.
