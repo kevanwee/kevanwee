@@ -710,16 +710,6 @@ export const otherProjects: OtherProject[] = [
     preview: { src: "/previews/hansardscraper-v2.mp4", poster: "/previews/hansardscraper-v2.jpg" },
   },
   {
-    title: "tort rat",
-    summary: "RAG Discord chatbot built on PostgresML and OpenAI that answers Singapore tort law questions from curated case summaries, made for SMU Law of Torts students.",
-    category: "legal",
-    description:
-      "RAG-powered Discord chatbot for Singapore tort law using PostgresML and GPT-3.5 Turbo, deployed on AWS.",
-    tags: ["Python", "RAG", "PostgresML", "AWS"],
-    github: "https://github.com/kevanwee/tortrat",
-    external: null,
-  },
-  {
     title: "sg-legal-corpus",
     summary: "Point-in-time corpus and MCP server that bring Singapore statutes, judgments, PDPC decisions and Hansard under one record shape with provenance; Hansard is live.",
     category: "legal",
