@@ -437,19 +437,6 @@
     "label": "view project",
     "wide": false,
     "role": "Creator"
-   },
-   {
-    "slug": "tortrat",
-    "title": "tort rat",
-    "desc": "RAG Discord chatbot built on PostgresML and OpenAI that answers Singapore tort law questions from curated case summaries, made for SMU Law of Torts students.",
-    "url": "https://github.com/kevanwee/tortrat",
-    "who": "pawmi",
-    "mode": "walk",
-    "repo": "tortrat",
-    "tags": [],
-    "label": "view project",
-    "wide": false,
-    "role": "Creator"
    }
   ]
  },
